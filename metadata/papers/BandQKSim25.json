@@ -17,7 +17,7 @@
     "version": "v3",
     "sha256": "678390d96a5165f341bf45d77f8ea6edf4334b490df478478f965f2cfe1478aa"
   },
-  "summary": "Formalizes and audits the analytical model of arXiv:2503.05602v3 for bandwidth-tuned fidelity quantum kernels with a separable L-layer R_x encoding. Proves the per-coordinate kernel cos²(Lc(x - x')/2) of Eq. (10) from the circuit, the product structure E[k] = M₁ⁿ, E[k²] = M₂ⁿ and the population variance M₂ⁿ - M₁²ⁿ with M₁ = 1/2 + sinc²(πa)/2 and M₂ = 3/8 + sinc²(πa)/2 + sinc²(2πa)/8 in closed form for a = Lc ≠ 0, while recording the misprint e001 that main-text Eq. (11) prints cos(2πc) instead of cos(2πLc) (c001, Grade A); proves Var/a⁴ → 7π⁴n/180 as a → 0 and Var → (3/8)ⁿ - (1/4)ⁿ as a → ∞, while recording the misprint e002 that Eq. (B4) prints (3/8)² - (1/2)^{2n}, negative at n = 1 (c002, Grade A); proves ε² = M₂ⁿ - hₙ with hₙ = 2(2ⁿ - 1)!/(2ⁿ + 1)! = 2/((2ⁿ + 1)2ⁿ) and its limits 1 - hₙ and (3/8)ⁿ - hₙ, while recording the misprint e003 that Eq. (15) prints + hₙ (c003, Grade A); proves from scratch the one-qubit kernel integral operator spectrum λ± = 3/8 + s₂/8 ± (1/8)√((1 - s₂)² + 16s₁²) and λ₂ = (1 - s₂)/4 with its eigenfunctions and that λ₊ is the largest eigenvalue (c004, Grade A); and proves λ₊ⁿ → 1 as a → 0 and λ₊ⁿ → (1/2)ⁿ as a → ∞, while the identification of the n-qubit product operator's largest eigenvalue with λ₊ⁿ through Eq. (B17) remains unformalized (c005, Grade B).",
+  "summary": "Formalizes and audits the analytical model of arXiv:2503.05602v3 for bandwidth-tuned fidelity quantum kernels with a separable L-layer R_x encoding. Proves the per-coordinate kernel cos²(Lc(x - x')/2) of Eq. (10) from the circuit, the product structure E[k] = M₁ⁿ, E[k²] = M₂ⁿ and population variance M₂ⁿ - M₁²ⁿ with closed forms for a = Lc ≠ 0 while recording misprint e001 in Eq. (11) (c001, Grade A); proves Var/a⁴ → 7π⁴n/180 as a → 0 and Var → (3/8)ⁿ - (1/4)ⁿ as a → ∞ while recording misprint e002 in Eq. (B4) (c002, Grade A); proves ε² = M₂ⁿ - hₙ and its limits while recording misprint e003 in Eq. (15) (c003, Grade A); proves from scratch the one-qubit kernel integral operator spectrum and largest eigenvalue λ₊ (c004, Grade A); and constructs the n-qubit product kernel integral operator on ([-π, π]ⁿ, uniProd n), proving Fubini multiplicativity (Eq. B17), complete spectral classification of every nonzero eigenvalue as a product of one-qubit eigenvalues, exact attainment and upper bound η_max = λ₊ⁿ (Eqs. B18-B19), and its limits η_max → 1 and (1/2)ⁿ (Eq. 14) (c005, Grade A).",
   "claims": [
     {
       "id": "c001",
@@ -815,6 +815,174 @@
         "c003"
       ],
       "note": "M₂ → 3/8 as a → ∞."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.instIsProbabilityMeasureForallFinRealUniProd",
+      "claims": [
+        "c005"
+      ],
+      "note": "Product probability measure instance on (Fin n → ℝ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd_nonneg",
+      "claims": [
+        "c005"
+      ],
+      "note": "Nonnegativity of the n-qubit separable R_x product kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd_le_one",
+      "claims": [
+        "c005"
+      ],
+      "note": "Unit upper bound for the n-qubit separable R_x product kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_rxKernelProd",
+      "claims": [
+        "c005"
+      ],
+      "note": "Continuity of the n-qubit separable R_x product kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_rxKernelProd_mul",
+      "claims": [
+        "c005"
+      ],
+      "note": "Integrability of product-kernel integrand against integrable f."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_const_mul",
+      "claims": [
+        "c005"
+      ],
+      "note": "Scalar linearity of the n-qubit product kernel integral operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_add",
+      "claims": [
+        "c005"
+      ],
+      "note": "Additivity of the n-qubit product kernel integral operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_sum",
+      "claims": [
+        "c005"
+      ],
+      "note": "Finite-sum linearity of the n-qubit product kernel integral operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_prod_of_continuous_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Integrability of bounded continuous product functions on uniProd n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_prod",
+      "claims": [
+        "c005"
+      ],
+      "note": "Fubini factorization of rxOpProd n a on product functions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_prod_eigen",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (B17) forward multiplicativity: products of 1-qubit eigenfunctions are eigenfunctions of rxOpProd n a with product eigenvalues."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_trigBasis",
+      "claims": [
+        "c005"
+      ],
+      "note": "Continuity of the 3-mode trigonometric basis {1, cos(at), sin(at)}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel_eq_sum_trigBasis",
+      "claims": [
+        "c005"
+      ],
+      "note": "Rank-3 separable trigonometric expansion of the 1-qubit R_x kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_oneQubitEigVec",
+      "claims": [
+        "c005"
+      ],
+      "note": "Continuity of the complete 3-eigenfunction family for rxOp a (including sinc(πa) = 0)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Global uniform bound for each 1-qubit eigenfunction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_oneQubitEigVec",
+      "claims": [
+        "c005"
+      ],
+      "note": "Integrability of each 1-qubit eigenfunction under uni."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMin_eq_of_sinc_zero",
+      "claims": [
+        "c005"
+      ],
+      "note": "Explicit value of λ₋ when sinc(πa) = 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal_nonneg",
+      "claims": [
+        "c005"
+      ],
+      "note": "Nonnegativity of all three 1-qubit eigenvalues λ₊, λ₋, λ₂."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal_le_lambdaMax",
+      "claims": [
+        "c005"
+      ],
+      "note": "Every 1-qubit eigenvalue is bounded above by λ₊."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_oneQubitEigVec",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eigenfunction equation for all three 1-qubit modes across all a ∈ ℝ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis_in_span_oneQubitEigVec",
+      "claims": [
+        "c005"
+      ],
+      "note": "Span identity showing {1, cos(ax), sin(ax)} lies in the span of the 3 eigenfunctions for every a ∈ ℝ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_eigenvalue_classification",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eqs. (B17)-(B18) complete spectral classification: every nonzero eigenvalue of rxOpProd n a on any integrable f ≢ 0 is a product of 1-qubit eigenvalues, and 0 ≤ η ≤ (lambdaMax a)^n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_lambdaMax_pow_attained",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (B18) exact attainment: nonzero continuous product eigenfunction of rxOpProd n a with eigenvalue (lambdaMax a)^n for all a ∈ ℝ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.nQubit_product_kernel_spectrum_and_limits",
+      "claims": [
+        "c005"
+      ],
+      "note": "Complete c005 theorem (Eqs. (B17)-(B19) & Eq. (14)): exact n-qubit product spectrum, attainment and maximality of η_max = λ₊ⁿ, and limits 1 (a → 0) and (1/2)ⁿ (a → ∞)."
     }
   ],
   "supplemental_results": [
@@ -911,9 +1079,9 @@
   ],
   "coverage_claims": {
     "math": {
-      "rank": "B",
+      "rank": "A",
       "target": "Population moments and variance of the separable R_x kernel with closed forms (Eqs. (B1)-(B6), (B16)) (c001); the exact variance limits of Eqs. (12)-(13) (c002); the expressivity ε² = M₂ⁿ - hₙ and its limits (Eqs. (B8)-(B11)) (c003); the one-qubit kernel integral operator spectrum and its largest eigenvalue (Eqs. (B13)-(B15), (B18)-(B19)) (c004); the n-qubit largest eigenvalue ηmax = λ₁ⁿ (c005).",
-      "boundary": "Capped at Grade B by c005: the limits of λ₁ⁿ are proved, but the identification of the n-qubit product operator's spectrum with the products λ₁^{n₁}λ₂^{n₂}λ₃^{n₃}λ₄^{n₄} of Eq. (B17) is not formalized, so ηmax = λ₁ⁿ is proved only for the one-qubit operator raised to the n-th power. c001-c004 are proved in full; three misprints (e001-e003) are recorded separately from the theory.",
+      "boundary": "All five claims c001-c005 are proved in full without extra axioms: separable R_x moments and variance (c001), small/large-bandwidth variance limits (c002), expressivity and limits (c003), one-qubit kernel integral operator spectrum (c004), and complete n-qubit product kernel integral operator spectrum, attainment/maximality of η_max = λ₊ⁿ, and limits (c005). Three confirmed misprints (e001-e003) are recorded separately from the theory.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_large",
@@ -947,8 +1115,13 @@
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax_pow_tendsto",
-          "coverage": "restricted",
-          "note": "Eq. (14) for the n-th power of the one-qubit largest eigenvalue λ₊ⁿ: → 1 as a → 0 and → (1/2)ⁿ as a → ∞; the n-qubit identification through Eq. (B17) is not formalized."
+          "coverage": "partial_support",
+          "note": "Eq. (14) limits of λ₊ⁿ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.nQubit_product_kernel_spectrum_and_limits",
+          "coverage": "full",
+          "note": "Complete Eqs. (B17)-(B19) & Eq. (14): exact n-qubit product operator spectrum, attainment & maximality of η_max = λ₊ⁿ, and limits 1 and (1/2)ⁿ."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.pow_sub_pow",
@@ -979,6 +1152,21 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxMean_eq",
           "coverage": "full",
           "note": "Closed form of the mean term of Eq. (B3) for a ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_eigenvalue_classification",
+          "coverage": "full",
+          "note": "Eqs. (B17)-(B18): every nonzero eigenvalue of rxOpProd n a on any integrable f ≢ 0 is a product of 1-qubit eigenvalues and satisfies 0 ≤ η ≤ λ₊ⁿ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_lambdaMax_pow_attained",
+          "coverage": "full",
+          "note": "Eq. (B18): nonzero continuous product eigenfunction attaining eigenvalue λ₊ⁿ for all a ∈ ℝ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_prod_eigen",
+          "coverage": "full",
+          "note": "Eq. (B17): Fubini forward multiplicativity for products of 1-qubit eigenfunctions."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_apply",
@@ -1028,9 +1216,9 @@
       ]
     },
     "asymptotic": {
-      "rank": "B",
+      "rank": "A",
       "target": "Small-bandwidth scaling Var ∼ (7π⁴n/180)(Lc)⁴ and large-bandwidth plateau (3/8)ⁿ - (1/4)ⁿ (Eqs. (12)-(13)) (c002); expressivity limits 1 - hₙ and (3/8)ⁿ - hₙ (Eq. (B10)) (c003); ηmax → 1 as c → 0 and ηmax → (1/2)ⁿ as c → ∞ (Eq. (14)) (c005).",
-      "boundary": "Capped at Grade B by c005: the limits of λ₁ⁿ are proved exactly, but the statement that the n-qubit kernel's largest eigenvalue equals λ₁ⁿ rests on the unformalized product spectrum of Eq. (B17).",
+      "boundary": "All three asymptotic claims c002, c003, and c005 are proved in full as Mathlib Filter.Tendsto limits, including the genuine n-qubit product operator largest eigenvalue η_max(a, n) = λ₊ⁿ tending to 1 as a → 0 and (1/2)ⁿ as a → ∞ (Eq. 14).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_large",
@@ -1044,8 +1232,13 @@
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax_pow_tendsto",
-          "coverage": "restricted",
-          "note": "λ₊ⁿ → 1 as a → 0 and λ₊ⁿ → (1/2)ⁿ as a → ∞; ηmax of the n-qubit operator itself is not identified with λ₊ⁿ."
+          "coverage": "full",
+          "note": "λ₊ⁿ → 1 as a → 0 and λ₊ⁿ → (1/2)ⁿ as a → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.nQubit_product_kernel_spectrum_and_limits",
+          "coverage": "full",
+          "note": "Eq. (14) Filter.Tendsto limits for the certified largest eigenvalue η_max = λ₊ⁿ of the n-qubit product integral operator."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar_tendsto_large_bandwidth",
@@ -1088,7 +1281,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "47eae516235b723a11f7233e8b02725a8f02f699"
+    "library_commit": "a7b48d22442ece2d0674f4c13b98e6476c2a1326"
   },
   "relations": []
 }

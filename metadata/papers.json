@@ -265,10 +265,11 @@
     "doi": "10.48550/arXiv.2503.05602",
     "file": "metadata/papers/BandQKSim25.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
       "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments"
     ],
     "supplemental_results": 1,
-    "theorems": 107,
+    "theorems": 131,
     "title": "On the similarity of bandwidth-tuned quantum kernels and classical kernels",
     "year": "2025"
   },
@@ -3617,10 +3618,11 @@
     "doi": "10.48550/arXiv.1905.00293",
     "file": "metadata/papers/ThermalQClass20.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
       "QatlibQuantumMachineLearning.Papers.ThermalQClass20.LindbladThermalClassifier"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 11,
     "title": "A thermal quantum classifier",
     "year": "2020"
   },

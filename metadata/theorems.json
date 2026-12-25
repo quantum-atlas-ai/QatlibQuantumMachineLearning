@@ -38565,6 +38565,38 @@
     "statement": "theorem continuous_lambdaMax : Continuous QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax",
     "statement_sha256": "4f3f88663130405a63583843827ce0f678efa7a7a2f857044846ae9016f23648"
   },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_oneQubitEigVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem continuous_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3), Continuous (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem continuous_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3), Continuous (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i)",
+    "statement_sha256": "41a9bf2ea500772e661f0daed99e88591a348700b8aa327250349a6198f5b245"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_rxKernelProd": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem continuous_rxKernelProd : ∀ (n : ℕ) (a : ℝ) (x : Fin n → ℝ),\n  Continuous fun y => QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem continuous_rxKernelProd : ∀ (n : ℕ) (a : ℝ) (x : Fin n → ℝ),\n  Continuous fun y => QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y",
+    "statement_sha256": "ebfc087771ac3ad7073009d4f83ab7f1629a1b890fc6caba92a38ede52104ca5"
+  },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_rxMean": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments",
@@ -38676,6 +38708,22 @@
     ],
     "statement": "theorem continuous_tay4 : Continuous QatlibQuantumMachineLearning.Papers.BandQKSim25.tay4",
     "statement_sha256": "36e5fc59fa76c2c887a6106b283225e2c85e3ed04a564ba08922620141fa8830"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.continuous_trigBasis": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem continuous_trigBasis : ∀ (a : ℝ) (i : Fin 3), Continuous (QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem continuous_trigBasis : ∀ (a : ℝ) (i : Fin 3), Continuous (QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i)",
+    "statement_sha256": "39edc20c8d5a0d6a84f1bc80661cb3cafb070b6e4986ab4fb4a68785e97de899"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.cos_pow_four_half": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -38901,6 +38949,22 @@
     "statement": "theorem hasDerivAt_tay4 : ∀ (y : ℝ),\n  HasDerivAt QatlibQuantumMachineLearning.Papers.BandQKSim25.tay4\n    (-QatlibQuantumMachineLearning.Papers.BandQKSim25.tay5 y) y",
     "statement_sha256": "738c28ae06b90c7599b4adfd4318076e3deb16a8a788ac3d46f87d631bee2513"
   },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.instIsProbabilityMeasureForallFinRealUniProd": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem instIsProbabilityMeasureForallFinRealUniProd : ∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem instIsProbabilityMeasureForallFinRealUniProd : ∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "statement_sha256": "79d7c39f8083c8802f9c4d2848ba56e6257553ad93fb50cc1000af77e47f734a"
+  },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.instIsProbabilityMeasureRealUni": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments",
@@ -38949,6 +39013,38 @@
     "statement": "theorem integrable_kernel_mul : ∀ (a x : ℝ) (f : ℝ → ℝ),\n  MeasureTheory.Integrable f QatlibQuantumMachineLearning.Papers.BandQKSim25.uni →\n    MeasureTheory.Integrable (fun y => QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel a (x - y) * f y)\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.uni",
     "statement_sha256": "dd1e160b772589bbd912dcf2f88e6fbceb90fecf52913bc4a485e6816ff346eb"
   },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_oneQubitEigVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem integrable_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3),\n  MeasureTheory.Integrable (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i)\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.uni",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem integrable_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3),\n  MeasureTheory.Integrable (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i)\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.uni",
+    "statement_sha256": "85c18171826424ec20d32b1e9cfbdf3f45ac6dbe5a2e79656318603eb9fa4323"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_prod_of_continuous_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem integrable_prod_of_continuous_bound : ∀ {n : ℕ} (g : Fin n → ℝ → ℝ) (B : Fin n → ℝ),\n  (∀ (j : Fin n), Continuous (g j)) →\n    (∀ (j : Fin n) (t : ℝ), |g j t| ≤ B j) →\n      MeasureTheory.Integrable (fun y => ∏ j, g j (y j)) (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem integrable_prod_of_continuous_bound : ∀ {n : ℕ} (g : Fin n → ℝ → ℝ) (B : Fin n → ℝ),\n  (∀ (j : Fin n), Continuous (g j)) →\n    (∀ (j : Fin n) (t : ℝ), |g j t| ≤ B j) →\n      MeasureTheory.Integrable (fun y => ∏ j, g j (y j)) (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "statement_sha256": "aaf0827b110994b699652d540c8c9c505105fa2ed09a9293af060952008f8a1e"
+  },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_prod_uni": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments",
@@ -38964,6 +39060,22 @@
     ],
     "statement": "theorem integrable_prod_uni : ∀ (F G : ℝ → ℝ),\n  Continuous F →\n    Continuous G →\n      MeasureTheory.Integrable (fun z => F z.1 * G z.2)\n        (QatlibQuantumMachineLearning.Papers.BandQKSim25.uni.prod QatlibQuantumMachineLearning.Papers.BandQKSim25.uni)",
     "statement_sha256": "0b66d62f219be9c2a0f30a17e19abb3dbe0540dd5c6f337a9981443159f8f1f5"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_rxKernelProd_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem integrable_rxKernelProd_mul : ∀ (n : ℕ) (a : ℝ) (x : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ),\n  MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n    MeasureTheory.Integrable (fun y => QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y * f y)\n      (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem integrable_rxKernelProd_mul : ∀ (n : ℕ) (a : ℝ) (x : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ),\n  MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n    MeasureTheory.Integrable (fun y => QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y * f y)\n      (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)",
+    "statement_sha256": "a975e35f4a28ff3366d4620fcb41a58b8c105da3680b67e44b3995775a0917f2"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.integrable_sin_mul": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -39189,6 +39301,22 @@
     "statement": "theorem lambdaMax_zero : QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax 0 = 1",
     "statement_sha256": "cb49f49979a397ebf4cb21138dc4a4de3ea848f47785e35883e30b83dbc94779"
   },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMin_eq_of_sinc_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem lambdaMin_eq_of_sinc_zero : ∀ (a : ℝ),\n  Real.sinc (Real.pi * a) = 0 →\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMin a = (1 + Real.sinc (2 * Real.pi * a)) / 4",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem lambdaMin_eq_of_sinc_zero : ∀ (a : ℝ),\n  Real.sinc (Real.pi * a) = 0 →\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMin a = (1 + Real.sinc (2 * Real.pi * a)) / 4",
+    "statement_sha256": "d21a0b4b755fc64b0f7a1b45b23bcb5771f9befb7a515028c40d30dbb91515fb"
+  },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMin_le_lambdaMax": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments",
@@ -39220,6 +39348,70 @@
     ],
     "statement": "theorem lhopital_pow : ∀ {f f' : ℝ → ℝ} {m : ℕ} {L : ℝ},\n  1 ≤ m →\n    (∀ (y : ℝ), HasDerivAt f (f' y) y) →\n      Filter.Tendsto f (nhdsWithin 0 {0}ᶜ) (nhds 0) →\n        Filter.Tendsto (fun y => f' y / y ^ (m - 1)) (nhdsWithin 0 {0}ᶜ) (nhds L) →\n          Filter.Tendsto (fun y => f y / y ^ m) (nhdsWithin 0 {0}ᶜ) (nhds (L / ↑m))",
     "statement_sha256": "333dc9c4d9579f332d32bc9e31537c88607366ccf8e0bbf30654f28d2ce39bd1"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.nQubit_product_kernel_spectrum_and_limits": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "**Complete `c005` Theorem (Eqs. (B17)–(B19) & Eq. (14))**:\nFor the `n`-qubit product integral operator `rxOpProd n a` on `([-π, π]^n, uniProd n)`:\n1. Every product of one-qubit eigenvalues `∏ j, oneQubitEigVal a (τ j)` is attained, AND every\n   nonzero eigenvalue of `rxOpProd n a` on any integrable function `f ≢ 0` has this exact form;\n2. The largest eigenvalue of `rxOpProd n a` is EXACTLY `η_max(a, n) = (lambdaMax a) ^ n`\n   (attained by a nonzero continuous eigenfunction and upper-bounding every eigenvalue);\n3. As `a → 0`, `η_max(a, n) → 1`; as `a → ∞`, `η_max(a, n) → (1 / 2) ^ n` (Eq. (14)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem nQubit_product_kernel_spectrum_and_limits : ∀ (n : ℕ),\n  (∀ (a : ℝ),\n      ∃ φ,\n        MeasureTheory.Integrable φ (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) ∧\n          (∃ x₀, φ x₀ ≠ 0) ∧\n            ∀ (x : Fin n → ℝ),\n              QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a φ x =\n                QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n * φ x) ∧\n    (∀ (a : ℝ) (f : (Fin n → ℝ) → ℝ),\n        MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n          (∃ x₀, f x₀ ≠ 0) →\n            ∀ (η : ℝ),\n              (∀ (x : Fin n → ℝ), QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x = η * f x) →\n                (η ≠ 0 → ∃ τ, η = ∏ j, QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a (τ j)) ∧\n                  η ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n) ∧\n      Filter.Tendsto (fun a => QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n) (nhds 0) (nhds 1) ∧\n        Filter.Tendsto (fun a => QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n) Filter.atTop\n          (nhds ((1 / 2) ^ n))",
+    "statement_sha256": "6437f874a31a890e6922a2cece95b6e697b1beb440a7feb09ad4498a5a86ce8d"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal_le_lambdaMax": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem oneQubitEigVal_le_lambdaMax : ∀ (a : ℝ) (i : Fin 3),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i ≤\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem oneQubitEigVal_le_lambdaMax : ∀ (a : ℝ) (i : Fin 3),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i ≤\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a",
+    "statement_sha256": "38075693977553f6ec8d971a18b20b5ee8710f732baf81e491aaf8ee9f4d8275"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem oneQubitEigVal_nonneg : ∀ (a : ℝ) (i : Fin 3), 0 ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem oneQubitEigVal_nonneg : ∀ (a : ℝ) (i : Fin 3), 0 ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i",
+    "statement_sha256": "b9af33b9ca114736a8800c1aa0771334f8f3ff30eb40df29e7eb3314c4bb1e9a"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem oneQubitEigVec_bound : ∀ (a : ℝ) (i : Fin 3), ∃ B, ∀ (t : ℝ), |QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i t| ≤ B",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem oneQubitEigVec_bound : ∀ (a : ℝ) (i : Fin 3), ∃ B, ∀ (t : ℝ), |QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i t| ≤ B",
+    "statement_sha256": "d333ab4c7436b6b7b9a16c031c7941b656f3cb10d115b339c0deb61ed881f9f4"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.one_sub_cos_div_sq": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -39316,6 +39508,54 @@
     ],
     "statement": "theorem prod_variance : ∀ (a : ℝ) (n : ℕ),\n  ∫ (z : Fin n → ℝ × ℝ),\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.rxProductKernel a z ^\n          2 ∂QatlibQuantumMachineLearning.Papers.BandQKSim25.pairMeasure n -\n      (∫ (z : Fin n → ℝ × ℝ),\n          QatlibQuantumMachineLearning.Papers.BandQKSim25.rxProductKernel a\n            z ∂QatlibQuantumMachineLearning.Papers.BandQKSim25.pairMeasure n) ^\n        2 =\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar a n",
     "statement_sha256": "7ba3078ad9605c110b646322111164e1e10fdd9682eaf0d0ebcb89e236076edd"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxKernelProd_le_one : ∀ (n : ℕ) (a : ℝ) (x y : Fin n → ℝ), QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y ≤ 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxKernelProd_le_one : ∀ (n : ℕ) (a : ℝ) (x y : Fin n → ℝ), QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y ≤ 1",
+    "statement_sha256": "6988e0d210b01c3c354ed0a56bd7eec53eeb81ec0749de57862ce99cce0912b4"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxKernelProd_nonneg : ∀ (n : ℕ) (a : ℝ) (x y : Fin n → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxKernelProd_nonneg : ∀ (n : ℕ) (a : ℝ) (x y : Fin n → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernelProd n a x y",
+    "statement_sha256": "0f45ea8f1a2f937581287fc3c0c36ed843866a5b49ae26a1fbbdc754469f8da2"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel_eq_sum_trigBasis": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxKernel_eq_sum_trigBasis : ∀ (a u v : ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel a (u - v) =\n    ∑ i,\n      1 / 2 * QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i u *\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i v",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxKernel_eq_sum_trigBasis : ∀ (a u v : ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel a (u - v) =\n    ∑ i,\n      1 / 2 * QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i u *\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i v",
+    "statement_sha256": "5bcb82326a83045e9b9ef0ef649dbdce3c3b1ed70e172e80fd9768b030701d91"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxKernel_le_one": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -39445,6 +39685,118 @@
     "statement": "theorem rxMean_small : ∀ (a : ℝ),\n  a ≠ 0 →\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.rxMean a =\n      1 - Real.pi ^ 2 * a ^ 2 / 6 +\n        16 * Real.pi ^ 4 * a ^ 4 * QatlibQuantumMachineLearning.Papers.BandQKSim25.tayRem (2 * Real.pi * a)",
     "statement_sha256": "dbe32d833e30d8c18291dd8d51f5f722abce18ea1578d929361b75f9242a4fa0"
   },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_add": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxOpProd_add : ∀ (n : ℕ) (a : ℝ) (f g : (Fin n → ℝ) → ℝ),\n  MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n    MeasureTheory.Integrable g (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n      ∀ (x : Fin n → ℝ),\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => f y + g y) x =\n          QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x +\n            QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a g x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_add : ∀ (n : ℕ) (a : ℝ) (f g : (Fin n → ℝ) → ℝ),\n  MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n    MeasureTheory.Integrable g (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n      ∀ (x : Fin n → ℝ),\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => f y + g y) x =\n          QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x +\n            QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a g x",
+    "statement_sha256": "e5936a557d974f452a62242c1a02267a785233d39acd9687657affe5a8155670"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_const_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxOpProd_const_mul : ∀ (n : ℕ) (a c : ℝ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => c * f y) x =\n    c * QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_const_mul : ∀ (n : ℕ) (a c : ℝ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => c * f y) x =\n    c * QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x",
+    "statement_sha256": "61ce4b516bd09dfc987e747434ddac5984ea36fa8abcaeb54bb6f3dced0fe7ba"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_eigenvalue_classification": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "**Complete `n`-Qubit Spectral Characterization (`c005`, Eqs. (B17)–(B19))**:\nFor EVERY `n : ℕ`, bandwidth `a : ℝ`, and `uniProd n`-integrable eigenfunction `f ≢ 0`\n(`rxOpProd n a f = η • f`):\n1. If `η ≠ 0`, then there exists `τ : Fin n → Fin 3` such that\n   `η = ∏ j : Fin n, oneQubitEigVal a (τ j)` (a product `λ₁^{n₁} λ₂^{n₂} λ₃^{n₃}` with\n   `n₁ + n₂ + n₃ = n`, Eq. (B17))!\n2. In ALL cases (`η = 0` or `η ≠ 0`), `0 ≤ η ≤ (lambdaMax a) ^ n` (Eq. (B18))!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_eigenvalue_classification : ∀ (n : ℕ) (a : ℝ) (f : (Fin n → ℝ) → ℝ),\n  MeasureTheory.Integrable f (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) →\n    (∃ x₀, f x₀ ≠ 0) →\n      ∀ (η : ℝ),\n        (∀ (x : Fin n → ℝ), QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a f x = η * f x) →\n          (η ≠ 0 → ∃ τ, η = ∏ j, QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a (τ j)) ∧\n            0 ≤ η ∧ η ≤ QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n",
+    "statement_sha256": "0fe959d1f4cd14414db637400d1b479ac51c06bc8b062e9637477e3d454817d8"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_lambdaMax_pow_attained": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "**Attainment of `η_max = (lambdaMax a) ^ n` (Eq. (B18))**: for every `n : ℕ` and `a : ℝ`,\nthe product function `x ↦ ∏ j : Fin n, oneQubitEigVec a 0 (x j)` is a NONZERO continuous\n(`uniProd n`-integrable) eigenfunction of `rxOpProd n a` with exact eigenvalue `(lambdaMax a) ^ n`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_lambdaMax_pow_attained : ∀ (n : ℕ) (a : ℝ),\n  have φ := fun x => ∏ j, QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a 0 (x j);\n  MeasureTheory.Integrable φ (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n) ∧\n    (∃ x₀, φ x₀ ≠ 0) ∧\n      ∀ (x : Fin n → ℝ),\n        QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a φ x =\n          QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax a ^ n * φ x",
+    "statement_sha256": "fca9a5ab0c90c1ce5de44d2609241ae9b838f1b2660685a6defff9ffdd3bc7f8"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_prod": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "**Product-operator factorization (Fubini)**: for any `n`-tuple of\nsingle-qubit functions `g : Fin n → ℝ → ℝ`,\n`rxOpProd n a (fun y => ∏ j, g j (y j)) x = ∏ j, rxOp a (g j) (x j)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_prod : ∀ (n : ℕ) (a : ℝ) (g : Fin n → ℝ → ℝ) (x : Fin n → ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => ∏ j, g j (y j)) x =\n    ∏ j, QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp a (g j) (x j)",
+    "statement_sha256": "913f4cfe45ff7559c866c50624e31af51e3ac48cb3c190ba2cc2d94405c57b7e"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_prod_eigen": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "**Forward Multiplicativity (Eq. (B17))**: if `g j` is an eigenfunction of the\none-qubit operator `rxOp a` with eigenvalue `μ j` for each `j : Fin n`, then the product function\n`x ↦ ∏ j, g j (x j)` is an eigenfunction of `rxOpProd n a` with eigenvalue `∏ j, μ j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_prod_eigen : ∀ (n : ℕ) (a : ℝ) (g : Fin n → ℝ → ℝ) (μ : Fin n → ℝ),\n  (∀ (j : Fin n) (x : ℝ), QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp a (g j) x = μ j * g j x) →\n    ∀ (x : Fin n → ℝ),\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => ∏ j, g j (y j)) x =\n        (∏ j, μ j) * ∏ j, g j (x j)",
+    "statement_sha256": "8147cab9ba0e49ebe40b41bd058562c3a648f00b234a5f436d4e24a6799ca2df"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxOpProd_sum : ∀ {ι : Type u_1} (s : Finset ι) (n : ℕ) (a : ℝ) (F : ι → (Fin n → ℝ) → ℝ),\n  (∀ i ∈ s, MeasureTheory.Integrable (F i) (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)) →\n    ∀ (x : Fin n → ℝ),\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => ∑ i ∈ s, F i y) x =\n        ∑ i ∈ s, QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (F i) x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOpProd_sum : ∀ {ι : Type u_1} (s : Finset ι) (n : ℕ) (a : ℝ) (F : ι → (Fin n → ℝ) → ℝ),\n  (∀ i ∈ s, MeasureTheory.Integrable (F i) (QatlibQuantumMachineLearning.Papers.BandQKSim25.uniProd n)) →\n    ∀ (x : Fin n → ℝ),\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (fun y => ∑ i ∈ s, F i y) x =\n        ∑ i ∈ s, QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOpProd n a (F i) x",
+    "statement_sha256": "7a31b6660a01bafb27b137b42037afc8bbd8fdc686a69317f09de38302ccb783"
+  },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_apply": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.SeparableRxBandwidthMoments",
@@ -39540,6 +39892,22 @@
     ],
     "statement": "theorem rxOp_one : ∀ (a x : ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp a (fun x => 1) x =\n    1 / 2 + Real.sinc (Real.pi * a) * Real.cos (a * x) / 2",
     "statement_sha256": "5c3d00b01e978a3b481d42cf016e66f6501ec4e1ee8e5c567609e3bb1de97f58"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_oneQubitEigVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "theorem rxOp_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3) (x : ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp a\n      (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i) x =\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i *\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i x",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem rxOp_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3) (x : ℝ),\n  QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp a\n      (QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i) x =\n    QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVal a i *\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a i x",
+    "statement_sha256": "18f35a318c70afb919ab8627dc8b232386b4c15be758a17fcc521fca66d2b7eb"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_sin": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -40070,6 +40438,22 @@
     ],
     "statement": "theorem tendsto_tayRem_scale : ∀ (c : ℝ),\n  c ≠ 0 →\n    Filter.Tendsto (fun a => QatlibQuantumMachineLearning.Papers.BandQKSim25.tayRem (c * a)) (nhdsWithin 0 {0}ᶜ)\n      (nhds (1 / 720))",
     "statement_sha256": "33a026e76fecd4ecb4cb6f13e2b7aa9d19bfda52df6402a82d82e68933d10000"
+  },
+  "QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis_in_span_oneQubitEigVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/ProductKernelSpectrum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BandQKSim25.ProductKernelSpectrum",
+    "note": "Every basis function `trigBasis a i` (`1`, `cos(ax)`, `sin(ax)`) is an exact linear combination\nof the three eigenfunctions `oneQubitEigVec a 0, 1, 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "BandQKSim25"
+      }
+    ],
+    "statement": "theorem trigBasis_in_span_oneQubitEigVec : ∀ (a : ℝ) (i : Fin 3),\n  ∃ c,\n    ∀ (x : ℝ),\n      QatlibQuantumMachineLearning.Papers.BandQKSim25.trigBasis a i x =\n        ∑ k, c k * QatlibQuantumMachineLearning.Papers.BandQKSim25.oneQubitEigVec a k x",
+    "statement_sha256": "3255227859439368f6417bc649cf07b49f0dbeb8502bb3fe929da009ff47c7e5"
   },
   "QatlibQuantumMachineLearning.Papers.BandQKSim25.uni_const": {
     "file": "QatlibQuantumMachineLearning/Papers/BandQKSim25/SeparableRxBandwidthMoments.lean",
@@ -83034,6 +83418,22 @@
     "statement": "theorem eq12_eq24_to_eq29_high_temp_limit_and_finite_temp_gap : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω Γ : ℝ),\n      0 < ω →\n        0 < Γ →\n          ∀ (T : Fin N → ℝ),\n            (∀ (i : Fin N), ω < T i) →\n              have Tbar := (∑ i, T i) / ↑N;\n              have Ts := QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω (fun x => Γ) T;\n              (Tbar - ω ≤ Ts ∧ Ts < Tbar + ω ∧ |Ts - Tbar| ≤ ω) ∧\n                have T2 := ![1 / Real.log 2, 1 / Real.log 4];\n                (T2 0 + T2 1) / 2 <\n                  QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp 1 (fun x => 1) T2",
     "statement_sha256": "5a0a1887d6bb31f3c90ec15476633014bcaa3164d9b7e8b1e80671b7e31b0f3b"
   },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_steadyVirtualTemp_tendsto_mean": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "**Explicit Filter-Limit Form of Eq. (12) (Appendix A Eqs. (24)–(29))**:\nfor any `N ≥ 1`, equal coupling rate `Γ > 0`, and positive bath temperatures `T_i > 0`,\n`steadyVirtualTemp ω (fun _ => Γ) T → (∑ i, T i) / N` as `ω → 0⁺`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem eq12_steadyVirtualTemp_tendsto_mean : ∀ {N : ℕ},\n  0 < N →\n    ∀ {Γ : ℝ},\n      0 < Γ →\n        ∀ (T : Fin N → ℝ),\n          (∀ (i : Fin N), 0 < T i) →\n            Filter.Tendsto\n              (fun ω => QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω (fun x => Γ) T)\n              (nhdsWithin 0 (Set.Ioi 0)) (nhds ((∑ i, T i) / ↑N))",
+    "statement_sha256": "8255ada871f13377caf2e6d983f2a746a867cf555aacd0236e9c0ba9281c9d6c"
+  },
   "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq7_eq9_virtual_temperature_convexity_and_linear_classifier": {
     "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/LindbladThermalClassifier.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.LindbladThermalClassifier",
@@ -83049,6 +83449,119 @@
     ],
     "statement": "theorem eq7_eq9_virtual_temperature_convexity_and_linear_classifier : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω : ℝ),\n      0 < ω →\n        ∀ (Γ T : Fin N → ℝ),\n          (∀ (i : Fin N), 0 < Γ i) →\n            (∀ (i : Fin N), 0 < T i) →\n              ∀ (Tmin Tmax τ : ℝ),\n                0 < Tmin →\n                  0 < τ →\n                    (∀ (i : Fin N), Tmin ≤ T i) →\n                      (∀ (i : Fin N), T i ≤ Tmax) →\n                        ((∀ (i : Fin N), T i = Tmin) →\n                            QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω Γ T = Tmin) ∧\n                          (Tmin ≤ QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω Γ T ∧\n                              QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω Γ T ≤ Tmax) ∧\n                            (τ ≤ QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω Γ T ↔\n                              0 ≤\n                                ∑ i,\n                                  Γ i *\n                                    (QatlibQuantumMachineLearning.Papers.ThermalQClass20.boseOcc ω (T i) -\n                                      QatlibQuantumMachineLearning.Papers.ThermalQClass20.boseOcc ω τ))",
     "statement_sha256": "ddf27f5577f55f8c2dfb1a23a0b96407eecedb3a9dd1a482620329a49dd7c55c"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.groundState_virtualTemp_tendsto": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "**Ground-State Thermalization Curve & Virtual Temperature Limit (Section 3.1, Fig. 3)**:\nStarting from the ground state `|g⟩⟨g|` (`p_e(0) = 0, p_g(0) = 1`), the instantaneous populations\n`p_e(t) = p_e^{ss} (1 - e^{-γ t})` and `p_g(t) = 1 - p_e(t)` obey `0 < p_e(t) < p_g(t)` for all\n`t > 0`, and the instantaneous virtual temperature `T_S(t) = ω / log(p_g(t) / p_e(t))` converges\nto `steadyVirtualTemp ω Γ T` as `t → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem groundState_virtualTemp_tendsto : ∀ {N : ℕ},\n  0 < N →\n    ∀ {ω : ℝ},\n      0 < ω →\n        ∀ (Γ T : Fin N → ℝ),\n          (∀ (i : Fin N), 0 < Γ i) →\n            (∀ (i : Fin N), 0 < T i) →\n              have nbar := fun i => QatlibQuantumMachineLearning.Papers.ThermalQClass20.boseOcc ω (T i);\n              have γ := QatlibQuantumMachineLearning.Papers.ThermalQClass20.totalRelaxRate Γ nbar;\n              have sN := ∑ i, Γ i * nbar i;\n              have pe_ss := sN / γ;\n              have pe := fun t => pe_ss * (1 - Real.exp (-γ * t));\n              have pg := fun t => 1 - pe t;\n              (∀ (t : ℝ), 0 < t → 0 < pe t ∧ pe t < pg t) ∧\n                Filter.Tendsto (fun t => ω / Real.log (pg t / pe t)) Filter.atTop\n                  (nhds (QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω Γ T))",
+    "statement_sha256": "e8d7730899f1c50005f71857255416f68697178cfb04e64605afc2fd2bf6381d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_hasDerivAt_gen": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "**Exact Lindblad Master Equation ODE (Section 3.1, Eq. (10))**:\nfor any `N ≥ 1`, positive rates `Γ_i > 0`, positive occupations `n̄_i > 0`, and unit-trace\ninitial state `ρ₀`, `thermalFlow ω Γ nbar ρ₀ t` solves `(d/dt) ρ(t) = thermalGen ω Γ nbar (ρ(t))`\nentrywise for every `t ∈ ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem thermalFlow_hasDerivAt_gen : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω : ℝ) (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) →\n          ∀ (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ),\n            ρ₀.trace = 1 →\n              ∀ (t : ℝ) (i j : Fin 2),\n                HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ s i j)\n                  (QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalGen ω Γ nbar\n                    (QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ t) i j)\n                  t",
+    "statement_sha256": "21828b07141396aeaecca8f0efdae34c929f1cbd73c45dc641e8ca6ddd46205f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_tendsto_steadyState": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "**Exponential Convergence to Steady State (Section 3.1)**:\nfor every `N ≥ 1`, positive rates `Γ_i > 0`, positive occupations `n̄_i > 0`, and any initial\nmatrix `ρ₀`, `thermalFlow ω Γ nbar ρ₀ t → steadyStateRho Γ nbar` entrywise as `t → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem thermalFlow_tendsto_steadyState : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω : ℝ) (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) →\n          ∀ (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ) (i j : Fin 2),\n            Filter.Tendsto (fun t => QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ t i j)\n              Filter.atTop (nhds (QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyStateRho Γ nbar i j))",
+    "statement_sha256": "5e7a6e6b0e6c822f8e225cea8a3b5f2938414eff9f9e4ab7640aa9eacefb5deb"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_trace": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "theorem thermalFlow_trace : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω : ℝ) (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) →\n          ∀ (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ),\n            ρ₀.trace = 1 →\n              ∀ (t : ℝ), (QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ t).trace = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem thermalFlow_trace : ∀ {N : ℕ},\n  0 < N →\n    ∀ (ω : ℝ) (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) →\n          ∀ (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ),\n            ρ₀.trace = 1 →\n              ∀ (t : ℝ), (QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ t).trace = 1",
+    "statement_sha256": "0fa4241ebb38918bab5500168968192139117ac67270b161727cb11779f9dc14"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "theorem thermalFlow_zero : ∀ {N : ℕ} (ω : ℝ) (Γ nbar : Fin N → ℝ) (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ 0 = ρ₀",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem thermalFlow_zero : ∀ {N : ℕ} (ω : ℝ) (Γ nbar : Fin N → ℝ) (ρ₀ : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow ω Γ nbar ρ₀ 0 = ρ₀",
+    "statement_sha256": "5921c29603d604a1396f0c16464532eb94cb86654ffd1fb15431b7a6ad29afd6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.totalRelaxRate_pos": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "theorem totalRelaxRate_pos : ∀ {N : ℕ},\n  0 < N →\n    ∀ (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) → 0 < QatlibQuantumMachineLearning.Papers.ThermalQClass20.totalRelaxRate Γ nbar",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem totalRelaxRate_pos : ∀ {N : ℕ},\n  0 < N →\n    ∀ (Γ nbar : Fin N → ℝ),\n      (∀ (i : Fin N), 0 < Γ i) →\n        (∀ (i : Fin N), 0 < nbar i) → 0 < QatlibQuantumMachineLearning.Papers.ThermalQClass20.totalRelaxRate Γ nbar",
+    "statement_sha256": "10cc9a019d38c21ed922433071a55d08b4b0d7c19fb43af353b0c84581fae079"
+  },
+  "QatlibQuantumMachineLearning.Papers.ThermalQClass20.twoBath_virtualTemp_strictMono_weight": {
+    "file": "QatlibQuantumMachineLearning/Papers/ThermalQClass20/DynamicsAndHighTempLimit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.DynamicsAndHighTempLimit",
+    "note": "**Two-Bath Coupling-Rate Monotonicity (Section 3.1, Figs. 3–4)**:\nfor two thermal baths with `0 < T₂ < T₁` and fixed total relaxation rate `Γ₁ + Γ₂ = Γ > 0`,\nincreasing `Γ₁` strictly increases the steady-state virtual temperature `steadyVirtualTemp`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ThermalQClass20"
+      }
+    ],
+    "statement": "theorem twoBath_virtualTemp_strictMono_weight : ∀ {ω Γ T₁ T₂ : ℝ},\n  0 < ω →\n    0 < T₂ →\n      T₂ < T₁ →\n        ∀ {g₁ g₁' : ℝ},\n          0 < g₁ →\n            g₁ < g₁' →\n              g₁' < Γ →\n                QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω ![g₁, Γ - g₁] ![T₁, T₂] <\n                  QatlibQuantumMachineLearning.Papers.ThermalQClass20.steadyVirtualTemp ω ![g₁', Γ - g₁'] ![T₁, T₂]",
+    "statement_sha256": "1ca10af5289cae010e4d39c85d31a09189e964a4adc1d75a596bfaee1a1150f0"
   },
   "QatlibQuantumMachineLearning.Papers.TraceQKernel23.LayeredCircuit.unitary_layers": {
     "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GeneralizationAndShots.lean",

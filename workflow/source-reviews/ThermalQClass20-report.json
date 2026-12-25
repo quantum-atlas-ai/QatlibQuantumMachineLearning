@@ -1,0 +1,40 @@
+{
+  "paper_id": "ThermalQClass20",
+  "source_sha256": "b98fceaa601f91793d398719a53b73ef1d4dfec3f437168a8e9b1ad236cf00ee",
+  "library_commit": "a7b48d22442ece2d0674f4c13b98e6476c2a1326",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

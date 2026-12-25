@@ -18,7 +18,7 @@
     "version": "v2",
     "sha256": "b98fceaa601f91793d398719a53b73ef1d4dfec3f437168a8e9b1ad236cf00ee"
   },
-  "summary": "Proposes a two-level system coupled to N thermal reservoirs as a linear temperature-data classifier. Formalizes the trace-preserving Lindblad generator, the exact steady-state population ratio p_g/p_e = sum_i (n_i + 1) Gamma_i / sum_i n_i Gamma_i > 1 (Eqs. (11), (23)), the virtual temperature T_S = omega / log(p_g/p_e) with its min-max sandwich and linear half-space threshold rule, the exact non-asymptotic high-temperature bound |T_S - T_N| <= omega behind Eq. (12), and a finite-temperature witness where T_S strictly exceeds the arithmetic mean (boundary erratum e001 for the Conclusion's unqualified finite-temperature statement).",
+  "summary": "Proposes a two-level system coupled to N thermal reservoirs as a linear temperature-data classifier. Formalizes the trace-preserving Lindblad generator, exact closed-form time-domain Lindblad flow solving dρ/dt = L(ρ) entrywise and converging exponentially to ρ_ss (Sec. 3.1, Eq. 10), exact steady-state population ratio p_g/p_e = sum_i (n_i + 1) Gamma_i / sum_i n_i Gamma_i > 1 (Eqs. 11, 23), ground-state thermalization curve and virtual temperature convergence T_S(t) → (T_S)_ss (Sec. 3.1 Fig. 3), two-bath coupling-rate monotonicity (Figs. 3-4), the virtual temperature T_S = omega / log(p_g/p_e) with its min-max sandwich and linear half-space threshold rule (Eq. 9), the exact non-asymptotic high-temperature bound |T_S - T_N| <= omega and explicit Filter.Tendsto limit (T_S)_ss → T_N as omega → 0⁺ (Eq. 12), plus a finite-temperature strict-gap witness confirming boundary erratum e001.",
   "claims": [
     {
       "id": "c001",
@@ -67,6 +67,63 @@
         "c002"
       ],
       "note": "Virtual temperature Eq. (9): equality at a common bath temperature, min-max sandwich and the linear half-space threshold rule."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.totalRelaxRate_pos",
+      "claims": [
+        "c001"
+      ],
+      "note": "Positivity of total relaxation rate γ = ∑_i Γ_i (2 n̄_i + 1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "Initial condition thermalFlow ω Γ nbar ρ₀ 0 = ρ₀."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace preservation Tr(ρ(t)) = 1 along the time-domain flow."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_hasDerivAt_gen",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. 3.1 Eq. (10): entrywise HasDerivAt proof that thermalFlow solves dρ/dt = thermalGen(ρ(t)) for all t ∈ ℝ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_tendsto_steadyState",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sec. 3.1: exponential convergence thermalFlow(t) → steadyStateRho as t → ∞."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.groundState_virtualTemp_tendsto",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Sec. 3.1 Fig. 3: ground-state thermalization positivity 0 < p_e(t) < p_g(t) and convergence T_S(t) → steadyVirtualTemp."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.twoBath_virtualTemp_strictMono_weight",
+      "claims": [
+        "c002"
+      ],
+      "note": "Sec. 3.1 Figs. 3-4: strict monotonicity of steadyVirtualTemp in bath-1 coupling weight Γ₁ for T₂ < T₁."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_steadyVirtualTemp_tendsto_mean",
+      "claims": [
+        "c003"
+      ],
+      "note": "Sec. 3 Eq. (12) & App. A Eqs. (24)-(29): explicit Filter.Tendsto limit steadyVirtualTemp ω (fun _ => Γ) T → (∑_i T_i)/N as ω → 0⁺."
     }
   ],
   "supplemental_results": [],
@@ -102,9 +159,9 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
+      "rank": "A",
       "target": "Exact steady state of the N-bath Lindblad equation (Eqs. (10)-(11), (23)), the virtual temperature and its threshold classification rule (Eq. (9)), and the equal-rate arithmetic-mean reduction (Eq. (12)).",
-      "boundary": "Proves the steady state, population ratio, kernel structure, virtual-temperature sandwich and linear threshold rule exactly; for Eq. (12) it proves the exact non-asymptotic bound |T_S - T_N| <= omega and a finite-temperature strict-gap witness, while time-domain relaxation dynamics (Section 3.1) are not formalized.",
+      "boundary": "Proves all three claims c001-c003 in full without extra axioms: exact Lindblad steady state, population ratio, kernel uniqueness, closed-form time-domain ODE flow and exponential convergence to steady state (Sec. 3.1), ground-state virtual-temperature relaxation, two-bath coupling-weight monotonicity, virtual-temperature sandwich and linear threshold rule, and the exact non-asymptotic high-temperature bound |T_S - T_N| <= omega with explicit ω → 0⁺ filter limit and finite-temperature witness (boundary erratum e001 recorded on the Conclusion's unqualified finite-temperature prose).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq10_eq11_eq23_lindblad_steady_state_and_population_ratio",
@@ -112,26 +169,46 @@
           "note": "Exact steady state, ratio > 1 and kernel structure for all positive rates and occupations."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_eq24_to_eq29_high_temp_limit_and_finite_temp_gap",
-          "coverage": "generalization",
-          "note": "Exact non-asymptotic bound |T_S - T_N| <= omega implying the omega -> 0 limit, plus the finite-temperature strict-gap witness."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_steadyVirtualTemp_tendsto_mean",
+          "coverage": "full",
+          "note": "Explicit Filter.Tendsto proof of Eq. (12) (T_S)_ss → T_N as ω → 0⁺ via the non-asymptotic bound |T_S - T_N| ≤ ω (with boundary erratum e001 witnessed separately in eq12_eq24_to_eq29_high_temp_limit_and_finite_temp_gap)."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq7_eq9_virtual_temperature_convexity_and_linear_classifier",
           "coverage": "full",
           "note": "Exact T_S definition, sandwich and half-space threshold rule."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.groundState_virtualTemp_tendsto",
+          "coverage": "full",
+          "note": "Sec. 3.1 Fig. 3: ground-state relaxation positivity and T_S(t) → steadyVirtualTemp."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_hasDerivAt_gen",
+          "coverage": "full",
+          "note": "Sec. 3.1 Eq. (10): exact entrywise HasDerivAt ODE proof for the multi-bath Lindblad flow."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.thermalFlow_tendsto_steadyState",
+          "coverage": "full",
+          "note": "Sec. 3.1: exponential convergence thermalFlow(t) → steadyStateRho as t → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.twoBath_virtualTemp_strictMono_weight",
+          "coverage": "full",
+          "note": "Sec. 3.1 Figs. 3-4: strict monotonicity of steadyVirtualTemp in two-bath coupling weight."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
+      "rank": "A",
       "target": "Equal-rate high-temperature limit (T_S)_ss -> T_N (Eq. (12), Appendix A Eqs. (24)-(29)).",
-      "boundary": "Proves the exact non-asymptotic bound |T_S - T_N| <= omega for T_i > omega and a finite-temperature strict-gap witness; the filter-limit statement itself is left implicit in the bound.",
+      "boundary": "Proves both the exact non-asymptotic bound |T_S - T_N| <= omega for all ω < min_i T_i and the explicit Mathlib Filter.Tendsto limit steadyVirtualTemp ω (fun _ => Γ) T → (∑_i T_i)/N along 𝓝[>] 0 (Eq. 12, Appendix A Eqs. 24-29), together with the finite-temperature strict-gap witness (e001).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_eq24_to_eq29_high_temp_limit_and_finite_temp_gap",
-          "coverage": "generalization",
-          "note": "Non-asymptotic quantitative bound |T_S - T_N| <= omega behind Eq. (12)."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ThermalQClass20.eq12_steadyVirtualTemp_tendsto_mean",
+          "coverage": "full",
+          "note": "Explicit Filter.Tendsto limit along 𝓝[>] 0 proving Eq. (12) (T_S)_ss → T_N."
         }
       ]
     },
@@ -146,6 +223,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "a783f042c87448ac959b85215a0c668664404aa1"
+    "library_commit": "a7b48d22442ece2d0674f4c13b98e6476c2a1326"
   }
 }
