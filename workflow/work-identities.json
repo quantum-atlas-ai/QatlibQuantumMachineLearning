@@ -2097,6 +2097,22 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2309.15592",
+      "aliases": [
+        "doi:10.48550/arxiv.2309.15592"
+      ],
+      "source_version": "2309.15592v1",
+      "source_sha256": "ec5452870b382d0637e25fdac1d3b5aed9e90a5a059a7b892b52eaa27b5be9ae",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/PulsarQCNN23.json",
+          "lean_commit": "c669620422c494410561c410cfceafae8666bb07",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

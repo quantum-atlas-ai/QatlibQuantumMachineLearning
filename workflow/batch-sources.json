@@ -1742,6 +1742,22 @@
         "sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8"
       },
       "source_target": "§II.B, pp. 2–3: Eqs. (7)–(11) CDQKL consensus-based stochastic gradient update and unconditional parameter-consensus assertion (confirmed erratum e001 via periodic swap and constant-step heterogeneous-gradient counterexamples; exact network-average update and repaired mean-square consensus theorem under spectral contraction and diminishing step sizes)."
+    },
+    {
+      "paper_id": "PulsarQCNN23",
+      "arxiv_id": "2309.15592",
+      "qatlas_id": "qa_01m0qvf107b9gt9vy7m0zsx4vg",
+      "title": "Pulsar Classification: Comparing Quantum Convolutional Neural Networks and Quantum Support Vector Machines",
+      "status": "published",
+      "batches": [
+        "B42"
+      ],
+      "source": {
+        "versioned_arxiv_id": "2309.15592v1",
+        "url": "https://arxiv.org/pdf/2309.15592v1",
+        "sha256": "ec5452870b382d0637e25fdac1d3b5aed9e90a5a059a7b892b52eaa27b5be9ae"
+      },
+      "source_target": "§III.B–III.C, pp. 5–7 & §IV.E, pp. 11–12: R_Y composition Eq. (5), 8-qubit QSVM overlap circuit and Born-measurement identities Eqs. (6), (8), Fig. 2; Eq. (7) observable/projector audit (erratum e001 and Ô = P_0 repair); QSVM/QCNN training and prediction execution counts and Eq. (9) runtime scaling Eqs. (9)–(11), (14)–(15) (including Case 2 batched training and Eq. (14) notation boundary e002)."
     }
   ]
 }

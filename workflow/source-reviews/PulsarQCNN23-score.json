@@ -1,0 +1,319 @@
+{
+  "paper_id": "PulsarQCNN23",
+  "source_sha256": "ec5452870b382d0637e25fdac1d3b5aed9e90a5a059a7b892b52eaa27b5be9ae",
+  "library_commit": "c669620422c494410561c410cfceafae8666bb07",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§III.B p. 5 (Eqs. (4)–(5)): single-qubit R_Y conjugate composition on |0⟩": [
+        "c001"
+      ],
+      "§III.B pp. 5–6 (Eqs. (6), (8), Fig. 2): 8-qubit QSVM overlap circuit and all-zero Born measurement": [
+        "c002"
+      ],
+      "§III.B p. 5 (Eq. (7)): printed overlap expectation formula and projector prose": [
+        "c003"
+      ],
+      "§III.B pp. 5–6 (Eq. (10)): QSVM training ordered-pair circuit execution count n_CE = n_train²": [
+        "c004"
+      ],
+      "§III.B pp. 5–6 & §IV.E p. 11 (Eqs. (9)–(10)): QSVM training time model and Θ(n_train²) scaling": [
+        "c005"
+      ],
+      "§III.B p. 6 (Eq. (11)): QSVM prediction circuit execution count n_CE = n_train × n_test": [
+        "c006"
+      ],
+      "§III.B p. 6 & §IV.E p. 11 (Eqs. (9), (11)): QSVM prediction runtime model and Θ(n_train) scaling": [
+        "c007"
+      ],
+      "§III.C pp. 6–7 & §IV.E p. 11 (Case 1, Eqs. (9), (14)): QCNN full-epoch training count and Θ(n_Train) scaling": [
+        "c008"
+      ],
+      "§III.C pp. 6–7 & Table II p. 10 (Case 2, Eq. (14)): QCNN fixed-batch training execution count and speedup": [
+        "c009"
+      ],
+      "§III.C p. 7 & Fig. 3 (Eq. (15)): 8-qubit QCNN prediction execution count n_CE = n_Test": [
+        "c010"
+      ],
+      "§III.C p. 7 & §IV.E p. 11 (Eqs. (9), (15)): QCNN prediction O(1) scaling in n_train": [
+        "c011"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§III.B p. 5 Eq. (5) asserts R_Y†(x'_i) R_Y(x_i) |0⟩ = exp(-i ((x_i - x'_i)/2) σ_Y) |0⟩."
+      },
+      "c002": {
+        "math": "§III.B p. 5 Eq. (8) asserts that projecting Eq. (6)'s state onto |0^8⟩⟨0^8| yields |⟨0^8|S†(x')S(x)|0^8⟩|².",
+        "circuit": "§III.B pp. 5–6 Eq. (6) & Fig. 2 assert that applying S(x) then S†(x') to |0^8⟩ and measuring in the computational basis implements the overlap kernel without a SWAP test."
+      },
+      "c003": {
+        "math": "§III.B p. 5 Eq. (7) prints ⟨0^8|S(x')S†(x)Ô S†(x')S(x)|0^8⟩, calls ⟨0^8|S(x')S†(x)Ô the projector, and derives Eq. (8)."
+      },
+      "c004": {
+        "resource": "§III.B p. 6 Eq. (10) asserts QSVM training requires n_CE = n_train² circuit executions."
+      },
+      "c005": {
+        "resource": "§III.B p. 6 Eqs. (9)–(10) assert Δt_Training = n_train² · Δt_CE.",
+        "asymptotic": "§III.B p. 5, §IV.E p. 11, and §V p. 12 assert QSVM training time scales quadratically with n_train."
+      },
+      "c006": {
+        "resource": "§III.B p. 6 Eq. (11) asserts QSVM prediction requires n_CE = n_train × n_test circuit executions."
+      },
+      "c007": {
+        "resource": "§III.B p. 6 Eqs. (9), (11) assert QSVM prediction time equals n_train · n_test · Δt_CE.",
+        "asymptotic": "§IV.E p. 11 and Fig. 7 caption assert QSVM prediction time scales linearly in n_train at fixed n_test."
+      },
+      "c008": {
+        "resource": "§III.C pp. 6–7 Case 1 & Eqs. (9), (14) assert full-epoch QCNN training performs n_Epochs · n_Train executions and takes n_Epochs · n_Train · Δt_CE time.",
+        "asymptotic": "§IV.E p. 11 and Fig. 7 caption assert QCNN training time scales linearly in n_Train."
+      },
+      "c009": {
+        "resource": "§III.C pp. 6–7 Case 2, §IV.B p. 8, and Table II p. 10 assert batching into 10 samples per epoch executes 10 · n_Epochs circuits, cutting training time by n_train / 10 relative to full-epoch training."
+      },
+      "c010": {
+        "resource": "§III.C p. 7 Eq. (15) asserts QCNN prediction requires n_CE = n_Test circuit executions with one execution per candidate and no training-set reference."
+      },
+      "c011": {
+        "resource": "§III.C p. 7 Eq. (15) & §IV.E p. 11 assert QCNN prediction count and estimated time are constant with respect to n_train for fixed n_Test.",
+        "asymptotic": "§IV.E p. 11 and Fig. 7 caption assert QCNN prediction time remains constant O(1) as n_train grows."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF p. 5. Proved R_Y†(x') R_Y(x)|0⟩ = exp(-i ((x-x')/2) σ_Y)|0⟩ via Hermitian pauliYBool and HamiltonianEvolution additivity (ry_conjugate_product_ket0).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF pp. 5–6 (Eqs. (6), (8), Fig. 2). Proved sequential circuit evaluation, BornProb, MeasureProb, ⟨ψ|P_0|ψ⟩, and both trace orders coincide with |⟨0^8|S†(x')S(x)|0^8⟩|² (qsvm_overlap_circuit_born_identities).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF pp. 3–5. Refuted Eq. (7) = Eq. (8) at Ô = 0 (0 ≠ 1) and omitted Ô = I (x = 0, x' = π ∈ [0, π]^8 giving 1 ≠ 0), proved 1 × 256 row-vector vs projector mismatch and adjoint order (e001), and proved repaired specialization at Ô = P_0 (eq7_repaired_zero_projector).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Checked PDF pp. 5–6. Proved ordered-pair Gram-matrix schedule length equals n_train² for all n_train ≥ 0 (qsvm_train_circuit_executions).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked PDF pp. 5–6, 11–12. Proved cardinality, exact product n_train² · Δt_CE, and Θ(n_train²) for Δt_CE > 0 (qsvm_train_time_quadratic_scaling).",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked PDF pp. 6, 11–12. Proved ordered train-test schedule length equals n_train * n_test for all n_train, n_test ≥ 0 (qsvm_pred_circuit_executions).",
+        "errata": []
+      },
+      "c007": {
+        "test": "Checked PDF pp. 6, 11–12. Proved prediction count, linear product, and Θ(n_train) for fixed n_test > 0, Δt_CE > 0 (qsvm_pred_time_linear_scaling).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Checked PDF pp. 6–7, 11–12. Proved Case 1 full-epoch execution count, runtime product, additivity in n_Train, and Θ(n_Train) (qcnn_full_epoch_train_linear_scaling).",
+        "errata": []
+      },
+      "c009": {
+        "test": "Checked PDF pp. 5–8, 10 (Table II: 1262.85 s → 61.25 s confirms per-epoch batch size B = 10). Proved exact batched count n_Epochs · B (= 10 · n_Epochs) and speedup ratio (qcnn_batched_train_circuit_executions), and recorded Eq. (14) literal n_Train vs n_train notation boundary (e002).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c010": {
+        "test": "Checked PDF pp. 6–7 (Eq. (12), Fig. 3, Eq. (15)). Proved explicit 8-qubit QCNN forward inference trace performs n_CE = n_Test executions without referencing training data (qcnn_pred_circuit_executions).",
+        "errata": []
+      },
+      "c011": {
+        "test": "Checked PDF pp. 7, 11–12. Proved independence from n_train and O(1) asymptotic bound for fixed n_Test and Δt_CE (qcnn_pred_time_constant_scaling).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Single-qubit R_Y conjugate composition Eq. (5) (c001), 8-qubit overlap kernel projection/Born identities Eqs. (6)/(8) (c002), and printed Eq. (7) derivation (c003).",
+      "boundary": "c001 and c002 are Grade A (full). c003 (printed Eq. (7) and prose calling ⟨0^8|S(x')S†(x)Ô a projector) is refuted by confirmed Lean counterexamples (e001: Ô = 0 and omitted Ô = I at x = 0, x' = π giving 1 ≠ 0, plus 1 × 256 dimension mismatch) and repaired at Grade C (restricted) when specializing Ô = P_0 = |0^8⟩⟨0^8| (eq7_repaired_zero_projector).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ry_conjugate_product_ket0": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (5) on |0⟩ for all 8 wires and real angles."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_overlap_circuit_born_identities": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (8) overlap identity, BornProb, MeasureProb, projector expectation, and trace forms."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.eq7_repaired_zero_projector": {
+              "coverage": "restricted",
+              "note": "Proves Eq. (7) = Eq. (8) under the added specialization Ô = P_0 = |0^8⟩⟨0^8|; the printed general/omitted-Ô statement is refuted by e001."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Asymptotic runtime scaling in training set size n_train under Eq. (9): QSVM training Θ(n_train²) (c005), QSVM prediction Θ(n_train) at fixed n_test (c007), QCNN full-epoch training Θ(n_Train) (c008), and QCNN prediction O(1) (c011).",
+      "boundary": "All four asymptotic claims (c005, c007, c008, c011) are Grade A (full) under the paper's constant-Δt_CE extrapolation model Eq. (9). Hardware queue times, classical optimizer overhead, and empirical curve-intersection positions in Fig. 7 are outside formal scope.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_train_time_quadratic_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Θ(n_train²) scaling for Δt_CE > 0."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_pred_time_linear_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Θ(n_train) scaling for fixed n_test > 0 and Δt_CE > 0."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_full_epoch_train_linear_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Θ(n_Train) scaling for fixed n_Epochs > 0 and Δt_CE ≠ 0."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_pred_time_constant_scaling": {
+              "coverage": "full",
+              "note": "Full proof of O(1) scaling in n_train for fixed n_Test and Δt_CE."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "8-qubit QSVM angle-embedding inverse-overlap circuit S†(x') S(x) |0^8⟩ and SWAP-free computational-basis measurement (Eq. (6), Fig. 2; c002).",
+      "boundary": "c002 is Grade A (full). The 8-qubit QCNN gate sequence (Eq. (12), Fig. 3) is also explicitly instantiated in ExecutionAndRuntimeScaling.lean for c010's inference trace; transpiled heavy-hex hardware compilation and noisy bit-flip simulations (Fig. 6, Table III) are empirical.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_overlap_circuit_born_identities": {
+              "coverage": "full",
+              "note": "Full circuit-level proof that sequential S(x) then S†(x') followed by computational-basis all-zero measurement implements Eq. (8) without a SWAP test."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Exact circuit-execution counts and Eq. (9) runtime models for QSVM training (c004–c005), QSVM prediction (c006–c007), QCNN full-epoch and fixed-batch training (c008–c009), and QCNN prediction (c010–c011).",
+      "boundary": "All eight resource claims (c004–c011) are Grade A (full) at the paper's model-evaluation granularity (one circuit execution per kernel pair or per sample forward pass, multiplied by constant Δt_CE in Eq. (9)). Repeated physical measurement shots, parameter-shift gradient multipliers in QCNN backpropagation, classical SVM/optimizer overhead, and real-device queue delays are external multiplicative/additive factors not charged inside Eqs. (9)–(11), (14)–(15). Boundary erratum e002 documents the Eq. (14) n_Train vs n_train notational ambiguity in Case 2.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_train_circuit_executions": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (10) n_CE = n_train²."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_train_time_quadratic_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (9)+(10) estimated training time n_train² · Δt_CE."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_pred_circuit_executions": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (11) n_CE = n_train · n_test."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_pred_time_linear_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (9)+(11) prediction execution count and runtime product."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_full_epoch_train_linear_scaling": {
+              "coverage": "full",
+              "note": "Full proof of Case 1 Eq. (14) execution count and Eq. (9) linear runtime."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_batched_train_circuit_executions": {
+              "coverage": "full",
+              "note": "Full proof of Case 2 fixed-batch execution count n_Epochs · B (= 10 · n_Epochs) and speedup ratio vs Case 1; Eq. (14) symbol ambiguity recorded in boundary erratum e002."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_pred_circuit_executions": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (15) n_CE = n_Test on the explicit 8-qubit QCNN inference trace."
+            }
+          }
+        },
+        "c011": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_pred_time_constant_scaling": {
+              "coverage": "full",
+              "note": "Full proof that QCNN prediction count and estimated time are invariant in n_train."
+            }
+          }
+        }
+      }
+    }
+  }
+}

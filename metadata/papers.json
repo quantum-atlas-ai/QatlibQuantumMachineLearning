@@ -2494,6 +2494,26 @@
     "title": "Proper versus Improper Quantum PAC Learning",
     "year": "2024"
   },
+  "PulsarQCNN23": {
+    "arxiv_id": "2309.15592",
+    "authors": [
+      "Donovan Slabbert",
+      "Matt Lourens",
+      "Francesco Petruccione"
+    ],
+    "cited_by": [],
+    "claims": 11,
+    "doi": "10.48550/arXiv.2309.15592",
+    "file": "metadata/papers/PulsarQCNN23.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+      "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata"
+    ],
+    "supplemental_results": 3,
+    "theorems": 14,
+    "title": "Pulsar Classification: Comparing Quantum Convolutional Neural Networks and Quantum Support Vector Machines",
+    "year": "2023"
+  },
   "PurifyLearn24": {
     "arxiv_id": "2410.17718",
     "authors": [

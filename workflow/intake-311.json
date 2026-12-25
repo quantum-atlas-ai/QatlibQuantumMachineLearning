@@ -5741,7 +5741,23 @@
         "Prove the all-zero probability of the inverse-overlap circuit and count ordered training pairs and train–test pairs under the uncached schedule in Eqs. (9)–(11).",
         "Compare full-epoch and fixed-batch QCNN forward counts and prediction counts in (14)–(15), charging repeated physical shots and any shifted evaluations separately. State the conditions under which a fixed circuit duration justifies the timing extrapolation."
       ],
-      "proof_status": "pending"
+      "proof_status": "published",
+      "paper_id": "PulsarQCNN23",
+      "coverage_record": "metadata/papers/PulsarQCNN23.json",
+      "coverage_audit": {
+        "checked_metadata_sha256": "e4d633134b6a16dbe084fbdd84784ded281eda71e4fe43a4e1f3a0f49115bda4",
+        "metadata_lean_commit": "c669620422c494410561c410cfceafae8666bb07",
+        "score_review": "workflow/source-reviews/PulsarQCNN23-score.json",
+        "score_report": "workflow/source-reviews/PulsarQCNN23-report.json",
+        "proved": [
+          "c001–c002: Eq. (5) R_Y composition and Eqs. (6)/(8) Fig. 2 8-qubit overlap circuit Born/projector/trace identities (OverlapKernelAndEq7Errata.lean) [Grade A].",
+          "c004–c011: QSVM training/prediction counts & Θ(n_train²)/Θ(n_train) scaling (Eqs. (9)–(11)), QCNN full-epoch Θ(n_Train) & Case 2 fixed-batch execution counts (Eq. (14), boundary e002), and 8-qubit QCNN prediction count & O(1) scaling (Eq. (15)) (ExecutionAndRuntimeScaling.lean) [Grade A]."
+        ],
+        "partial": [
+          "c003 Grade C: Eq. (7) general/omitted-Ô identity and projector prose refuted (e001); repaired specialization at Ô = P_0 = |0^8⟩⟨0^8| proved (OverlapKernelAndEq7Errata.lean)."
+        ],
+        "open": []
+      }
     },
     {
       "arxiv_id": "2512.20588",

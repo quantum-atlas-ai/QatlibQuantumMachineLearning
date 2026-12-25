@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "9f2de33fb20193ea078966ec4ecc357c35981c07",
-  "candidate_library_commit": "2d628e4181d559aa708876840dd4e54650fccfb1",
+  "base_metadata_commit": "40b3d18010af9bc011fb3fcbd9b40c0ad7202992",
+  "candidate_library_commit": "c669620422c494410561c410cfceafae8666bb07",
   "retained_papers": {
     "AltLayProjK23": "f64eb1d1d71c05bfeb12ac67c1076475d3f9835333914706e235da55dfe7d5e8",
     "AltaiskyQNN01": "36fd4f416aae0fd9288adb2df3edc957a52c331da41b2b7e1cf96651388c511a",
@@ -18,6 +18,7 @@
     "CoherentRKHS17": "b6a9e39471f2702265dc1d0c7132f7ab68150a265c5356a21a0f37b4c87fbd74",
     "CompVQC22": "c57bce8def6d7793a2125812530fc446419e9b3452ac21ecae871a643d5cb458",
     "CongQCNN19": "68878f63a06f1eee96451f32b2b035ad04daede6f5d5dab60cbc868e9b143f54",
+    "ConsDistQK24": "cc3372df22edbd473b850bd1e5a98b59713d8584eb317627844658507913407f",
     "CovarQKern21": "3aaf364faf6faa9e3cd7199bf88b7821981b7227290c99139fca80d27b792969",
     "CovertQLearn25": "56f8e49187c97f271bfd629792f38b12a8a4be4f328eeac479a4562b2c2a21f4",
     "DNAInvQKern25": "9a0ca62a27eef8325a153f60922c057caf0bb077e7ae7ba5fe9b6569fd0d6506",

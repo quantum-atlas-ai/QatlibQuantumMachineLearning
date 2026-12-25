@@ -72841,6 +72841,227 @@
     "statement": "theorem trace_mul_submatrix_supported : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (j : I ↪ J) (E A : Matrix J J ℂ),\n  (∀ (x y : J), x ∉ Set.range ⇑j ∨ y ∉ Set.range ⇑j → A x y = 0) →\n    (E * A).trace = (E.submatrix ⇑j ⇑j * A.submatrix ⇑j ⇑j).trace",
     "statement_sha256": "b5786efc01f65b29be532134e0b83b56a4dabec2209b752c1e7f6674e1d506a8"
   },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.eq14_batched_literal_notation_mismatch": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Boundary finding for Eq. (14) in Case 2 (`e002`): reading Eq. (14)'s `n_Train` literally as\ntotal dataset size `n_train` rather than per-epoch batch size `10` contradicts the batched execution\nsum whenever `nEpochs > 0` and `nTrain ≠ 10` (specifically `1500 ≠ 30000` at the paper's benchmark\n`nEpochs = 150, nTrain = 200`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PulsarQCNN23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem eq14_batched_literal_notation_mismatch : (∀ (nEpochs nTrain : ℕ) (batches : ℕ → List (Fin nTrain)),\n    (∀ e ∈ Finset.range nEpochs, (batches e).length = 10) →\n      0 < nEpochs →\n        nTrain ≠ 10 →\n          QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions nEpochs nTrain batches ≠\n            nEpochs * nTrain) ∧\n  ∃ batches,\n    (∀ e ∈ Finset.range 150, (batches e).length = 10) ∧\n      QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions 150 200 batches = 1500 ∧\n        150 * 200 = 30000 ∧\n          QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions 150 200 batches ≠\n            150 * 200",
+    "statement_sha256": "176375ea829086f86d8bbe93b0d38afc730dcd224b002abee3f36a1b2bb7aabd"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.eq7_bra_operator_and_identity_erratum": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/OverlapKernelAndEq7Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata",
+    "note": "Comprehensive audit of Eq. (7) and its prose (`c003` / `e001`): confirms the `1 × 256` row-vector\nvs `256 × 256` projector type error, refutes the omitted-observable (`Ô = I`) identity on valid\nnormalized features `x = 0, x' = (π, …, π) ∈ [0, π]^8` (`1 ≠ 0`), establishes the true adjoint\n`(S†(x') S(x))† = S†(x) S(x')`, and verifies recovery at `Ô = P_0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PulsarQCNN23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem eq7_bra_operator_and_identity_erratum : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.Eq7Audit.Eq7ErratumStatement",
+    "statement_sha256": "e08e12c2b1ff43053b2aedd2d810850cd96b054aee9b6e71d571b65eaf736fd9"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.eq7_general_observable_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/OverlapKernelAndEq7Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata",
+    "note": "Refutation of Eq. (7) = Eq. (8) over arbitrary Hermitian observables `Ô` (`c003` / `e001`):\ntaking `x = 0`, `x' = 0`, and `Ô = 0` yields `0 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "PulsarQCNN23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eq7_general_observable_counterexample : ¬QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapCircuit.Eq7GeneralObservableStatement",
+    "statement_sha256": "084bbc5f8730ffe812cfd728a03efa1c7ea63fa46880fb1a7818baa95527bf8f"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.eq7_repaired_zero_projector": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/OverlapKernelAndEq7Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata",
+    "note": "Repaired Eq. (7) (`c003`, restricted): specializing `Ô = P_0 = |00…0⟩⟨00…0|` recovers Eq. (8)\nfor all real 8-feature vectors `x, x'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem eq7_repaired_zero_projector : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapCircuit.Candidate",
+    "statement_sha256": "e00f982bedbdfec33181dbad95351235b2aac27c9513bf77b2dbc15fe0b162ff"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_batched_train_circuit_executions": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Case 2 Eqs. (9), (14) and Table II (pp. 5–8, 10, `c009`): for fixed per-epoch batch size `B`\n(specifically `B = 10` in the paper), batched QCNN training performs `nEpochs * B` executions\n(`10 * nEpochs` for `B = 10`), its estimated runtime `(nEpochs : ℝ) * (B : ℝ) * dtCE` is\nindependent of total dataset size `nTrain`, and whenever `0 < nEpochs` and `B < nTrain` it uses\nstrictly fewer executions than full-epoch Case 1 (specifically a 20× reduction at `nTrain = 200, B = 10`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qcnn_batched_train_circuit_executions : (∀ (nEpochs nTrain B : ℕ) (batches : ℕ → List (Fin nTrain)),\n    (∀ e ∈ Finset.range nEpochs, (batches e).length = B) →\n      QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions nEpochs nTrain batches =\n        nEpochs * B) ∧\n  (∀ (nEpochs nTrain : ℕ) (batches : ℕ → List (Fin nTrain)),\n      (∀ e ∈ Finset.range nEpochs, (batches e).length = 10) →\n        QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions nEpochs nTrain batches =\n          nEpochs * 10) ∧\n    (∀ (nEpochs nTrain B : ℕ) (batches : ℕ → List (Fin nTrain)),\n        (∀ e ∈ Finset.range nEpochs, (batches e).length = B) →\n          0 < nEpochs →\n            B < nTrain →\n              QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions nEpochs nTrain\n                  batches <\n                QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.fullEpochExecutions nEpochs nTrain) ∧\n      ∀ (nEpochs nTrain B : ℕ) (dtCE : ℝ) (batches : ℕ → List (Fin nTrain)),\n        (∀ e ∈ Finset.range nEpochs, (batches e).length = B) →\n          0 < nEpochs →\n            0 < B →\n              dtCE ≠ 0 →\n                QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE\n                      nTrain /\n                    (↑(QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.batchedCircuitExecutions nEpochs\n                          nTrain batches) *\n                      dtCE) =\n                  ↑nTrain / ↑B",
+    "statement_sha256": "f8a88585d47eab52f2bf514981006a0090f7cfbc46b5f2cc4ca3c2038727d7a0"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_full_epoch_train_linear_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Case 1 Eqs. (9), (14) (pp. 6–7, 11–12, `c008`): full-epoch QCNN training execution count\n`nEpochs * nTrain`, runtime product, exact additivity in `nTrain`, and `Θ(nTrain)` scaling.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qcnn_full_epoch_train_linear_scaling : (∀ (nEpochs nTrain : ℕ),\n    QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.fullEpochExecutions nEpochs nTrain =\n      nEpochs * nTrain) ∧\n  (∀ (nEpochs nTrain : ℕ) (dtCE : ℝ),\n      QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE nTrain =\n        ↑nEpochs * ↑nTrain * dtCE) ∧\n    (∀ (nEpochs : ℕ) (dtCE : ℝ) (m n : ℕ),\n        QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE (m + n) =\n          QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE m +\n            QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE n) ∧\n      ∀ (nEpochs : ℕ) (dtCE : ℝ),\n        0 < nEpochs →\n          dtCE ≠ 0 →\n            (fun nTrain =>\n                QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.estimatedFullEpochTime nEpochs dtCE\n                  nTrain) =Θ[Filter.atTop]\n              fun nTrain => ↑nTrain",
+    "statement_sha256": "59be7d5d011d0cb044317d1f2c1f7df8eec314505818f94640743b47818138a5"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_pred_circuit_executions": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eq. (15) and Fig. 3 (pp. 7, 11, `c010`): the explicit 8-qubit QCNN forward inference circuit\nruns once per test candidate without referencing the training set, giving `n_CE = n_Test`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qcnn_pred_circuit_executions : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNInference.QCNNPredExecStatement",
+    "statement_sha256": "d6f284673f4fe17351d797fe6185df1dffc8a369f1c0c98827ab994fd27c8551"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qcnn_pred_time_constant_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eqs. (9), (15) (pp. 7, 11–12, `c011`): for fixed test set size `nTest` and fixed per-execution\nruntime `dtCE`, QCNN prediction circuit count and estimated runtime are independent of `nTrain`\nand scale as `O(1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qcnn_pred_time_constant_scaling : ∀ (nTest : ℕ) (dtCE : ℝ),\n  (∀ (nTrain : ℕ), QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredCE nTrain nTest = nTest) ∧\n    (∀ (n₁ n₂ : ℕ),\n        QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredCE n₁ nTest =\n            QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredCE n₂ nTest ∧\n          QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredTime n₁ nTest dtCE =\n            QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredTime n₂ nTest dtCE) ∧\n      ((fun nTrain =>\n            ↑(QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredCE nTrain nTest)) =O[Filter.atTop]\n          fun x => 1) ∧\n        (fun nTrain =>\n            QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QCNNScaling.qcnnPredTime nTrain nTest\n              dtCE) =O[Filter.atTop]\n          fun x => 1",
+    "statement_sha256": "0f1a50d6ef5e760230b68989fbfdb6889890f033c6d312b6779ea6117b4cba2b"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_overlap_circuit_born_identities": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/OverlapKernelAndEq7Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata",
+    "note": "Eqs. (6), (8) and Fig. 2 (pp. 5–6, `c002`): the 8-qubit QSVM overlap circuit\n`S†(x') S(x) |00…0⟩` followed by computational-basis measurement implements the overlap kernel\nwithout a SWAP test, agreeing identically with `BornProb`, `MeasureProb`, projector expectation,\nand both density-matrix trace orders.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qsvm_overlap_circuit_born_identities : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapCircuit.OverlapCircuitStatement",
+    "statement_sha256": "5189037ff9e1c09a8d55b22749dbf75c7eec4ef4ed231fa37334f7a9610f1f31"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_pred_circuit_executions": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eq. (11) (p. 6, `c006`): QSVM prediction over `n_test` test samples referencing `n_train`\ntraining samples performs `n_train * n_test` quantum circuit executions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qsvm_pred_circuit_executions : ∀ (n_train n_test : ℕ) (xTrain : Fin n_train → Fin 8 → ℝ) (xTest : Fin n_test → Fin 8 → ℝ),\n  QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predictionCircuitExecutions xTrain xTest =\n    n_train * n_test",
+    "statement_sha256": "04fe2e099b8e7d4b9598d9bf7862ef06f21666984adc4ac3f4d6ea81768914dc"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_pred_time_linear_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eqs. (9), (11) (pp. 6, 11–12, `c007`): QSVM prediction circuit execution count, linear runtime\nproduct, and `Θ(n_train)` scaling for fixed `n_test > 0` and `dtCE > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qsvm_pred_time_linear_scaling : (∀ (n_test n_train : ℕ) (xTrain : Fin n_train → Fin 8 → ℝ) (xTest : Fin n_test → Fin 8 → ℝ),\n    QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predictionCircuitExecutions xTrain xTest =\n      QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predNCE n_test n_train) ∧\n  (∀ (n_test n_train : ℕ),\n      QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predNCE n_test n_train = n_train * n_test) ∧\n    (∀ (n_test : ℕ) (dtCE : ℝ) (n_train : ℕ),\n        QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predictionTime n_test dtCE n_train =\n          ↑n_train * (↑n_test * dtCE)) ∧\n      ∀ (n_test : ℕ),\n        0 < n_test →\n          ∀ (dtCE : ℝ),\n            0 < dtCE →\n              ((fun n =>\n                    ↑(QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predNCE n_test n)) =Θ[Filter.atTop]\n                  fun n => ↑n) ∧\n                QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.predictionTime n_test dtCE =Θ[Filter.atTop]\n                  fun n => ↑n",
+    "statement_sha256": "b550f071b721cabe64adf1788202b8bd143fcec29a49be3669761c2017a947d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_train_circuit_executions": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eq. (10) (p. 6, `c004`): computing the full ordered-pair QSVM training Gram matrix performs\nexactly `n_train ^ 2` quantum circuit executions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qsvm_train_circuit_executions : ∀ (xs : List QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.FeatureVector)\n  (qeval : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.KernelCircuit),\n  QatlibQuantumMachineLearning.Papers.PulsarQCNN23.QSVMScaling.trainingCircuitExecutions qeval xs = xs.length ^ 2",
+    "statement_sha256": "869e00455d1f7ac214c980af96b5d205fb3c0d5ddd90e79943d0ac72a9aac880"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.qsvm_train_time_quadratic_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/ExecutionAndRuntimeScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ExecutionAndRuntimeScaling",
+    "note": "Eqs. (9)–(10) (pp. 5–6, 11–12, `c005`): QSVM training execution cardinality `n_train ^ 2`,\nextrapolated training time `(n_train : ℝ) ^ 2 * dtCE`, and `Θ(n_train ^ 2)` scaling for `dtCE > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem qsvm_train_time_quadratic_scaling : (∀ (nTrain : ℕ), Fintype.card (Fin nTrain × Fin nTrain) = nTrain ^ 2) ∧\n  (∀ (nTrain : ℕ) (dtCE : ℝ), ↑(Fintype.card (Fin nTrain × Fin nTrain)) * dtCE = ↑nTrain ^ 2 * dtCE) ∧\n    ∀ (dtCE : ℝ), 0 < dtCE → (fun nTrain => ↑nTrain ^ 2 * dtCE) =Θ[Filter.atTop] fun nTrain => ↑nTrain ^ 2",
+    "statement_sha256": "6a60d96554117832bcc39e192ab81f9cc81e347b1e0fac0892101a555a6c2997"
+  },
+  "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.ry_conjugate_product_ket0": {
+    "file": "QatlibQuantumMachineLearning/Papers/PulsarQCNN23/OverlapKernelAndEq7Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PulsarQCNN23.OverlapKernelAndEq7Errata",
+    "note": "Eq. (5) (p. 5, `c001`): single-qubit `R_Y` conjugate rotation composition on `|0⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PulsarQCNN23"
+      }
+    ],
+    "statement": "theorem ry_conjugate_product_ket0 : QatlibQuantumMachineLearning.Papers.PulsarQCNN23.Eq5RYCompositionStatement",
+    "statement_sha256": "542ed590792586bc6f0e95da76b67436ccf52aa4e065c98cced52bedf66868f4"
+  },
   "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold": {
     "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/SimplifiedQAEClassifier.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
