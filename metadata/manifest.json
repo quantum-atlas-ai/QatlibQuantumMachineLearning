@@ -10,6 +10,7 @@
     "0c804a9f559c24082825f61a1869ebc1dd3952b4",
     "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
     "0f505417f039408c207b21df8c89a108eb019c5f",
+    "14518374fed2ccf6a9ecf65b92414ab25b755fcc",
     "1b3b4ae090c354ffc0995cc527b3d8795585d5a2",
     "1d370856ef354cc6dadcdbccfe09bdbdc539284c",
     "22f31aeaadecd28fb775159306520689c8b64f6b",
@@ -102,7 +103,7 @@
   ],
   "libraries": [
     {
-      "commit": "14518374fed2ccf6a9ecf65b92414ab25b755fcc",
+      "commit": "8151eca378513160154d816194b8e1bff0acfc73",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumMachineLearning",
       "repository": "quantum-atlas-ai/QatlibQuantumMachineLearning"
@@ -115,5 +116,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "650a5dca6c44d2d74f492b10ebe5ee3fd283c857e9d1b74c4dd735f2a45168eb"
+  "transition_sha256": "51d84b8035dcb40d08bb7c17883b46c21ad34f30f7d9bb3e5f671b7b4c4b2696"
 }

@@ -86343,6 +86343,66 @@
     "statement": "theorem erratum_e002_eq6_nonorthogonal_classical_witness : ∀ (p : ℝ),\n  0 < p →\n    p < 1 →\n      ∀ (ρ₁ : Matrix (Fin 2) (Fin 2) ℂ),\n        (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0 *\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)).trace =\n            1 - 2 * ↑p / 3 ∧\n          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0 *\n                  QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p\n                    (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)).trace ≠\n              0 ∧\n            ∃ w,\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p)\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁\n                    (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)) =\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.classicalClassicalState 1 w",
     "statement_sha256": "2833f009acba3c60c2482a4fe6d76077f901eaef336a6d2b054ee4900e987715"
   },
+  "QatlibQuantumMachineLearning.Papers.SourceD01N100.alg1_unpadded_feedback_dimension_mismatch": {
+    "file": "QatlibQuantumMachineLearning/Papers/SourceD01N100/AlgorithmPaddingErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SourceD01N100.AlgorithmPaddingErratum",
+    "note": "Confirmed typo erratum e001 (§III, p. 5, Algorithm line 5 vs p. 3 Eq. (8)): Algorithm line 5 applies U†(z̃_{t-1}) without padding Π, which only matches U†'s input dimension when n_q = d (failing for CPMap where d > n_q).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SourceD01N100",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem alg1_unpadded_feedback_dimension_mismatch : RecurrentQFeatureMapRC26E001.Candidate",
+    "statement_sha256": "433db395fc080a77fb56642be7e2ecfebfe46ee64fec85ce9aabbfc64b0887a7"
+  },
+  "QatlibQuantumMachineLearning.Papers.SourceD01N81.appendix_pauli_word_count_refutation": {
+    "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SourceD01N81.Errata",
+    "note": "Confirmed erratum e003 (Appendix, p. 7): the extended (N+1)-qubit generator G(x) = |ψ_G⟩⟨ψ_∅|⊗|1⟩⟨0| + h.c. cannot in general be decomposed into 4^N Pauli words (ancilla X and Y require up to 2·4^N words).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SourceD01N81",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem appendix_pauli_word_count_refutation : ¬SourceD01N81.E003.Candidate",
+    "statement_sha256": "5223923a94b4dba5441e7452a3bd5642e4fceb4f78e745f4d9387dfd71921d0e"
+  },
+  "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq3_missing_minus_i_nonunitary_refutation": {
+    "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SourceD01N81.Errata",
+    "note": "Confirmed erratum e001 (§II, p. 3, Eq. (3)): omitting −i in T exp(∫ H dt) produces a non-unitary operator for Hermitian H (e.g. H = I gives e^T ≠ unitary).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SourceD01N81",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eq3_missing_minus_i_nonunitary_refutation : ¬QatlibQuantumMachineLearning.Papers.SourceD01N81.E001.Candidate",
+    "statement_sha256": "4e7dc2b64e2636439a00326e633a98d9e307bd41dfd3a9572d84fe2736ec2183"
+  },
+  "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq5_reversed_conjugation_order_refutation": {
+    "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SourceD01N81.Errata",
+    "note": "Confirmed erratum e002 (§II, p. 3, after Eq. (5)): printing w_l^{(m)} = W_{m+1} V† P_l V W_m reverses the conjugation order relative to Eq. (5)'s V (∑ e^{-i t_m λ_l x} P_l) V†.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SourceD01N81",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem eq5_reversed_conjugation_order_refutation : ¬SourceD01N81.ErratumE002.Candidate",
+    "statement_sha256": "564028d6fdfa93007477a4e66468c806b060f834bb8a211716a9132fb7619576"
+  },
   "QatlibQuantumMachineLearning.Papers.SpinQRC25.fading_memory_contraction_vs_unitary_invariance": {
     "file": "QatlibQuantumMachineLearning/Papers/SpinQRC25/SpinReservoirDynamics.lean",
     "module": "QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics",

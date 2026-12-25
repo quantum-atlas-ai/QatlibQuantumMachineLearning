@@ -1,0 +1,212 @@
+{
+  "id": "SourceD01N81",
+  "cite_key": "SourceD01N81",
+  "title": "Ground state-based quantum feature maps",
+  "authors": [
+    "Chukwudubem Umeano",
+    "Oleksandr Kyriienko"
+  ],
+  "year": "2024",
+  "arxiv_id": "2404.07174",
+  "summary": "Analyzes quantum data embedding into ground states of parameterized Hamiltonians via Trotterized adiabatic state preparation and Fourier-spectrum decomposition. This record documents three formally proved mathematical errata on pp. 3 and 7 of arXiv:2404.07174v2.",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2404.07174v2",
+    "version": "v2",
+    "sha256": "0bab15e04db0f87ab8af6b932196aa39693ec5753dd528da7a13cdfce17f6c3e"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§II, p. 3, Eq. (3)",
+      "statement": "The adiabatic quantum propagator is written as U_T(x) = T exp[∫₀ᵀ dt H(t; x)], generating a unitary evolution preparing the ground state of H₁(x).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§II, p. 3, Eq. (5) and transition matrix w_l^{(m)}",
+      "statement": "Given exp(−i t_m x H_G) = V (∑_l exp(−i t_m λ_l x) P_l) V†, the block W_{m+1} exp(−i t_m x H_G) W_m equals ∑_l exp(−i t_m λ_l x) w_l^{(m)} with w_l^{(m)} = W_{m+1} V† P_l V W_m.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix, p. 7, fast-forwarded generator G(x)",
+      "statement": "The extended (N + 1)-qubit Hermitian generator G(x) = |ψ_G(x)⟩⟨ψ_∅|⊗|1⟩⟨0| + |ψ_∅⟩⟨ψ_G(x)|⊗|0⟩⟨1| expands into at most 4^N Pauli words ∑_{k=1}^{4^N} φ_k(x) P_k.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq3_missing_minus_i_nonunitary_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed erratum e001 (§II, p. 3, Eq. (3)): refutes unitarity of T exp(∫ H dt) when −i is omitted."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq5_reversed_conjugation_order_refutation",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Confirmed erratum e002 (§II, p. 3, after Eq. (5)): refutes the reversed conjugation w_l^{(m)} = W_{m+1} V† P_l V W_m."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.appendix_pauli_word_count_refutation",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Confirmed erratum e003 (Appendix, p. 7): refutes the 4^N Pauli-word expansion bound on the (N + 1)-qubit generator G(x)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Refutation of p. 3 Eq. (3): omitting −i in U_T(x) = T exp[∫₀ᵀ dt H(t; x)] gives a non-unitary exponential for Hermitian H (for H₀ = H₁ = I, T = 1, U = e · I ∉ U(1)).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 3, Eq. (3)",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    },
+    {
+      "id": "s002",
+      "statement": "Refutation of p. 3 transition matrix w_l^{(m)} = W_{m+1} V† P_l V W_m: Eq. (5) has V P_l V†, so substituting V† P_l V reverses the unitary conjugation and fails whenever V does not commute with P_l.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II, p. 3, display following Eq. (5)",
+        "note": "Lean proof backing confirmed erratum e002."
+      }
+    },
+    {
+      "id": "s003",
+      "statement": "Refutation of Appendix p. 7 Pauli-word count 4^N: the extended generator G(x) acts on N + 1 qubits with off-diagonal ancilla support in {X, Y}, requiring more than 4^N Pauli words in general (up to 2·4^N).",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "Appendix, p. 7, right column",
+        "note": "Lean proof backing confirmed erratum e003."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "§II, p. 3, Eq. (3) prints U_T(x) = T exp[∫₀ᵀ dt H(t; x)] without the imaginary factor −i (whereas Eq. (4) restores −i). For Hermitian H (e.g. H₀ = H₁ = I, T = 1), T exp(∫ H dt) = e · I is non-unitary.",
+      "source": {
+        "locator": "§II, p. 3, Eq. (3)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2404.07174v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2404.07174v2 p. 3. Proved in eq3_missing_minus_i_nonunitary_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq3_missing_minus_i_nonunitary_refutation",
+          "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§II, p. 3 (immediately below Eq. (5)) writes w_l^{(m)} = W_{m+1} V† P_l V W_m, reversing the unitary conjugation V P_l V† from Eq. (5). The resulting expansion fails whenever V P_l V† ≠ V† P_l V.",
+      "source": {
+        "locator": "§II, p. 3, immediately after Eq. (5)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2404.07174v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2404.07174v2 p. 3. Proved in eq5_reversed_conjugation_order_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.eq5_reversed_conjugation_order_refutation",
+          "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix, p. 7 (right column) writes the (N + 1)-qubit fast-forwarded generator G(x) = |ψ_G⟩⟨ψ_∅|⊗|1⟩⟨0| + h.c. as a sum of at most 4^N Pauli words. Because the ancilla factor |1⟩⟨0| = (X − iY)/2 and |0⟩⟨1| = (X + iY)/2 involve both X and Y, the Pauli support can strictly exceed 4^N (up to 2·4^N).",
+      "source": {
+        "locator": "Appendix, p. 7, right column",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2404.07174v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2404.07174v2 p. 7. Proved in appendix_pauli_word_count_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N81.appendix_pauli_word_count_refutation",
+          "file": "QatlibQuantumMachineLearning/Papers/SourceD01N81/Errata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Adiabatic GSP feature-map spectrum, frequency degree, and Appendix fast-forwarded generator analysis.",
+      "boundary": "Errata-only delivery: three confirmed counterexamples (e001–e003) are formally proved; positive claims remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Spectrum degree and width scaling with qubit count N and Trotter steps M.",
+      "boundary": "Errata-only delivery; asymptotic scaling proofs remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Trotterized adiabatic GSP circuits Eq. (4) and fast-forwarded circuits Eq. (A.2).",
+      "boundary": "Errata-only delivery; circuit proofs remain open."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Trotter step scaling M = O(T² poly(N)) and Pauli-word counts.",
+      "boundary": "Errata-only delivery; e003 refutes the Appendix 4^N Pauli-word count."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "8151eca378513160154d816194b8e1bff0acfc73",
+    "note": "Standalone confirmed errata delivery (e001–e003) audited directly on arXiv:2404.07174v2 pp. 3, 7."
+  }
+}

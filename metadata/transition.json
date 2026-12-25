@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "ed0db357ba287699c13594150c8b5f876537b895",
-  "candidate_library_commit": "14518374fed2ccf6a9ecf65b92414ab25b755fcc",
+  "base_metadata_commit": "c57c05e75ebbad047022f91cfe55080745946f1a",
+  "candidate_library_commit": "8151eca378513160154d816194b8e1bff0acfc73",
   "retained_papers": {
     "AltLayProjK23": "f64eb1d1d71c05bfeb12ac67c1076475d3f9835333914706e235da55dfe7d5e8",
     "AltaiskyQNN01": "36fd4f416aae0fd9288adb2df3edc957a52c331da41b2b7e1cf96651388c511a",
@@ -51,6 +51,7 @@
     "InitDistQGAN23": "adb7e5829d98a740b22b8f0ce206467fd40baeaace85830e32256c97a1bf60e3",
     "IterQFM25": "1fd6185126b84bb9c7df8bb937418083065012707d93b2dbd70eb2172487d675",
     "KernSurrVQE23": "82ee90a889843d2d13c865891ecf7d97d93746d6439f5c4b6e9c02294f1c64d9",
+    "KernelAccuracy": "c72bb5d075a89490c48fe37990e525022dd482e4b94f253f3d0daac65332a1c3",
     "LWEQuantum17": "3c17706e37c89887a7be61e44b02869ecc2891d4b19302b625f4acc8fa8d1fee",
     "LieBarren23": "be9f93edca8107dd22dd93b47899cd4864cbe1b4c5bddce62e2a107bf6f3b863",
     "LocalGlobQK26": "bd853c7f354c50b0ff9e72eb249401ffe013869d21b237fd809b4cd19bc6c5bc",

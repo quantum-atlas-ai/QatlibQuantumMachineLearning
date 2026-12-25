@@ -2129,6 +2129,34 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2404.07174",
+      "aliases": [],
+      "source_version": "2404.07174v2",
+      "source_sha256": "0bab15e04db0f87ab8af6b932196aa39693ec5753dd528da7a13cdfce17f6c3e",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/SourceD01N81.json",
+          "lean_commit": "8151eca378513160154d816194b8e1bff0acfc73",
+          "rating_source": "paper_record"
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2604.03469",
+      "aliases": [],
+      "source_version": "2604.03469v1",
+      "source_sha256": "0ce7a360f7f5aa398b45b85fd45f49bd90e6fd8430e2c9f39432733ea3b94293",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/SourceD01N100.json",
+          "lean_commit": "8151eca378513160154d816194b8e1bff0acfc73",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

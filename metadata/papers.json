@@ -3603,6 +3603,42 @@
     "title": "Quantum Neural Network and Soft Quantum Computing",
     "year": "2018"
   },
+  "SourceD01N100": {
+    "arxiv_id": "2604.03469",
+    "authors": [
+      "Utkarsh Singh",
+      "Aaron Z. Goldberg",
+      "Christoph Simon",
+      "Khabat Heshami"
+    ],
+    "cited_by": [],
+    "claims": 1,
+    "file": "metadata/papers/SourceD01N100.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.SourceD01N100.AlgorithmPaddingErratum"
+    ],
+    "supplemental_results": 1,
+    "theorems": 1,
+    "title": "Recurrent Quantum Feature Maps for Reservoir Computing",
+    "year": "2026"
+  },
+  "SourceD01N81": {
+    "arxiv_id": "2404.07174",
+    "authors": [
+      "Chukwudubem Umeano",
+      "Oleksandr Kyriienko"
+    ],
+    "cited_by": [],
+    "claims": 3,
+    "file": "metadata/papers/SourceD01N81.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.SourceD01N81.Errata"
+    ],
+    "supplemental_results": 3,
+    "theorems": 3,
+    "title": "Ground state-based quantum feature maps",
+    "year": "2024"
+  },
   "SpinQRC25": {
     "arxiv_id": "2508.12383",
     "authors": [

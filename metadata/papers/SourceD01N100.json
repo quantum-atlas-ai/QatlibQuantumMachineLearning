@@ -1,0 +1,110 @@
+{
+  "id": "SourceD01N100",
+  "cite_key": "SourceD01N100",
+  "title": "Recurrent Quantum Feature Maps for Reservoir Computing",
+  "authors": [
+    "Utkarsh Singh",
+    "Aaron Z. Goldberg",
+    "Christoph Simon",
+    "Khabat Heshami"
+  ],
+  "year": "2026",
+  "arxiv_id": "2604.03469",
+  "summary": "Introduces a feedback-driven quantum reservoir computing architecture reusing a fixed quantum feature map circuit U(x_t) followed by its inverse U† encoding a classical feedback signal. This record documents a formally verified pseudocode padding discrepancy between Eq. (8) (p. 3) and the main-text Algorithm line 5 (p. 5).",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2604.03469v1",
+    "version": "v1",
+    "sha256": "0ce7a360f7f5aa398b45b85fd45f49bd90e6fd8430e2c9f39432733ea3b94293"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§III, p. 3 Eq. (8) & p. 5 Algorithm line 5",
+      "statement": "Each reservoir time step applies U_t = U†(Π(z̃_{t−1})) U(x_t), where Π zero-pads the n_q-dimensional Pauli-Z expectation feedback vector to the d-parameter input dimension of U† (with d > n_q for CPMap and d = n_q for ZZFeatureMap).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N100.alg1_unpadded_feedback_dimension_mismatch",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed typo erratum e001 (§III, p. 5 Algorithm line 5): shows applying U† directly to unpadded z̃_{t-1} ∈ ℝ^{n_q} is well-typed iff n_q = d, omitting Π from Eq. (8) required by CPMap."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Formal dimension audit of p. 5 Algorithm line 5 vs p. 3 Eq. (8): padded evaluation U†(Π(z̃)) is well-typed for all n_q ≤ d, whereas unpadded U†(z̃) is well-typed iff n_q = d (failing for the paper's default CPMap where d > n_q).",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "§III, p. 3 Eq. (8) & p. 5 Algorithm line 5",
+        "note": "Lean proof backing confirmed typo erratum e001."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "§III, p. 5, Algorithm line 5 writes `apply U†(z̃_{t−1}) to right half`, omitting the zero-padding operator Π from p. 3 Eq. (8) (`U_t = U†(Π(z̃_{t−1})) U(x_t)`). As noted on p. 3, for the paper's default CPMap feature map the feedback section requires strictly more parameters d than qubits n_q, so direct application without Π is ill-typed unless n_q = d (as in ZZFeatureMap).",
+      "source": {
+        "locator": "§III, p. 5, Algorithm line 5 vs p. 3 Eq. (8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.03469v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2604.03469v1 pp. 3, 5. Proved in alg1_unpadded_feedback_dimension_mismatch."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SourceD01N100.alg1_unpadded_feedback_dimension_mismatch",
+          "file": "QatlibQuantumMachineLearning/Papers/SourceD01N100/AlgorithmPaddingErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Recurrent quantum feature-map reservoir update, fading memory, and linear memory capacity.",
+      "boundary": "Errata-only delivery: confirmed typo erratum e001 documents the Algorithm line 5 missing padding Π; positive claims remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Linear runtime scaling Õ(L) and CPMap CNOT count ~9F/2.",
+      "boundary": "Errata-only delivery; scaling claims remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Two-part U(x_t) and U†(Π(z̃_{t-1})) reservoir circuit without mid-circuit resets.",
+      "boundary": "Errata-only delivery; circuit semantics remain open."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Qubit count, CNOT gate scaling, and output feature subset size ⌊λ 2^{n_q}⌋.",
+      "boundary": "Errata-only delivery; resource claims remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "8151eca378513160154d816194b8e1bff0acfc73",
+    "note": "Standalone confirmed typo erratum delivery (e001) audited directly on arXiv:2604.03469v1 pp. 3, 5."
+  }
+}
