@@ -332,6 +332,7 @@ public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation
+public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.ThresholdScanAndErrata
 public import QatlibQuantumMachineLearning.Papers.KernelPlateau25.Upstream
 public import QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE
 public import QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS
