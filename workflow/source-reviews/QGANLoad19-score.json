@@ -1,67 +1,124 @@
 {
-  "paper_id": "QGANLoad19",
-  "source_sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656",
-  "library_commit": "7120568129a90138dfbdf6ef8576837fdeccf88b",
   "dimensions": {
-    "math": {
-      "target": "Born measurement probability simplex, expected generator loss nonnegativity, exact single-R_Y parameter-shift gradient for Born probabilities and full-support generator loss, and Appendix D/E errata verification (Eqs. (D2)–(D6), (E2)).",
-      "boundary": "Formalizes all exact Born-probability, expected-loss, and single-occurrence R_Y parameter-shift derivations and confirms errata e001 and e002 in full; empirical qGAN training convergence and conditional European call option pricing simulations are numerical and explicitly kept separate.",
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper quotes O(poly(n)) variational depth as a heuristic motivation for approximate state loading and compares against external QAE O(1/M) scaling without proving an asymptotic learning or sample-complexity theorem for qGAN training."
+    },
+    "circuit": {
+      "boundary": "Formalizes the exact n-qubit depth-k Fig. 2 / Eq. (D1) variational generator circuit, arbitrary-gate Eq. (D6) parameter shift, Appendix F QAE option-pricing comparator/payoff/Grover circuits, and Appendix G Fig. 13 SWAP-reduction equivalence; empirical IBM Q Boeblingen training runs are numerical.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.appF_qae_pricing_circuit_and_appG_swap_reduction": {
+              "coverage": "full",
+              "note": "Exact Appendix F QAE option-pricing comparator/payoff/Grover circuits and Appendix G Fig. 13 SWAP reduction."
+            },
             "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg": {
               "coverage": "full",
-              "note": "Exact Born probability simplex and nonnegative expected generator loss."
+              "note": "Exact unitary Born measurement probabilities and nonnegative loss."
+            },
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit": {
+              "coverage": "full",
+              "note": "Exact Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad": {
+              "coverage": "full",
+              "note": "Exact single-occurrence R_Y gate parameter-shift semantics."
+            },
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit": {
+              "coverage": "full",
+              "note": "Exact Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ variational generator circuit (with zero-parameter Born invariance and per-gate Eq. (D6) parameter-shift), Appendix F QAE European call-option pricing comparator/payoff/Grover circuits (Eqs. (F1)–(F6)), and Appendix G Fig. 13 3-qubit SWAP-reduction circuit."
+    },
+    "math": {
+      "boundary": "Formalizes all exact Born-probability, expected-loss, multi-layer R_Y + cyclic-CZ generator circuit and parameter-shift derivations, Appendix F QAE pricing/Grover identities, Appendix G Fig. 13 SWAP reduction, and errata e001 and e002 in full; empirical qGAN training runs on IBM Q Boeblingen are numerical.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.appF_qae_pricing_circuit_and_appG_swap_reduction": {
+              "coverage": "full",
+              "note": "Exact Appendix F QAE comparator/payoff/Grover identities (Eqs. (F1)–(F6)) and Appendix G Fig. 13 SWAP reduction."
+            },
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg": {
+              "coverage": "full",
+              "note": "Exact Born probability simplex and nonnegative expected generator loss."
+            },
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit": {
+              "coverage": "full",
+              "note": "Exact Fig. 2 / Eq. (D1) depth-k n-qubit generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad": {
               "coverage": "full",
               "note": "Exact single-R_Y parameter-shift derivative for Born probabilities and full-support L_G."
+            },
+            "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit": {
+              "coverage": "full",
+              "note": "Exact Fig. 2 / Eq. (D1) depth-k n-qubit generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "reason": "The paper quotes O(poly(n)) variational depth as a heuristic motivation for approximate state loading and compares against external QAE O(1/M) scaling without proving an asymptotic learning or sample-complexity theorem for qGAN training.",
-      "claims": {}
-    },
-    "circuit": {
-      "target": "Unitary generator circuit U(theta) with single parameterized R_Y(theta) gate acting on a qubit tensored with arbitrary remaining register and followed by arbitrary post-circuit W, measured in the computational basis.",
-      "boundary": "Formalizes the exact finite-dimensional matrix circuit W (R_Y(theta) tensor I_beta) |v> and unitary Born measurement probabilities; specific multi-layer CZ/entangling ansatz topologies and QAE pricing circuits are empirical instantiations.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg": {
-              "coverage": "restricted",
-              "note": "Arbitrary unitary matrix semantics exact; specific k-depth CZ ansatz layout not pinned."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad": {
-              "coverage": "restricted",
-              "note": "Single-occurrence R_Y gate semantics exact on arbitrary register; multi-parameter ansatz scheduling left general."
-            }
-          }
-        }
-      }
+      },
+      "target": "Born measurement probability simplex, expected generator loss nonnegativity, exact multi-layer R_Y parameter-shift gradient for Born probabilities and full-support generator loss, Appendix F QAE option-pricing expectation and Grover rotation, and Appendix D/E errata verification (Eqs. (D1)–(D6), (E2), (F1)–(F6))."
     },
     "resource": {
-      "reason": "Gate-depth and shot counts are specified as empirical experimental settings (e.g. n = 3 qubits, k = 1, 2 layers, s = 500 samples) rather than proven resource bounds.",
-      "claims": {}
+      "claims": {},
+      "reason": "Gate-depth and shot counts are specified as empirical experimental settings (e.g. n = 3 qubits, k = 1, 2 layers, s = 500 samples) rather than proven resource bounds."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Fig. 2 / Eq. (D1), Appendix F Fig. 11, and Appendix G Fig. 13 specify the depth-k R_Y + cyclic-CZ generator (preserving Born probabilities at theta = 0), QAE comparator/payoff circuits, and the 2-CNOT Fig. 13(b) SWAP-reduced block.",
+        "math": "Eqs. (D2)–(D4) & (F1)–(F6) assert unitary Born probability normalization, nonnegative L_G, exact European call payoff ancilla probability P[|1>] = E[max(0, S_T - K)] / (2^n - K - 1), and Grover 2D rotation; erratum e002 witnesses Eq. (E2) omits the minus sign."
+      },
+      "c002": {
+        "circuit": "Every parameterized gate R_Y(theta^{q_0, p}) inside the full n-qubit depth-k Fig. 2 generator factors cleanly and obeys Eq. (D6).",
+        "math": "Eqs. (D3) & (D6) assert exact (+/- pi/2) parameter-shift derivatives for Born probabilities and full-support L_G; erratum e001 witnesses Eq. (D5) drops j = 0."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Fig. 2, Eqs. (D1)–(D4), (E2), (F1)–(F6), and Fig. 13 against fixed arXiv:1904.00043v2 pp. 3, 10–12; proved generator unitarity, zero-param invariance, QAE pricing/Grover identities, Fig. 13 equivalence, and unattached typo e002 in Eq. (E2)."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Eqs. (D3), (D5)–(D6) against fixed arXiv:1904.00043v2 pp. 10–11; proved single-R_Y and full multi-layer depth-k parameter-shift rule plus erratum e001."
+      }
+    },
+    "contributions": {
+      "Appendix D Eqs. (D3), (D5)–(D6) & Fig. 2 (pp. 3, 10–11): exact (+/- pi/2) parameter-shift rule for every R_Y gate inside the depth-k generator and full-support loss gradient (correcting erratum e001 in Eq. (D5))": [
+        "c002"
+      ],
+      "Section II Fig. 2, Appendix D Eqs. (D1)–(D4), Appendix F Eqs. (F1)–(F6), and Appendix G Fig. 13 (pp. 3, 10–12): Born probability simplex, depth-k R_Y + cyclic-CZ generator circuit with zero-param invariance, QAE option-pricing circuit, and Fig. 13 SWAP reduction (plus erratum e002 in Eq. (E2))": [
+        "c001"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "paper_id": "QGANLoad19",
+  "source_sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656"
 }

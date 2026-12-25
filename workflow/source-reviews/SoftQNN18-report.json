@@ -1,0 +1,51 @@
+{
+  "paper_id": "SoftQNN18",
+  "source_sha256": "e8c750e3e8026feb1210128eb69482524e6c33474223eb7d3f09472d75b9d471",
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004"
+  ],
+  "passed": true
+}

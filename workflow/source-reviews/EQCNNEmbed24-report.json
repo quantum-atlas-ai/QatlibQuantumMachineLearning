@@ -1,0 +1,35 @@
+{
+  "paper_id": "EQCNNEmbed24",
+  "source_sha256": "d0a74959080d81648bf3580df68a239a79c75fbb984fbef89b4b29f391c217d3",
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "circuit": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B",
+        "circuit": "B"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

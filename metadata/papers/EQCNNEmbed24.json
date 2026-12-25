@@ -1,119 +1,131 @@
 {
-  "id": "EQCNNEmbed24",
-  "title": "The role of data embedding in equivariant quantum convolutional neural networks",
+  "arxiv_id": "2312.13250",
   "authors": [
     "Sreetama Das",
     "Stefano Martina",
     "Filippo Caruso"
   ],
-  "year": "2024",
-  "venue": "arXiv:2312.13250v2",
-  "arxiv_id": "2312.13250",
-  "doi": "10.48550/arXiv.2312.13250",
   "cite_key": "EQCNNEmbed24",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2312.13250v2",
-    "version": "v2",
-    "sha256": "d0a74959080d81648bf3580df68a239a79c75fbb984fbef89b4b29f391c217d3"
-  },
-  "summary": "Analyzes how basis-permuted amplitude embeddings alter the symmetry group representation, pooling partial-trace reduction, and local equivariant ansatz constraints in Equivariant Quantum Convolutional Neural Networks (EQCNNs). Formalizes exact label-invariant readout from commuting layers and observables (Eqs. (1)–(3)), partial-trace symmetry reduction under factorized representations R_A tensor R_B (including trivialization when R_A = I), explicit transversal-CNOT involution A_1 simultaneously intertwining vertical reflection and 180-degree rotation for AE 1 (Eqs. (9)–(13)), explicit bit-interleaving permutations A_ref and A_rot for AE 2 together with proof of simultaneous incompatibility (Eq. (14)), and confirmed errata e001 (Eq. (3) sufficiency vs necessity) and e002 (Eqs. (7)–(8) eigenvector ratio not necessarily a permutation matrix). Empirical Fashion-MNIST, CIFAR-10, and BloodMNIST training plots in Section IV are numerical.",
   "claims": [
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c001",
       "locator": "Section II.B Eqs. (1)–(3) & Pooling Partial Trace, pp. 3–4",
-      "statement": "For any unitary symmetry representation R(g), commuting unitary layer U ([R(g), U] = 0) and commuting observable M ([R(g), M] = 0) imply [R(g), U^dagger M U] = 0 (Eq. (2)) and exact label-invariant readout Tr(M U R(g) rho R(g)^dagger U^dagger) = Tr(M U rho U^dagger) (Eq. (1)); tracing out register B under a factorized unitary representation R_A tensor R_B yields Tr_B((R_A tensor R_B) rho (R_A tensor R_B)^dagger) = R_A (Tr_B rho) R_A^dagger, collapsing to the trivial representation when R_A = I. (Erratum e001 notes Eq. (3) is sufficient, not necessary, for Eq. (2).)",
+      "statement": "For any unitary symmetry representation R(g), commuting unitary layer U ([R(g), U] = 0) and commuting observable M ([R(g), M] = 0) imply [R(g), U^dagger M U] = 0 (Eq. (2)) and exact label-invariant readout Tr(M U R(g) rho R(g)^dagger U^dagger) = Tr(M U rho U^dagger) (Eq. (1)); tracing out register B under a factorized unitary representation R_A tensor R_B yields Tr_B((R_A tensor R_B) rho (R_A tensor R_B)^dagger) = R_A (Tr_B rho) R_A^dagger, collapsing to the trivial representation when R_A = I. (Erratum e001 notes Eq. (3) is sufficient, not necessary, for Eq. (2).)"
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c002",
       "locator": "Section II.C & Section III Eqs. (6)–(14), pp. 4–6",
-      "statement": "For 2^m x 2^m square images under standard amplitude embedding, vertical reflection acts by I^{tensor m} tensor X^{tensor m} (Eq. (9)) and 180-degree rotation acts by X^{tensor 2m} (Eq. (11)); an explicit involution basis permutation A_1 (transversal CNOT (r, c) |-> (r xor c, c)) simultaneously intertwines both reflection to X^{tensor 2m} (Eq. (12)) and 180-degree rotation to I^{tensor m} tensor X^{tensor m} (Eq. (13)), and any invertible A with A R_ref A^{-1} = R_rot satisfies A^{-1} R_rot A = R_ref. For AE 2 (Eq. (14)), explicit bit-interleaving permutations A_ref and A_rot = A_ref A_1 intertwine R_ref and R_rot separately to the alternating Pauli-X operator I_1 tensor X_2 tensor ... tensor I_{2m-1} tensor X_{2m}, while for m >= 1 no single invertible matrix can simultaneously map both to the same operator. (Erratum e002 notes arbitrary eigenvector ratios N M^{-1} in Eqs. (7)–(8) need not be permutation matrices.)",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "For 2^m x 2^m square images under standard amplitude embedding, vertical reflection acts by I^{tensor m} tensor X^{tensor m} (Eq. (9)) and 180-degree rotation acts by X^{tensor 2m} (Eq. (11)); an explicit involution basis permutation A_1 (transversal CNOT (r, c) |-> (r xor c, c)) simultaneously intertwines both reflection to X^{tensor 2m} (Eq. (12)) and 180-degree rotation to I^{tensor m} tensor X^{tensor m} (Eq. (13)), and any invertible A with A R_ref A^{-1} = R_rot satisfies A^{-1} R_rot A = R_ref. For AE 2 (Eq. (14)), explicit bit-interleaving permutations A_ref and A_rot = A_ref A_1 intertwine R_ref and R_rot separately to the alternating Pauli-X operator I_1 tensor X_2 tensor ... tensor I_{2m-1} tensor X_{2m}, while for m >= 1 no single invertible matrix can simultaneously map both to the same operator. (Erratum e002 notes arbitrary eigenvector ratios N M^{-1} in Eqs. (7)–(8) need not be permutation matrices.)"
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
-      "claims": [
-        "c001"
+  "coverage_claims": {
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper quotes O(log n) QCNN depth as background from prior work and compares empirical test accuracy curves without proving asymptotic sample, expressibility, or generalization bounds."
+    },
+    "circuit": {
+      "boundary": "Formalizes exact operator-level equivariance, partial trace, n = 2m qubit permutation unitaries A_1, A_ref, A_rot, gate-level unitarity and equivariance of all nine Fig. 4 parameterized ansätze (including Circuit 6 merge), and exact Table I 8- and 10-qubit per-layer schedules; remains B strictly because confirmed counterexamples e001 and e002 attach to c001 and c002.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
+          "note": "Explicit transversal-CNOT permutation unitary on 2m qubits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
+          "note": "Explicit bit-interleaving and composed permutation unitaries on 2m qubits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
+          "note": "Exact operator-level equivariant readout invariance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.fig4_circuits_1_to_9_unitary_and_equivariance",
+          "note": "Exact gate-level unitarity, local equivariance for all nine Fig. 4 circuits matched to AE 1 / AE 2 symmetries, and Circuit 6 merge."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
+          "note": "Exact bipartite partial-trace pooling reduction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.table1_eqcnn_layer_schedules_and_readout",
+          "note": "Exact Table I 8- and 10-qubit AE 1 / AE 2 EQCNN layer schedules and invariant Pauli-X readout."
+        }
       ],
-      "note": "Exact derivation of Heisenberg equivariance Eq. (2) and label-invariant trace readout Eq. (1) from commuting U and M (Eq. (3))."
+      "rank": "B",
+      "target": "Unitary equivariant layers, bipartite pooling partial trace, transversal-CNOT and bit-interleaving basis permutations (AE 1 / AE 2), gate-level Fig. 4 Circuits 1–9 (with Circuit 6 merge), and Table I 8/10-qubit layer schedules."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
-      "claims": [
-        "c001"
+    "math": {
+      "boundary": "Formalizes all algebraic equivariance, partial-trace reduction, explicit permutation intertwining, compatibility/incompatibility, Fig. 4 circuit equivariance/merge, Table I schedules, and both errata witnesses; remains B strictly because confirmed counterexamples e001 (Eq. (3) necessity) and e002 (Eqs. (7)–(8) eigenvector ratio) refute the unqualified source claims on c001 and c002.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
+          "note": "Explicit transversal-CNOT involution A_1 simultaneously intertwining both symmetries (Eqs. (9)–(13))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
+          "note": "Explicit bit-interleaving permutations for AE 2 and proof of simultaneous incompatibility for m >= 1 (Eq. (14))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
+          "note": "Exact Eq. (2) and Eq. (1) invariance from Eq. (3)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.fig4_circuits_1_to_9_unitary_and_equivariance",
+          "note": "Exact gate-level unitarity, local equivariance for all nine Fig. 4 circuits matching AE 1 / AE 2 symmetries, and Circuit 6 merge identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
+          "note": "Exact partial-trace reduction under R_A tensor R_B and trivialization at R_A = I."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.table1_eqcnn_layer_schedules_and_readout",
+          "note": "Exact Table I 8- and 10-qubit AE 1 / AE 2 layer schedules and invariant Pauli-X readout."
+        }
       ],
-      "note": "Exact partial-trace equivariance under R_A tensor R_B and collapse to invariant reduced state when R_A = I."
+      "rank": "B",
+      "target": "Equivariant readout invariance (Eqs. (1)–(3)), partial-trace symmetry reduction, explicit AE 1 / AE 2 basis permutations intertwining reflection and 180-degree rotation, simultaneous compatibility/incompatibility, Fig. 4 circuit equivariance/merge, and errata e001/e002 (Eqs. (6)–(14))."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
-      "claims": [
-        "c002"
-      ],
-      "note": "Explicit involution transversal-CNOT permutation A_1 simultaneously intertwining reflection and 180-degree rotation for AE 1 (Eqs. (6), (9)–(13)), plus general A^{-1} swap law."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
-      "claims": [
-        "c002"
-      ],
-      "note": "Explicit bit-interleaving permutations A_ref and A_rot for AE 2 (Eq. (14)) and proof of simultaneous incompatibility for all m >= 1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e001_eq3_not_necessary_witness",
-      "claims": [],
-      "supplemental": "s001",
-      "note": "1-qubit witness (R = X, U = H, M = Z) confirming Eq. (2) holds (U^dagger M U = X commutes with X) while both [X, H] != 0 and [X, Z] != 0 (erratum e001 in Eq. (3) 'iff')."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e002_eq8_eigenvector_ratio_not_permutation",
-      "claims": [],
-      "supplemental": "s002",
-      "note": "2-qubit witness (R = I tensor X, R' = X tensor X) confirming eigenvector ratio A = N M^{-1} satisfies A R = R' A yet has entries 1/2 and -1, not a permutation matrix (erratum e002 in Eqs. (7)–(8))."
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "Qubit counts (n = 8, 10) and trainable parameter counts (3 vs 6 per two-qubit block) are fixed benchmark settings rather than derived resource scaling theorems."
     }
-  ],
-  "supplemental_results": [
-    {
-      "id": "s001",
-      "statement": "1-qubit witness confirming erratum e001 (Eq. (3) is sufficient, not necessary, for Eq. (2)).",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "s002",
-      "statement": "2-qubit witness confirming erratum e002 (Eqs. (7)–(8) eigenvector ratio N M^{-1} need not be a permutation matrix).",
-      "aspects": [
-        "math"
-      ]
-    }
-  ],
+  },
+  "coverage_review": {
+    "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2312.13250",
   "errata": [
     {
-      "id": "e001",
+      "assessment": {
+        "basis": "On 1 qubit with R = X, U = H (Hadamard), and M = Z, U^dagger M U = X commutes with R = X (Eq. (2) and label invariance Eq. (1) hold identically), yet [X, H] != 0 and [X, Z] != 0.",
+        "status": "confirmed"
+      },
       "claims": [
         "c001"
       ],
       "classification": "counterexample",
-      "summary": "In Section II.B Eq. (3) (p. 3), the authors state that a unitary map U_theta and measurement M form an EQNN 'if and only if' [R(g), U_theta] = 0 and [R(g), M] = 0. Condition (3) is sufficient for Eq. (2) ([R(g), U_theta^dagger M U_theta] = 0), but not necessary.",
-      "source": {
-        "locator": "Section II.B, Eq. (3), PDF p. 3",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/2312.13250v2"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "On 1 qubit with R = X, U = H (Hadamard), and M = Z, U^dagger M U = X commutes with R = X (Eq. (2) and label invariance Eq. (1) hold identically), yet [X, H] != 0 and [X, Z] != 0."
-      },
+      "id": "e001",
       "lean_evidence": [
         {
           "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
@@ -122,25 +134,25 @@
       ],
       "repair": {
         "status": "unrepaired"
-      }
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2312.13250v2"
+        ],
+        "locator": "Section II.B, Eq. (3), PDF p. 3"
+      },
+      "summary": "In Section II.B Eq. (3) (p. 3), the authors state that a unitary map U_theta and measurement M form an EQNN 'if and only if' [R(g), U_theta] = 0 and [R(g), M] = 0. Condition (3) is sufficient for Eq. (2) ([R(g), U_theta^dagger M U_theta] = 0), but not necessary."
     },
     {
-      "id": "e002",
+      "assessment": {
+        "basis": "For R = I tensor X and R' = X tensor X with matching diagonal D = diag(1, 1, -1, -1), explicit eigenvector matrices M, N satisfy R M = M D, R' N = N D, and A R = R' A for A = N M^{-1}, yet A_{0,2} = 1/2 and A_{1,3} = -1, so A is not a permutation matrix.",
+        "status": "confirmed"
+      },
       "claims": [
         "c002"
       ],
       "classification": "counterexample",
-      "summary": "In Section II.C Eqs. (7)–(8) (p. 5), the authors obtain the basis-permuting matrix A as A = N M^{-1} from eigenvector matrices M of R(g) and N of R'(g) satisfying M^{-1} R(g) M = N^{-1} R'(g) N. Because eigenspaces of involution Pauli representations are degenerate, arbitrary eigenvector matrices produce a similarity matrix N M^{-1} that is generally not a basis-permutation matrix.",
-      "source": {
-        "locator": "Section II.C, Eqs. (7)–(8), PDF p. 5",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/2312.13250v2"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "For R = I tensor X and R' = X tensor X with matching diagonal D = diag(1, 1, -1, -1), explicit eigenvector matrices M, N satisfy R M = M D, R' N = N D, and A R = R' A for A = N M^{-1}, yet A_{0,2} = 1/2 and A_{1,3} = -1, so A is not a permutation matrix."
-      },
+      "id": "e002",
       "lean_evidence": [
         {
           "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
@@ -149,76 +161,100 @@
       ],
       "repair": {
         "status": "unrepaired"
-      }
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2312.13250v2"
+        ],
+        "locator": "Section II.C, Eqs. (7)–(8), PDF p. 5"
+      },
+      "summary": "In Section II.C Eqs. (7)–(8) (p. 5), the authors obtain the basis-permuting matrix A as A = N M^{-1} from eigenvector matrices M of R(g) and N of R'(g) satisfying M^{-1} R(g) M = N^{-1} R'(g) N. Because eigenspaces of involution Pauli representations are degenerate, arbitrary eigenvector matrices produce a similarity matrix N M^{-1} that is generally not a basis-permutation matrix."
     }
   ],
+  "id": "EQCNNEmbed24",
   "relations": [],
-  "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Equivariant readout invariance (Eqs. (1)–(3)), partial-trace symmetry reduction, explicit AE 1 / AE 2 basis permutations intertwining reflection and 180-degree rotation, simultaneous compatibility/incompatibility, and errata e001/e002 (Eqs. (6)–(14)).",
-      "boundary": "Formalizes all algebraic equivariance, partial-trace reduction, explicit permutation intertwining, compatibility/incompatibility theorems, and both errata witnesses in full; Section IV PennyLane training curves on Fashion-MNIST/CIFAR-10/BloodMNIST are empirical benchmarks.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
-          "coverage": "full",
-          "note": "Explicit transversal-CNOT involution A_1 simultaneously intertwining both symmetries (Eqs. (9)–(13))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
-          "coverage": "full",
-          "note": "Explicit bit-interleaving permutations for AE 2 and proof of simultaneous incompatibility for m >= 1 (Eq. (14))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
-          "coverage": "full",
-          "note": "Exact Eq. (2) and Eq. (1) invariance from Eq. (3)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
-          "coverage": "full",
-          "note": "Exact partial-trace reduction under R_A tensor R_B and trivialization at R_A = I."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The paper quotes O(log n) QCNN depth as background from prior work and compares empirical test accuracy curves without proving asymptotic sample, expressibility, or generalization bounds."
-    },
-    "circuit": {
-      "rank": "B",
-      "target": "Unitary equivariant layers, bipartite pooling partial trace, transversal-CNOT basis permutation A_1, bit-interleaving permutations for AE 2, and Z_2 Pauli-X symmetry representations on 2m-qubit registers.",
-      "boundary": "Formalizes exact operator-level equivariance, partial trace, and n = 2m qubit permutation unitaries A_1, A_ref, A_rot; explicit parameterized gate decompositions of Circuits 1–9 in Fig. 4 and Table I per-layer circuit schedules remain at the ansatz-catalog boundary.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
-          "coverage": "full",
-          "note": "Explicit transversal-CNOT permutation unitary on 2m qubits."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
-          "coverage": "full",
-          "note": "Explicit bit-interleaving and composed permutation unitaries on 2m qubits."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
-          "coverage": "restricted",
-          "note": "Operator-level equivariance exact; Table I Fig. 4 gate instantiations left general."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
-          "coverage": "full",
-          "note": "Exact bipartite partial-trace pooling reduction."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "Qubit counts (n = 8, 10) and trainable parameter counts (3 vs 6 per two-qubit block) are fixed benchmark settings rather than derived resource scaling theorems."
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "d0a74959080d81648bf3580df68a239a79c75fbb984fbef89b4b29f391c217d3",
+    "url": "https://arxiv.org/pdf/2312.13250v2",
+    "version": "v2"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "0601c45f4e07538cbc3511e94e2908ba439c0a16"
-  }
+  "summary": "Analyzes how basis-permuted amplitude embeddings alter the symmetry group representation, pooling partial-trace reduction, and local equivariant ansatz constraints in Equivariant Quantum Convolutional Neural Networks (EQCNNs). Formalizes exact label-invariant readout (Eqs. (1)–(3)), partial-trace symmetry reduction under R_A tensor R_B, explicit transversal-CNOT involution A_1 for AE 1 (Eqs. (9)–(13)), bit-interleaving permutations and simultaneous incompatibility for AE 2 (Eq. (14)), gate-level unitarity, local equivariance, and Circuit 6 merge identity for all nine Fig. 4 parameterized ansätze, exact Table I 8- and 10-qubit per-layer schedules and invariant readout, plus confirmed errata e001 (Eq. (3) sufficiency vs necessity) and e002 (Eqs. (7)–(8)).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "1-qubit witness confirming erratum e001 (Eq. (3) is sufficient, not necessary, for Eq. (2))."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "2-qubit witness confirming erratum e002 (Eqs. (7)–(8) eigenvector ratio N M^{-1} need not be a permutation matrix)."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout",
+      "note": "Exact derivation of Heisenberg equivariance Eq. (2) and label-invariant trace readout Eq. (1) from commuting U and M (Eq. (3))."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry",
+      "note": "Exact partial-trace equivariance under R_A tensor R_B and collapse to invariant reduced state when R_A = I."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining",
+      "note": "Explicit involution transversal-CNOT permutation A_1 simultaneously intertwining reflection and 180-degree rotation for AE 1 (Eqs. (6), (9)–(13)), plus general A^{-1} swap law."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility",
+      "note": "Explicit bit-interleaving permutations A_ref and A_rot for AE 2 (Eq. (14)) and proof of simultaneous incompatibility for all m >= 1."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e001_eq3_not_necessary_witness",
+      "note": "1-qubit witness (R = X, U = H, M = Z) confirming Eq. (2) holds (U^dagger M U = X commutes with X) while both [X, H] != 0 and [X, Z] != 0 (erratum e001 in Eq. (3) 'iff').",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e002_eq8_eigenvector_ratio_not_permutation",
+      "note": "2-qubit witness (R = I tensor X, R' = X tensor X) confirming eigenvector ratio A = N M^{-1} satisfies A R = R' A yet has entries 1/2 and -1, not a permutation matrix (erratum e002 in Eqs. (7)–(8)).",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.fig4_circuits_1_to_9_unitary_and_equivariance",
+      "note": "Exact gate-level unitarity, Z_2 x Z_2 / X tensor X / I tensor X equivariance for all nine Fig. 4 circuits, and Circuit 6 R_X * R_XX merge identity (Sec. III p. 6)."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.table1_eqcnn_layer_schedules_and_readout",
+      "note": "Exact Table I 8-qubit and 10-qubit multi-layer EQCNN schedules (AE 1 vs AE 2), partial-trace symmetry reduction across pooling layers, and invariant Pauli-X readout."
+    }
+  ],
+  "title": "The role of data embedding in equivariant quantum convolutional neural networks",
+  "venue": "arXiv:2312.13250v2",
+  "year": "2024"
 }

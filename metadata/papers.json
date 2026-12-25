@@ -928,10 +928,11 @@
     "doi": "10.48550/arXiv.2312.13250",
     "file": "metadata/papers/EQCNNEmbed24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.CircuitAnsatzeAndSchedule",
       "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling"
     ],
     "supplemental_results": 2,
-    "theorems": 6,
+    "theorems": 8,
     "title": "The role of data embedding in equivariant quantum convolutional neural networks",
     "year": "2024"
   },
@@ -1147,10 +1148,11 @@
     "doi": "10.48550/arXiv.2502.09526",
     "file": "metadata/papers/ExtDQNN25.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.ExtDQNN25.IsometryAndChannelUniversality"
+      "QatlibQuantumMachineLearning.Papers.ExtDQNN25.IsometryAndChannelUniversality",
+      "QatlibQuantumMachineLearning.Papers.ExtDQNN25.TwoLevelGateCompilation"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 6,
     "title": "The Impact of Architecture and Cost Function on Dissipative Quantum Neural Networks",
     "year": "2025"
   },
@@ -2630,10 +2632,11 @@
     "doi": "10.48550/arXiv.1904.00043",
     "file": "metadata/papers/QGANLoad19.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift"
+      "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift",
+      "QatlibQuantumMachineLearning.Papers.QGANLoad19.VariationalAnsatzAndQAE"
     ],
     "supplemental_results": 2,
-    "theorems": 4,
+    "theorems": 6,
     "title": "Quantum Generative Adversarial Networks for Learning and Loading Random Distributions",
     "year": "2019"
   },
@@ -3082,10 +3085,11 @@
     "doi": "10.48550/arXiv.1804.08641",
     "file": "metadata/papers/QuGAN18.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.QuGAN18.HessianAndAnsatzCircuits",
       "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian"
     ],
     "supplemental_results": 2,
-    "theorems": 6,
+    "theorems": 8,
     "title": "Quantum generative adversarial networks",
     "year": "2018"
   },
@@ -3489,10 +3493,11 @@
     "doi": "10.48550/arXiv.1810.05025",
     "file": "metadata/papers/SoftQNN18.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder"
+      "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder",
+      "QatlibQuantumMachineLearning.Papers.SoftQNN18.GeneralMultiNeuronCircuit"
     ],
-    "supplemental_results": 0,
-    "theorems": 4,
+    "supplemental_results": 2,
+    "theorems": 8,
     "title": "Quantum Neural Network and Soft Quantum Computing",
     "year": "2018"
   },

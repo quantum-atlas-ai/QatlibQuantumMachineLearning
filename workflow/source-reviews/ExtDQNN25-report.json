@@ -1,0 +1,42 @@
+{
+  "paper_id": "ExtDQNN25",
+  "source_sha256": "ab4aa56924c688b98442b3b4458f9a18c35d65e20b13f7121ad25bf8c8a4e4ad",
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

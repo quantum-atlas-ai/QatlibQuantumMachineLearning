@@ -1,97 +1,168 @@
 {
-  "paper_id": "QuGAN18",
-  "source_sha256": "406d2359299b3bb993588141303c85ed06b91455c0bf702dfe5118f192b35d52",
-  "library_commit": "6aaf420fbab1d6113425d5327002d31102e96700",
   "dimensions": {
-    "math": {
-      "target": "Fair-coin QuGAN cost reduction and equilibrium (Eqs. (11)–(12), (14)), exact circuit derivative (Eq. (25)), ancilla gradient expectation identity (Eq. (27)), discriminator and generator gradients (Eqs. (30)–(31)), ordered Hessian double commutators (Eq. (28)), and limit-case errata (Eqs. (16)–(17)).",
-      "boundary": "Formalizes every analytical derivative, ancilla trace identity, generator/discriminator specialization, ordered Hessian formula, and both errata witnesses in full; Section II.E numerical CNOT training curves are empirical.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq11_eq12_qugan_cost_and_equilibrium": {
-              "coverage": "full",
-              "note": "Exact fair-coin reduction and equilibrium value 1/2."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq25_eq27_circuit_gradient_and_ancilla": {
-              "coverage": "full",
-              "note": "Exact Eq. (25) derivative and Fig. 5(a) ancilla expectation Eq. (27)."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq30_eq31_qugan_discriminator_and_generator_gradients": {
-              "coverage": "full",
-              "note": "Exact Eqs. (30)–(31) discriminator and generator gradients."
-            }
-          }
-        },
-        "c004": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq28_hessian_ordered_commutators": {
-              "coverage": "full",
-              "note": "Exact time-ordered k < j and diagonal k = j Hessian commutators (Eq. (28))."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "reason": "The paper discusses game-theoretic Nash equilibrium and PPAD background qualitatively without proving asymptotic convergence or sample-complexity rates.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper discusses game-theoretic Nash equilibrium and PPAD background qualitatively without proving asymptotic convergence or sample-complexity rates."
     },
     "circuit": {
-      "target": "Fig. 5(a) gradient ancilla circuit (W, controlled-h_j, U_{post}, anti-controlled-P, H, Z measurement), Fig. 6 discriminator/generator gradient circuits, and Fig. 5(b) ordered Hessian circuit structure.",
-      "boundary": "Formalizes the exact finite-dimensional block-operator Fig. 5(a) ancilla circuit and exact operator factorizations for Eqs. (30)–(31) and (28); explicit two-ancilla gate wiring of Fig. 5(b) and the concrete Section II.D universal hardware ansatz (Fig. 7) remain at the circuit-compilation boundary.",
+      "boundary": "Formalizes the exact finite-dimensional Fig. 5(a) gradient ancilla circuit, the explicit Fig. 5(b) two-ancilla Hessian circuit reproducing Eq. (28), the Fig. 6(a) X_G sign-flip gate on Out D, and the Fig. 7 nu-qubit tau-layer universal hardware ansatz unitarity and parameter count; Section II.E numerical CNOT training curves are empirical.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QuGAN18.eq25_eq27_circuit_gradient_and_ancilla": {
               "coverage": "full",
               "note": "Exact Fig. 5(a) block-matrix ancilla gradient circuit."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QuGAN18.eq30_eq31_qugan_discriminator_and_generator_gradients": {
-              "coverage": "restricted",
-              "note": "Exact discriminator/generator circuit derivatives; Fig. 6 XG/register wiring abstracted."
+              "coverage": "full",
+              "note": "Exact discriminator/generator circuit derivatives (Eqs. (30)–(31))."
+            },
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.fig6_fig7_discriminator_generator_and_ansatz_circuits": {
+              "coverage": "full",
+              "note": "Exact Fig. 6(a) X_G sign-flip gate on Out D and Fig. 7 nu-qubit tau-layer universal hardware ansatz unitarity and parameter counts (10, 32, 42)."
             }
-          }
+          },
+          "extent": "full"
         },
         "c004": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QuGAN18.eq28_hessian_ordered_commutators": {
-              "coverage": "restricted",
-              "note": "Exact time-ordered Hessian operator derivatives; Fig. 5(b) explicit ancilla circuit wiring left to boundary."
+              "coverage": "full",
+              "note": "Exact time-ordered Hessian commutator derivatives (Eq. (28))."
+            },
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.fig5b_two_ancilla_hessian_circuit_exact": {
+              "coverage": "full",
+              "note": "Explicit Fig. 5(b) two-ancilla quantum Hessian circuit reproducing Eq. (28) identically."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Fig. 5(a) gradient ancilla circuit, Fig. 5(b) two-ancilla Hessian circuit, Fig. 6 discriminator/generator gradient circuits (with X_G sign flip), and Fig. 7 nu-qubit tau-layer universal hardware ansatz."
+    },
+    "math": {
+      "boundary": "Formalizes every analytical derivative, single- and two-ancilla trace identity, generator/discriminator specialization, ordered Hessian formula, Fig. 6/7 circuit identities, and both errata witnesses; math is B strictly because confirmed counterexamples e001 (Eq. (16)) and e002 (Eq. (17)) refute the auxiliary purity bounds in Section II.A.4 on c001.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq11_eq12_qugan_cost_and_equilibrium": {
+              "coverage": "full",
+              "note": "Exact fair-coin reduction and equilibrium value 1/2."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq25_eq27_circuit_gradient_and_ancilla": {
+              "coverage": "full",
+              "note": "Exact Eq. (25) derivative and Fig. 5(a) ancilla expectation Eq. (27)."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq30_eq31_qugan_discriminator_and_generator_gradients": {
+              "coverage": "full",
+              "note": "Exact Eqs. (30)–(31) discriminator and generator gradients."
+            },
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.fig6_fig7_discriminator_generator_and_ansatz_circuits": {
+              "coverage": "full",
+              "note": "Exact Fig. 6(a) X_G sign-flip gate identity and Fig. 7 ansatz unitarity/parameter counts."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.eq28_hessian_ordered_commutators": {
+              "coverage": "full",
+              "note": "Exact time-ordered k < j and diagonal k = j Hessian commutators (Eq. (28))."
+            },
+            "QatlibQuantumMachineLearning.Papers.QuGAN18.fig5b_two_ancilla_hessian_circuit_exact": {
+              "coverage": "full",
+              "note": "Exact Fig. 5(b) two-ancilla Hessian circuit producing Eq. (28)."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Fair-coin QuGAN cost reduction and equilibrium (Eqs. (11)–(12), (14)), exact circuit derivative (Eq. (25)), ancilla gradient expectation identity (Eq. (27)), discriminator and generator gradients (Eqs. (30)–(31)), ordered Hessian double commutators (Eq. (28)), and limit-case errata (Eqs. (16)–(17))."
     },
     "resource": {
-      "reason": "Qubit and parameter counts (5 qubits, 10 generator and 32 discriminator parameters) are reported only for the Section II.E proof-of-principle simulation rather than as general resource theorems.",
-      "claims": {}
+      "claims": {},
+      "reason": "Qubit and parameter counts (5 qubits, 10 generator and 32 discriminator parameters) are reported only for the Section II.E proof-of-principle simulation rather than as general resource theorems."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Eqs. (11)–(12) & (14) assert fair-coin cost reduction to 1/2 + (1/(4 Lambda)) sum Tr((rho^DR - rho^DG) Z) and equilibrium V = 1/2; errata e001 & e002 witness counterexamples to Eqs. (16)–(17)."
+      },
+      "c002": {
+        "circuit": "Fig. 5(a) specifies the explicit single-ancilla gradient circuit (W, ctrl1 h_j, U_post, ctrl0 P, H, Z readout).",
+        "math": "Eqs. (25) & (27) assert exact derivative -(i/2) Tr(rho_0 U_{j:1}^dagger [U_{post}^dagger P U_{post}, h_j] U_{j:1}) equals ancilla <Z>_Grad."
+      },
+      "c003": {
+        "circuit": "Fig. 6(a) specifies the X_G in {I, X} sign-flip gate on Out D, and Fig. 7 specifies the nu-qubit tau-layer R_X / R_Z / R_ZZ hardware ansatz with tau * (3 nu - 1) parameters.",
+        "math": "Eqs. (30)–(31) assert exact opposite-sign discriminator and generator cost gradients."
+      },
+      "c004": {
+        "circuit": "Fig. 5(b) specifies the nested two-ancilla Hessian circuit whose Z_1 expectation reproduces Eq. (28).",
+        "math": "Eq. (28) asserts the time-ordered nested-commutator second derivative for k < j and k = j."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [
+          "e001",
+          "e002"
+        ],
+        "test": "Verified Eqs. (11)–(17) against fixed arXiv:1804.08641v2 p. 4; proved exact fair-coin reduction/equilibrium and counterexamples e001 (Eq. 16) and e002 (Eq. 17)."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Eqs. (22)–(27) and Fig. 5(a) against fixed arXiv:1804.08641v2 pp. 5–6; proved exact circuit gradient and ancilla trace identity."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Eqs. (30)–(31) and Figs. 6–7 against fixed arXiv:1804.08641v2 pp. 6–8; proved discriminator/generator gradients, X_G sign-flip gate, and Fig. 7 ansatz unitarity and parameter counts."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Eq. (28) and Fig. 5(b) against fixed arXiv:1804.08641v2 p. 6; proved exact time-ordered Hessian and explicit two-ancilla Hessian circuit identity."
+      }
+    },
+    "contributions": {
+      "Section II.A.3–II.A.4 Eqs. (11)–(12), (14) (p. 4): fair-coin QuGAN cost reduction and equilibrium V = 1/2 (with errata e001, e002 in Eqs. (16)–(17))": [
+        "c001"
+      ],
+      "Section II.B Eq. (28) & Fig. 5(b) (p. 6): time-ordered Hessian commutator formula and explicit two-ancilla Hessian circuit": [
+        "c004"
+      ],
+      "Section II.B Eqs. (22)–(27) & Fig. 5(a) (pp. 5–6): exact circuit expectation derivative and single-ancilla gradient circuit": [
+        "c002"
+      ],
+      "Section II.C–II.E Eqs. (30)–(31) & Figs. 6–7 (pp. 6–8): discriminator/generator gradients, Fig. 6 X_G sign-flip circuit, and Fig. 7 nu-qubit tau-layer hardware ansatz": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "paper_id": "QuGAN18",
+  "source_sha256": "406d2359299b3bb993588141303c85ed06b91455c0bf702dfe5118f192b35d52"
 }

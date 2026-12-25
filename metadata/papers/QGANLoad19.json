@@ -1,105 +1,111 @@
 {
-  "id": "QGANLoad19",
-  "title": "Quantum Generative Adversarial Networks for Learning and Loading Random Distributions",
+  "arxiv_id": "1904.00043",
   "authors": [
     "Christa Zoufal",
     "Aurélien Lucchi",
     "Stefan Woerner"
   ],
-  "year": "2019",
-  "venue": "npj Quantum Information 5, 103 (2019) / arXiv:1904.00043v2",
-  "arxiv_id": "1904.00043",
-  "doi": "10.48550/arXiv.1904.00043",
   "cite_key": "QGANLoad19",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1904.00043v2",
-    "version": "v2",
-    "sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656"
-  },
-  "summary": "Introduces hybrid quantum-classical Generative Adversarial Networks (qGANs) for approximately loading empirical probability distributions into n-qubit quantum states. Formalizes the Born probability simplex and nonnegativity of the expected generator loss Eq. (D3) for positive bounded discriminator outputs, proves the exact (+/- pi/2) single-occurrence R_Y(theta) parameter-shift rule for both individual Born probabilities and full-support generator loss (Eq. (D6)), and confirms errata e001 (Eq. (D5) summation range starting at j = 1 and ending at batch size m) and e002 (Eq. (E2) missing minus sign in the KS threshold). Empirical option-pricing experiments and conditional amplitude-estimation demonstrations remain separate from the exact analytical derivations.",
   "claims": [
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c001",
       "locator": "Appendix D, Eqs. (D2)–(D4), pp. 10–11",
-      "statement": "For any unitary generator U and normalized initial state |psi>, the Born measurement probabilities p_theta^j = ||(U psi)_j||^2 satisfy p_theta^j >= 0 and sum_j p_theta^j = 1, and for fixed discriminator scores 0 < D_j <= 1 the expected batch generator loss L_G(p, D) = -sum_j p_j log(D_j) is nonnegative.",
+      "statement": "For any unitary generator U and normalized initial state |psi>, the Born measurement probabilities p_theta^j = ||(U psi)_j||^2 satisfy p_theta^j >= 0 and sum_j p_theta^j = 1, and for fixed discriminator scores 0 < D_j <= 1 the expected batch generator loss L_G(p, D) = -sum_j p_j log(D_j) is nonnegative."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c002",
       "locator": "Appendix D, Eqs. (D3), (D5)–(D6), pp. 10–11",
-      "statement": "For any finite-dimensional circuit |psi(theta)> = W (R_Y(theta) tensor I) |v> containing a single occurrence of R_Y(theta), every Born probability p_theta^j has exact derivative (1/2)(p_{theta + pi/2}^j - p_{theta - pi/2}^j), and the full-support generator loss Eq. (D3) has exact derivative -(1/2) sum_j (p_{theta + pi/2}^j - p_{theta - pi/2}^j) log(D_j) (correcting erratum e001 in Eq. (D5), which prints sum_{j=1}^m instead of j = 0, ..., 2^n - 1).",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "For any finite-dimensional circuit |psi(theta)> = W (R_Y(theta) tensor I) |v> containing a single occurrence of R_Y(theta), every Born probability p_theta^j has exact derivative (1/2)(p_{theta + pi/2}^j - p_{theta - pi/2}^j), and the full-support generator loss Eq. (D3) has exact derivative -(1/2) sum_j (p_{theta + pi/2}^j - p_{theta - pi/2}^j) log(D_j) (correcting erratum e001 in Eq. (D5), which prints sum_{j=1}^m instead of j = 0, ..., 2^n - 1)."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
-      "claims": [
-        "c001"
+  "coverage_claims": {
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper quotes O(poly(n)) variational depth as a heuristic motivation for approximate state loading and compares against external QAE O(1/M) scaling without proving an asymptotic learning or sample-complexity theorem for qGAN training."
+    },
+    "circuit": {
+      "boundary": "Formalizes the exact n-qubit depth-k Fig. 2 / Eq. (D1) variational generator circuit, arbitrary-gate Eq. (D6) parameter shift, Appendix F QAE option-pricing comparator/payoff/Grover circuits, and Appendix G Fig. 13 SWAP-reduction equivalence; empirical IBM Q Boeblingen training runs are numerical.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.appF_qae_pricing_circuit_and_appG_swap_reduction",
+          "note": "Exact Appendix F QAE option-pricing comparator/payoff/Grover circuits and Appendix G Fig. 13 SWAP reduction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
+          "note": "Exact unitary Born measurement probabilities and nonnegative loss."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
+          "note": "Exact single-occurrence R_Y gate parameter-shift semantics."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit",
+          "note": "Exact Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
+        }
       ],
-      "note": "Exact Born probability nonnegativity, unit normalization under U^dagger U = I, and nonnegativity of L_G(p, D) for 0 < D_j <= 1 (Eqs. (D2)–(D4))."
+      "rank": "A",
+      "target": "Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ variational generator circuit (with zero-parameter Born invariance and per-gate Eq. (D6) parameter-shift), Appendix F QAE European call-option pricing comparator/payoff/Grover circuits (Eqs. (F1)–(F6)), and Appendix G Fig. 13 3-qubit SWAP-reduction circuit."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
-      "claims": [
-        "c002"
+    "math": {
+      "boundary": "Formalizes all exact Born-probability, expected-loss, multi-layer R_Y + cyclic-CZ generator circuit and parameter-shift derivations, Appendix F QAE pricing/Grover identities, Appendix G Fig. 13 SWAP reduction, and errata e001 and e002 in full; empirical qGAN training runs on IBM Q Boeblingen are numerical.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.appF_qae_pricing_circuit_and_appG_swap_reduction",
+          "note": "Exact Appendix F QAE comparator/payoff/Grover identities (Eqs. (F1)–(F6)) and Appendix G Fig. 13 SWAP reduction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
+          "note": "Exact Born probability simplex and nonnegative expected generator loss."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
+          "note": "Exact single-R_Y parameter-shift derivative for Born probabilities and full-support L_G."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit",
+          "note": "Exact Fig. 2 / Eq. (D1) depth-k n-qubit generator unitarity, zero-parameter Born invariance, and per-gate Eq. (D6) parameter-shift rule."
+        }
       ],
-      "note": "Exact (+/- pi/2) parameter-shift derivative for Born probabilities and full-support generator loss L_G under single-occurrence R_Y(theta) (Eqs. (D3), (D6))."
+      "rank": "A",
+      "target": "Born measurement probability simplex, expected generator loss nonnegativity, exact multi-layer R_Y parameter-shift gradient for Born probabilities and full-support generator loss, Appendix F QAE option-pricing expectation and Grover rotation, and Appendix D/E errata verification (Eqs. (D1)–(D6), (E2), (F1)–(F6))."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e001_eqD5_dropped_zero_state_witness",
-      "claims": [],
-      "supplemental": "s001",
-      "note": "1-qubit witness (|g_theta> = R_Y(theta)|0>, D(0) = e^{-1}, D(1) = 1, theta = pi/2) confirming Eq. (D5) starting at j = 1 gives 0 != -1/2 (erratum e001)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e002_eqE2_ks_negative_radicand",
-      "claims": [],
-      "supplemental": "s002",
-      "note": "Confirms Eq. (E2) omits the minus sign in the KS threshold sqrt(ln(alpha/2)/s) at alpha = 0.05, s = 500, where ln(alpha/2)/s < 0 whereas -ln(alpha/2)/s = ln(2/alpha)/s > 0 (erratum e002)."
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "Gate-depth and shot counts are specified as empirical experimental settings (e.g. n = 3 qubits, k = 1, 2 layers, s = 500 samples) rather than proven resource bounds."
     }
-  ],
-  "supplemental_results": [
-    {
-      "id": "s001",
-      "statement": "1-qubit witness confirming erratum e001 in Appendix D Eq. (D5) summation range.",
-      "aspects": [
-        "math"
-      ]
-    },
-    {
-      "id": "s002",
-      "statement": "Formal witness confirming erratum e002 in Appendix E Eq. (E2) KS negative radicand.",
-      "aspects": [
-        "math"
-      ]
-    }
-  ],
+  },
+  "coverage_review": {
+    "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1904.00043",
   "errata": [
     {
-      "id": "e001",
+      "assessment": {
+        "basis": "For a 1-qubit generator R_Y(theta)|0> with D(0) = e^{-1}, D(1) = 1 at theta = pi/2, the true derivative of Eq. (D3) is -1/2, whereas summing from j = 1 yields 0.",
+        "status": "confirmed"
+      },
       "claims": [
         "c002"
       ],
-      "classification": "counterexample",
-      "summary": "In Appendix D Eq. (D5) (p. 11), the gradient of the generator loss L_G(phi, theta) is summed over j = 1, ..., m (the classical batch size), dropping the j = 0 computational basis state and mis-indexing the upper limit relative to Eq. (D3)'s sum over j = 0, ..., 2^n - 1.",
-      "source": {
-        "locator": "Appendix D, Eq. (D5) vs Eq. (D3), PDF pp. 10–11",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/1904.00043v2"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "For a 1-qubit generator R_Y(theta)|0> with D(0) = e^{-1}, D(1) = 1 at theta = pi/2, the true derivative of Eq. (D3) is -1/2, whereas summing from j = 1 yields 0."
-      },
+      "classification": "typo",
+      "id": "e001",
       "lean_evidence": [
         {
           "file": "QatlibQuantumMachineLearning/Papers/QGANLoad19/BornLossAndParamShift.lean",
@@ -108,23 +114,23 @@
       ],
       "repair": {
         "status": "unrepaired"
-      }
-    },
-    {
-      "id": "e002",
-      "claims": [],
-      "classification": "counterexample",
-      "summary": "In Appendix E Eq. (E2) (p. 11), the two-sample Kolmogorov–Smirnov acceptance bound is printed as sqrt(ln(alpha/2)/s) for alpha = 0.05, s = 500 without the minus sign; since 0 < alpha/2 < 1, ln(alpha/2)/s < 0 has no real square root, and the intended positive radicand is -ln(alpha/2)/s = ln(2/alpha)/s.",
+      },
       "source": {
-        "locator": "Appendix E, Eq. (E2), PDF p. 11",
         "evidence_urls": [
           "https://arxiv.org/pdf/1904.00043v2"
-        ]
+        ],
+        "locator": "Appendix D, Eq. (D5) vs Eq. (D3), PDF pp. 10–11"
       },
+      "summary": "In Appendix D Eq. (D5) (p. 11), the gradient of the generator loss L_G(phi, theta) is summed over j = 1, ..., m (the classical batch size), dropping the j = 0 computational basis state and mis-indexing the upper limit relative to Eq. (D3)'s sum over j = 0, ..., 2^n - 1."
+    },
+    {
       "assessment": {
-        "status": "confirmed",
-        "basis": "At alpha = 5/100 and s = 500, Real.log (alpha / 2) / s < 0 whereas Real.log (2 / alpha) / s = -(Real.log (alpha / 2) / s) > 0."
+        "basis": "At alpha = 5/100 and s = 500, Real.log (alpha / 2) / s < 0 whereas Real.log (2 / alpha) / s = -(Real.log (alpha / 2) / s) > 0.",
+        "status": "confirmed"
       },
+      "claims": [],
+      "classification": "typo",
+      "id": "e002",
       "lean_evidence": [
         {
           "file": "QatlibQuantumMachineLearning/Papers/QGANLoad19/BornLossAndParamShift.lean",
@@ -133,56 +139,85 @@
       ],
       "repair": {
         "status": "unrepaired"
-      }
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1904.00043v2"
+        ],
+        "locator": "Appendix E, Eq. (E2), PDF p. 11"
+      },
+      "summary": "In Appendix E Eq. (E2) (p. 11), the two-sample Kolmogorov–Smirnov acceptance bound is printed as sqrt(ln(alpha/2)/s) for alpha = 0.05, s = 500 without the minus sign; since 0 < alpha/2 < 1, ln(alpha/2)/s < 0 has no real square root, and the intended positive radicand is -ln(alpha/2)/s = ln(2/alpha)/s."
     }
   ],
+  "id": "QGANLoad19",
   "relations": [],
-  "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Born measurement probability simplex, expected generator loss nonnegativity, exact single-R_Y parameter-shift gradient for Born probabilities and full-support generator loss, and Appendix D/E errata verification (Eqs. (D2)–(D6), (E2)).",
-      "boundary": "Formalizes all exact Born-probability, expected-loss, and single-occurrence R_Y parameter-shift derivations and confirms errata e001 and e002 in full; empirical qGAN training convergence and conditional European call option pricing simulations are numerical and explicitly kept separate.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
-          "coverage": "full",
-          "note": "Exact Born probability simplex and nonnegative expected generator loss."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
-          "coverage": "full",
-          "note": "Exact single-R_Y parameter-shift derivative for Born probabilities and full-support L_G."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The paper quotes O(poly(n)) variational depth as a heuristic motivation for approximate state loading and compares against external QAE O(1/M) scaling without proving an asymptotic learning or sample-complexity theorem for qGAN training."
-    },
-    "circuit": {
-      "rank": "B",
-      "target": "Unitary generator circuit U(theta) with single parameterized R_Y(theta) gate acting on a qubit tensored with arbitrary remaining register and followed by arbitrary post-circuit W, measured in the computational basis.",
-      "boundary": "Formalizes the exact finite-dimensional matrix circuit W (R_Y(theta) tensor I_beta) |v> and unitary Born measurement probabilities; specific multi-layer CZ/entangling ansatz topologies and QAE pricing circuits are empirical instantiations.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
-          "coverage": "restricted",
-          "note": "Arbitrary unitary matrix semantics exact; specific k-depth CZ ansatz layout not pinned."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
-          "coverage": "restricted",
-          "note": "Single-occurrence R_Y gate semantics exact on arbitrary register; multi-parameter ansatz scheduling left general."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "Gate-depth and shot counts are specified as empirical experimental settings (e.g. n = 3 qubits, k = 1, 2 layers, s = 500 samples) rather than proven resource bounds."
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656",
+    "url": "https://arxiv.org/pdf/1904.00043v2",
+    "version": "v2"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "7120568129a90138dfbdf6ef8576837fdeccf88b"
-  }
+  "summary": "Introduces hybrid quantum-classical Generative Adversarial Networks (qGANs) for approximately loading empirical probability distributions into n-qubit quantum states. Formalizes the Born probability simplex and nonnegative generator loss Eq. (D3), the exact (+/- pi/2) parameter-shift rule Eq. (D6) both for single-occurrence R_Y and for EVERY gate inside the full Fig. 2 / Eq. (D1) n-qubit depth-k R_Y + cyclic-CZ variational generator (with exact unitarity and zero-parameter Born invariance), the Appendix F QAE European call-option pricing comparator/payoff/Grover circuits Eqs. (F1)–(F6), the Appendix G Fig. 13 SWAP-reduction equivalence, and confirmed errata e001 (Eq. (D5)) and e002 (Eq. (E2)).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "1-qubit witness confirming erratum e001 in Appendix D Eq. (D5) summation range."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Formal witness confirming erratum e002 in Appendix E Eq. (E2) KS negative radicand."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
+      "note": "Exact Born probability nonnegativity, unit normalization under U^dagger U = I, and nonnegativity of L_G(p, D) for 0 < D_j <= 1 (Eqs. (D2)–(D4))."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
+      "note": "Exact (+/- pi/2) parameter-shift derivative for Born probabilities and full-support generator loss L_G under single-occurrence R_Y(theta) (Eqs. (D3), (D6))."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e001_eqD5_dropped_zero_state_witness",
+      "note": "1-qubit witness (|g_theta> = R_Y(theta)|0>, D(0) = e^{-1}, D(1) = 1, theta = pi/2) confirming Eq. (D5) starting at j = 1 gives 0 != -1/2 (erratum e001).",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e002_eqE2_ks_negative_radicand",
+      "note": "Confirms Eq. (E2) omits the minus sign in the KS threshold sqrt(ln(alpha/2)/s) at alpha = 0.05, s = 500, where ln(alpha/2)/s < 0 whereas -ln(alpha/2)/s = ln(2/alpha)/s > 0 (erratum e002).",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.fig2_eqD1_depth_k_variational_generator_circuit",
+      "note": "Exact n-qubit depth-k Fig. 2 / Eq. (D1) R_Y + cyclic-CZ variational generator unitarity, zero-parameter Born invariance, and exact Eq. (D6) parameter-shift rule for every gate (p, q_0)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.appF_qae_pricing_circuit_and_appG_swap_reduction",
+      "note": "Exact Appendix F QAE option-pricing comparator/payoff/Grover circuits (Eqs. (F1)–(F6)) and Appendix G Fig. 13 3-qubit SWAP-reduction circuit equivalence."
+    }
+  ],
+  "title": "Quantum Generative Adversarial Networks for Learning and Loading Random Distributions",
+  "venue": "npj Quantum Information 5, 103 (2019) / arXiv:1904.00043v2",
+  "year": "2019"
 }

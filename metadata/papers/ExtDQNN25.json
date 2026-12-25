@@ -1,165 +1,215 @@
 {
-  "id": "ExtDQNN25",
-  "title": "The Impact of Architecture and Cost Function on Dissipative Quantum Neural Networks",
+  "arxiv_id": "2502.09526",
   "authors": [
     "Tobias C. Sutter",
     "Christopher Popp",
     "Beatrix C. Hiesmayr"
   ],
-  "year": "2025",
-  "venue": "arXiv:2502.09526v1",
-  "arxiv_id": "2502.09526",
-  "doi": "10.48550/arXiv.2502.09526",
   "cite_key": "ExtDQNN25",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2502.09526v1",
-    "version": "v1",
-    "sha256": "ab4aa56924c688b98442b3b4458f9a18c35d65e20b13f7121ad25bf8c8a4e4ad"
-  },
-  "summary": "Reformulates dissipative quantum neural networks (DQNNs) via isometries with composite parametrization (2 d_1 d_2 - d_1^2 parameters) and introduces an extended ancilla-augmented perceptron architecture achieving quantum channel universality (Eqs. (1)–(16), Appendix A Eqs. (35)–(49)). Formalizes unitary-to-isometry reduction and composition, composite gate unitarity/right-triviality/parameter count/Iso(C^1, C^2) reachability alongside singular-angle non-injectivity erratum e001, and minimal extended perceptron Stinespring universality contrasted with the ordinary single-perceptron Choi-rank bottleneck and Eq. (15) 1-1-1 non-factorizability. Sections 3–4 cost-function training benchmarks (random channels and Werner channel) are empirical.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section 2.1.1–2.1.2, Eqs. (1)–(5), pp. 2–4",
-      "statement": "Restricting a unitary perceptron U on H_out otimes H_in to a fiducial unit state |phi_0> yields an exact isometry V = U(|phi_0> otimes I_in) (V^dagger V = I_in) with V rho V^dagger = U(|phi_0><phi_0| otimes rho)U^dagger; sequential products of isometries remain isometries and induce trace-preserving Kraus channels via partial trace.",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section 2.1.1–2.1.2, Eqs. (1)–(5), pp. 2–4",
+      "statement": "Restricting a unitary perceptron U on H_out otimes H_in to a fiducial unit state |phi_0> yields an exact isometry V = U(|phi_0> otimes I_in) (V^dagger V = I_in) with V rho V^dagger = U(|phi_0><phi_0| otimes rho)U^dagger; sequential products of isometries remain isometries and induce trace-preserving Kraus channels via partial trace."
     },
     {
-      "id": "c002",
-      "locator": "Section 2.1.2 & Appendix A, Eqs. (6)–(10), (35)–(42), pp. 4, 13–15",
-      "statement": "Each two-level composite gate Lambda_{m,n}(theta, phi) is unitary and acts trivially on the first d_1 columns when m, n >= d_1, giving exact parameter count d_1 + sum_{m=0}^{d_1 - 1} 2(d_2 - m - 1) = 2 d_1 d_2 - d_1^2 (reducing d^4 to d^2(2d - 1) < d^4/2 for d >= 4) and full reachability of Iso(C^1, C^2). However (confirmed erratum e001), contrary to the paper's 'one-to-one parametrization' claim, V_CP is non-injective at singular boundary angles lambda_{01} = 0 and lambda_{01} = pi/2.",
       "aspects": [
         "math",
         "resource"
-      ]
+      ],
+      "id": "c002",
+      "locator": "Section 2.1.2 & Appendix A, Eqs. (6)–(10), (35)–(42), pp. 4, 13–15",
+      "statement": "Each two-level composite gate Lambda_{m,n}(theta, phi) is unitary and acts trivially on the first d_1 columns when m, n >= d_1, giving exact parameter count d_1 + sum_{m=0}^{d_1 - 1} 2(d_2 - m - 1) = 2 d_1 d_2 - d_1^2 (reducing d^4 to d^2(2d - 1) < d^4/2 for d >= 4) and full reachability of Iso(C^1, C^2). However (confirmed erratum e001), contrary to the paper's 'one-to-one parametrization' claim, V_CP is non-injective at singular boundary angles lambda_{01} = 0 and lambda_{01} = pi/2."
     },
     {
-      "id": "c003",
-      "locator": "Section 2.2, Fig. 2 & Appendix A.1, Eqs. (15)–(16), (43)–(49), pp. 5–6, 15",
-      "statement": "A minimal extended perceptron with ancilla dimension d_A = d_2 realizes every CPTP channel M_{d_1}(C) -> M_{d_2}(C) of Kraus rank <= d_1 d_2 via an exact Stinespring isometry V (Eqs. (43)–(49)). By contrast, a single ordinary perceptron (environment dimension d_1) has Choi rank <= d_1 < d_1 d_2 and cannot realize the completely depolarizing channel for d_2 >= 2, and the 3-qubit dephasing Stinespring isometry K_{00} = (1/sqrt(2)) I, K_{11} = (1/sqrt(2)) Z cannot factor as V_2 V_1 (Eq. (15)).",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c003",
+      "locator": "Section 2.2, Fig. 2 & Appendix A.1, Eqs. (15)–(16), (43)–(49), pp. 5–6, 15",
+      "statement": "A minimal extended perceptron with ancilla dimension d_A = d_2 realizes every CPTP channel M_{d_1}(C) -> M_{d_2}(C) of Kraus rank <= d_1 d_2 via an exact Stinespring isometry V (Eqs. (43)–(49)). By contrast, a single ordinary perceptron (environment dimension d_1) has Choi rank <= d_1 < d_1 d_2 and cannot realize the completely depolarizing channel for d_2 >= 2, and the 3-qubit dephasing Stinespring isometry K_{00} = (1/sqrt(2)) I, K_{11} = (1/sqrt(2)) Z cannot factor as V_2 V_1 (Eq. (15))."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq15_eq49_extended_universality_vs_bottleneck",
-      "claims": [
-        "c003"
-      ],
-      "note": "Minimal extended perceptron universality for arbitrary d_1 d_2 Kraus operators, ordinary single-perceptron Choi-rank bottleneck vs completely depolarizing channel, and Eq. (15) Stinespring non-factorizability witness."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact unitary-to-isometry reduction, isometry composition, and Stinespring Kraus channel trace preservation."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
-      "claims": [
-        "c002"
-      ],
-      "note": "Unitarity and right-triviality of Lambda_{m,n}, exact 2 d_1 d_2 - d_1^2 count and d >= 4 halving, Iso(C^1, C^2) reachability, and singular-angle non-injectivity erratum e001."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [
-    {
-      "id": "e001",
-      "claims": [
-        "c002"
-      ],
-      "classification": "counterexample",
-      "summary": "In the Abstract, Section 2 (p. 2), and Section 2.1.2 (p. 4), the paper describes the composite angular parametrization V_CP of Eq. (6)/(41) as a 'one-to-one parametrization of isometries'. While it has minimal parameter count 2 d_1 d_2 - d_1^2 and is surjective onto Iso(C^{d_1}, C^{d_2}), it is NOT globally injective at singular boundary angles.",
-      "source": {
-        "locator": "Abstract, Section 2 & Section 2.1.2 Eq. (6), PDF pp. 1, 2, 4",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/2502.09526v1"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "For d_1 = 1, d_2 = 2, V_CP(l00, l01, l10) = (exp(i l00) cos l01, -exp(i(l00 + l10)) sin l01)^T. At l01 = 0, (0, 0, 0) and (0, 0, pi) produce the exact same isometry |0>; at l01 = pi/2, (0, pi/2, pi) and (pi, pi/2, 0) produce the exact same isometry |1>."
-      },
-      "lean_evidence": [
-        {
-          "file": "QatlibQuantumMachineLearning/Papers/ExtDQNN25/IsometryAndChannelUniversality.lean",
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum"
-        }
-      ],
-      "repair": {
-        "status": "unrepaired"
-      }
-    }
-  ],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Unitary-to-isometry reduction and product, composite parametrization unitarity/right-triviality/2 d_1 d_2 - d_1^2 count/reachability/singular-angle erratum e001, and minimal extended perceptron universality vs ordinary Choi-rank and Eq. (15) factorization bottlenecks.",
-      "boundary": "Formalizes all structural, algebraic, and channel-universality claims in Section 2 and Appendix A; Section 3–4 numerical cost-function benchmarks and Appendix B analytic matrix-square-root gradients are numerical/auxiliary.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq15_eq49_extended_universality_vs_bottleneck",
-          "coverage": "full",
-          "note": "Extended perceptron Stinespring universality, single-perceptron Choi-rank bottleneck, and Eq. (15) non-factorizability."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
-          "coverage": "full",
-          "note": "Exact unitary-to-isometry reduction, composition, and Stinespring Kraus channel."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
-          "coverage": "full",
-          "note": "Unitarity, right-triviality, exact 2 d_1 d_2 - d_1^2 count, Iso(C^1, C^2) reachability, and erratum e001."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "Parameter counts 2 d_1 d_2 - d_1^2 and channel-universality constructions are exact finite-dimensional algebraic results without asymptotic theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Fiducial-state unitary-to-isometry circuit equivalence (Fig. 1–2), composite two-level gate factorization, and ancilla-augmented Stinespring perceptron circuit.",
-      "boundary": "Formalizes the exact unitary/isometry operators, partial-trace channel equivalence, and minimal extended Stinespring construction; compilation of Lambda_{m,n} into native two-qubit hardware gates is not formalized.",
+      "boundary": "Formalizes the exact unitary/isometry operators, partial-trace channel equivalence, minimal extended Stinespring construction, and exact Gray-code native compilation of arbitrary two-level Lambda_{u,v} gates (<= 2n - 1 native gates) and composite circuits; Sections 3–4 training benchmarks are numerical.",
       "covered_by": [
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq15_eq49_extended_universality_vs_bottleneck",
-          "coverage": "restricted",
-          "note": "Exact Stinespring isometry realization and bottleneck separation; native gate decomposition not compiled."
+          "note": "Exact Stinespring isometry realization and single-perceptron bottleneck separation."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
           "note": "Exact unitary-to-isometry and partial-trace circuit equivalence."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq10_isometry_native_circuit_synthesis",
+          "note": "Exact native multi-controlled circuit synthesis of composite two-level + diagonal phase unitaries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.two_level_lambda_gray_code_compilation",
+          "note": "Exact Gray-code native compilation of two-level Lambda_{u,v} gates in <= 2n - 1 multi-controlled gates."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Fiducial-state unitary-to-isometry circuit equivalence (Figs. 1–2), native Gray-code compilation of two-level Lambda_{u,v} gates into multi-controlled X and single-qubit rotation gates, composite isometry circuit synthesis, and ancilla-augmented Stinespring perceptron circuit."
+    },
+    "math": {
+      "boundary": "Formalizes all structural, algebraic, native Gray-code compilation, and channel-universality claims in Section 2 and Appendix A alongside the disjoint erratum e001 witness; Sections 3–4 numerical cost-function benchmarks and Appendix B analytic matrix-square-root gradients are numerical/auxiliary.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq15_eq49_extended_universality_vs_bottleneck",
+          "note": "Extended perceptron Stinespring universality, single-perceptron Choi-rank bottleneck, and Eq. (15) non-factorizability."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
+          "note": "Exact unitary-to-isometry reduction, composition, and Stinespring Kraus channel."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq10_isometry_native_circuit_synthesis",
+          "note": "Exact native circuit synthesis and unitarity of composite two-level + diagonal phase isometry circuits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
+          "note": "Unitarity, right-triviality, exact 2 d_1 d_2 - d_1^2 count, and Iso(C^1, C^2) reachability."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.two_level_lambda_gray_code_compilation",
+          "note": "Exact Gray-code native gate compilation of any two-level Lambda_{u,v} gate into <= 2n - 1 multi-controlled gates."
+        }
+      ],
+      "rank": "A",
+      "target": "Unitary-to-isometry reduction and product, composite parametrization unitarity/right-triviality/2 d_1 d_2 - d_1^2 count/reachability/singular-angle erratum e001, minimal extended perceptron universality vs ordinary Choi-rank and Eq. (15) bottlenecks, and Gray-code two-level gate compilation."
     },
     "resource": {
-      "rank": "A",
-      "target": "Exact variational parameter count 2 d_1 d_2 - d_1^2 for composite isometries and d^2(2d - 1) < d^4 / 2 reduction for d >= 4 (Sec. 2.1.2, App. A).",
       "boundary": "Proves the exact parameter count and halving threshold d >= 4 for all dimensions; classical ADAM optimization runtime is empirical.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
           "note": "Exact 2 d_1 d_2 - d_1^2 count and d >= 4 >50% reduction proved."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Exact variational parameter count 2 d_1 d_2 - d_1^2 for composite isometries and d^2(2d - 1) < d^4 / 2 reduction for d >= 4 (Sec. 2.1.2, App. A)."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "4c4a19b355ec84dd1d7d6234501507efb8b76521"
-  }
+    "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2502.09526",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "For d_1 = 1, d_2 = 2, V_CP(l00, l01, l10) = (exp(i l00) cos l01, -exp(i(l00 + l10)) sin l01)^T. At l01 = 0, (0, 0, 0) and (0, 0, pi) produce the exact same isometry |0>; at l01 = pi/2, (0, pi/2, pi) and (pi, pi/2, 0) produce the exact same isometry |1>.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExtDQNN25/TwoLevelGateCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.erratum_e001_eq6_singular_angle_noninjective_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2502.09526v1"
+        ],
+        "locator": "Abstract, Section 2 & Section 2.1.2 Eq. (6), PDF pp. 1, 2, 4"
+      },
+      "summary": "In the Abstract, Section 2 (p. 2), and Section 2.1.2 (p. 4), the paper describes the composite angular parametrization V_CP of Eq. (6)/(41) as a 'one-to-one parametrization of isometries'. While it has minimal parameter count 2 d_1 d_2 - d_1^2 and is surjective onto Iso(C^{d_1}, C^{d_2}), it is NOT globally injective at singular boundary angles."
+    }
+  ],
+  "id": "ExtDQNN25",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "ab4aa56924c688b98442b3b4458f9a18c35d65e20b13f7121ad25bf8c8a4e4ad",
+    "url": "https://arxiv.org/pdf/2502.09526v1",
+    "version": "v1"
+  },
+  "summary": "Reformulates dissipative quantum neural networks (DQNNs) via isometries with composite parametrization (2 d_1 d_2 - d_1^2 parameters) and introduces an extended ancilla-augmented perceptron architecture achieving quantum channel universality (Eqs. (1)–(16), Appendix A Eqs. (35)–(49)). Formalizes unitary-to-isometry reduction and composition, composite gate unitarity/right-triviality/parameter count/Iso(C^1, C^2) reachability alongside singular-angle non-injectivity erratum e001, minimal extended perceptron Stinespring universality vs ordinary Choi-rank and Eq. (15) bottlenecks, and exact Gray-code native multi-controlled gate compilation of arbitrary two-level Lambda_{u,v} gates (<= 2n - 1 native gates) and composite isometry circuits.",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Dedicated singular-angle non-injectivity witness confirming erratum e001 in Section 2.1.2 Eq. (6)."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq15_eq49_extended_universality_vs_bottleneck",
+      "note": "Minimal extended perceptron universality for arbitrary d_1 d_2 Kraus operators, ordinary single-perceptron Choi-rank bottleneck vs completely depolarizing channel, and Eq. (15) Stinespring non-factorizability witness."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq1_eq5_unitary_to_isometry_and_product",
+      "note": "Exact unitary-to-isometry reduction, isometry composition, and Stinespring Kraus channel trace preservation."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq42_composite_isometry_count_reachability_and_erratum",
+      "note": "Unitarity and right-triviality of Lambda_{m,n}, exact 2 d_1 d_2 - d_1^2 count and d >= 4 halving, Iso(C^1, C^2) reachability, and singular-angle non-injectivity erratum e001."
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.two_level_lambda_gray_code_compilation",
+      "note": "Exact Gray-code compilation of any n-qubit two-level Lambda_{u,v}(theta, phi) gate into <= 2n - 1 native multi-controlled X and single-qubit rotation gates."
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.eq6_eq10_isometry_native_circuit_synthesis",
+      "note": "Exact native circuit synthesis and unitarity of arbitrary finite products of two-level Lambda_{u,v} gates and diagonal phase layers (Eqs. (6)–(10))."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExtDQNN25.erratum_e001_eq6_singular_angle_noninjective_witness",
+      "note": "Dedicated disjoint witness confirming Eq. (6) erratum e001 (singular boundary angles lambda_01 = 0, pi/2 yield identical Iso(C^1, C^2) isometries).",
+      "supplemental": "s001"
+    }
+  ],
+  "title": "The Impact of Architecture and Cost Function on Dissipative Quantum Neural Networks",
+  "venue": "arXiv:2502.09526v1",
+  "year": "2025"
 }

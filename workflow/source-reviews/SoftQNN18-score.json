@@ -1,87 +1,174 @@
 {
-  "paper_id": "SoftQNN18",
-  "source_sha256": "e8c750e3e8026feb1210128eb69482524e6c33474223eb7d3f09472d75b9d471",
-  "library_commit": "0b109379863fa0b971ed88b109901731d7fe454e",
   "dimensions": {
-    "math": {
-      "target": "Kraus completeness of p. 3 channels (and Eq. (1) erratum e001), two-neuron controlled Kraus state and output channel (Eqs. (2)–(5)), classical-classical commutativity and discord witness (Eq. (6), erratum e002), and three-neuron ordered composition with noncommuting separation (Eq. (7)).",
-      "boundary": "Formalizes every mathematical identity and correlation/order claim in Eqs. (1)–(7), including exact witnesses for both confirmed errata; biological/cognitive remarks and DQC1 literature discussion are external context.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq1_p3_kraus_completeness_and_unitality_erratum": {
-              "coverage": "full",
-              "note": "Exact completeness/TP for all three p. 3 channels plus Eq. (1) counterexample e001."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq3_eq5_two_neuron_controlled_kraus": {
-              "coverage": "full",
-              "note": "Exact Eq. (5) state, Eq. (3) reduced channel, neuron-1 CQ invariance, and trace preservation."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq6_classical_quantum_commutativity_and_discord_witness": {
-              "coverage": "full",
-              "note": "Exact Eq. (6) commutativity necessity, amplitude-damping discord witness, and depolarizing counterexample e002."
-            }
-          }
-        },
-        "c004": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq7_three_neuron_order_and_noncommuting_witness": {
-              "coverage": "full",
-              "note": "Exact Eq. (7) four-branch expansions, reduced order difference, and Pauli-Z separation -2 q_1 q_2."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "reason": "The paper derives exact finite two- and three-neuron density-operator identities with no asymptotic scaling theorems.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper derives exact finite density-operator identities with no asymptotic scaling theorems."
     },
     "circuit": {
-      "target": "Controlled Kraus operations O_{ij} = P_{|0>} otimes I + P_{|1>} otimes W_{ij}, two-neuron reduced output channel, and three-neuron ordered composition O_{13} o O_{23} vs O_{23} o O_{13}.",
-      "boundary": "Formalizes the exact superoperators, two- and three-neuron controlled compositions, partial traces, and concrete CPTP witness channels; general n_j-input time-ordered product over arbitrary hardware topologies is not synthesized into physical pulse hardware.",
+      "boundary": "Formalizes the exact superoperators, two-neuron, three-neuron, and general n-input time-ordered controlled-Kraus circuits, commuting permutation invariance, partial-trace reductions, and controlled-isometry Stinespring circuit dilation; physical pulse-level hardware is outside scope.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_commuting_order_invariance_and_stinespring_dilation": {
+              "coverage": "full",
+              "note": "Exact wire-permutation invariance for commuting channels and controlled-isometry Stinespring circuit dilation of ctrlKraus."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_general_n_input_controlled_kraus_circuit": {
+              "coverage": "full",
+              "note": "Exact general n-input Eq. (2) time-ordered controlled-Kraus circuit composition and partial trace."
+            },
             "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq3_eq5_two_neuron_controlled_kraus": {
               "coverage": "full",
               "note": "Exact two-neuron controlled Kraus channel and readout reduction."
             }
-          }
+          },
+          "extent": "full"
         },
         "c004": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_commuting_order_invariance_and_stinespring_dilation": {
+              "coverage": "full",
+              "note": "Exact wire-permutation invariance for commuting channels and controlled-isometry Stinespring circuit dilation of ctrlKraus."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_general_n_input_controlled_kraus_circuit": {
+              "coverage": "full",
+              "note": "Exact general n-input Eq. (2) time-ordered controlled-Kraus circuit composition and partial trace."
+            },
             "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq7_three_neuron_order_and_noncommuting_witness": {
-              "coverage": "restricted",
-              "note": "Exact three-neuron ordered controlled Kraus composition and Pauli-Z readout separation; general n_j-input network topology is not expanded."
+              "coverage": "full",
+              "note": "Exact three-neuron ordered controlled Kraus composition and Pauli-Z separation."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Controlled Kraus operations O_{ij} = P_{|0>} otimes I + P_{|1>} otimes W_{ij}, two- and three-neuron compositions, general n_j-input Eq. (2) time-ordered controlled-Kraus circuit, commuting permutation invariance, and unitary Stinespring circuit dilation."
+    },
+    "math": {
+      "boundary": "Formalizes every mathematical identity, correlation/order criterion, general n-input time-ordered expansion, commuting order-invariance, Stinespring dilation, and disjoint witnesses for both errata in Eqs. (1)–(7); math is B strictly because confirmed counterexample e002 refutes the p. 4 nonorthogonality sufficiency claim on c003.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq1_p3_kraus_completeness_and_unitality_erratum": {
+              "coverage": "full",
+              "note": "Exact completeness/TP for all three p. 3 channels."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_commuting_order_invariance_and_stinespring_dilation": {
+              "coverage": "full",
+              "note": "Exact permutation order-invariance for commuting channels and controlled-isometry Stinespring circuit dilation of ctrlKraus."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_general_n_input_controlled_kraus_circuit": {
+              "coverage": "full",
+              "note": "Exact Eq. (2) general n-input time-ordered controlled-Kraus expansion, partial trace, and trace preservation."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq3_eq5_two_neuron_controlled_kraus": {
+              "coverage": "full",
+              "note": "Exact Eq. (5) state, Eq. (3) reduced channel, neuron-1 CQ invariance, and trace preservation."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq6_classical_quantum_commutativity_and_discord_witness": {
+              "coverage": "full",
+              "note": "Exact Eq. (6) commutativity necessity and amplitude-damping discord witness."
+            }
+          },
+          "extent": "substantial"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_commuting_order_invariance_and_stinespring_dilation": {
+              "coverage": "full",
+              "note": "Exact permutation order-invariance for commuting channels and controlled-isometry Stinespring circuit dilation of ctrlKraus."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq2_general_n_input_controlled_kraus_circuit": {
+              "coverage": "full",
+              "note": "Exact Eq. (2) general n-input time-ordered controlled-Kraus expansion, partial trace, and trace preservation."
+            },
+            "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq7_three_neuron_order_and_noncommuting_witness": {
+              "coverage": "full",
+              "note": "Exact Eq. (7) four-branch expansions, reduced order difference, and Pauli-Z separation -2 q_1 q_2."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Kraus completeness of p. 3 channels (and Eq. (1) erratum e001), two-neuron and general n-input controlled Kraus states and reduced channels (Eqs. (2)–(5)), classical-classical commutativity and discord witness (Eq. (6), erratum e002), and three-neuron/general ordered composition (Eqs. (2), (7))."
     },
     "resource": {
-      "reason": "The paper states no gate-count, query-complexity, or sample-complexity bounds.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper states no gate-count, query-complexity, or sample-complexity bounds."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Page 3 specifies W_dp, W_pd, W_ad as trace-preserving Kraus maps (sum M_mu^dagger M_mu = I), while Eq. (1) erratum e001 prints sum E_k E_k^dagger <= I."
+      },
+      "c002": {
+        "circuit": "Eq. (2) specifies the general n_j-input time-ordered controlled-Kraus network O_{n-1} o ... o O_0 and its controlled-isometry Stinespring dilation.",
+        "math": "Eqs. (2)–(5) assert branch-expanded controlled-Kraus output states, dephasing invariance, reduced channels, and trace preservation."
+      },
+      "c003": {
+        "math": "Eq. (6) characterizes classical-classical bipartite states (requiring [A, B] = 0); erratum e002 refutes the sufficiency of nonorthogonality."
+      },
+      "c004": {
+        "circuit": "General n-input time-ordered controlled-Kraus circuit ordering, permutation invariance under commutativity, and three-neuron bit-flip vs reset separation.",
+        "math": "Eq. (7) asserts order dependence proportional to q_1 q_2 [W_{13}, W_{23}](rho_3) and order invariance whenever channels commute."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Eq. (1) and p. 3 Kraus definitions against fixed arXiv:1810.05025v1 pp. 2–3; proved completeness/TP and disjoint erratum e001 witness."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Eqs. (2)–(5) against fixed arXiv:1810.05025v1 pp. 3–4; proved two-neuron, general n-input Eq. (2) circuit, and Stinespring dilation."
+      },
+      "c003": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified Eq. (6) against fixed arXiv:1810.05025v1 p. 4; proved commutativity obstruction, amplitude-damping witness, and disjoint erratum e002 witness."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Eqs. (2) & (7) against fixed arXiv:1810.05025v1 pp. 3–4; proved three-neuron separation, general n-input ordered expansion, and commuting permutation invariance."
+      }
+    },
+    "contributions": {
+      "Eq. (1) & p. 3 Kraus definitions (pp. 2–3): trace-preserving Kraus completeness for W_dp, W_pd, W_ad and erratum e001 refuting sum E_k E_k^dagger <= I": [
+        "c001"
+      ],
+      "Eq. (6) (p. 4): commutativity criterion for classical-classical states, amplitude-damping discord witness, and erratum e002": [
+        "c003"
+      ],
+      "Eqs. (2), (7) (pp. 3–4): three-neuron and general n-input time-ordering sensitivity, Pauli-Z separation, and commuting order-invariance": [
+        "c004"
+      ],
+      "Eqs. (2)–(5) (pp. 3–4): two-neuron and general n-input time-ordered controlled-Kraus circuits, reduced target channels, and Stinespring dilation": [
+        "c002"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "paper_id": "SoftQNN18",
+  "source_sha256": "e8c750e3e8026feb1210128eb69482524e6c33474223eb7d3f09472d75b9d471"
 }

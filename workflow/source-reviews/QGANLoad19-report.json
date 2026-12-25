@@ -1,0 +1,33 @@
+{
+  "paper_id": "QGANLoad19",
+  "source_sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656",
+  "library_commit": "d2bd3c3265a0637942adc1459c27a158ebf643e1",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}
