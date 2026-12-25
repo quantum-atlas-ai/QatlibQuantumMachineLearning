@@ -1,0 +1,154 @@
+{
+  "id": "ConsDistQK24",
+  "title": "Consensus-based Distributed Quantum Kernel Learning for Speech Recognition",
+  "authors": [
+    "Kuan-Cheng Chen",
+    "Wenxuan Ma",
+    "Xiaotian Xu"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2409.05770v1 (2024)",
+  "arxiv_id": "2409.05770",
+  "doi": "10.48550/arXiv.2409.05770",
+  "cite_key": "ConsDistQK24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2409.05770v1",
+    "version": "v1",
+    "sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8"
+  },
+  "summary": "Audits and formalizes the consensus dynamics of the Consensus-based Distributed Quantum Kernel Learning (CDQKL) update in Chen, Ma, and Xu (arXiv:2409.05770v1, applying the framework of [12] to speech emotion recognition). Formally refutes the paper's unconditional parameter-consensus assertion after Eq. (11) (c001, confirmed erratum e001) via two complementary Lean counterexamples: a periodic 2-node bipartite swap matrix without self-loops (disagreement 1), and a non-degenerate ideal-averaging 2-node matrix W = (1/2) J (strictly positive self-loops, ‖W − (1/2) J‖ = 0) with constant step size η = 1 and smooth heterogeneous local linear losses (fixed-point disagreement 2). Proves the exact network-average evolution identity under column-stochastic mixing and proves a full measure-theoretic mean-square stochastic consensus theorem (E‖θ_i^k − θ_j^k‖² → 0, Grade C restricted repair) under symmetric doubly stochastic W with spectral contraction ‖W − (1/N) J‖ < 1, diminishing step sizes η_k = c / (k + 1)^α (1/2 < α ≤ 1), unbiased mini-batch gradients, and uniformly bounded conditional second moments. Background QSVM/kernel complexity citations [8, 15–17] and speech emotion recognition experiments (Tables I–II) are outside formal scope.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§II.B, pp. 2–3: Eqs. (7)–(11) and unnumbered consensus assertion immediately following Eq. (11) (p. 3, left col.)",
+      "statement": "For a connected network G(V, E) of N quantum computing units with doubly stochastic consensus matrix W = [w_ij] (w_ij > 0 for (i, j) ∈ E, w_ij = 0 otherwise; W 1_N = 1_N and 1_N^T W = 1_N^T), neighborhoods N_i = {j | (i, j) ∈ E} ∪ {i}, and the consensus-based stochastic gradient update λ_i^k = ∑_{j ∈ N_i} w_ij θ_j^{k-1}, θ_i^k = λ_i^k − η_i ∇̃_θ L_i(D_i, λ_i^k) (Eqs. (10)–(11)), the paper asserts unconditionally that this iterative procedure ensures all units reach a consensus on the model parameters.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_network_average_update",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact network-average update law for Eq. (11) under column-stochastic mixing: θ̄^{k+1} = θ̄^k − (1/N) ∑_i η_i ∇̃_θ L_i(D_i, λ_i^k)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_diminishing_step_mean_square_consensus",
+      "claims": [
+        "c001"
+      ],
+      "note": "Repaired stochastic mean-square consensus theorem (E‖θ_i^k − θ_j^k‖² → 0) under symmetric doubly stochastic W with ‖W − (1/N) J‖ < 1, diminishing step size c / (k + 1)^α (1/2 < α ≤ 1), unbiased mini-batch gradients, and uniformly bounded conditional second moments."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_unconditional_consensus_counterexample_periodic",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Refutation of unconditional Eq. (11) consensus via 2-node periodic swap matrix W = [[0, 1], [1, 0]] (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_constant_step_heterogeneous_grad_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Non-degenerate refutation of unconditional Eq. (11) consensus via complete-averaging W = (1/2) J, constant η = 1, and heterogeneous linear local losses (e001)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Periodic bipartite counterexample to unconditional Eq. (11) consensus (c001 / e001): for N = 2, E = {(0, 1), (1, 0)}, doubly stochastic swap matrix W = [[0, 1], [1, 0]] (no self-loops), and η = 0, alternating parameters maintain constant disagreement ‖θ_0^k − θ_1^k‖ = 1 ≠ 0 for all k.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II.B, pp. 2–3 (connected graph, doubly stochastic W, Eq. (11))",
+        "note": "Lean refutation backing confirmed erratum e001 (missing aperiodicity / spectral contraction)."
+      },
+      "scope": "Refutes the literal Eq. (11) consensus claim when W lacks aperiodicity / self-loops."
+    },
+    {
+      "id": "s002",
+      "statement": "Non-degenerate positive-step-size counterexample to unconditional Eq. (11) consensus (c001 / e001): even with ideal complete-averaging mixing W = (1/2) J (strictly positive self-loops w_ii = 1/2, spectral contraction ‖W − (1/2) J‖ = 0 < 1) and strictly positive constant step size η_i = 1, smooth linear local losses L(s, θ) = ⟨s, θ⟩ on heterogeneous local datasets D_0 = {+e_0}, D_1 = {−e_0} admit a non-consensus fixed point with ‖θ_0^k − θ_1^k‖ = 2 ≠ 0 for all k.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§II.B, p. 3 (Eqs. (10)–(11) and following consensus assertion)",
+        "note": "Lean refutation backing confirmed erratum e001 (missing diminishing step-size schedule)."
+      },
+      "scope": "Shows that even ideal spectral contraction cannot force consensus under fixed positive step sizes and heterogeneous local gradients."
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "§II.B, p. 3 (sentence after Eq. (11)): the unconditional assertion that the consensus-based stochastic gradient update Eq. (11) ensures parameter consensus across units is false under the paper's stated hypotheses (connected graph, doubly stochastic W, fixed step sizes η_i). It fails both (i) for periodic doubly stochastic W without self-loops (e.g. 2-node swap W = [[0, 1], [1, 0]] with η = 0, constant disagreement 1) and (ii) even under ideal spectral contraction W = (1/2) J (‖W − (1/2) J‖ = 0 < 1, positive self-loops) with constant step size η_i = 1 and smooth heterogeneous local losses L(s, θ) = ⟨s, θ⟩ (constant disagreement 2). Achieving mean-square consensus E‖θ_i^k − θ_j^k‖² → 0 requires both mixing contraction ‖W − (1/N) J‖ < 1 and a diminishing step-size schedule (e.g. η_k = c / (k + 1)^α, 1/2 < α ≤ 1) together with conditionally unbiased gradients of uniformly bounded second moment.",
+      "source": {
+        "locator": "§II.B, pp. 2–3: Eqs. (7)–(11) and first sentence following Eq. (11)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.05770v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2409.05770v1 pp. 2–3. Both cdqkl_unconditional_consensus_counterexample_periodic and cdqkl_constant_step_heterogeneous_grad_counterexample formally prove ¬UnconditionalConsensusStatement in Lean. cdqkl_diminishing_step_mean_square_consensus proves the repaired mean-square consensus guarantee under explicit contraction, diminishing step sizes, and bounded conditional second moments."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_unconditional_consensus_counterexample_periodic",
+          "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_constant_step_heterogeneous_grad_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "Parameter-consensus dynamics of the CDQKL consensus-based stochastic gradient update Eqs. (7)–(11) (§II.B, pp. 2–3; c001).",
+      "boundary": "The literal unconditional consensus assertion c001 is refuted by two confirmed Lean counterexamples (e001: periodic swap W without self-loops, and ideal averaging W = (1/2) J with constant step size η = 1 and heterogeneous linear local losses). Positive coverage is Grade C (restricted): cdqkl_network_average_update establishes the exact network-average update under column-stochastic mixing, and cdqkl_diminishing_step_mean_square_consensus proves E‖θ_i^k − θ_j^k‖² → 0 under the added hypotheses of symmetric contractive W (‖W − (1/N) J‖ < 1), diminishing step sizes η_k = c / (k + 1)^α (1/2 < α ≤ 1), conditionally unbiased mini-batch gradients, and uniformly bounded conditional second moments. Note also that the paper applies the CDQKL algorithm of [12] to speech recognition and does not define explicit formulas for φ_S(x) or V_i; speech classification tables (Tables I–II, where Table II Node 2 Local Test Before Training prints 57.50% vs prose 62.50%–87.50%) are empirical benchmarks outside formal scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_diminishing_step_mean_square_consensus",
+          "coverage": "restricted",
+          "note": "Proves mean-square consensus E‖θ_i^k − θ_j^k‖² → 0 under added spectral contraction ‖W − (1/N) J‖ < 1, diminishing step sizes c / (k + 1)^α (1/2 < α ≤ 1), and bounded conditional second moments; literal unconditional c001 is refuted by e001."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_network_average_update",
+          "coverage": "partial_support",
+          "note": "Proves the exact network-average update law showing column-stochastic mixing preserves the parameter mean before local gradient steps."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The O(log(n)) speedup remark in §II.A (p. 2) is cited background from [16, 17]; no original asymptotic complexity or convergence-rate bound is proved in this paper."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "Eqs. (4)–(6) in §II.A summarize standard ZZ-feature-map QSVM background from [8, 15] without defining a new circuit construction or proving a circuit equivalence theorem."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "No original gate-count, shot-count, communication-bit, or sample-complexity theorem is stated; 3,000 iterations and C ∈ {1, 1000} (Tables I–II) are experimental settings."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "2d628e4181d559aa708876840dd4e54650fccfb1"
+  }
+}

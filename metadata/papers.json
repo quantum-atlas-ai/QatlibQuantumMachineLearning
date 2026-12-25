@@ -634,6 +634,25 @@
     "title": "Quantum Convolutional Neural Networks",
     "year": "2019"
   },
+  "ConsDistQK24": {
+    "arxiv_id": "2409.05770",
+    "authors": [
+      "Kuan-Cheng Chen",
+      "Wenxuan Ma",
+      "Xiaotian Xu"
+    ],
+    "cited_by": [],
+    "claims": 1,
+    "doi": "10.48550/arXiv.2409.05770",
+    "file": "metadata/papers/ConsDistQK24.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.ConsDistQK24.ConsensusDynamics"
+    ],
+    "supplemental_results": 2,
+    "theorems": 4,
+    "title": "Consensus-based Distributed Quantum Kernel Learning for Speech Recognition",
+    "year": "2024"
+  },
   "CostPlateau20": {
     "arxiv_id": "2001.00550",
     "authors": [

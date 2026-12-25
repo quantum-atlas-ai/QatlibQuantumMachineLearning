@@ -43218,6 +43218,68 @@
     "statement": "theorem rydberg_gate_counts_erratum_e002_and_qcnn_params : ∀ (N : ℝ),\n  0 < N →\n    ∀ (d : ℕ),\n      1 ≤ d →\n        ∑ k ∈ Finset.range (d - 1), QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesCorrected N k +\n              N / 3 ^ (d - 1) =\n            7 * N / 2 * (1 - 1 / 3 ^ (d - 1)) + N / 3 ^ (d - 1) ∧\n          ∑ k ∈ Finset.range (d - 1), QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesPrinted N k =\n              3 * (7 * N / 2 * (1 - 1 / 3 ^ (d - 1))) ∧\n            (2 ≤ d →\n                7 * N / 2 * (1 - 1 / 3 ^ (d - 1)) <\n                  ∑ k ∈ Finset.range (d - 1),\n                    QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesPrinted N k) ∧\n              ∑ k ∈ Finset.range (d - 1),\n                      QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesCorrected N k +\n                    N / 3 ^ (d - 1) ≤\n                  9 / 2 * N ∧\n                2 * (4 ^ 3 - 1) = 126",
     "statement_sha256": "ebecfdb18f13fb4552fa7d42c2017b2cc6ef046e7d499cbbc8302e1525dab038"
   },
+  "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_constant_step_heterogeneous_grad_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.ConsensusDynamics",
+    "note": "Non-degenerate counterexample to unconditional consensus after Eq. (11) (p. 3, `c001` / `e001`)\neven under ideal complete-averaging mixing `W = (1/2) J` (strictly positive self-loops,\n`‖W - (1/2) J‖ = 0 < 1`) and strictly positive constant step size `η_i = 1`: heterogeneous smooth\nlinear local losses `L(s, θ) = ⟨s, θ⟩` produce a non-consensus fixed point with persistent\ndisagreement `‖θ_0^k - θ_1^k‖ = 2 ≠ 0` for all `k`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ConsDistQK24",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem cdqkl_constant_step_heterogeneous_grad_counterexample : ¬QatlibQuantumMachineLearning.Papers.ConsDistQK24.UnconditionalConsensusStatement",
+    "statement_sha256": "63f8511fb6701a8cb178b7a5625cc0eea65f0fa07089ae01661e93b6a36e816d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_diminishing_step_mean_square_consensus": {
+    "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.ConsensusDynamics",
+    "note": "Repaired mean-square consensus theorem for Eq. (11) (`c001`, restricted): under symmetric\ndoubly stochastic mixing with spectral contraction `‖W - (1/N) J‖ < 1`, diminishing step size\n`η_k = c / (k + 1)^α` (`1/2 < α ≤ 1`), conditionally unbiased mini-batch gradients, and uniformly\nbounded conditional second moments, every pair of units satisfies `E‖θ_i^k - θ_j^k‖² → 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ConsDistQK24"
+      }
+    ],
+    "statement": "theorem cdqkl_diminishing_step_mean_square_consensus : QatlibQuantumMachineLearning.Papers.ConsDistQK24.RepairedMeanSquareConsensusStatement",
+    "statement_sha256": "d178bd4e287e347cdcc4dee5637273db13269f9d0bd7b3c80c9459b7aba605c6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_network_average_update": {
+    "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.ConsensusDynamics",
+    "note": "Exact network-average update law for Eq. (11) (p. 3, `c001`): under any column-stochastic\nconsensus matrix `W` supported on `E`, mixing preserves the network average prior to the local\nstochastic gradient step, yielding `θ̄^{k+1} = θ̄^k - (1/N) ∑_i η_i ∇̃_θ L_i(D_i, λ_i^k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ConsDistQK24"
+      }
+    ],
+    "statement": "theorem cdqkl_network_average_update : ∀ {N n d : ℕ} (W : Matrix (Fin N) (Fin N) ℝ) (E : Finset (Fin N × Fin N)) (eta : Fin N → ℝ) (q : Fin N → ℕ)\n  (L : ℕ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin n) → ℝ) (batch : Fin N → ℕ → EuclideanSpace ℝ (Fin d))\n  (theta : Fin N → EuclideanSpace ℝ (Fin n)),\n  (∀ (j : Fin N), ∑ i, W i j = 1) →\n    (∀ (i j : Fin N), (i, j) ∉ E → W i j = 0) →\n      (↑N)⁻¹ • ∑ i, QatlibQuantumMachineLearning.Papers.ConsDistQK24.nextParameters N n d W E eta q L batch theta i =\n        (↑N)⁻¹ • ∑ i, theta i -\n          (↑N)⁻¹ •\n            ∑ i,\n              eta i •\n                QatlibQuantumMachineLearning.Papers.ConsDistQK24.literalStochGrad n d (q i) L (batch i)\n                  (QatlibQuantumMachineLearning.Papers.ConsDistQK24.mixParam W E theta i)",
+    "statement_sha256": "e4b454b850ba5024c49d8c65c4747e082734e7ac127eb2aa8d05c5cbfcaf1dae"
+  },
+  "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_unconditional_consensus_counterexample_periodic": {
+    "file": "QatlibQuantumMachineLearning/Papers/ConsDistQK24/ConsensusDynamics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ConsDistQK24.ConsensusDynamics",
+    "note": "Refutation of the unconditional consensus claim after Eq. (11) (p. 3, `c001` / `e001`) via\na periodic 2-node bipartite swap matrix `W = [[0, 1], [1, 0]]` without self-loops.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ConsDistQK24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem cdqkl_unconditional_consensus_counterexample_periodic : ¬QatlibQuantumMachineLearning.Papers.ConsDistQK24.UnconditionalConsensusStatement",
+    "statement_sha256": "c605483759088c65c3fa491e196e4706b5907ef58563bf8a46a9abb3a7c7d50d"
+  },
   "QatlibQuantumMachineLearning.Papers.CostPlateau20.autoencoder_cost_faithfulness": {
     "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",

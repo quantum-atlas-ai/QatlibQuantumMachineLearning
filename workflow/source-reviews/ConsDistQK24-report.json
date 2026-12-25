@@ -1,0 +1,23 @@
+{
+  "paper_id": "ConsDistQK24",
+  "source_sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8",
+  "library_commit": "2d628e4181d559aa708876840dd4e54650fccfb1",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001"
+  ],
+  "passed": true
+}

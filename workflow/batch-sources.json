@@ -1726,6 +1726,22 @@
         "sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3"
       },
       "source_target": "§Main pp. 1–4 & Appendix B–D: left/right covariant kernels and group invariance (Eqs. (2), (B1)–(B4)); doubled-space identity Eq. (B8) and non-Abelian Fourier formulas Eqs. (B6)–(B11) (errata e001, e002); discrete-log special case and B.1.a fiducial analysis Eqs. (B13)–(B15) (errata e003–e005); coset collapse Eqs. (C3)–(C4); graph-state fiducial stabilizer invariance Eqs. (4)–(5); Algorithm 1 line 10 SPSA update audit (erratum e006)."
+    },
+    {
+      "paper_id": "ConsDistQK24",
+      "arxiv_id": "2409.05770",
+      "qatlas_id": "qa_01m0qvgtdst3f9ar9rqjfqxvyc",
+      "title": "Consensus-based Distributed Quantum Kernel Learning for Speech Recognition",
+      "status": "published",
+      "batches": [
+        "B40"
+      ],
+      "source": {
+        "versioned_arxiv_id": "2409.05770v1",
+        "url": "https://arxiv.org/pdf/2409.05770v1",
+        "sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8"
+      },
+      "source_target": "§II.B, pp. 2–3: Eqs. (7)–(11) CDQKL consensus-based stochastic gradient update and unconditional parameter-consensus assertion (confirmed erratum e001 via periodic swap and constant-step heterogeneous-gradient counterexamples; exact network-average update and repaired mean-square consensus theorem under spectral contraction and diminishing step sizes)."
     }
   ]
 }

@@ -5454,7 +5454,20 @@
         "Derive the exact network-average update and check the mini-batch estimator against a normalized Gram alignment loss, including whether a samplewise decomposition exists.",
         "Test unconditional consensus with a two-node averaging matrix and different local alignment gradients at a common parameter. Prove a corrected disagreement bound under explicit contraction and perturbation assumptions."
       ],
-      "proof_status": "pending"
+      "proof_status": "published",
+      "paper_id": "ConsDistQK24",
+      "coverage_record": "metadata/papers/ConsDistQK24.json",
+      "coverage_audit": {
+        "checked_metadata_sha256": "cc3372df22edbd473b850bd1e5a98b59713d8584eb317627844658507913407f",
+        "metadata_lean_commit": "2d628e4181d559aa708876840dd4e54650fccfb1",
+        "score_review": "workflow/source-reviews/ConsDistQK24-score.json",
+        "score_report": "workflow/source-reviews/ConsDistQK24-report.json",
+        "proved": [],
+        "partial": [
+          "c001 Grade C: literal unconditional Eq. (11) consensus refuted by two Lean counterexamples (e001: periodic swap W, and ideal averaging W = (1/2) J with constant step size η = 1 and heterogeneous linear gradients); exact network-average update and repaired stochastic mean-square consensus theorem E‖θ_i^k − θ_j^k‖² → 0 proved (ConsensusDynamics.lean)."
+        ],
+        "open": []
+      }
     },
     {
       "arxiv_id": "2604.07896",

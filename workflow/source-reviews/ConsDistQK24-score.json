@@ -1,0 +1,60 @@
+{
+  "paper_id": "ConsDistQK24",
+  "source_sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8",
+  "library_commit": "2d628e4181d559aa708876840dd4e54650fccfb1",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§II.B pp. 2–3 (Eqs. (7)–(11) and sentence following Eq. (11)): consensus-based stochastic gradient update and parameter-consensus guarantee": [
+        "c001"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II.B p. 3 (immediately after Eq. (11)) asserts unconditionally that the iterative consensus-based stochastic gradient procedure Eq. (11) over a connected graph with doubly stochastic matrix W ensures all units reach a consensus on the model parameters."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked fixed PDF pp. 1–5. Refuted unconditional Eq. (11) consensus both for periodic swap W (disagreement 1) and for ideal averaging W = (1/2) J with constant step size η = 1 and heterogeneous linear local losses (disagreement 2) (e001). Proved the exact network-average update law (cdqkl_network_average_update) and the repaired measure-theoretic mean-square consensus theorem under spectral contraction ‖W − (1/N) J‖ < 1, diminishing step size c / (k + 1)^α (1/2 < α ≤ 1), and bounded conditional second moments (cdqkl_diminishing_step_mean_square_consensus).",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Parameter-consensus dynamics of the CDQKL consensus-based stochastic gradient update Eqs. (7)–(11) (§II.B, pp. 2–3; c001).",
+      "boundary": "The literal unconditional consensus assertion c001 is refuted by two confirmed Lean counterexamples (e001: periodic swap W without self-loops, and ideal averaging W = (1/2) J with constant step size η = 1 and heterogeneous linear local losses). Positive coverage is Grade C (restricted): cdqkl_network_average_update establishes the exact network-average update under column-stochastic mixing, and cdqkl_diminishing_step_mean_square_consensus proves E‖θ_i^k − θ_j^k‖² → 0 under the added hypotheses of symmetric contractive W (‖W − (1/N) J‖ < 1), diminishing step sizes η_k = c / (k + 1)^α (1/2 < α ≤ 1), conditionally unbiased mini-batch gradients, and uniformly bounded conditional second moments. Note also that the paper applies the CDQKL algorithm of [12] to speech recognition and does not define explicit formulas for φ_S(x) or V_i; speech classification tables (Tables I–II, where Table II Node 2 Local Test Before Training prints 57.50% vs prose 62.50%–87.50%) are empirical benchmarks outside formal scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_diminishing_step_mean_square_consensus": {
+              "coverage": "restricted",
+              "note": "Proves mean-square consensus E‖θ_i^k − θ_j^k‖² → 0 under added spectral contraction ‖W − (1/N) J‖ < 1, diminishing step sizes c / (k + 1)^α (1/2 < α ≤ 1), and bounded conditional second moments; literal unconditional c001 is refuted by e001."
+            },
+            "QatlibQuantumMachineLearning.Papers.ConsDistQK24.cdqkl_network_average_update": {
+              "coverage": "partial_support",
+              "note": "Proves the exact network-average update law showing column-stochastic mixing preserves the parameter mean before local gradient steps."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "The O(log(n)) speedup remark in §II.A (p. 2) is cited background from [16, 17]; no original asymptotic complexity or convergence-rate bound is proved in this paper."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "Eqs. (4)–(6) in §II.A summarize standard ZZ-feature-map QSVM background from [8, 15] without defining a new circuit construction or proving a circuit equivalence theorem."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "No original gate-count, shot-count, communication-bit, or sample-complexity theorem is stated; 3,000 iterations and C ∈ {1, 1000} (Tables I–II) are experimental settings."
+    }
+  }
+}

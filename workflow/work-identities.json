@@ -2081,6 +2081,22 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2409.05770",
+      "aliases": [
+        "doi:10.48550/arxiv.2409.05770"
+      ],
+      "source_version": "2409.05770v1",
+      "source_sha256": "b3890a7c8ba6a887dc4d81051965ff113738cb75cb08648d68034af8b2ac49f8",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/ConsDistQK24.json",
+          "lean_commit": "2d628e4181d559aa708876840dd4e54650fccfb1",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }
