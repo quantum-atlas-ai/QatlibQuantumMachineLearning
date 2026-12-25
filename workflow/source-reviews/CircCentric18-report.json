@@ -1,0 +1,42 @@
+{
+  "paper_id": "CircCentric18",
+  "source_sha256": "cbac8da3edf2daa673f01315581690cbbabe5634c6bbf7e83b7afd35aae600b2",
+  "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

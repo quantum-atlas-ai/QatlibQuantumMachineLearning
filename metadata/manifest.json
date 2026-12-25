@@ -5,7 +5,6 @@
     "0374b47169bc7c3d0a91d0d813925af97eed8501",
     "03824986fd4cd4367716985a5f35e0fb543e44c7",
     "0793bb1716a23acff877b6dd4111950d3a7f38df",
-    "07d175a85601d3472f42b0af51460d5721ca641b",
     "0ae9afdef24c4066f776192bf2fecfd6312feefd",
     "0be4aab39b99e944a3cf0f9b3c4c68d811c571e8",
     "0c804a9f559c24082825f61a1869ebc1dd3952b4",
@@ -29,7 +28,6 @@
     "4aad82d6e779289cbf3c512962b3ea6eb7fd611c",
     "55d2e21ca2cad636b05e0d363e684c9f71421e4d",
     "578fb1967c98da57e6cf99ae9023d161614f72b4",
-    "584cf532aaeb078d21b610c188b96310b157561c",
     "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
     "5c29f768c82d51f6aaebd5ce7121fdde64f44d54",
     "5db5871bb1e9eabead268624d3e899e17992cd71",
@@ -44,14 +42,12 @@
     "715cdcec745cc3e87114122825137ae99e4f6e7e",
     "73a943ab57adf2244962f040f263e7243fadb013",
     "763d15507f230a5bbe1c6d7cc40c1fe3f6c1e908",
-    "76463ea3225f4d0de0b047d15923b460a39f849d",
     "764ad4fa81e51b19be86b8772c6fc088ece8a79d",
     "769edc2b17360d17a8c14403c66a17762f4ddbba",
     "7e896ae27cad63eb8077ade9bf281d830dc1c50a",
     "8544cd21b77e7581dd1fa75110dbabd1c67b934b",
     "85c3d36656454e0325a4975159c4461671d59c28",
     "872a425a4a4387e36c67d629919e5faabd6c5445",
-    "89820f2bd8b8f1f95df806315b7f1c52f9edf671",
     "8c4a25c4b5e30da72b063e5375ae18ac8d39c237",
     "8cf2a8fc130441b2eb6187a44beee08264ba551c",
     "8d9088d92f16c73eb06f78b808f08220298eb707",
@@ -59,7 +55,6 @@
     "94beec9b9ae1c81284021db8e0c23536bbfeb774",
     "98e572469a9c6f5742ad8da23babc612b6805dff",
     "993bc7404bd689afdae181771ca23c3968533bc8",
-    "9cea2b690bccb503169709e6113f6e7c69b02e8f",
     "a374ba85ce71f2393d793920faf40c47ec77530e",
     "a3e9e5b6f786dc98b5d73f57db190ae618ccd32d",
     "a45bfd48f83a7ac059cd52df6123a0ca598f8047",
@@ -80,6 +75,7 @@
     "c1fda34076dd3e2b161a8c6325c0b17413a4cd8e",
     "c4b63ff46149d34aabac4c10fd431c55eac920c1",
     "c5d2bc0c1ef9e3b82ec7294dfe0183858a576b97",
+    "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
     "c9625ed52e38b6ae60f0f55727265eb98a230e4e",
     "caf3a1cef917eb8ecdbc5a8b7226d92eb8ec72f5",
     "cde761abc4ce20180154c86151d62fb46809d3c2",
@@ -106,7 +102,7 @@
   ],
   "libraries": [
     {
-      "commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+      "commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumMachineLearning",
       "repository": "quantum-atlas-ai/QatlibQuantumMachineLearning"
@@ -119,5 +115,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "1ed7893aeae15b0d74ea8443e826889f01cff05f9636ae4149ca54875c5c95d2"
+  "transition_sha256": "e7c33aa6fc7fdb8299ba515c0c5e8ecb8e5c269854dc8c2477ef6e35e67e1555"
 }

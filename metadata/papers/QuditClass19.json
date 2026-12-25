@@ -1,159 +1,232 @@
 {
-  "id": "QuditClass19",
-  "title": "Supervised learning with a quantum classifier using a multi-level system",
+  "arxiv_id": "1908.08385",
   "authors": [
     "Soumik Adhikary",
     "Siddharth Dangwal",
     "Debanjan Bhowmik"
   ],
-  "year": "2019",
-  "venue": "arXiv:1908.08385v1",
-  "arxiv_id": "1908.08385",
-  "doi": "10.48550/arXiv.1908.08385",
   "cite_key": "QuditClass19",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1908.08385v1",
-    "version": "v1",
-    "sha256": "f032c3fe3b4353f2c3b981147caeb707c326ce65d467b234a19484ff261e8095"
-  },
-  "summary": "Proposes a single-qudit (N-level) variational supervised classifier using phase encoding, SU(N) unitaries, and class-ensemble ('single shot') training. Formalizes unitarity of the generalized Hadamard H^(N) (Eq. (2)) and exact normalization of the phase-encoded qudit (Eq. (1)), exact unitary propagation of class mixtures (Eq. (5)) and equality of the weighted Born risk (Eq. (6)) with the empirical average of per-sample Born losses, the sharp distinction between Born risk and argmax misclassification rate (Eq. (4) vs. Eq. (6)) plus the positive single-shot Bernoulli measurement variance boundary, and the exact parameter-count regime d + N^2 - 1 < (N + 1) d iff N^2 - 1 < N d with boundary counterexample at d < N (erratum e001).",
   "claims": [
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c001",
       "locator": "Section 2.1, Eqs. (1)–(2) (PDF p. 3)",
-      "statement": "The generalized Hadamard / QFT matrix H^(N)_{j,k} = (1/sqrt(N)) exp(i 2pi j k / N) (Eq. (2)) is unitary for all N >= 1 and equals the standard Hadamard at N = 2; the phase-encoded qudit state |psi(x)> = exp(i S_3 (w . x)) H^(N) |0> (Eq. (1)) is exactly unit-normalized and induces a Hermitian unit-trace pure projector.",
+      "statement": "The generalized Hadamard / QFT matrix H^(N)_{j,k} = (1/sqrt(N)) exp(i 2pi j k / N) (Eq. (2)) is unitary for all N >= 1 and equals the standard Hadamard at N = 2; the phase-encoded qudit state |psi(x)> = exp(i S_3 (w . x)) H^(N) |0> (Eq. (1)) is exactly unit-normalized and induces a Hermitian unit-trace pure projector."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c002",
       "locator": "Sections 2.3–2.4, Eqs. (4)–(6) (PDF pp. 4–6)",
-      "statement": "For nonempty class ensembles (m_k >= 1), each class density matrix rho_k = (1/m_k) sum_i |psi_{k,i}><psi_{k,i}| (Eq. (5)) is Hermitian of unit trace, propagates through a common unitary U as the mixture of transformed pure states, and yields total weighted Born risk E = (1/M) sum_k m_k (1 - p_k) (Eq. (6)) identically equal to the empirical average of per-sample Born losses (lying in [0, 1]). Distinct from Eq. (4) argmax misclassification rate (misclass_indicator <= 2(1 - p_k), yet p = (3/4, 1/4) has 0 misclassification and E = 1/4 > 0), and a single projective shot on U rho_k U^dagger has positive Bernoulli variance p_k(1 - p_k) > 0 for p_k in (0, 1).",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "For nonempty class ensembles (m_k >= 1), each class density matrix rho_k = (1/m_k) sum_i |psi_{k,i}><psi_{k,i}| (Eq. (5)) is Hermitian of unit trace, propagates through a common unitary U as the mixture of transformed pure states, and yields total weighted Born risk E = (1/M) sum_k m_k (1 - p_k) (Eq. (6)) identically equal to the empirical average of per-sample Born losses (lying in [0, 1]). Distinct from Eq. (4) argmax misclassification rate (misclass_indicator <= 2(1 - p_k), yet p = (3/4, 1/4) has 0 misclassification and E = 1/4 > 0), and a single projective shot on U rho_k U^dagger has positive Bernoulli variance p_k(1 - p_k) > 0 for p_k in (0, 1)."
     },
     {
-      "id": "c003",
-      "locator": "Section 4 & Table 1 (PDF pp. 7, 10)",
-      "statement": "The single-qudit classifier uses d + (N^2 - 1) tunable parameters compared to the paper's 0-hidden-layer FCNN count (N + 1) d: for N >= 1, d + (N^2 - 1) < (N + 1) d holds iff N^2 - 1 < N d (true whenever d >= N, covering CANCER, SONAR, IRIS, IRIS(2), but failing when d < N, e.g. (d, N) = (2, 3) gives 10 > 8 and (2, 4) gives 17 > 10 and 17 > 12 = N d + N).",
       "aspects": [
         "resource"
-      ]
+      ],
+      "id": "c003",
+      "locator": "Section 4 & Table 1 (PDF pp. 7, 10)",
+      "statement": "The single-qudit classifier uses d + (N^2 - 1) tunable parameters compared to the paper's 0-hidden-layer FCNN count (N + 1) d: for N >= 1, d + (N^2 - 1) < (N + 1) d holds iff N^2 - 1 < N d (true whenever d >= N, covering CANCER, SONAR, IRIS, IRIS(2), but failing when d < N, e.g. (d, N) = (2, 3) gives 10 > 8 and (2, 4) gives 17 > 10 and 17 > 12 = N d + N)."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
-      "claims": [
-        "c001"
-      ],
-      "note": "Unitarity of H^(N) for all N >= 1, N = 2 Hadamard reduction, unit normalization and pure projector trace of encodedQudit (Eqs. (1)–(2))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions",
-      "claims": [
-        "c002"
-      ],
-      "note": "Class density matrix propagation, exact weighted Born risk identity Eq. (6), Born-vs-argmax separation witness, and single-shot Bernoulli variance boundary."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact equivalence d + (N^2 - 1) < (N + 1) d <-> N^2 - 1 < N d, Table 1 counts, d < N boundary counterexamples, and standard affine count comparison."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [
-    {
-      "id": "e001",
-      "claims": [
-        "c003"
-      ],
-      "classification": "boundary",
-      "summary": "Section 4 (p. 10) claims without stating a d >= N regime condition that the 0-hidden-layer classical FCNN parameter count (N + 1) d is always much larger than the quantum classifier count d + N^2 - 1 (and states (N + 1) d instead of the standard affine count N d + N). When d < N (many classes, low input dimension), d + N^2 - 1 exceeds both (N + 1) d and N d + N.",
-      "source": {
-        "locator": "Section 4 (PDF p. 10)",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/1908.08385v1"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "Exact inequality d + (N^2 - 1) < (N + 1) d <-> N^2 - 1 < N d holds whenever d >= N >= 1 (including all four Table 1 datasets), but fails at (d, N) = (2, 3) (10 > 8) and (d, N) = (2, 4) (17 > 10 and 17 > 12 = N d + N). Lean-side correction: sec4_parameter_count_comparison_and_boundary proves the exact iff condition and explicit boundary witnesses."
-      },
-      "lean_evidence": [
-        {
-          "file": "QatlibQuantumMachineLearning/Papers/QuditClass19/SingleQuditClassifier.lean",
-          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary"
-        }
-      ],
-      "repair": {
-        "status": "unrepaired"
-      }
-    }
-  ],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Unitarity of H^(N) (Eq. (2)), phase-encoded qudit normalization (Eq. (1)), class-mixture unitary propagation (Eq. (5)), weighted Born risk identity (Eq. (6)), and distinction from argmax misclassification and single-shot readout.",
-      "boundary": "Proves all algebraic and probability identities for arbitrary N >= 1 and nonempty class sizes m_k >= 1; the recursive SU(N) Euler-angle surjectivity theorem of Eq. (3) (cited from [26]) and empirical gradient-descent convergence on Table 1 benchmarks are outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
-          "coverage": "full",
-          "note": "Exact unitarity for all N >= 1, N = 2 Hadamard, and exact state normalization."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions",
-          "coverage": "full",
-          "note": "Exact class mixture propagation, Eq. (6) empirical identity, argmax separation, and single-shot variance boundary."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "The paper gives no asymptotic sample-complexity, generalization-error, or convergence-rate theorems; its comparisons are finite parameter counts and empirical accuracy tables."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Single-qudit classifier pipeline Fig. 1: H^(N) gate, phase-encoding gate Z(w), general SU(N) unitary, and projective S_3 measurement.",
-      "boundary": "Formalizes exact H^(N), phase encoding, and arbitrary unitary propagation on Fin N; the explicit Euler-angle factorization Eq. (3) into SU(N) Gell-Mann generators (cited from [26]) is not decomposed at gate level.",
+      "boundary": "Formalizes exact H^(N), phase encoding, exact N = 2 SU(2) Euler-angle decomposition, constructive arbitrary-N gate-level factorization of every U in U(N) into <= N(N-1)/2 two-level SU(N) Givens rotations times diagonal phases, and projective measurement Born law on Fin N.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
           "note": "Exact H^(N) unitary and Eq. (1) phase-encoded qudit state."
         },
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions",
-          "coverage": "restricted",
-          "note": "Exact arbitrary-unitary propagation and projective measurement Born law; Eq. (3) Euler-angle decomposition of SU(N) is external."
+          "note": "Exact class-ensemble unitary propagation and projective measurement Born law (Eqs. (4)–(6))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.su2_euler_zyz_eq3",
+          "note": "Constructive N = 2 Eq. (3) SU(2) Euler-angle gate decomposition."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.unitary_givens_factorization_eq3",
+          "note": "Constructive arbitrary-N two-level SU(N) Givens gate factorization of Eq. (3) into <= N(N-1)/2 rotations plus diagonal phases."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Single-qudit classifier pipeline Fig. 1: H^(N) gate, phase-encoding gate Z(w), explicit SU(2) Euler and arbitrary-N two-level Givens factorization of U in SU(N) (Eq. (3)), and projective S_3 measurement."
     },
-    "resource": {
-      "rank": "B",
-      "target": "Parameter-count comparison d + (N^2 - 1) vs. (N + 1) d (§4 p. 10) and single-shot training resource assumptions.",
-      "boundary": "Proves the exact parameter-count iff characterization, Table 1 instances, d < N counterexamples, and standard affine comparison; shot-count complexity and physical qudit state-preparation hardware cost are outside scope.",
+    "math": {
+      "boundary": "Proves all algebraic, gate-factorization, and probability identities for arbitrary N >= 1 and nonempty class sizes m_k >= 1; empirical gradient-descent trajectories on Table 1 benchmarks are experimental.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary",
-          "coverage": "restricted",
-          "note": "Exact parameter-count iff and boundary witnesses; physical state-preparation and multi-shot sampling costs not modeled end-to-end."
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
+          "note": "Exact unitarity for all N >= 1, N = 2 Hadamard, and exact state normalization."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions",
+          "note": "Exact class mixture propagation, Eq. (6) empirical identity, argmax separation, and single-shot variance boundary."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.su2_euler_zyz_eq3",
+          "note": "Constructive N = 2 Eq. (3) SU(2) Euler-angle factorization."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.unitary_givens_factorization_eq3",
+          "note": "Constructive arbitrary-N gate-level U(N)/SU(N) Givens factorization with exact N^2 - 1 parameter identity."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Unitarity of H^(N) (Eq. (2)), phase-encoded qudit normalization (Eq. (1)), SU(2) Euler factorization and arbitrary-N constructive Givens factorization of U(N)/SU(N) (Eq. (3)), class-mixture unitary propagation (Eq. (5)), weighted Born risk identity (Eq. (6)), and distinction from argmax misclassification and single-shot readout."
+    },
+    "resource": {
+      "boundary": "Proves the exact parameter-count iff characterization with boundary erratum e001 (d < N), Table 1 instances, standard affine comparison, exact Eq. (3) SU(N) gate-parameter identity, per-epoch fresh state preparation accounting, and Chebyshev union-bound finite-shot sample complexity.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec24_sec4_resource_and_shot_complexity",
+          "note": "Exact SU(N) gate-parameter count, per-epoch fresh state preparation count M >= N, and finite-shot union-bound complexity S >= N/(4 eps^2 delta)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary",
+          "note": "Exact parameter-count iff characterization, Table 1 counts, and d >= N vs. d < N boundary analysis."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.unitary_givens_factorization_eq3",
+          "note": "Exact Eq. (3) SU(N) parameter identity 2*(N(N-1)/2) + (N-1) = N^2 - 1."
+        }
+      ],
+      "rank": "A",
+      "target": "Parameter-count comparison d + (N^2 - 1) vs. (N + 1) d (§4 p. 10), exact SU(N) gate parameter count 2*(N(N-1)/2) + (N-1) = N^2 - 1 (Eq. 3), per-epoch state-preparation count M = sum m_k >= N (§2.4 & §4 p. 11), and finite-shot outcome estimation budget S >= N/(4 eps^2 delta)."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "584cf532aaeb078d21b610c188b96310b157561c"
-  }
+    "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1908.08385",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Exact inequality d + (N^2 - 1) < (N + 1) d <-> N^2 - 1 < N d holds whenever d >= N >= 1 (including all four Table 1 datasets), but fails at (d, N) = (2, 3) (10 > 8) and (d, N) = (2, 4) (17 > 10 and 17 > 12 = N d + N). Lean-side correction: sec4_parameter_count_comparison_and_boundary proves the exact iff condition and explicit boundary witnesses.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QuditClass19/EulerSUFactorization.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.erratum_e001_sec4_d_lt_N_boundary_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1908.08385v1"
+        ],
+        "locator": "Section 4 (PDF p. 10)"
+      },
+      "summary": "Section 4 (p. 10) claims without stating a d >= N regime condition that the 0-hidden-layer classical FCNN parameter count (N + 1) d is always much larger than the quantum classifier count d + N^2 - 1 (and states (N + 1) d instead of the standard affine count N d + N). When d < N (many classes, low input dimension), d + N^2 - 1 exceeds both (N + 1) d and N d + N."
+    }
+  ],
+  "id": "QuditClass19",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "f032c3fe3b4353f2c3b981147caeb707c326ce65d467b234a19484ff261e8095",
+    "url": "https://arxiv.org/pdf/1908.08385v1",
+    "version": "v1"
+  },
+  "summary": "Proposes a single-qudit (N-level) variational supervised classifier using phase encoding, SU(N) unitaries, and class-ensemble ('single shot') training. Formalizes unitarity of the generalized Hadamard H^(N) (Eq. (2)) and exact normalization of the phase-encoded qudit (Eq. (1)), exact N = 2 SU(2) Euler factorization and constructive arbitrary-N gate-level U(N)/SU(N) factorization into <= N(N-1)/2 two-level Givens rotations plus diagonal phases matching the exact N^2 - 1 parameter count (Eq. (3)), exact unitary propagation of class mixtures (Eq. (5)) and equality of the weighted Born risk (Eq. (6)) with the empirical average of per-sample Born losses, the distinction between Born risk and argmax misclassification rate plus single-shot Bernoulli variance boundary, per-epoch fresh state preparation accounting M >= N and finite-shot union-bound sample complexity S >= N/(4 eps^2 delta) (Secs. 2.4 & 4), and the exact parameter-count regime d + N^2 - 1 < (N + 1) d iff N^2 - 1 < N d with disjoint d < N boundary witness (erratum e001).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "resource"
+      ],
+      "id": "s001",
+      "statement": "Dedicated disjoint boundary witness confirming erratum e001: when d < N, qClassifierParams d N exceeds both fcnnPaperParams d N and fcnnAffineParams d N (explicitly at (2, 3) and (2, 4))."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard",
+      "note": "Unitarity of H^(N) for all N >= 1, N = 2 Hadamard reduction, unit normalization and pure projector trace of encodedQudit (Eqs. (1)–(2))."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions",
+      "note": "Class density matrix propagation, exact weighted Born risk identity Eq. (6), Born-vs-argmax separation witness, and single-shot Bernoulli variance boundary."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary",
+      "note": "Exact equivalence d + (N^2 - 1) < (N + 1) d <-> N^2 - 1 < N d, Table 1 counts, d < N boundary counterexamples, and standard affine count comparison."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.su2_euler_zyz_eq3",
+      "note": "Constructive N = 2 Eq. (3) SU(2) Euler factorization U = e^{i lambda_3 alpha_1} e^{i lambda_2 alpha_2} e^{i lambda_3 alpha_3} (Sec. 2.2, p. 4)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.unitary_givens_factorization_eq3",
+      "note": "Constructive arbitrary-N gate-level factorization of every U in U(N) into <= N(N-1)/2 two-level SU(N) Givens rotations times diagonal phases, plus exact 2*(N(N-1)/2) + (N-1) = N^2 - 1 parameter identity (Eq. (3))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.sec24_sec4_resource_and_shot_complexity",
+      "note": "Exact SU(N) gate-parameter accounting, per-epoch fresh state preparation count M = sum m_k >= N, and Chebyshev union-bound finite-shot complexity S >= N / (4 eps^2 delta) (Secs. 2.4 & 4)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.erratum_e001_sec4_d_lt_N_boundary_witness",
+      "note": "Dedicated disjoint Lean boundary witness for confirmed erratum e001 at (d, N) = (2, 3) and (2, 4).",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QuditClass19.GivensSpec.hpq",
+      "note": "Index ordering projection p < q of a two-level SU(N) Givens rotation specification."
+    }
+  ],
+  "title": "Supervised learning with a quantum classifier using a multi-level system",
+  "venue": "arXiv:1908.08385v1",
+  "year": "2019"
 }

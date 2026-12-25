@@ -1,218 +1,297 @@
 {
-  "id": "NeuralQK25",
-  "title": "Neural quantum kernels: training quantum kernels with quantum neural networks",
+  "arxiv_id": "2401.04642",
   "authors": [
     "Pablo Rodriguez-Grasa",
     "Yue Ban",
     "Mikel Sanz"
   ],
-  "year": "2025",
-  "venue": "arXiv:2401.04642v2",
-  "arxiv_id": "2401.04642",
-  "doi": "10.48550/arXiv.2401.04642",
   "cite_key": "NeuralQK25",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2401.04642v2",
-    "version": "v2",
-    "sha256": "c89580f3d60d5d4e489fc0eb258e15e5601640d63b45eca34a6f49fedccb0b14"
-  },
-  "summary": "Constructs problem-inspired neural EQKs and neural PQKs from iteratively trained data re-uploading QNNs requiring only one kernel-matrix evaluation. Formalizes the exact parameter count 3(2n-1)L, one-shot vs. T-step kernel evaluation counts, product-state decoupling preserving first-qubit reduced state and purity >= 1/2 across iterative qubit addition (Sec. III), exact Heisenberg last-layer splitting Tr(O V rho V^dag) = Tr((V^dag O V) rho) with confirmed erratum e001 witnessing that printed Eq. (12) reverses the adjoint order, the Hilbert-Schmidt orthogonal-projection quantum representer theorem proving EQK regularized empirical risk <= explicit QNN risk together with an explicit out-of-sample generalization boundary witness (Sec. IV.A), symmetry/PSD of EQKs, Neural PQKs, and linear MKL combinations, Cauchy-Schwarz kernel alignment & ideal-kernel KTA denominator M (App. A), CPTP Kraus completeness of amplitude and phase damping (Sec. VI), and balanced perfect-training SVM hyperplane equivalence with QNN classification (App. C, noting Eq. C2 subscript typo e002) plus Chebyshev concentration and regularized capacity monotonicity (Sec. VII).",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section III, Eqs. (5)–(7) & Fig. 2 (pp. 2–4)",
-      "statement": "The Eq. (6) n-qubit L-layer data re-uploading QNN has exact parameter count 3(2n-1)L; constructing the symmetric kernel matrix once uses M(M+1)/2 evaluations vs. T*M(M+1)/2 for T-step iterative kernel training; initializing newly added controlled-SU(2) entanglers to identity decouples the new qubit in a product state preserving the first-qubit reduced density matrix rho^(1); and every single-qubit Hermitian unit-trace state has purity Tr((rho^(1))^2) >= 1/2.",
       "aspects": [
         "math",
         "circuit",
         "resource"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section III, Eqs. (5)–(7) & Fig. 2 (pp. 2–4)",
+      "statement": "The Eq. (6) n-qubit L-layer data re-uploading QNN has exact parameter count 3(2n-1)L; constructing the symmetric kernel matrix once uses M(M+1)/2 evaluations vs. T*M(M+1)/2 for T-step iterative kernel training; initializing newly added controlled-SU(2) entanglers to identity decouples the new qubit in a product state preserving the first-qubit reduced density matrix rho^(1); and every single-qubit Hermitian unit-trace state has purity Tr((rho^(1))^2) >= 1/2."
     },
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c002",
       "locator": "Section IV.A, Eqs. (8)–(14) (p. 5)",
-      "statement": "Absorbing the final variational unitary V into the readout observable obeys Tr(O (V rho V^dag)) = Tr((V^dag O V) rho) (whereas printed Eq. (12) V (sigma_z otimes I) V^dag gives the opposite sign +1 vs -1 on R_y(pi/2) and |+><+|, confirmed erratum e001). Orthogonally decomposing any Hermitian observable M = M_par + M_perp with M_par in span{rho_m} and Tr(rho_m M_perp) = 0 preserves all training predictions while satisfying ||M_par||_HS^2 <= ||M||_HS^2, so EQK regularized empirical risk is <= explicit QNN risk for every monotone regularizer, though training optimality does not alone determine out-of-sample predictions on states orthogonal to span{rho_m}.",
+      "statement": "Absorbing the final variational unitary V into the readout observable obeys Tr(O (V rho V^dag)) = Tr((V^dag O V) rho) (whereas printed Eq. (12) V (sigma_z otimes I) V^dag gives the opposite sign +1 vs -1 on R_y(pi/2) and |+><+|, confirmed erratum e001). Orthogonally decomposing any Hermitian observable M = M_par + M_perp with M_par in span{rho_m} and Tr(rho_m M_perp) = 0 preserves all training predictions while satisfying ||M_par||_HS^2 <= ||M||_HS^2, so EQK regularized empirical risk is <= explicit QNN risk for every monotone regularizer, though training optimality does not alone determine out-of-sample predictions on states orthogonal to span{rho_m}."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c003",
       "locator": "Sections II, V–VI & Appendix A, Eqs. (2)–(3), (17)–(23), (A2)–(A5)",
-      "statement": "Both full-state EQKs K_ij = Re Tr(rho_i rho_j) (reducing to |<phi_i|phi_j>|^2 on pure states) and reduced-state Neural PQKs are symmetric and PSD, and nonnegative linear MKL combinations Eq. (A2) remain PSD; Hilbert-Schmidt Cauchy-Schwarz yields |KA(K_A, K_B)| <= 1 (Eq. A4) and Tr((K^*)^2) = M^2 recovers the KTA denominator M (Eq. A5); and amplitude damping Eqs. (20)–(21) and phase damping Eqs. (22)–(23) satisfy exact CPTP Kraus completeness K_0^dag K_0 + K_1^dag K_1 = I_2.",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "Both full-state EQKs K_ij = Re Tr(rho_i rho_j) (reducing to |<phi_i|phi_j>|^2 on pure states) and reduced-state Neural PQKs are symmetric and PSD, and nonnegative linear MKL combinations Eq. (A2) remain PSD; Hilbert-Schmidt Cauchy-Schwarz yields |KA(K_A, K_B)| <= 1 (Eq. A4) and Tr((K^*)^2) = M^2 recovers the KTA denominator M (Eq. A5); and amplitude damping Eqs. (20)–(21) and phase damping Eqs. (22)–(23) satisfy exact CPTP Kraus completeness K_0^dag K_0 + K_1^dag K_1 = I_2."
     },
     {
-      "id": "c004",
-      "locator": "Section VII & Appendices B–C, Eqs. (29)–(32), (B1)–(B3), (C1)–(C3)",
-      "statement": "The fidelity loss Eq. (B1) lies in [0, 1] and vanishes iff every sample reaches unit fidelity; for a balanced perfectly trained single-qubit QNN with uniform alpha > 0 and b = 0, the SVM decision boundary Eq. (C2)–(C3) (fixing the printed second-sum subscript SV_{+1} -> SV_{-1}, erratum e002) is equivalent to the QNN threshold |<0|phi(x)>|^2 >= 1/2 Eq. (B3); finite-sample kernel deviations obey Chebyshev's tail bound Eq. (29); and the Eq. (32) regularized capacity spectral factor k/(k + lam)^2 is nonnegative and non-increasing in lam > 0.",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c004",
+      "locator": "Section VII & Appendices B–C, Eqs. (29)–(32), (B1)–(B3), (C1)–(C3)",
+      "statement": "The fidelity loss Eq. (B1) lies in [0, 1] and vanishes iff every sample reaches unit fidelity; for a balanced perfectly trained single-qubit QNN with uniform alpha > 0 and b = 0, the SVM decision boundary Eq. (C2)–(C3) (fixing the printed second-sum subscript SV_{+1} -> SV_{-1}, erratum e002) is equivalent to the QNN threshold |<0|phi(x)>|^2 >= 1/2 Eq. (B3); finite-sample kernel deviations obey Chebyshev's tail bound Eq. (29); and the Eq. (32) regularized capacity spectral factor k/(k + lam)^2 is nonnegative and non-increasing in lam > 0."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact Heisenberg conjugation identity, 2x2 witness for Eq. (12) adjoint reversal erratum e001, Hilbert-Schmidt orthogonal-projection quantum representer theorem, and out-of-sample generalization boundary witness."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
-      "claims": [
-        "c003"
-      ],
-      "note": "Symmetry/PSD of EQK, Neural PQK, and MKL linear combinations, Cauchy-Schwarz alignment and KTA denominator M, and amplitude/phase damping CPTP completeness."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity",
-      "claims": [
-        "c004"
-      ],
-      "note": "Zero-cost characterization of Eq. (B1), balanced perfect-training SVM/QNN decision-boundary equivalence Eqs. (C1)–(C3) (noting e002), finite-sample Chebyshev bound Eq. (29), and spectral monotonicity of k/(k+lam)^2 Eq. (32)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact parameter count 3(2n-1)L, one-shot vs. T-step kernel evaluation comparison, product-state partial-trace preservation under zero entangler init, and single-qubit purity >= 1/2."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [
-    {
-      "id": "e001",
-      "claims": [
-        "c002"
-      ],
-      "classification": "typo",
-      "summary": "Eq. (12) prints the absorbed variational measurement as M_{lam,omega} = V(lam,omega) (sigma_z otimes I) V(lam,omega)^dagger, reversing the adjoint order relative to the Heisenberg-picture identity Tr((sigma_z otimes I) V rho V^dagger) = Tr((V^dagger (sigma_z otimes I) V) rho).",
-      "source": {
-        "locator": "Section IV.A, Eq. (12) (p. 5)",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/2401.04642v2"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "Machine-checked by last_layer_split_representer_and_eq12_audit: for V = R_y(pi/2), O = sigma_z, rho = |+><+|, Tr(O (V rho V^dagger)) = -1 whereas Tr((V O V^dagger) rho) = +1 != -1."
-      },
-      "lean_evidence": [
-        {
-          "file": "QatlibQuantumMachineLearning/Papers/NeuralQK25/NeuralQuantumKernel.lean",
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit"
-        }
-      ],
-      "repair": {
-        "status": "unrepaired"
-      }
-    },
-    {
-      "id": "e002",
-      "claims": [
-        "c004"
-      ],
-      "classification": "typo",
-      "summary": "In Appendix C Eq. (C2), both sums are printed with index set i in SV_{+1}, whereas the second sum ranges over the -1 class support vectors i in SV_{-1} (yielding the minus sign in the subsequent line N_SV alpha |<0|phi(x)>|^2 - N_SV alpha |<1|phi(x)>|^2 = 0).",
-      "source": {
-        "locator": "Appendix C, Eq. (C2) (p. 11)",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/2401.04642v2"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "Confirmed by inspection of Eq. (C2) and machine-checked equivalence in perfect_training_redundancy_and_capacity."
-      },
-      "lean_evidence": [
-        {
-          "file": "QatlibQuantumMachineLearning/Papers/NeuralQK25/NeuralQuantumKernel.lean",
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity"
-        }
-      ],
-      "repair": {
-        "status": "unrepaired"
-      }
-    }
-  ],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Iterative QNN scaling decoupling, quantum representer theorem for EQK vs. explicit QNN, EQK/PQK/MKL PSD & KTA bounds, CPTP noise models, and perfect-training SVM redundancy.",
-      "boundary": "Proves all analytical claims across Sections II–VII and Appendices A–C including errata e001–e002 and out-of-sample generalization boundary witness; empirical Fashion-MNIST/MNIST/toy-dataset simulations and external Theorem 1 of Thanasilp et al. (2024) remain outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
-          "coverage": "full",
-          "note": "Exact representer optimality, Eq. (12) audit, and generalization boundary witness."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
-          "coverage": "full",
-          "note": "Exact PSD, KTA, and CPTP noise proofs."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity",
-          "coverage": "full",
-          "note": "Exact Appendix C redundancy, Chebyshev tail, and Eq. (32) spectral monotonicity."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
-          "coverage": "full",
-          "note": "Exact parameter count, decoupling, and single-qubit purity lower bound."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "The paper quotes O(M^2) kernel evaluation, Chebyshev exponential-concentration scaling from Thanasilp et al. (2024), and the generalization error bound Eq. (31) from Huang et al. (2021) without proving new asymptotic theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Iterative n-qubit data re-uploading QNN with controlled-SU(2) entanglers, last-layer absorption, and single-qubit amplitude/phase damping channels.",
-      "boundary": "Formalizes the product-state decoupling under zero-initialized entanglers, exact last-layer Heisenberg absorption with Eq. (12) witness, and single-qubit CPTP Kraus channels; explicit multi-qubit compiled 1-to-n CNOT cascade simulations are outside scope.",
+      "boundary": "Formalizes the concrete compiled n-qubit Eq. (6) QNN and exact zero-init product decoupling, the concrete compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit and exact all-zeros P_0 fidelity readout, exact last-layer Heisenberg absorption (with disjoint typo witness e001), and exact single-qubit CPTP Kraus channels.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
           "coverage": "full",
-          "note": "Exact Heisenberg absorption and Eq. (12) counterexample."
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout",
+          "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_eq6_qnn_and_decoupling",
+          "note": "Compiled n-qubit L-layer Eq. (6) QNN unitarity and exact zero-init factorization to localLayer (eq5SingleQubitQNN)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
+          "note": "Exact Heisenberg absorption circuit identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
           "note": "Exact amplitude and phase damping CPTP completeness."
         },
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
-          "coverage": "restricted",
-          "note": "Exact product-state decoupling; full multi-layer gate compilation external."
+          "note": "Exact product-state partial-trace preservation under zero-initialized entanglers."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Compiled iterative n-qubit L-layer Eq. (6) data re-uploading QNN with controlled-SU(2) entanglers, compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit with Eq. (3) P_0 readout, last-layer Heisenberg absorption, and single-qubit amplitude/phase damping channels."
     },
-    "resource": {
-      "rank": "B",
-      "target": "Exact trainable parameter count 3(2n-1)L and one-shot vs. iterative kernel-matrix evaluation budget.",
-      "boundary": "Exact parameter count and symmetric kernel evaluation comparison formalized; finite-shot estimation complexity and classical SVM solver runtime are outside scope.",
+    "math": {
+      "boundary": "Proves all analytical claims across Sections II–VII and Appendices A–C including disjoint typo witnesses e001–e002 and out-of-sample generalization boundary witness; empirical Fashion-MNIST/MNIST/toy-dataset simulations and external Theorem 1 of Thanasilp et al. (2024) remain outside scope.",
       "covered_by": [
         {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout",
+          "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_eq6_qnn_and_decoupling",
+          "note": "Compiled n-qubit L-layer Eq. (6) QNN unitarity and exact zero-init tensor-product decoupling."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.finite_shot_kernel_matrix_budget",
+          "note": "Finite-shot Chebyshev union-bound Gram-matrix budget S >= kernelMatrixEvals M / (4 eps^2 delta) and one-shot vs. T-step cost."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
+          "note": "Exact representer optimality, Heisenberg conjugation, and generalization boundary witness (with disjoint typo witness e001)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
+          "note": "Exact PSD, KTA, and CPTP noise proofs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity",
+          "note": "Exact Appendix C redundancy (with disjoint typo witness e002), Chebyshev tail, and Eq. (32) spectral monotonicity."
+        },
+        {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
-          "coverage": "restricted",
-          "note": "Exact parameter count and one-shot kernel evaluation ratio; shot counts external."
+          "note": "Exact parameter count, decoupling, and single-qubit purity lower bound."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Compiled Eq. (6) QNN and Eq. (15) 1-to-n CNOT-cascade circuit unitarity and decoupling, finite-shot Gram-matrix concentration budget, quantum representer theorem for EQK vs. explicit QNN, EQK/PQK/MKL PSD & KTA bounds, CPTP noise models, and perfect-training SVM redundancy."
+    },
+    "resource": {
+      "boundary": "Exact parameter count, symmetric kernel evaluation comparison, and finite-shot Chebyshev + union-bound total circuit execution budget formalized; classical SVM solver runtime is external.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.finite_shot_kernel_matrix_budget",
+          "note": "Finite-shot Chebyshev union-bound Gram-matrix sample budget S >= kernelMatrixEvals M / (4 eps^2 delta) and total circuit executions E*S vs. T*E*S."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
+          "note": "Exact 3(2n-1)L parameter count and one-shot vs. T-step symmetric kernel evaluation ratio."
+        }
+      ],
+      "rank": "A",
+      "target": "Exact trainable parameter count 3(2n-1)L, one-shot vs. T-step iterative kernel-matrix evaluation budget, and finite-shot symmetric Gram-matrix estimation complexity S >= M(M+1)/(8 eps^2 delta)."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "89820f2bd8b8f1f95df806315b7f1c52f9edf671"
-  }
+    "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2401.04642",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked by last_layer_split_representer_and_eq12_audit: for V = R_y(pi/2), O = sigma_z, rho = |+><+|, Tr(O (V rho V^dagger)) = -1 whereas Tr((V O V^dagger) rho) = +1 != -1.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NeuralQK25/CompiledCircuitsAndShots.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.erratum_e001_eq12_adjoint_reversal_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.04642v2"
+        ],
+        "locator": "Section IV.A, Eq. (12) (p. 5)"
+      },
+      "summary": "Eq. (12) prints the absorbed variational measurement as M_{lam,omega} = V(lam,omega) (sigma_z otimes I) V(lam,omega)^dagger, reversing the adjoint order relative to the Heisenberg-picture identity Tr((sigma_z otimes I) V rho V^dagger) = Tr((V^dagger (sigma_z otimes I) V) rho)."
+    },
+    {
+      "assessment": {
+        "basis": "Confirmed by inspection of Eq. (C2) and machine-checked equivalence in perfect_training_redundancy_and_capacity.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c004"
+      ],
+      "classification": "typo",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NeuralQK25/CompiledCircuitsAndShots.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.erratum_e002_eqC2_subscript_typo_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.04642v2"
+        ],
+        "locator": "Appendix C, Eq. (C2) (p. 11)"
+      },
+      "summary": "In Appendix C Eq. (C2), both sums are printed with index set i in SV_{+1}, whereas the second sum ranges over the -1 class support vectors i in SV_{-1} (yielding the minus sign in the subsequent line N_SV alpha |<0|phi(x)>|^2 - N_SV alpha |<1|phi(x)>|^2 = 0)."
+    }
+  ],
+  "id": "NeuralQK25",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "c89580f3d60d5d4e489fc0eb258e15e5601640d63b45eca34a6f49fedccb0b14",
+    "url": "https://arxiv.org/pdf/2401.04642v2",
+    "version": "v2"
+  },
+  "summary": "Constructs problem-inspired neural EQKs and neural PQKs from iteratively trained data re-uploading QNNs requiring only one kernel-matrix evaluation. Formalizes the compiled n-qubit L-layer Eq. (6) QNN and exact zero-init product decoupling, the compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit and exact Eq. (3) all-zeros P_0 readout, exact parameter count 3(2n-1)L, one-shot vs. T-step kernel evaluation counts and finite-shot symmetric Gram-matrix Chebyshev/union-bound sample budget S >= M(M+1)/(8 eps^2 delta), single-qubit purity >= 1/2 (Sec. III), exact Heisenberg last-layer splitting Tr(O V rho V^dag) = Tr((V^dag O V) rho) with disjoint confirmed typo witness e001 (Eq. 12), the Hilbert-Schmidt orthogonal-projection quantum representer theorem with out-of-sample generalization boundary witness (Sec. IV.A), symmetry/PSD of EQKs, Neural PQKs, and MKL combinations, Cauchy-Schwarz alignment & KTA denominator M (App. A), CPTP Kraus completeness of amplitude and phase damping (Sec. VI), and balanced perfect-training SVM/QNN equivalence (App. C, with disjoint confirmed typo witness e002 for Eq. C2) plus Chebyshev concentration and regularized capacity monotonicity (Sec. VII).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Dedicated disjoint witness for confirmed typo e001 (Eq. 12, p. 5): printed V sigma_z V^dag reverses the Heisenberg adjoint order and yields +1 != -1 on V = R_y(pi/2), rho = |+><+|."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Dedicated disjoint witness for confirmed typo e002 (Eq. C2, p. 11): printing SV_{+1} on both sums collapses the hyperplane identically to 0, whereas summing over SV_{-1} yields the non-degenerate QNN threshold."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit",
+      "note": "Exact Heisenberg conjugation identity, 2x2 witness for Eq. (12) adjoint reversal erratum e001, Hilbert-Schmidt orthogonal-projection quantum representer theorem, and out-of-sample generalization boundary witness."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise",
+      "note": "Symmetry/PSD of EQK, Neural PQK, and MKL linear combinations, Cauchy-Schwarz alignment and KTA denominator M, and amplitude/phase damping CPTP completeness."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity",
+      "note": "Zero-cost characterization of Eq. (B1), balanced perfect-training SVM/QNN decision-boundary equivalence Eqs. (C1)–(C3) (noting e002), finite-sample Chebyshev bound Eq. (29), and spectral monotonicity of k/(k+lam)^2 Eq. (32)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity",
+      "note": "Exact parameter count 3(2n-1)L, one-shot vs. T-step kernel evaluation comparison, product-state partial-trace preservation under zero entangler init, and single-qubit purity >= 1/2."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_eq6_qnn_and_decoupling",
+      "note": "Concrete compiled n-qubit L-layer Eq. (6) QNN unitarity and exact factorization to localLayer (eq5SingleQubitQNN) under zero-initialized entanglers (Sec. III, Fig. 2)."
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout",
+      "note": "Concrete compiled 1-to-n Eq. (15) CNOT-cascade neural EQK circuit unitarity and exact all-zeros readout P_0 = |<phi(x_1)|phi(x_2)>|^2 (Eqs. 3, 15, Fig. 4)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.finite_shot_kernel_matrix_budget",
+      "note": "Finite-shot Chebyshev + union-bound sample budget S >= kernelMatrixEvals M / (4 eps^2 delta) per entry and one-shot vs. T-step total execution comparison (Secs. II–III)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.erratum_e001_eq12_adjoint_reversal_witness",
+      "note": "Dedicated disjoint Lean witness for confirmed Eq. (12) adjoint-reversal typo e001.",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQK25.erratum_e002_eqC2_subscript_typo_witness",
+      "note": "Dedicated disjoint Lean witness for confirmed Eq. (C2) subscript typo e002.",
+      "supplemental": "s002"
+    }
+  ],
+  "title": "Neural quantum kernels: training quantum kernels with quantum neural networks",
+  "venue": "arXiv:2401.04642v2",
+  "year": "2025"
 }

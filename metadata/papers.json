@@ -505,10 +505,11 @@
     "doi": "10.48550/arXiv.2506.22335",
     "file": "metadata/papers/ChaoticQRC25.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.HardwareCircuitAndAsymptotics",
       "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian"
     ],
     "supplemental_results": 0,
-    "theorems": 14,
+    "theorems": 16,
     "title": "Robust quantum reservoir computers for forecasting chaotic dynamics: generalized synchronization and stability",
     "year": "2025"
   },
@@ -525,10 +526,11 @@
     "doi": "10.48550/arXiv.1804.00633",
     "file": "metadata/papers/CircCentric18.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.CircCentric18.CircuitCentricClassifier"
+      "QatlibQuantumMachineLearning.Papers.CircCentric18.CircuitCentricClassifier",
+      "QatlibQuantumMachineLearning.Papers.CircCentric18.FullBlockAndStatePrep"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 7,
     "title": "Circuit-centric quantum classifiers",
     "year": "2018"
   },
@@ -1897,10 +1899,11 @@
     "doi": "10.48550/arXiv.2401.04642",
     "file": "metadata/papers/NeuralQK25.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.NeuralQK25.CompiledCircuitsAndShots",
       "QatlibQuantumMachineLearning.Papers.NeuralQK25.NeuralQuantumKernel"
     ],
-    "supplemental_results": 0,
-    "theorems": 4,
+    "supplemental_results": 2,
+    "theorems": 9,
     "title": "Neural quantum kernels: training quantum kernels with quantum neural networks",
     "year": "2025"
   },
@@ -3181,10 +3184,11 @@
     "doi": "10.48550/arXiv.1908.08385",
     "file": "metadata/papers/QuditClass19.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.QuditClass19.EulerSUFactorization",
       "QatlibQuantumMachineLearning.Papers.QuditClass19.SingleQuditClassifier"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 8,
     "title": "Supervised learning with a quantum classifier using a multi-level system",
     "year": "2019"
   },
@@ -3521,10 +3525,11 @@
     "doi": "10.48550/arXiv.2508.12383",
     "file": "metadata/papers/SpinQRC25.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.SpinQRC25.MultiSpinCircuitAndContraction",
       "QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 5,
     "title": "High-Accuracy Temporal Prediction via Experimental Quantum Reservoir Computing in Correlated Spins",
     "year": "2025"
   },

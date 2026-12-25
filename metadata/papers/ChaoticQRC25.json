@@ -1,311 +1,210 @@
 {
-  "id": "ChaoticQRC25",
-  "title": "Robust quantum reservoir computers for forecasting chaotic dynamics: generalized synchronization and stability",
+  "arxiv_id": "2506.22335",
   "authors": [
     "Osama Ahmed",
     "Felix Tennie",
     "Luca Magri"
   ],
-  "year": "2025",
-  "venue": "arXiv:2506.22335v1",
-  "arxiv_id": "2506.22335",
-  "doi": "10.48550/arXiv.2506.22335",
   "cite_key": "ChaoticQRC25",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2506.22335v1",
-    "version": "v1",
-    "sha256": "38f8f4d833135e4ed22056c7f21a7c01bfbab8f64a23896f5e274205d5ca6091"
-  },
-  "summary": "Connects recurrent and recurrence-free quantum reservoir computers (QRCs and RF-QRCs) to generalized synchronization (GS) and the echo state property (ESP), derives analytic open- and closed-loop Jacobians for computing Lyapunov spectra, and analyzes noise-induced contraction. Formalizes Born/Heisenberg readout probability equivalence, simplex invariance of leaky integration, global optimality of Tikhonov ridge regression, unitary Frobenius non-contractivity, exact exponential (1 - eps)^t RF-QRC contraction (GS = ESP), Lipschitz recurrent QRC contraction, exact closed-loop chain-rule and open-loop isotropic conditional Jacobians J_CLE = (1 - eps) I, unconditional stability, strict monotonicity, and explicit DGS leak-rate tuning threshold eps > 1 - exp(dt * lambda^*), and exact Kraus completeness, non-unitality, and strict Hilbert-Schmidt contraction of single-qubit depolarizing and amplitude-damping channels. Numerical Lorenz-63/Lorenz-96 benchmarks and finite-shot simulations are empirical.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section 3 Eqs. (12)–(19), pp. 4–5",
-      "statement": "The gate-based quantum reservoir update produces Born computational-basis probabilities p_k = |<k|V Xi P|0>|^2 = <0|P^dagger Xi^dagger W^{(k)} Xi P|0> (nonnegative and summing to 1), leaky integration r(t+1) = (1 - eps) r(t) + eps p(t) preserves the probability simplex for eps in [0, 1], and the Tikhonov ridge regression objective (Eqs. (18)–(19)) is globally minimized by any solution of the normal equations for beta >= 0.",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section 3 Eqs. (12)–(19), pp. 4–5",
+      "statement": "The gate-based quantum reservoir update produces Born computational-basis probabilities p_k = |<k|V Xi P|0>|^2 = <0|P^dagger Xi^dagger W^{(k)} Xi P|0> (nonnegative and summing to 1), leaky integration r(t+1) = (1 - eps) r(t) + eps p(t) preserves the probability simplex for eps in [0, 1], and the Tikhonov ridge regression objective (Eqs. (18)–(19)) is globally minimized by any solution of the normal equations for beta >= 0."
     },
     {
-      "id": "c002",
-      "locator": "Section 3.2 Eqs. (20)–(21), p. 8",
-      "statement": "Pure unitary evolution preserves Frobenius distance (gamma_tilde = 1, non-contractive), whereas leaky-integrated RF-QRC satisfies exact exponential contraction ||r_1(t) - r_2(t)||_1 = (1 - eps)^t ||r_1(0) - r_2(0)||_1 establishing unconditional Echo State Property / Generalized Synchronization (GS = ESP) for eps in (0, 1], and recurrent QRCs with L-Lipschitz readout contract at rate (1 - eps) + eps L < 1 whenever L < 1.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "id": "c002",
+      "locator": "Section 3.2 Eqs. (20)–(21), p. 8",
+      "statement": "Pure unitary evolution preserves Frobenius distance (gamma_tilde = 1, non-contractive), whereas leaky-integrated RF-QRC satisfies exact exponential contraction ||r_1(t) - r_2(t)||_1 = (1 - eps)^t ||r_1(0) - r_2(0)||_1 establishing unconditional Echo State Property / Generalized Synchronization (GS = ESP) for eps in (0, 1], and recurrent QRCs with L-Lipschitz readout contract at rate (1 - eps) + eps L < 1 whenever L < 1."
     },
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c003",
       "locator": "Section 3.3 Eqs. (11), (22)–(27) & Table 1, pp. 4, 8–9",
-      "statement": "The autonomous closed-loop recurrent QRC Jacobian follows the exact multivariate chain rule J = (1 - eps) I + eps (dp/du) W_out^T + eps (dp/dr) (Eqs. (22)–(23)) and simplifies to J = (1 - eps) I + eps (dp/du) W_out^T for RF-QRC (Eq. (24)); holding the driving signal u fixed, the open-loop conditional Jacobian is J_CLE = (1 - eps) I + eps (dp/dr) for recurrent QRCs (Eqs. (25)–(26)) and simplifies to isotropic J_CLE = (1 - eps) I for RF-QRC (Eq. (27)), yielding continuous conditional Lyapunov exponent lambda_CLE(eps, dt) = ln(1 - eps) / dt < 0 (strictly decreasing on (0, 1)) and explicit Differentiable Generalized Synchronization (Table 1 Condition (iii)) threshold eps > 1 - exp(dt * lambda^*) for any driving exponent lambda^* < 0.",
+      "statement": "The autonomous closed-loop recurrent QRC Jacobian follows the exact multivariate chain rule J = (1 - eps) I + eps (dp/du) W_out^T + eps (dp/dr) (Eqs. (22)–(23)) and simplifies to J = (1 - eps) I + eps (dp/du) W_out^T for RF-QRC (Eq. (24)); holding the driving signal u fixed, the open-loop conditional Jacobian is J_CLE = (1 - eps) I + eps (dp/dr) for recurrent QRCs (Eqs. (25)–(26)) and simplifies to isotropic J_CLE = (1 - eps) I for RF-QRC (Eq. (27)), yielding continuous conditional Lyapunov exponent lambda_CLE(eps, dt) = ln(1 - eps) / dt < 0 (strictly decreasing on (0, 1)) and explicit Differentiable Generalized Synchronization (Table 1 Condition (iii)) threshold eps > 1 - exp(dt * lambda^*) for any driving exponent lambda^* < 0."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c004",
       "locator": "Section 5.1 Eqs. (29)–(34), pp. 14–16",
-      "statement": "Single-qubit depolarizing noise N_DP(rho) = (1 - p) rho + p (I_2/2) is trace-preserving, unital, and strictly contractive in Frobenius norm with exact factor (1 - p); single-qubit amplitude damping N_AD(rho) = K_0 rho K_0^dagger + K_1 rho K_1^dagger satisfies Kraus completeness K_0^dagger K_0 + K_1^dagger K_1 = I_2, trace preservation, non-unitality for p > 0, and strict Hilbert-Schmidt contraction on density-matrix differences with factor sqrt(1 - p) < 1 for p in (0, 1].",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
-    }
-  ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
-      "claims": [
-        "c001"
-      ],
-      "note": "Equivalence of Born probability |<k|V psi>|^2 and Heisenberg expectation <psi|W^{(k)}|psi> (Eq. (16))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one",
-      "claims": [
-        "c001"
-      ],
-      "note": "Nonnegativity and unit sum of unitary computational-basis Born probabilities."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate_simplex_invariant",
-      "claims": [
-        "c001"
-      ],
-      "note": "Probability simplex invariance of leaky integration Eq. (14) for eps in [0, 1]."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.ridge_regression_global_minimum",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact global optimality of normal-equation solution for Tikhonov ridge regression (Eqs. (18)–(19))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.unitary_conjugation_preserves_frobNormSq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Unitary Frobenius isometry proving gamma_tilde = 1 (Eq. (21))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact (1 - eps)^t trajectory contraction proving unconditional RF-QRC GS = ESP (Eq. (20))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
-      "claims": [
-        "c002"
-      ],
-      "note": "Contraction rate (1 - eps) + eps L for L-Lipschitz recurrent QRCs."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact multivariate chain-rule closed-loop Jacobian for recurrent QRC (Eqs. (22)–(23))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact directional closed-loop Jacobian for RF-QRC (Eq. (24))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact open-loop conditional Jacobian J_CLE = (1 - eps) I + eps (dp/dr) with driving signal u held fixed (Eqs. (25)–(26))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact isotropic open-loop conditional Jacobian J_CLE = (1 - eps) I for RF-QRC (Eq. (27))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_cle_stability_monotonicity_and_dgs",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unconditional negativity, strict monotonicity in eps, and explicit DGS threshold eps > 1 - exp(dt * lambda^*) (Eq. (11), Table 1)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
-      "claims": [
-        "c004"
-      ],
-      "note": "Depolarizing channel trace preservation, unitality, and exact (1 - p)^2 Frobenius contraction (Eq. (34))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
-      "claims": [
-        "c004"
-      ],
-      "note": "Amplitude-damping Kraus completeness, trace preservation, non-unitality, and strict (1 - p) squared Frobenius contraction (Eq. (33))."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [
-    {
-      "kind": "cites",
-      "target": "RFReservoir24",
-      "note": "Builds on recurrence-free quantum reservoir computing with leaky integration."
+      "statement": "Single-qubit depolarizing noise N_DP(rho) = (1 - p) rho + p (I_2/2) is trace-preserving, unital, and strictly contractive in Frobenius norm with exact factor (1 - p); single-qubit amplitude damping N_AD(rho) = K_0 rho K_0^dagger + K_1 rho K_1^dagger satisfies Kraus completeness K_0^dagger K_0 + K_1^dagger K_1 = I_2, trace preservation, non-unitality for p > 0, and strict Hilbert-Schmidt contraction on density-matrix differences with factor sqrt(1 - p) < 1 for p in (0, 1]."
     }
   ],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Born/Heisenberg state update, simplex invariance, ridge optimality (Eqs. (12)–(19)), unitary non-contractivity and leaky/Lipschitz contraction for GS = ESP (Eqs. (20)–(21)), analytic closed-loop and open-loop Jacobians and CLE/DGS threshold (Eqs. (11), (22)–(27), Table 1), and depolarizing/amplitude-damping channel contraction (Eqs. (29)–(34)).",
-      "boundary": "Formalizes all exact algebraic, dynamical contraction, chain-rule Jacobian, CLE/DGS threshold, and single-qubit CPTP noise contraction results in full from first principles; Oseledets multiplicative ergodic theorem [62] and numerical Lorenz-63/Lorenz-96 experiments are external/empirical.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
-          "coverage": "full",
-          "note": "Exact amplitude-damping Kraus completeness, non-unitality, and contraction."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
-          "coverage": "full",
-          "note": "Exact Eq. (16) Born-Heisenberg equivalence."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one",
-          "coverage": "full",
-          "note": "Exact probability simplex property."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
-          "coverage": "full",
-          "note": "Exact depolarizing contraction."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate_simplex_invariant",
-          "coverage": "full",
-          "note": "Exact simplex invariance of Eq. (14)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
-          "coverage": "full",
-          "note": "Exact recurrent closed-loop multivariate chain-rule Jacobian (Eqs. (22)–(23))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
-          "coverage": "full",
-          "note": "Exact (1 - eps) + eps L contraction bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
-          "coverage": "full",
-          "note": "Exact recurrent open-loop conditional Jacobian holding u fixed (Eqs. (25)–(26))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_cle_stability_monotonicity_and_dgs",
-          "coverage": "full",
-          "note": "Exact negativity, monotonicity, and DGS threshold."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional",
-          "coverage": "full",
-          "note": "Exact RF-QRC closed-loop directional Jacobian (Eq. (24))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
-          "coverage": "full",
-          "note": "Exact (1 - eps)^t trajectory contraction."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
-          "coverage": "full",
-          "note": "Exact isotropic J_CLE = (1 - eps) I (Eq. (27))."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.ridge_regression_global_minimum",
-          "coverage": "full",
-          "note": "Exact global optimality of Eq. (18)–(19)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.unitary_conjugation_preserves_frobNormSq",
-          "coverage": "full",
-          "note": "Exact unitary Frobenius isometry (gamma_tilde = 1)."
-        }
-      ]
-    },
     "asymptotic": {
-      "rank": "B",
-      "target": "Asymptotic exponential convergence rate (1 - eps)^t -> 0 of initial-condition forgetting (GS = ESP) for RF-QRC as t -> infinity.",
-      "boundary": "Formalizes the exact non-asymptotic (1 - eps)^t decay identity for all t in N and strict contraction criterion (1 - eps) + eps L < 1; infinite-time ergodic convergence of Oseledets Lyapunov spectra [62] and finite-shot S -> infinity statistics are outside the formalized theorem scope.",
+      "boundary": "Formalizes exact non-asymptotic (1 - eps)^t decay and Filter.Tendsto asymptotic limits to 0 for RF-QRC, recurrent QRC with L < 1, uniform simplex pullback envelope 2(1 - eps)^t, and finite-shot Chebyshev tail 1/(4 S delta^2) -> 0; Oseledets multiplicative ergodic theorem [62] is external.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
-          "coverage": "restricted",
-          "note": "One-step contraction rate (1 - eps) + eps L; ergodic Oseledets limit not formalized."
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.asymptotic_gs_esp_and_finite_shot_convergence",
+          "note": "Exact Filter.Tendsto asymptotic GS = ESP convergence (Eq. 10), uniform 2(1 - eps)^t pullback Cauchy bound, recurrent L < 1 Tendsto, and S -> infinity finite-shot concentration."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
+          "note": "Exact one-step recurrent contraction factor (1 - eps) + eps L < 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
           "note": "Exact exponential (1 - eps)^t trajectory decay for all t."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Asymptotic exponential convergence (1 - eps)^t -> 0 of initial-condition forgetting (GS = ESP, Eq. 10) for RF-QRC, uniform simplex pullback Cauchy convergence, recurrent QRC L < 1 asymptotic convergence, and finite-shot S -> infinity concentration."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Unitary reservoir evolution, computational-basis Born measurement, open/closed-loop Jacobian structure, and single-qubit depolarizing / amplitude-damping Kraus channels.",
-      "boundary": "Formalizes exact unitary Born measurement, Heisenberg observables W^{(k)}, analytic RF-QRC Jacobians, and exact single-qubit depolarizing/amplitude-damping Kraus operators; multi-qubit hardware gate layouts (Fig. 2 RY/CNOT ansatz) and PennyLane differentiation implementations are empirical.",
+      "boundary": "Formalizes the concrete n-qubit Fig. 2 hardware circuit, exact unitarity and CNOT count, exact R_y(theta) parameter-shift derivative rule, Born/Heisenberg equivalence, open/closed-loop Jacobians, and exact single-qubit depolarizing/amplitude-damping Kraus operators.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
           "note": "Exact single-qubit amplitude-damping Kraus operators."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
           "note": "Exact Heisenberg readout equivalence."
         },
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one",
-          "coverage": "restricted",
-          "note": "General unitary matrix model; specific Fig. 2 RY+CNOT ansatz left abstract."
+          "note": "Exact computational-basis Born probability simplex property."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
           "note": "Exact single-qubit depolarizing channel."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
-          "coverage": "restricted",
-          "note": "Exact multivariate chain rule for recurrent QRC; explicit hardware parameter-shift circuit for dp/du and dp/dr left general."
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.fig2_nqubit_circuit_and_parameter_shift",
+          "note": "Concrete n-qubit Fig. 2 RF-QRC hardware circuit unitarity, simplex Born probabilities, exact n(n-1)/2 CNOT count, and exact R_y parameter-shift rule."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
+          "note": "Exact multivariate chain-rule closed-loop Jacobian for recurrent QRC (Eqs. (22)–(23))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
           "note": "Exact recurrent conditional Jacobian holding driving signal u fixed."
         },
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional",
-          "coverage": "restricted",
-          "note": "Exact RF-QRC directional chain rule; gate-level parameter-shift implementation left general."
+          "note": "Exact RF-QRC closed-loop directional Jacobian (Eq. (24))."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
           "note": "Exact isotropic J_CLE = (1 - eps) I."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Concrete n-qubit Fig. 2 RF-QRC unitary circuit (H^{tensor n}, R_y layers, all-pairs n(n-1)/2 CNOTs), computational-basis Born/Heisenberg measurement, hardware R_y(theta) parameter-shift Jacobian circuit for Eqs. (23)–(24), open/closed-loop Jacobian structure, and single-qubit depolarizing / amplitude-damping Kraus channels."
+    },
+    "math": {
+      "boundary": "Formalizes all exact algebraic, hardware-circuit, parameter-shift, asymptotic dynamical contraction, chain-rule Jacobian, CLE/DGS threshold, and single-qubit CPTP noise contraction results in full from first principles; Oseledets multiplicative ergodic theorem [62] and numerical Lorenz-63/Lorenz-96 experiments are external/empirical.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
+          "note": "Exact amplitude-damping Kraus completeness, non-unitality, and contraction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.asymptotic_gs_esp_and_finite_shot_convergence",
+          "note": "Exact Filter.Tendsto asymptotic GS = ESP convergence (Eq. 10), uniform simplex pullback Cauchy bound 2(1 - eps)^t, recurrent L < 1 Tendsto, and finite-shot 1/(4 S delta^2) -> 0 concentration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
+          "note": "Exact Eq. (16) Born-Heisenberg equivalence."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one",
+          "note": "Exact probability simplex property."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
+          "note": "Exact depolarizing contraction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.fig2_nqubit_circuit_and_parameter_shift",
+          "note": "Concrete n-qubit Fig. 2 RF-QRC circuit unitarity, simplex Born probabilities, exact n(n-1)/2 CNOT count, and exact hardware R_y parameter-shift rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate_simplex_invariant",
+          "note": "Exact simplex invariance of Eq. (14)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
+          "note": "Exact recurrent closed-loop multivariate chain-rule Jacobian (Eqs. (22)–(23))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
+          "note": "Exact (1 - eps) + eps L contraction bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
+          "note": "Exact recurrent open-loop conditional Jacobian holding u fixed (Eqs. (25)–(26))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_cle_stability_monotonicity_and_dgs",
+          "note": "Exact negativity, monotonicity, and DGS threshold."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional",
+          "note": "Exact RF-QRC closed-loop directional Jacobian (Eq. (24))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
+          "note": "Exact (1 - eps)^t trajectory contraction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
+          "note": "Exact isotropic J_CLE = (1 - eps) I (Eq. (27))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.ridge_regression_global_minimum",
+          "note": "Exact global optimality of Eq. (18)–(19)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.unitary_conjugation_preserves_frobNormSq",
+          "note": "Exact unitary Frobenius isometry (gamma_tilde = 1)."
+        }
+      ],
+      "rank": "A",
+      "target": "Born/Heisenberg state update, Fig. 2 n-qubit circuit unitarity and R_y parameter-shift rule, simplex invariance, ridge optimality (Eqs. (12)–(19)), unitary non-contractivity and asymptotic GS = ESP convergence (Eqs. (10), (20)–(21)), analytic closed-loop and open-loop Jacobians and CLE/DGS threshold (Eqs. (11), (22)–(27), Table 1), and depolarizing/amplitude-damping channel contraction (Eqs. (29)–(34))."
     },
     "resource": {
       "rank": "not_applicable",
@@ -313,7 +212,143 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "76463ea3225f4d0de0b047d15923b460a39f849d"
-  }
+    "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2506.22335",
+  "errata": [],
+  "id": "ChaoticQRC25",
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Builds on recurrence-free quantum reservoir computing with leaky integration.",
+      "target": "RFReservoir24"
+    }
+  ],
+  "source": {
+    "kind": "paper",
+    "sha256": "38f8f4d833135e4ed22056c7f21a7c01bfbab8f64a23896f5e274205d5ca6091",
+    "url": "https://arxiv.org/pdf/2506.22335v1",
+    "version": "v1"
+  },
+  "summary": "Connects recurrent and recurrence-free quantum reservoir computers (QRCs and RF-QRCs) to generalized synchronization (GS) and the echo state property (ESP), derives analytic open- and closed-loop Jacobians for computing Lyapunov spectra, and analyzes noise-induced contraction. Formalizes Born/Heisenberg readout probability equivalence, the concrete n-qubit Fig. 2 fully-connected RF-QRC hardware circuit (H^{tensor n}, R_y encoding, all-pairs n(n-1)/2 CNOT entangling layer, second R_y layer) and exact hardware R_y(theta) parameter-shift rule for Eqs. (23)–(24), simplex invariance of leaky integration, global optimality of Tikhonov ridge regression, unitary Frobenius non-contractivity, exact exponential (1 - eps)^t RF-QRC contraction and asymptotic Filter.Tendsto GS = ESP convergence (Eq. 10) with uniform 2(1-eps)^t pullback Cauchy bound, Lipschitz recurrent QRC asymptotic contraction, finite-shot 1/(4 S delta^2) -> 0 convergence, exact closed-loop chain-rule and open-loop isotropic conditional Jacobians J_CLE = (1 - eps) I, unconditional stability, strict monotonicity, and explicit DGS leak-rate threshold eps > 1 - exp(dt * lambda^*), and exact Kraus completeness, non-unitality, and strict Hilbert-Schmidt contraction of single-qubit depolarizing and amplitude-damping channels.",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation",
+      "note": "Equivalence of Born probability |<k|V psi>|^2 and Heisenberg expectation <psi|W^{(k)}|psi> (Eq. (16))."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one",
+      "note": "Nonnegativity and unit sum of unitary computational-basis Born probabilities."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate_simplex_invariant",
+      "note": "Probability simplex invariance of leaky integration Eq. (14) for eps in [0, 1]."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.ridge_regression_global_minimum",
+      "note": "Exact global optimality of normal-equation solution for Tikhonov ridge regression (Eqs. (18)–(19))."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.unitary_conjugation_preserves_frobNormSq",
+      "note": "Unitary Frobenius isometry proving gamma_tilde = 1 (Eq. (21))."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp",
+      "note": "Exact (1 - eps)^t trajectory contraction proving unconditional RF-QRC GS = ESP (Eq. (20))."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction",
+      "note": "Contraction rate (1 - eps) + eps L for L-Lipschitz recurrent QRCs."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional",
+      "note": "Exact multivariate chain-rule closed-loop Jacobian for recurrent QRC (Eqs. (22)–(23))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional",
+      "note": "Exact directional closed-loop Jacobian for RF-QRC (Eq. (24))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian",
+      "note": "Exact open-loop conditional Jacobian J_CLE = (1 - eps) I + eps (dp/dr) with driving signal u held fixed (Eqs. (25)–(26))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian",
+      "note": "Exact isotropic open-loop conditional Jacobian J_CLE = (1 - eps) I for RF-QRC (Eq. (27))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_cle_stability_monotonicity_and_dgs",
+      "note": "Unconditional negativity, strict monotonicity in eps, and explicit DGS threshold eps > 1 - exp(dt * lambda^*) (Eq. (11), Table 1)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction",
+      "note": "Depolarizing channel trace preservation, unitality, and exact (1 - p)^2 Frobenius contraction (Eq. (34))."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction",
+      "note": "Amplitude-damping Kraus completeness, trace preservation, non-unitality, and strict (1 - p) squared Frobenius contraction (Eq. (33))."
+    },
+    {
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.fig2_nqubit_circuit_and_parameter_shift",
+      "note": "Concrete n-qubit Fig. 2 RF-QRC circuit unitarity, simplex Born probabilities, exact n(n-1)/2 CNOT count, and exact hardware R_y(theta) parameter-shift derivative rule for Eqs. (23)–(24)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.asymptotic_gs_esp_and_finite_shot_convergence",
+      "note": "Exact Filter.Tendsto asymptotic GS = ESP convergence (Eq. 10), uniform simplex pullback Cauchy bound 2(1 - eps)^t, recurrent L < 1 asymptotic convergence, and finite-shot 1/(4 S delta^2) -> 0 concentration."
+    }
+  ],
+  "title": "Robust quantum reservoir computers for forecasting chaotic dynamics: generalized synchronization and stability",
+  "venue": "arXiv:2506.22335v1",
+  "year": "2025"
 }

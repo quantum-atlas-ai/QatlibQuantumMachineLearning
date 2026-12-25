@@ -1,67 +1,123 @@
 {
-  "paper_id": "SpinQRC25",
-  "source_sha256": "5f29e6371111748d6b7e1e79609532b6d88c19806d6304bc2bdfbd7320b8ac9a",
-  "library_commit": "9cea2b690bccb503169709e6113f6e7c69b02e8f",
   "dimensions": {
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper is an experimental and physical-dynamics study without asymptotic sample-complexity or big-O generalization theorems."
+    },
+    "circuit": {
+      "boundary": "Formalizes the concrete N-spin NMR RF x-rotation pulse unitaries and group law, Ising free-evolution propagator ODE, unitary Heisenberg readout duality, and exact matrix-level N-spin Eq. (B3) Heisenberg evolution; physical NMR spectrometer FID acquisition is experimental.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SpinQRC25.nmr_rf_pulse_and_ising_eqB3_circuit": {
+              "coverage": "full",
+              "note": "Concrete N-spin NMR RF x-rotation pulse unitaries (Eq. E1), Ising free-evolution ODE (Eq. E3), and exact matrix-level Eq. (B3) Heisenberg evolution."
+            },
+            "QatlibQuantumMachineLearning.Papers.SpinQRC25.time_multiplexed_duality_and_ising_eqB3": {
+              "coverage": "full",
+              "note": "Exact Heisenberg readout duality Eq. (B2) and N-spin Ising transition-frequency spectrum Eq. (B3)."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Concrete N-spin NMR RF x-rotation pulse sequence (Eq. E1), Ising free-evolution unitary propagator U_Ising(t) = exp(-i H t) (Eq. E3), and exact matrix-level time-multiplexed Heisenberg readout U_Ising(t)^dag (sigma_+^{(0)} tensor I) U_Ising(t) (Eqs. B2–B3)."
+    },
     "math": {
-      "target": "Single-spin Lindblad T_1/T_2 master equation (Eqs. E4–E8), relaxation contraction vs. unitary distance preservation (Appendix I), and Ising Heisenberg time-multiplexed spectrum (Eqs. B2–B3).",
-      "boundary": "Proves the exact single-spin Lindblad equations, Eq. (E8), fading-memory contraction vs. unitary invariance, readout duality, and the N-spin Ising frequency spectrum; coupled N-spin full Lindblad numerical simulations, experimental NMR NARMA/weather benchmarks, and generic Krylov-dimension lower bounds (Ref. [71]) are external.",
+      "boundary": "Proves exact single-spin and N-spin Eq. (E9) Lindblad equations, Eq. (E8), exact N-spin non-unital eigenbasis contraction exp(-n tau / T_max) < 1 across all nontrivial modes vs. unitary invariance, readout duality, and the N-spin Ising frequency spectrum; experimental NMR NARMA/weather benchmarks and external Ref. [71] Krylov bounds are empirical/external.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.SpinQRC25.lindblad_relaxation_equilibrium_and_eqE8": {
               "coverage": "full",
               "note": "Exact derivation of trace preservation, rho_eq, T_1 rate, Eq. (E8), and HasDerivAt ODE solutions."
+            },
+            "QatlibQuantumMachineLearning.Papers.SpinQRC25.multi_spin_eqE9_lindblad_and_contraction": {
+              "coverage": "full",
+              "note": "Concrete N-spin Eq. (E9) independent Lindblad trace preservation, product thermal fixed point, and exact non-unital eigenbasis spectral contraction."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.SpinQRC25.fading_memory_contraction_vs_unitary_invariance": {
-              "coverage": "restricted",
-              "note": "Exact single-spin relaxation contraction and arbitrary-d unitary distance preservation; multi-spin coupled non-unital contraction external."
+              "coverage": "full",
+              "note": "Exact single-spin relaxation contraction and arbitrary-dimension unitary Hilbert-Schmidt distance preservation."
+            },
+            "QatlibQuantumMachineLearning.Papers.SpinQRC25.multi_spin_eqE9_lindblad_and_contraction": {
+              "coverage": "full",
+              "note": "Concrete N-spin Eq. (E9) independent Lindblad trace preservation, product thermal fixed point, and exact non-unital eigenbasis spectral contraction."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SpinQRC25.nmr_rf_pulse_and_ising_eqB3_circuit": {
+              "coverage": "full",
+              "note": "Concrete N-spin NMR RF x-rotation pulse unitarity/group law, Ising free-evolution ODE, and exact matrix-level Eq. (B3) Heisenberg evolution."
+            },
             "QatlibQuantumMachineLearning.Papers.SpinQRC25.time_multiplexed_duality_and_ising_eqB3": {
               "coverage": "full",
               "note": "Exact Eq. (B2) duality and N-spin Eq. (B3) Ising frequency formula for all N >= 1."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "reason": "The paper is an experimental and physical-dynamics study without asymptotic sample-complexity or big-O generalization theorems.",
-      "claims": {}
-    },
-    "circuit": {
-      "target": "Time-multiplexed Heisenberg observable readout and Ising spin-network free evolution (Appendix B).",
-      "boundary": "Formalizes the unitary Heisenberg readout duality and exact Ising transition frequencies; NMR RF pulse sequences and continuous-time FID hardware acquisition are outside scope.",
-      "claims": {
-        "c003": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SpinQRC25.time_multiplexed_duality_and_ising_eqB3": {
-              "coverage": "restricted",
-              "note": "Exact Heisenberg duality and Ising spectrum; experimental RF pulse implementation external."
-            }
-          }
-        }
-      }
+      },
+      "target": "Single-spin and full N-spin independent Lindblad T_1/T_2 master equation (Eqs. E4–E9), full N-spin non-unital eigenbasis fading-memory contraction vs. unitary distance preservation (Appendix I), and Ising Heisenberg time-multiplexed spectrum (Eqs. B2–B3)."
     },
     "resource": {
-      "reason": "Experimental runtime comparisons in Appendix B are qualitative platform discussions rather than formal gate- or shot-complexity bounds.",
-      "claims": {}
+      "claims": {},
+      "reason": "Experimental runtime comparisons in Appendix B are qualitative platform discussions rather than formal gate- or shot-complexity bounds."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Eqs. (E4)–(E9) assert trace preservation, product thermal fixed point tensor_k rho_eq(p_k), longitudinal T_1 rate, and T_2^{-1} = (2T_1)^{-1} + T_phi^{-1}."
+      },
+      "c002": {
+        "math": "Eq. (1) and Appendix I assert strict geometric fading-memory contraction under relaxation vs. exact unitary Hilbert-Schmidt distance preservation."
+      },
+      "c003": {
+        "circuit": "Eqs. (E1), (E3), and (B2)–(B3) specify the N-spin NMR RF x-rotation pulses, Ising free-evolution propagator, and matrix-level Heisenberg evolution of sigma_+^{(0)} tensor I.",
+        "math": "Eqs. (B2)–(B3) assert Heisenberg readout duality and exact N-spin Ising transition frequencies across all 2^{N-1} spectator bitstrings."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Eqs. (E4)–(E9) against fixed arXiv:2508.12383v2 p. 13; proved single-spin and N-spin trace preservation, product thermal fixed point, Eq. (E8), and HasDerivAt ODE solutions."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Eq. (1) and Appendix I against fixed arXiv:2508.12383v2 pp. 2, 18; proved single-spin and full N-spin non-unital eigenbasis contraction exp(-n tau / T_max) < 1 vs. unitary isometry."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Eqs. (B1)–(B3), (E1), (E3) against fixed arXiv:2508.12383v2 pp. 10, 12–13; proved RF pulse unitarity/group law, Ising propagator ODE, readout duality, and exact matrix-level Eq. (B3) evolution."
+      }
+    },
+    "contributions": {
+      "Appendix B Eqs. (B1)–(B3) & Appendix E Eqs. (E1), (E3) (pp. 10, 12–13): NMR RF pulse unitaries, Ising free-evolution ODE, Heisenberg readout duality, and exact N-spin matrix-level Eq. (B3) coherence spectrum": [
+        "c003"
+      ],
+      "Appendix E Eqs. (E4)–(E9) (p. 13): single-spin and N-spin independent Lindblad relaxation superoperator, thermal product equilibrium fixed point, and Eq. (E8) T_2^{-1} derivation": [
+        "c001"
+      ],
+      "Eq. (1) & Appendix I (pp. 2, 18): single-spin and full N-spin non-unital eigenbasis geometric fading-memory contraction vs. unitary Frobenius distance invariance": [
+        "c002"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+  "paper_id": "SpinQRC25",
+  "source_sha256": "5f29e6371111748d6b7e1e79609532b6d88c19806d6304bc2bdfbd7320b8ac9a"
 }

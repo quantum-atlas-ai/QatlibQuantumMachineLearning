@@ -1,150 +1,228 @@
 {
-  "id": "CircCentric18",
-  "title": "Circuit-centric quantum classifiers",
+  "arxiv_id": "1804.00633",
   "authors": [
     "Maria Schuld",
     "Alex Bocharov",
     "Krysta Svore",
     "Nathan Wiebe"
   ],
-  "year": "2018",
-  "venue": "arXiv:1804.00633v1",
-  "arxiv_id": "1804.00633",
-  "doi": "10.48550/arXiv.1804.00633",
   "cite_key": "CircCentric18",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1804.00633v1",
-    "version": "v1",
-    "sha256": "cbac8da3edf2daa673f01315581690cbbabe5634c6bbf7e83b7afd35aae600b2"
-  },
-  "summary": "Introduces the low-depth amplitude-encoded circuit-centric quantum classifier with code-block entangling layers and classical linear-combination-of-unitaries (CLCU) analytical gradients. Formalizes exact unitarity of Eq. (6) parametric gates G(alpha, beta, gamma, phi), rigorous HasDerivAt proofs of Eqs. (12)–(14) CLCU parameter derivatives and controlled-gate derivative decomposition, Observation 2's exact 4x4 controlled-gate diagonalization and R_Z commutation identities together with multi-block gate counts (<= 2 K n, verifying Fig. 4's 32+1 gates and 100 parameters for 256-D inputs) and the 4-qubit maximally mixed marginal witness, Observation 3's Hadamard-test interference formula Re<A|B> = 2 p(a=0) - 1, readout sigma_z identities, and Section IV.E.3 unitary non-amplification of input and gate noise.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section II.B Eq. (6) & Section IV.C Eqs. (12)–(14) (PDF pp. 5, 10)",
-      "statement": "The parametric single-qubit gate e^{i phi} G(alpha, beta, gamma) (Eq. 6) is strictly unitary for all real angles; its exact partial derivatives satisfy the CLCU formulas d_alpha G = G(alpha + pi/2, beta, gamma) (Eq. 12), d_beta G = (1/2) G(alpha, beta + pi/2, 0) + (1/2) G(alpha, beta + pi/2, pi) (Eq. 13), d_gamma G = (1/2) G(alpha, 0, gamma + pi/2) + (1/2) G(alpha, pi, gamma + pi/2) (Eq. 14), and d_mu C(G) = (1/2)(C(d_mu G) - C(-d_mu G)).",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section II.B Eq. (6) & Section IV.C Eqs. (12)–(14) (PDF pp. 5, 10)",
+      "statement": "The parametric single-qubit gate e^{i phi} G(alpha, beta, gamma) (Eq. 6) is strictly unitary for all real angles; its exact partial derivatives satisfy the CLCU formulas d_alpha G = G(alpha + pi/2, beta, gamma) (Eq. 12), d_beta G = (1/2) G(alpha, beta + pi/2, 0) + (1/2) G(alpha, beta + pi/2, pi) (Eq. 13), d_gamma G = (1/2) G(alpha, 0, gamma + pi/2) + (1/2) G(alpha, pi, gamma + pi/2) (Eq. 14), and d_mu C(G) = (1/2)(C(d_mu G) - C(-d_mu G))."
     },
     {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
       "id": "c002",
       "locator": "Sections III.A–B & IV.E.1, Observation 2 & Fig. 4 (PDF pp. 6–7, 11)",
-      "statement": "Every controlled diagonalizable gate satisfies C(Q diag(e^{i lambda}, e^{i(lambda+phi)}) Q^dagger) = (I tensor Q) C(P(phi)) (I tensor Q^dagger) (P(lambda) tensor I) and R_Z commutes with C(P(phi)) on either wire (Observation 2); K code blocks on n qubits require Kn + sum_k n/gcd(n, r_k) <= 2Kn gates (giving 32 + 1 = 33 gates and 100 parameters for 2^8 = 256 inputs in Fig. 4); the 4-qubit r = 1 example prepares a normalized state with maximally mixed marginal rho_{01} = (1/4) I_4.",
+      "statement": "Every controlled diagonalizable gate satisfies C(Q diag(e^{i lambda}, e^{i(lambda+phi)}) Q^dagger) = (I tensor Q) C(P(phi)) (I tensor Q^dagger) (P(lambda) tensor I) and R_Z commutes with C(P(phi)) on either wire (Observation 2); K code blocks on n qubits require Kn + sum_k n/gcd(n, r_k) <= 2Kn gates (giving 32 + 1 = 33 gates and 100 parameters for 2^8 = 256 inputs in Fig. 4); the 4-qubit r = 1 example prepares a normalized state with maximally mixed marginal rho_{01} = (1/4) I_4."
+    },
+    {
       "aspects": [
         "math",
         "circuit",
         "resource"
-      ]
-    },
-    {
+      ],
       "id": "c003",
       "locator": "Sections II.C, IV.C & IV.E.3, Eq. (8) & Observation 3 (PDF pp. 5–6, 10–12)",
-      "statement": "Under standard sigma_z = diag(+1, -1), p(q_0 = 0) = (1 + E(sigma_z))/2 and p(q_0 = 1) = (1 - E(sigma_z))/2; the Hadamard-test interference circuit yields p(a = 0) = 1/2 + (1/2) Re<A|B> (Observation 3); across an L-gate unitary circuit, input perturbations are preserved identically (||U phi - U phi'|| = ||phi - phi'||) and gate errors accumulate at most additively (<= ||phi - phi'|| + (sum_l eps_l)||phi'||, yielding 4 L delta when eps_l <= 4 delta).",
-      "aspects": [
-        "math",
-        "circuit",
-        "resource"
-      ]
+      "statement": "Under standard sigma_z = diag(+1, -1), p(q_0 = 0) = (1 + E(sigma_z))/2 and p(q_0 = 1) = (1 - E(sigma_z))/2; the Hadamard-test interference circuit yields p(a = 0) = 1/2 + (1/2) Re<A|B> (Observation 3); across an L-gate unitary circuit, input perturbations are preserved identically (||U phi - U phi'|| = ||phi - phi'||) and gate errors accumulate at most additively (<= ||phi - phi'|| + (sum_l eps_l)||phi'||, yielding 4 L delta when eps_l <= 4 delta)."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
-      "claims": [
-        "c001"
-      ],
-      "note": "Unitarity of Eq. (6), rigorous HasDerivAt proofs of Eqs. (12)–(14) CLCU derivatives, and controlled-gate derivative decomposition."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
-      "claims": [
-        "c002"
-      ],
-      "note": "Observation 2 exact 4x4 controlled-gate diagonalization and R_Z commutation, code-block gate count bound <= 2Kn, Fig. 4 verification, and 4-qubit maximally mixed marginal witness."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
-      "claims": [
-        "c003"
-      ],
-      "note": "First-qubit sigma_z readout identities, Observation 3 Hadamard-test interference formula, and Section IV.E.3 unitary non-amplification of input and gate noise."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Parametric gate unitarity (Eq. 6), exact CLCU derivatives (Eqs. 12–14), Observation 2 identities, Observation 3 Hadamard test, 4-qubit entanglement witness, and unitary noise non-amplification (§IV.E.3).",
-      "boundary": "Proves all analytical unitarity, derivative, matrix-identity, Hadamard-test, marginal-trace, and additive error-propagation results; topological universality cited from Ref. [29] (Observation 1), Clifford+T Solovay-Kitaev compilation cited from Refs. [38–41], and empirical benchmark tables (§V) are outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
-          "coverage": "full",
-          "note": "Exact unitarity and HasDerivAt CLCU derivative proofs."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
-          "coverage": "full",
-          "note": "Exact Observation 2 matrix identities, counts, and 4-qubit marginal."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
-          "coverage": "full",
-          "note": "Exact readout, Hadamard test, and additive L-gate noise bound."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "Asymptotic O(log(1/delta)) Clifford+T compilation and O(Var/eps^2) / O(1/eps) sampling scalings are cited from external references rather than proved as standalone theorems in the paper."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Code-block controlled-gate decomposition (Observation 2), CLCU shifted-circuit gradient evaluation (Eqs. 12–14), and Hadamard-test ancilla interference (Observation 3).",
-      "boundary": "Formalizes the exact 2-qubit Observation 2 gate identities, CLCU shifted-gate derivatives, and Hadamard-test overlap probability; general n-qubit ZXZ full-block rewriting induction and arbitrary state-preparation circuit S_x compilation are outside scope.",
+      "boundary": "Formalizes exact single-qubit Z-X-Z Euler factorization, full n-qubit gate-lifting Observation 2 rewriting and R_Z/P commutativity across arbitrary controlled-phase layers, constructive recursive n-qubit amplitude state-preparation circuit S_x, CLCU shifted-gate derivatives, and Hadamard-test interference.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.amplitude_state_prep_circuit_and_resources",
+          "note": "Constructive recursive n-qubit unitary S_x preparing any normalized 2^n-D vector with <= 2*2^n gates."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.euler_zxz_decomp",
+          "note": "Constructive single-qubit Z-X-Z Euler factorization for arbitrary 2x2 unitaries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
           "note": "Exact shifted-gate CLCU decomposition for single and controlled gates."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
-          "coverage": "restricted",
-          "note": "Exact 2-qubit Observation 2 identities and 4-qubit witness; general n-qubit ZXZ block sweep external."
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_nqubit_full_block_rewriting",
+          "note": "Full n-qubit Observation 2 controlled-gate rewriting, R_Z/P layer commutation, and <= 5n parameter budget."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
+          "note": "Exact 2-qubit Observation 2 identities, multi-block gate count, and 4-qubit maximally mixed marginal witness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
           "note": "Exact Hadamard-test interference and unitary circuit noise stability."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Full n-qubit code-block controlled-gate decomposition via Z-X-Z Euler rewriting (Observation 2, Eq. 10), constructive n-qubit amplitude state preparation S_x (§IV.E.1), CLCU shifted-circuit gradient evaluation (Eqs. 12–14), and Hadamard-test ancilla interference (Observation 3)."
     },
-    "resource": {
-      "rank": "B",
-      "target": "Polylogarithmic code-block gate/parameter count Kn + sum_k n/gcd(n, r_k) <= 2Kn (Fig. 4, §IV.E.1) and additive L-gate error accumulation (§IV.E.3).",
-      "boundary": "Formalizes exact code-block gate counts, Fig. 4 100-parameter verification, and exact L-gate additive noise propagation; state-preparation 2^n CNOT overhead and shot counts are outside scope.",
+    "math": {
+      "boundary": "Proves all analytical unitarity, derivative, Euler-factorization, full n-qubit Observation 2 rewriting, constructive S_x amplitude preparation, Hadamard-test, marginal-trace, Bernoulli variance/Chebyshev shot-bound, and additive error-propagation results; topological universality cited from Ref. [29] (Observation 1), Clifford+T Solovay-Kitaev compilation cited from Refs. [38–41], and empirical benchmark tables (§V) are outside scope.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.amplitude_state_prep_circuit_and_resources",
+          "note": "Constructive recursive n-qubit unitary S_x preparing any normalized 2^n-D vector with <= 2*2^n gates."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.bernoulli_shot_complexity_secIVE2",
+          "note": "Exact Pauli-Z variance Var(sigma_z) = 4 nu (1 - nu) <= 1 and Chebyshev shot bound S >= 3 Var(sigma_z)/(4 eps^2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.euler_zxz_decomp",
+          "note": "Constructive single-qubit Z-X-Z Euler factorization for arbitrary 2x2 unitaries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
+          "note": "Exact unitarity and HasDerivAt CLCU derivative proofs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_nqubit_full_block_rewriting",
+          "note": "Full n-qubit Observation 2 controlled-gate rewriting, R_Z/P layer commutation, and <= 5n parameter budget."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
+          "note": "Exact Observation 2 matrix identities, counts, and 4-qubit marginal."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
+          "note": "Exact readout, Hadamard test, and additive L-gate noise bound."
+        }
+      ],
+      "rank": "A",
+      "target": "Parametric gate unitarity (Eq. 6), exact CLCU derivatives (Eqs. 12–14), Z-X-Z Euler decomposition and Observation 2 n-qubit identities (Eq. 10), recursive amplitude state preparation S_x, Observation 3 Hadamard test, Bernoulli variance & Chebyshev shot bound (§IV.E.2), 4-qubit entanglement witness, and unitary noise non-amplification (§IV.E.3)."
+    },
+    "resource": {
+      "boundary": "Formalizes exact code-block gate counts, Fig. 4 100-parameter verification, <= 5n block parameter bound, recursive <= 2*2^n state-preparation gate count, finite-shot Chebyshev repetition complexity S >= 3 Var(sigma_z)/(4 eps^2), and exact L-gate additive noise propagation.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.amplitude_state_prep_circuit_and_resources",
+          "note": "Exact recursive state-preparation gate count 2*2^n - 1 <= 2*2^n (Sec. IV.E.1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.bernoulli_shot_complexity_secIVE2",
+          "note": "Exact Bernoulli variance identity and Chebyshev repetition bound S >= 3 Var(sigma_z)/(4 eps^2) (Sec. IV.E.2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_nqubit_full_block_rewriting",
+          "note": "Exact <= 5n code-block parameter budget (Sec. III.B, Eq. 10)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
           "note": "Exact multi-block gate counts and Fig. 4 verification."
         },
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
-          "coverage": "restricted",
-          "note": "Exact additive L-gate error budget; sampling shot complexity cited externally."
+          "note": "Exact additive L-gate error accumulation bound (Sec. IV.E.3)."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Polylogarithmic code-block gate/parameter count Kn + sum_k n/gcd(n, r_k) <= 2Kn and <= 5n per block (Fig. 4, §III.B, §IV.E.1), recursive 2^n state-preparation gate count (§IV.E.1), finite-shot Bernoulli repetition bound (§IV.E.2), and additive L-gate error accumulation (§IV.E.3)."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "07d175a85601d3472f42b0af51460d5721ca641b"
-  }
+    "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1804.00633",
+  "errata": [],
+  "id": "CircCentric18",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "cbac8da3edf2daa673f01315581690cbbabe5634c6bbf7e83b7afd35aae600b2",
+    "url": "https://arxiv.org/pdf/1804.00633v1",
+    "version": "v1"
+  },
+  "summary": "Introduces the low-depth amplitude-encoded circuit-centric quantum classifier with code-block entangling layers and classical linear-combination-of-unitaries (CLCU) analytical gradients. Formalizes exact unitarity of Eq. (6) parametric gates G(alpha, beta, gamma, phi), rigorous HasDerivAt proofs of Eqs. (12)–(14) CLCU parameter derivatives and controlled-gate derivative decomposition, constructive single-qubit Z-X-Z Euler decomposition and full n-qubit Observation 2 controlled-gate rewriting and R_Z/P commutation across arbitrary controlled-phase layers with <= 5n parameter budget (Eq. 10) plus multi-block gate counts (<= 2 K n, Fig. 4) and 4-qubit maximally mixed marginal witness, constructive recursive n-qubit amplitude state-preparation circuit S_x preparing any normalized 2^n-D vector with <= 2*2^n elementary gates (Sec. IV.E.1), Observation 3 Hadamard-test interference and readout sigma_z identities, finite-shot Bernoulli repetition complexity S >= 3 Var(sigma_z)/(4 eps^2) (Sec. IV.E.2), and Section IV.E.3 unitary non-amplification of input and gate noise.",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
+      "note": "Unitarity of Eq. (6), rigorous HasDerivAt proofs of Eqs. (12)–(14) CLCU derivatives, and controlled-gate derivative decomposition."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
+      "note": "Observation 2 exact 4x4 controlled-gate diagonalization and R_Z commutation, code-block gate count bound <= 2Kn, Fig. 4 verification, and 4-qubit maximally mixed marginal witness."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
+      "note": "First-qubit sigma_z readout identities, Observation 3 Hadamard-test interference formula, and Section IV.E.3 unitary non-amplification of input and gate noise."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.euler_zxz_decomp",
+      "note": "Constructive single-qubit Z-X-Z Euler factorization U = e^{i alpha} R_Z(mu_1) R_X(mu_2) R_Z(mu_3) for every 2x2 unitary (Observation 2, p. 7)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_nqubit_full_block_rewriting",
+      "note": "Full n-qubit controlled-diagonalizable rewriting, R_Z and P(lam) commutativity across arbitrary controlled-phase layers, and <= 5n code-block parameter budget (Sec. III.B, Eq. 10)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.amplitude_state_prep_circuit_and_resources",
+      "note": "Constructive recursive n-qubit unitary state-preparation circuit S_x preparing any normalized 2^n-D amplitude vector from |0^n> with exact elementary gate count 2*2^n - 1 <= 2*2^n (Sec. IV.E.1)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.bernoulli_shot_complexity_secIVE2",
+      "note": "Exact Pauli-Z variance identity Var(sigma_z) = 4 nu (1 - nu) <= 1 and Chebyshev finite-shot repetition bound S >= 3 Var(sigma_z) / (4 eps^2) (Sec. IV.E.2)."
+    }
+  ],
+  "title": "Circuit-centric quantum classifiers",
+  "venue": "arXiv:1804.00633v1",
+  "year": "2018"
 }

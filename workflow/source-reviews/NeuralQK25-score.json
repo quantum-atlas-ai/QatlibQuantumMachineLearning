@@ -1,109 +1,198 @@
 {
-  "paper_id": "NeuralQK25",
-  "source_sha256": "c89580f3d60d5d4e489fc0eb258e15e5601640d63b45eca34a6f49fedccb0b14",
-  "library_commit": "89820f2bd8b8f1f95df806315b7f1c52f9edf671",
   "dimensions": {
-    "math": {
-      "target": "Iterative QNN scaling decoupling, quantum representer theorem for EQK vs. explicit QNN, EQK/PQK/MKL PSD & KTA bounds, CPTP noise models, and perfect-training SVM redundancy.",
-      "boundary": "Proves all analytical claims across Sections II–VII and Appendices A–C including errata e001–e002 and out-of-sample generalization boundary witness; empirical Fashion-MNIST/MNIST/toy-dataset simulations and external Theorem 1 of Thanasilp et al. (2024) remain outside scope.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity": {
-              "coverage": "full",
-              "note": "Exact parameter count, decoupling, and single-qubit purity lower bound."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit": {
-              "coverage": "full",
-              "note": "Exact representer optimality, Eq. (12) audit, and generalization boundary witness."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise": {
-              "coverage": "full",
-              "note": "Exact PSD, KTA, and CPTP noise proofs."
-            }
-          }
-        },
-        "c004": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity": {
-              "coverage": "full",
-              "note": "Exact Appendix C redundancy, Chebyshev tail, and Eq. (32) spectral monotonicity."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "reason": "The paper quotes O(M^2) kernel evaluation, Chebyshev exponential-concentration scaling from Thanasilp et al. (2024), and the generalization error bound Eq. (31) from Huang et al. (2021) without proving new asymptotic theorems.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper quotes O(M^2) kernel evaluation, Chebyshev exponential-concentration scaling from Thanasilp et al. (2024), and the generalization error bound Eq. (31) from Huang et al. (2021) without proving new asymptotic theorems."
     },
     "circuit": {
-      "target": "Iterative n-qubit data re-uploading QNN with controlled-SU(2) entanglers, last-layer absorption, and single-qubit amplitude/phase damping channels.",
-      "boundary": "Formalizes the product-state decoupling under zero-initialized entanglers, exact last-layer Heisenberg absorption with Eq. (12) witness, and single-qubit CPTP Kraus channels; explicit multi-qubit compiled 1-to-n CNOT cascade simulations are outside scope.",
+      "boundary": "Formalizes the concrete compiled n-qubit Eq. (6) QNN and exact zero-init product decoupling, the concrete compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit and exact all-zeros P_0 fidelity readout, exact last-layer Heisenberg absorption (with disjoint typo witness e001), and exact single-qubit CPTP Kraus channels.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout": {
+              "coverage": "full",
+              "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
+            },
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_eq6_qnn_and_decoupling": {
+              "coverage": "full",
+              "note": "Compiled n-qubit L-layer Eq. (6) QNN unitarity and exact zero-init factorization to localLayer (eq5SingleQubitQNN)."
+            },
             "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity": {
-              "coverage": "restricted",
-              "note": "Exact product-state decoupling; full multi-layer gate compilation external."
+              "coverage": "full",
+              "note": "Exact product-state partial-trace preservation under zero-initialized entanglers."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit": {
               "coverage": "full",
-              "note": "Exact Heisenberg absorption and Eq. (12) counterexample."
+              "note": "Exact Heisenberg absorption circuit identity."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout": {
+              "coverage": "full",
+              "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
+            },
             "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise": {
               "coverage": "full",
               "note": "Exact amplitude and phase damping CPTP completeness."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Compiled iterative n-qubit L-layer Eq. (6) data re-uploading QNN with controlled-SU(2) entanglers, compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit with Eq. (3) P_0 readout, last-layer Heisenberg absorption, and single-qubit amplitude/phase damping channels."
     },
-    "resource": {
-      "target": "Exact trainable parameter count 3(2n-1)L and one-shot vs. iterative kernel-matrix evaluation budget.",
-      "boundary": "Exact parameter count and symmetric kernel evaluation comparison formalized; finite-shot estimation complexity and classical SVM solver runtime are outside scope.",
+    "math": {
+      "boundary": "Proves all analytical claims across Sections II–VII and Appendices A–C including disjoint typo witnesses e001–e002 and out-of-sample generalization boundary witness; empirical Fashion-MNIST/MNIST/toy-dataset simulations and external Theorem 1 of Thanasilp et al. (2024) remain outside scope.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout": {
+              "coverage": "full",
+              "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
+            },
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_eq6_qnn_and_decoupling": {
+              "coverage": "full",
+              "note": "Compiled n-qubit L-layer Eq. (6) QNN unitarity and exact zero-init tensor-product decoupling."
+            },
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.finite_shot_kernel_matrix_budget": {
+              "coverage": "full",
+              "note": "Finite-shot Chebyshev union-bound Gram-matrix budget S >= kernelMatrixEvals M / (4 eps^2 delta) and one-shot vs. T-step cost."
+            },
             "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity": {
-              "coverage": "restricted",
-              "note": "Exact parameter count and one-shot kernel evaluation ratio; shot counts external."
+              "coverage": "full",
+              "note": "Exact parameter count, decoupling, and single-qubit purity lower bound."
             }
-          }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.last_layer_split_representer_and_eq12_audit": {
+              "coverage": "full",
+              "note": "Exact representer optimality, Heisenberg conjugation, and generalization boundary witness (with disjoint typo witness e001)."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.compiled_1toN_eq15_circuit_and_readout": {
+              "coverage": "full",
+              "note": "Compiled 1-to-n Eq. (15) CNOT-cascade EQK circuit unitarity and exact Eq. (3) P_0 fidelity readout."
+            },
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.neural_kernels_psd_alignment_and_noise": {
+              "coverage": "full",
+              "note": "Exact PSD, KTA, and CPTP noise proofs."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.perfect_training_redundancy_and_capacity": {
+              "coverage": "full",
+              "note": "Exact Appendix C redundancy (with disjoint typo witness e002), Chebyshev tail, and Eq. (32) spectral monotonicity."
+            }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Compiled Eq. (6) QNN and Eq. (15) 1-to-n CNOT-cascade circuit unitarity and decoupling, finite-shot Gram-matrix concentration budget, quantum representer theorem for EQK vs. explicit QNN, EQK/PQK/MKL PSD & KTA bounds, CPTP noise models, and perfect-training SVM redundancy."
+    },
+    "resource": {
+      "boundary": "Exact parameter count, symmetric kernel evaluation comparison, and finite-shot Chebyshev + union-bound total circuit execution budget formalized; classical SVM solver runtime is external.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.finite_shot_kernel_matrix_budget": {
+              "coverage": "full",
+              "note": "Finite-shot Chebyshev union-bound Gram-matrix sample budget S >= kernelMatrixEvals M / (4 eps^2 delta) and total circuit executions E*S vs. T*E*S."
+            },
+            "QatlibQuantumMachineLearning.Papers.NeuralQK25.qnn_iterative_scaling_and_purity": {
+              "coverage": "full",
+              "note": "Exact 3(2n-1)L parameter count and one-shot vs. T-step symmetric kernel evaluation ratio."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Exact trainable parameter count 3(2n-1)L, one-shot vs. T-step iterative kernel-matrix evaluation budget, and finite-shot symmetric Gram-matrix estimation complexity S >= M(M+1)/(8 eps^2 delta)."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Eqs. (5)–(6), (15) and Figs. 2, 4 specify the compiled n-qubit controlled-SU(2) QNN and 1-to-n CNOT-cascade EQK readout circuit.",
+        "math": "Sec. III asserts 3(2n-1)L parameters, decoupling preservation of rho^(1), and purity >= 1/2.",
+        "resource": "Secs. II–III assert 3(2n-1)L parameters, M(M+1)/2 one-shot vs. T*M(M+1)/2 iterative evaluations, and finite-shot Gram estimation budget."
+      },
+      "c002": {
+        "circuit": "Eqs. (11)–(12) specify absorbing the last variational layer V into the measurement observable.",
+        "math": "Sec. IV.A asserts Heisenberg last-layer splitting (fixing Eq. 12 typo e001) and EQK <= explicit QNN regularized empirical risk."
+      },
+      "c003": {
+        "circuit": "Eqs. (3), (15), (20)–(23) specify the fidelity P_0 overlap circuit and amplitude/phase damping Kraus operators.",
+        "math": "Secs. II, V–VI and App. A assert symmetry/PSD of EQK/PQK/MKL, |KA| <= 1, KTA denominator M, and CPTP noise completeness."
+      },
+      "c004": {
+        "math": "Sec. VII and Apps. B–C assert zero-cost fidelity loss, balanced perfect-training SVM/QNN equivalence (fixing Eq. C2 typo e002), Chebyshev bound, and capacity monotonicity."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Eqs. (5)–(7), (15) against fixed arXiv:2401.04642v2 pp. 2–6; proved compiled n-qubit Eq. (6) QNN decoupling, compiled 1-to-n Eq. (15) circuit & P_0 readout, parameter/evaluation counts, finite-shot Gram budget, and purity >= 1/2."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Eqs. (8)–(14) against fixed arXiv:2401.04642v2 p. 5; proved Heisenberg conjugation, disjoint Eq. (12) typo witness e001, representer theorem, and out-of-sample boundary witness."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Eqs. (2)–(3), (17)–(23), (A2)–(A5) against fixed arXiv:2401.04642v2; proved EQK/PQK/MKL PSD, KTA denominator M, CPTP damping completeness, and Eq. (15) P_0 fidelity readout."
+      },
+      "c004": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified Eqs. (29)–(32), (B1)–(B3), (C1)–(C3) against fixed arXiv:2401.04642v2; proved balanced perfect-training equivalence, disjoint Eq. (C2) typo witness e002, Chebyshev bound, and capacity monotonicity."
+      }
+    },
+    "contributions": {
+      "Section III Eqs. (5)–(7), Section IV.B Eq. (15), Figs. 2 & 4 (pp. 2–6): compiled n-qubit Eq. (6) QNN & zero-init decoupling, compiled 1-to-n Eq. (15) CNOT-cascade circuit & P_0 readout, 3(2n-1)L parameter count, finite-shot Gram budget, and single-qubit purity >= 1/2": [
+        "c001"
+      ],
+      "Section IV.A Eqs. (8)–(14) (p. 5): Heisenberg last-layer absorption (with Eq. (12) adjoint typo e001) and Hilbert-Schmidt orthogonal-projection quantum representer theorem": [
+        "c002"
+      ],
+      "Section VII & Appendices B–C, Eqs. (29)–(32), (B1)–(B3), (C1)–(C3): fidelity loss zero-cost characterization, balanced perfect-training SVM/QNN equivalence (with Eq. C2 subscript typo e002), Chebyshev tail, and regularized capacity monotonicity": [
+        "c004"
+      ],
+      "Sections II, V–VI & Appendix A, Eqs. (2)–(3), (17)–(23), (A2)–(A5): EQK/PQK/MKL PSD, Cauchy-Schwarz alignment & KTA denominator M, and amplitude/phase damping CPTP channels": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "b5bafcc98ae895a8aa6ea97efef1c3e26d7219fc",
+  "paper_id": "NeuralQK25",
+  "source_sha256": "c89580f3d60d5d4e489fc0eb258e15e5601640d63b45eca34a6f49fedccb0b14"
 }
