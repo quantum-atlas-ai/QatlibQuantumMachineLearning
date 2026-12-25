@@ -1,0 +1,602 @@
+{
+  "id": "CovarQKern21",
+  "title": "Covariant quantum kernels for data with group structure",
+  "authors": [
+    "Jennifer R. Glick",
+    "Tanvi P. Gujarati",
+    "Antonio D. Córcoles",
+    "Youngseok Kim",
+    "Abhinav Kandala",
+    "Jay M. Gambetta",
+    "Kristan Temme"
+  ],
+  "year": "2021",
+  "venue": "arXiv:2105.03406v2 (2022)",
+  "arxiv_id": "2105.03406",
+  "doi": "10.48550/arXiv.2105.03406",
+  "cite_key": "CovarQKern21",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2105.03406v2",
+    "version": "v2",
+    "sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3"
+  },
+  "summary": "Formalizes and audits the covariant quantum kernel framework of Glick et al. (arXiv:2105.03406v2). Proves at Grade A all nine valid theoretical results: left- and right-invariant covariant feature maps, kernels, and QKE circuits (Eqs. (2), (B1)–(B4); c001, c002), left and right group invariance with single-variable identity reductions (c003, c004), the doubled Hilbert-space representation Eq. (B8) (c005), non-Abelian Fourier inversion kernel recovery Eq. (B7) on doubled-space isotypic blocks for arbitrary multiplicities (c007), the discrete-logarithm kernel special case Eqs. (B13)–(B14) (c009), subgroup-invariant left-coset collapse Eqs. (C3)–(C4) (c012), and the parameterized graph-state fiducial family endpoints with full S_graph stabilizer invariance Eqs. (4)–(5) on arbitrary finite simple graphs (c013). Identifies and formally refutes four defective claims with explicit non-degenerate Lean counterexamples and proves repaired versions (Grade C): Eq. (B10) fails when irrep multiplicity m_J > 1 in D ⊗ D̄ (c006, e001) and is repaired under trace(Π_J) = d_J; the p. 8 rank-one projector prose claim fails in general (c008, e002) and is repaired via trace normalization of M_J when Π_J|ψ,ψ̄⟩ ≠ 0; Appendix B.1.a's literal |ψ⟩ = |0^n⟩ choice fixes |0^n⟩ and yields K ≡ 1 rather than D_x|ψ⟩ = |x⟩ and K = δ (c010–c011, e003–e004), repaired by using |1⟩ and any |u⟩ with u ∈ ℤ_p^*. Also formally confirms two additional defects: literal Eq. (B13) on full ℂ^{2^n} is neither unitary nor injective for any odd prime p ≥ 3 (e005), and Algorithm 1 line 10 omits the coordinatewise Δ_k⁻¹ SPSA factor (e006). Continuous Haar-measure Fourier transforms, external hardness/SVM generalization bounds cited from [8, 16, 40], and hardware benchmarks are outside formal scope.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§Main, pp. 1–2 (Eq. (2), U(x) = D_x V); Appendix B, pp. 6–7 (Eqs. (B1), (B3))",
+      "statement": "For a group G, an n-qubit unitary representation D : G → U(2^n), a unitary circuit V preparing the fiducial state |ψ⟩ = V|0^n⟩, left-invariant feature state Φ^l(x) = D_x |ψ⟩⟨ψ| D_x† (Eq. (B1)), and feature map circuit U^l(x) = D_x V, the left-invariant covariant quantum kernel satisfies K^l(x, z) = tr[Φ^l(x) Φ^l(z)] = |⟨ψ| D_x† D_z |ψ⟩|² = |⟨0^n| V† D_x† D_z V |0^n⟩|² = |⟨0^n| (U^l(x))† U^l(z) |0^n⟩|² (Eq. (2), Eq. (B3), p. 2).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§Main, p. 2; Appendix B, p. 7 (Eqs. (B2), (B4) and U^r(x) = D_x† V)",
+      "statement": "With right-invariant feature state Φ^r(x) = D_x† |ψ⟩⟨ψ| D_x (Eq. (B2)) and feature map circuit U^r(x) = D_x† V, the right-invariant covariant quantum kernel satisfies K^r(x, z) = tr[Φ^r(x) Φ^r(z)] = |⟨ψ| D_x D_z† |ψ⟩|² = |⟨0^n| V† D_x D_z† V |0^n⟩|² = |⟨0^n| (U^r(x))† U^r(z) |0^n⟩|² (Eq. (B4), p. 7).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§Main, p. 2; Appendix B, p. 7 (paragraph following Eqs. (B3)–(B4))",
+      "statement": "The left-invariant covariant kernel K^l(x, z) = |⟨ψ| D_x† D_z |ψ⟩|² satisfies left group invariance K^l(gx, gz) = |⟨ψ| D_x† D_g† D_g D_z |ψ⟩|² = |⟨ψ| D_x† D_z |ψ⟩|² = K^l(x, z) for all g ∈ G, and reduces to a single-variable function f^l(g) = K^l(g, 1) via K^l(x, z) = K^l(z⁻¹ x, 1) = f^l(z⁻¹ x).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Appendix B, p. 7 (paragraph following Eqs. (B3)–(B4))",
+      "statement": "The right-invariant covariant kernel K^r(x, z) = |⟨ψ| D_x D_z† |ψ⟩|² satisfies right group invariance K^r(xg, zg) = |⟨ψ| D_x D_g D_g† D_z† |ψ⟩|² = |⟨ψ| D_x D_z† |ψ⟩|² = K^r(x, z) for all g ∈ G, and reduces to a single-variable function f^r(g) = K^r(g, 1) via K^r(x, z) = K^r(x z⁻¹, 1) = f^r(x z⁻¹).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix B, pp. 7–8 (Eq. (B8))",
+      "statement": "For the left-invariant covariant kernel at the group identity, l(x) = K^l(x, 1) = |⟨ψ| D_x† |ψ⟩|² equals the doubled Hilbert-space matrix element ⟨ψ, ψ̄| D_{x⁻¹} ⊗ D̄_{x⁻¹} |ψ, ψ̄⟩, where bar denotes complex conjugation (Eq. (B8)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix B, pp. 7–8 (Eqs. (B6), (B9)–(B11))",
+      "statement": "For a finite group G with unitary representation D and irreducible representation J of dimension d_J, the non-Abelian Fourier coefficient of l(g) = K^l(g, 1) is asserted to be l̂(J) = (|G| / d_J) Π_J |ψ, ψ̄⟩⟨ψ, ψ̄| Π_J (Eq. (B10)), where Π_J = (d_J / |G|) ∑_{g ∈ G} χ̄_J(g) (D_g ⊗ D̄_g) (Eq. (B11)) is the isotypic projector on the doubled space of D ⊗ D̄, without imposing a multiplicity-one hypothesis on J in D ⊗ D̄.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix B, pp. 7–8 (Eqs. (B7), (B10)–(B11) and paragraph after Eq. (B11))",
+      "statement": "Inserting Eq. (B10) into the non-Abelian Fourier inversion formula Eq. (B7) recovers the full kernel l(x) = (1/|G|) ∑_J d_J tr[l̂(J) D^J_{x⁻¹}] using the doubled-space block decomposition D_x ⊗ D̄_x = ∑_J Π_J D_x^J Π_J summed over a complete set of isotypic projectors (∑_J Π_J = I).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Appendix B, p. 8 (final sentence of paragraph after Eq. (B11))",
+      "statement": "The non-Abelian Fourier coefficients l̂(J) of l(g) = K^l(g, 1) are asserted to be rank-one projectors induced by the fiducial state |ψ⟩ restricted to the subspace of the irreducible representation J.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "§Main, p. 2; Appendix B.1, pp. 8–9 (Eqs. (B13)–(B14) and text after Eq. (B14))",
+      "statement": "For prime p, n = ⌈log₂ p⌉, generator g of ℤ_p^* = {1, …, p − 1}, modular-multiplication action D_x |z⟩ = |x ∘ z mod p⟩ (Eq. (B13)), and subset fiducial state |ψ⟩ = 2^{-k/2} ∑_{v ∈ {0,1}^k} |g^v⟩ (Eq. (B14)), the discrete-logarithm feature vector |φ(x)⟩ = 2^{-k/2} ∑_{v ∈ {0,1}^k} |x g^v⟩, feature state Φ(x) = |φ(x)⟩⟨φ(x)|, and kernel K(x, z) of Ref. [16] arise as a special case of the covariant feature map and canonical covariant kernel.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c010",
+      "locator": "Appendix B.1.a, p. 9 (inline equation before Eq. (B15))",
+      "statement": "In the ℤ_p^* regular-representation setting of Eq. (B13), choosing the computational basis state |ψ⟩ = |0^n⟩ as fiducial reference state is asserted to give the action D_x |ψ⟩ = |x⟩ for x ∈ ℤ_p^*.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c011",
+      "locator": "§Main, p. 2; Appendix B.1.a, p. 9 (Eq. (B15))",
+      "statement": "In the ℤ_p^* regular-representation setting of Eq. (B13), choosing a computational basis state (p. 2) and specifically |ψ⟩ = |0^n⟩ (Appendix B.1.a) as fiducial state is asserted to reduce the covariant kernel to the identity kernel K(x, x̃) = δ_{x, x̃} (Eq. (B15)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c012",
+      "locator": "§Main, p. 3; Appendix C, pp. 9–10 (Eqs. (C1), (C3)–(C4))",
+      "statement": "For a subgroup S < G, left cosets C_± = c_± S (Eq. (C1)), and a fiducial state |ψ⟩ satisfying strict subgroup invariance D_s |ψ⟩ = |ψ⟩ for all s ∈ S (Eq. (C3)), every x = c_± s ∈ C_± satisfies D_{c_± s} |ψ⟩ = D_{c_±} D_s |ψ⟩ = D_{c_±} |ψ⟩ (Eq. (C4)) and maps to the single representative feature density matrix Φ^l(x) = D_{c_±} |ψ⟩⟨ψ| D_{c_±}†.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c013",
+      "locator": "§Main, pp. 3–4 (Eqs. (4)–(5), Fig. 2–3); Appendix C, p. 10",
+      "statement": "For any finite simple coupling graph G = (V, E) on n vertices, the graph-stabilizer subgroup S_graph = ⟨{X_i ⊗_{k:(k,i)∈E} Z_k}_{i∈V}⟩ (Eq. (4)) and parameterized fiducial family |ψ_λ⟩ = (∏_{(k,t)∈E} CZ_{k,t}) (∏_{k∈V} R_{Y_k}(λ)) |0^n⟩ (Eq. (5)) satisfy |ψ_0⟩ = |0^n⟩, |ψ_{π/2}⟩ = (∏_{(k,t)∈E} CZ_{k,t}) |+⟩^{⊗n}, and s |ψ_{π/2}⟩ = |ψ_{π/2}⟩ for every generator s_i and every element s ∈ S_graph.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_identities",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (2), (B1), (B3) and p. 2: left-invariant feature state trace overlap, kernel formula, and U^l(x) = D_x V transition probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_identities",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eqs. (B2), (B4) and p. 7: right-invariant feature state trace overlap, kernel formula, and U^r(x) = D_x† V transition probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_invariance_and_reduction",
+      "claims": [
+        "c003"
+      ],
+      "note": "pp. 2, 7: left group invariance K^l(gx, gz) = K^l(x, z) and single-variable reduction K^l(x, z) = K^l(z⁻¹ x, 1) = f^l(z⁻¹ x)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_invariance_and_reduction",
+      "claims": [
+        "c004"
+      ],
+      "note": "p. 7: right group invariance K^r(xg, zg) = K^r(x, z) and single-variable reduction K^r(x, z) = K^r(x z⁻¹, 1) = f^r(x z⁻¹)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_kernel_doubled_space_eq",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (B8) (pp. 7–8): doubled Hilbert-space matrix element identity |⟨ψ|D_x†|ψ⟩|² = ⟨ψ, ψ̄| D_{x⁻¹} ⊗ D̄_{x⁻¹} |ψ, ψ̄⟩."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_multiplicity_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "Multiplicity-one repair of Eq. (B10): holds identically under the added hypothesis trace(Π_J) = d_J (m_J = 1 in D ⊗ D̄); unrestricted Eq. (B10) is refuted by e001."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_inversion_kernel_recovery",
+      "claims": [
+        "c007"
+      ],
+      "note": "Eq. (B7) and p. 8: doubled-space block decomposition D_x ⊗ D̄_x = ∑_J Π_J R_x Π_J and exact kernel recovery l(x) for arbitrary multiplicities m_J ≥ 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.piProjectorB11_conjTranspose",
+      "claims": [
+        "c007",
+        "c008"
+      ],
+      "note": "Hermitian property (Π_J)ᴴ = Π_J of the Eq. (B11) isotypic character projector."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b10_operator_hermitian_and_normalized_projector",
+      "claims": [
+        "c008"
+      ],
+      "note": "Corrected structural characterization for c008: Eq. (B10)'s operator M_J is Hermitian with M_J² = (trace M_J) M_J, and when Π_J|ψ,ψ̄⟩ ≠ 0 its trace-normalized form (trace M_J)⁻¹ M_J is a rank-one orthogonal projector; the unnormalized claim is refuted by e002."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.dlog_special_case_covariant_kernel",
+      "claims": [
+        "c009"
+      ],
+      "note": "p. 2 and Appendix B.1 Eqs. (B13)–(B14): discrete-log feature vector, density matrix, and kernel of [16] as a covariant kernel special case."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_identity_fiducial_action",
+      "claims": [
+        "c010"
+      ],
+      "note": "Repaired Appendix B.1.a action: replacing |0^n⟩ with the group-identity basis state |1⟩ gives D_x|1⟩ = |x⟩ for all prime p and x ∈ ℤ_p^*; literal |0^n⟩ is refuted by e003."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_unit_basis_identity_kernel",
+      "claims": [
+        "c011"
+      ],
+      "note": "Repaired Eq. (B15): choosing any nonzero group basis state |u⟩ (u ∈ ℤ_p^*) yields K(x, z) = δ_{x, z}; literal |0^n⟩ is refuted by e004."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.coset_collapse_under_subgroup_invariance",
+      "claims": [
+        "c012"
+      ],
+      "note": "p. 3 and Appendix C Eqs. (C1), (C3)–(C4): strict subgroup invariance collapses each left coset c_± S to one feature vector and density matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.graph_fiducial_endpoints_and_stabilizer_invariance",
+      "claims": [
+        "c013"
+      ],
+      "note": "Eqs. (4)–(5) and pp. 3–4, 10: |ψ_0⟩ = |0^n⟩, |ψ_{π/2}⟩ = CZ_E |+⟩^{⊗n}, and exact phase-1 invariance under all generators and elements of S_graph for every finite simple graph."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_counterexample",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Refutation of unrestricted Eq. (B10) via G = C_2, n = 1, D = triv ⊕ sign, J = triv (m_J = 2 in D ⊗ D̄), ψ = (3/5, 4/5) (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_coeff_not_rank_one_projector",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Refutation of the p. 8 rank-one projector claim via G = Q_8, n = 3, regular rep, |ψ⟩ = |0^3⟩, and 2D Pauli irrep (l̂(J) = I_2, trace 2 ≠ 1) (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_zero_fiducial_action_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Refutation of Appendix B.1.a D_x|0^n⟩ = |x⟩ via p = 3, n = 2, x = 2 (e003)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_zero_fiducial_kernel_counterexample",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Refutation of Eq. (B15) K(x, x̃) = δ_{x, x̃} for |ψ⟩ = |0^n⟩ via p = 3, n = 2 (K(1, 2) = 1 ≠ 0) (e004)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB13_literal_not_unitary_or_injective",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Proof that literal Eq. (B13) on all 2^n basis states is neither unitary nor injective for every odd prime p ≥ 3 and 1 ≤ x < p (e005)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.alg1_spsa_literal_update_differs",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Proof of the exact vector discrepancy between Algorithm 1 line 10 and standard SPSA when Δ_k⁻¹ is omitted (e006)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Counterexample to Eq. (B10) (c006 / e001): for G = C_2, n = 1, D = triv ⊕ sign, J = triv (multiplicity m_J = 2 in D ⊗ D̄), and |ψ⟩ = (3/5, 4/5), the doubled-space Fourier block has off-diagonal entry 0 whereas the RHS of Eq. (B10) has entry 288/625 ≠ 0.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, pp. 7–8 (Eqs. (B6), (B10)–(B11))",
+        "note": "Lean refutation backing confirmed erratum e001."
+      },
+      "scope": "Explicit non-degenerate 1-qubit counterexample to Eq. (B10) when multiplicity m_J > 1."
+    },
+    {
+      "id": "s002",
+      "statement": "Counterexample to the p. 8 rank-one projector prose claim (c008 / e002): for G = Q_8, n = 3, the left regular permutation representation D, |ψ⟩ = |0^3⟩, and the 2D Pauli irrep DJ, the Fourier coefficient l̂(J) = I_2 has trace 2 ≠ 1 and is not a rank-one projector.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, p. 8 (final sentence after Eq. (B11))",
+        "note": "Lean refutation backing confirmed erratum e002."
+      },
+      "scope": "Explicit 3-qubit non-Abelian counterexample to the rank-one projector claim."
+    },
+    {
+      "id": "s003",
+      "statement": "Counterexample to Appendix B.1.a action D_x |0^n⟩ = |x⟩ (c010 / e003): for p = 3, n = 2, and any unitary representation satisfying Eq. (B13) on ZMod 3, D_2 |0^2⟩ = |0^2⟩ ≠ |2⟩.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B.1.a, p. 9 (inline equation before Eq. (B15))",
+        "note": "Lean refutation backing confirmed erratum e003."
+      },
+      "scope": "Explicit prime p = 3 counterexample to the literal |0^n⟩ fiducial action."
+    },
+    {
+      "id": "s004",
+      "statement": "Counterexample to Eq. (B15) K(x, x̃) = δ_{x, x̃} for |ψ⟩ = |0^n⟩ (c011 / e004): for p = 3, n = 2, and any unitary representation satisfying Eq. (B13) on ZMod 3, K(1, 2) = 1 ≠ 0 at |0^2⟩.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§Main, p. 2; Appendix B.1.a, p. 9 (Eq. (B15))",
+        "note": "Lean refutation backing confirmed erratum e004."
+      },
+      "scope": "Explicit prime p = 3 counterexample to the literal |0^n⟩ identity-kernel claim."
+    },
+    {
+      "id": "s005",
+      "statement": "Domain defect of literal Eq. (B13) on full ℂ^{2^n} (e005): for every odd prime p, n = ⌈log₂ p⌉, and 1 ≤ x < p, the literal modular-multiplication matrix M_x |z⟩ = |x z mod p⟩ on all 2^n basis labels maps both |0⟩ and |p⟩ to |0⟩, hence is neither unitary nor injective.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B.1, p. 8 (Eq. (B13)) and Appendix B item 1, p. 6",
+        "note": "Lean proof backing confirmed boundary defect e005."
+      },
+      "scope": "Applies to every odd prime p ≥ 3 and every x ∈ ℤ_p^*."
+    },
+    {
+      "id": "s006",
+      "statement": "SPSA update discrepancy in Algorithm 1 line 10 (e006): omitting the coordinatewise factor Δ_k⁻¹ makes the literal update differ from standard SPSA by −(a_i/(2 c_i))(F_+ − F_-)(1_q − Δ), which is nonzero whenever a_i ≠ 0, c_i ≠ 0, F_+ ≠ F_-, and some coordinate has Δ_k = −1.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix D.2, p. 11 (Algorithm 1, line 10)",
+        "note": "Lean proof backing confirmed erratum e006."
+      },
+      "scope": "Exact vector discrepancy for all dimensions q and Rademacher perturbations Δ ∈ {-1, 1}^q."
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B, p. 8, Eq. (B10): l̂(J) = (|G|/d_J) Π_J |ψ, ψ̄⟩⟨ψ, ψ̄| Π_J fails whenever the irreducible representation J occurs with multiplicity m_J > 1 in the doubled representation D ⊗ D̄. For G = C_2 on n = 1 qubit with D = triv ⊕ sign, J = triv (m_J = 2 in D ⊗ D̄), and ψ = (3/5, 4/5), the doubled-space Fourier block is diagonal (off-diagonal entry 0) whereas Eq. (B10) gives 288/625. Adding the multiplicity-one hypothesis trace(Π_J) = d_J repairs Eq. (B10).",
+      "source": {
+        "locator": "Appendix B, pp. 7–8: Eqs. (B6), (B9)–(B11)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 pp. 7–8. eqB10_fourier_coeff_counterexample proves ¬EqB10Statement in Lean using G = C_2, n = 1, D_1 = I_2, D_{g_1} = Z, J = triv (d_J = 1, m_J = 2 in D ⊗ D̄), and normalized ψ = (3/5, 4/5): entry (0,0),(1,1) is 0 on the LHS vs 288/625 on the RHS. eqB10_fourier_coeff_multiplicity_one proves Eq. (B10) holds under trace(Π_J) = d_J."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c008"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B, p. 8 (after Eq. (B11)): the prose claim that the Fourier coefficients l̂(J) are rank-one projectors is false. In the general Eq. (B6) definition, taking G = Q_8 on n = 3 qubits with left regular permutation representation D, |ψ⟩ = |0^3⟩, and the 2D Pauli irrep gives l̂(J) = I_2 (trace 2 ≠ 1, rank 2). Even for the Eq. (B10) RHS operator M_J = (|G|/d_J) Π_J|ψ,ψ̄⟩⟨ψ,ψ̄|Π_J, M_J is unnormalized (M_J² = (trace M_J) M_J) and becomes a rank-one orthogonal projector only after dividing by trace M_J when Π_J|ψ,ψ̄⟩ ≠ 0.",
+      "source": {
+        "locator": "Appendix B, p. 8: final sentence of paragraph following Eq. (B11)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 p. 8. fourier_coeff_not_rank_one_projector proves ¬RankOneFourierStatement in Lean via G = Q_8, n = 3, faithful left regular permutation rep D, |ψ⟩ = |0^3⟩, and irreducible 2D Pauli representation DJ, giving l̂(J) = I_2 with trace 2 ≠ 1. b10_operator_hermitian_and_normalized_projector proves the corrected trace-normalized projector structure."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_coeff_not_rank_one_projector",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c010"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B.1.a, p. 9: under Eq. (B13)'s modular-multiplication action D_x|z⟩ = |x·z mod p⟩ on integer computational basis labels, choosing |ψ⟩ = |0^n⟩ (integer label z = 0 ∉ ℤ_p^*) fixes |0^n⟩ rather than mapping it to |x⟩. For p = 3, n = 2, x = 2, D_2|0^2⟩ = |0^2⟩ ≠ |2⟩. Replacing |0^n⟩ by the group-identity basis state |1⟩ restores D_x|1⟩ = |x⟩.",
+      "source": {
+        "locator": "Appendix B.1.a, p. 9: inline equation D_x|ψ⟩ = |x⟩ with |ψ⟩ = |0^n⟩ before Eq. (B15)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 pp. 8–9. b1a_zero_fiducial_action_counterexample proves ¬B1aZeroFiducialActionStatement in Lean using p = 3, n = 2 = ⌈log₂ 3⌉, and the unitary permutation representation extending Eq. (B13) on ZMod 3 (fixing label 3): D_2|0^2⟩ = |0^2⟩ ≠ |2⟩. b1a_identity_fiducial_action proves D_x|1⟩ = |x⟩ for |ψ⟩ = |1⟩."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_zero_fiducial_action_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c011"
+      ],
+      "classification": "counterexample",
+      "summary": "§Main, p. 2 and Appendix B.1.a, p. 9, Eq. (B15): choosing |ψ⟩ = |0^n⟩ (label z = 0 ∉ ℤ_p^*) in the Eq. (B13) regular-representation example yields K(x, x̃) = 1 identically rather than δ_{x, x̃} (e.g. for p = 3, n = 2, K(1, 2) = 1 ≠ 0). Choosing any nonzero group basis state |u⟩ with u ∈ ℤ_p^* restores the identity kernel K(x, z) = δ_{x, z}.",
+      "source": {
+        "locator": "§Main, p. 2 (left col.); Appendix B.1.a, p. 9: Eq. (B15)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 pp. 2 and 9. b15_zero_fiducial_kernel_counterexample proves ¬B15CompBasisKernelStatement in Lean via p = 3, n = 2, showing K(1, 2) = 1 ≠ 0 for |0^2⟩. b15_unit_basis_identity_kernel proves K(x, z) = δ_{x, z} for every u ∈ (ZMod p)ˣ."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_zero_fiducial_kernel_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c009",
+        "c010",
+        "c011"
+      ],
+      "classification": "boundary",
+      "summary": "Appendix B.1, p. 8, Eq. (B13): defining D_x|z⟩ = |x·z mod p⟩ literally across all 2^n computational basis states |z⟩ ∈ ℂ^{2^n} with n = ⌈log₂ p⌉ fails to define a unitary matrix in U(2^n) for every odd prime p ≥ 3 and every x ∈ ℤ_p^*, because 0 < p < 2^n causes both |0⟩ and |p⟩ to map to |0⟩. Unitarity requires restricting modular multiplication to the invariant subspace span{|z⟩ : z ∈ ℤ_p^*} and extending bijectively (e.g., as identity) on complement basis states.",
+      "source": {
+        "locator": "Appendix B, p. 6 (item 1: D_x ∈ U(2^n)); Appendix B.1, p. 8 (Eq. (B13))",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 pp. 6 and 8. eqB13_literal_not_unitary_or_injective proves in Lean for every odd prime p, n = ⌈log₂ p⌉, and 1 ≤ x < p that the literal matrix b13Matrix is neither in Matrix.unitaryGroup (Fin (2^n)) ℂ nor injective on ℂ^{2^n}."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB13_literal_not_unitary_or_injective",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e006",
+      "claims": [],
+      "classification": "counterexample",
+      "summary": "Appendix D.2, p. 11, Algorithm 1 line 10: the printed SPSA parameter update λ_{i+1} ← λ_i − (a_i/(2 c_i)) [F(α_{+,i}, λ_{+,i}) − F(α_{−,i}, λ_{−,i})] omits the coordinatewise inverse perturbation factor Δ_k⁻¹ (from line 6 Δ ∈ {-1, 1}^q), shifting all q coordinates equally along 1_q instead of implementing Spall's SPSA update [49]. (Also note line 12 'return' appears before line 13 'Evaluate aligned kernel matrix'.)",
+      "source": {
+        "locator": "Appendix D.2, p. 11: Algorithm 1, lines 6–10",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.03406v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2105.03406v2 p. 11 (high-res PDF page inspection). alg1_spsa_literal_update_differs proves in Lean that for any Rademacher Δ ∈ {-1, 1}^q and c ≠ 0, litUpdate − spsaUpdate = −(a/(2c))(F_+ − F_-)(1_q − Δ), and the two updates are strictly unequal whenever a ≠ 0, c ≠ 0, F_+ ≠ F_-, and some coordinate satisfies Δ_k = −1."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.alg1_spsa_literal_update_differs",
+          "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "Covariant quantum kernel definitions and invariance (Eqs. (2), (B1)–(B4); c001–c004), doubled-space and non-Abelian Fourier formulas (Eqs. (B6)–(B11); c005–c008), discrete-log special case and computational-basis fiducial analysis (Eqs. (B13)–(B15); c009–c011), subgroup-invariant coset collapse (Eqs. (C3)–(C4); c012), and graph-state fiducial stabilizer invariance (Eqs. (4)–(5); c013).",
+      "boundary": "Nine claims (c001–c005, c007, c009, c012, c013) are Grade A (full): all algebraic identities, doubled-space block Fourier inversion for arbitrary multiplicities, discrete-log identification, coset collapse, and general simple-graph stabilizer invariance are fully proved. Four claims (c006, c008, c010, c011) are Grade C (restricted) because the printed statements are refuted by confirmed Lean counterexamples (e001–e004) and only the repaired/restricted versions are proved (multiplicity-one Eq. (B10), trace-normalized rank-one projector for Eq. (B10) when Π_J|ψ,ψ̄⟩ ≠ 0, |1⟩ action, and nonzero-unit |u⟩ identity kernel). Boundary defect e005 records that literal Eq. (B13) on full ℂ^{2^n} is non-unitary/non-injective for every odd prime p ≥ 3, and e006 records the omitted Δ_k⁻¹ factor in Algorithm 1 line 10. Finite-group counting sums follow the paper's printed Eqs. (B6)–(B11) (continuous compact-group Haar measure is not formalized); external hardness/generalization bounds [8, 16, 40] and hardware experiments are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b10_operator_hermitian_and_normalized_projector",
+          "coverage": "restricted",
+          "note": "Proves the corrected trace-normalized rank-one projector property of the Eq. (B10) operator when Π_J|ψ,ψ̄⟩ ≠ 0; the unnormalized claim is refuted by e002."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_unit_basis_identity_kernel",
+          "coverage": "restricted",
+          "note": "Proves K(x, z) = δ_{x, z} for every nonzero group basis state |u⟩ (u ∈ ℤ_p^*); the printed |0^n⟩ claim is refuted by e004."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_identity_fiducial_action",
+          "coverage": "restricted",
+          "note": "Proves D_x|1⟩ = |x⟩ for the group-identity basis state |1⟩; the printed |0^n⟩ claim is refuted by e003."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.coset_collapse_under_subgroup_invariance",
+          "coverage": "full",
+          "note": "Full proof of Eqs. (C3)–(C4) and unique representing feature density matrix per coset."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.dlog_special_case_covariant_kernel",
+          "coverage": "full",
+          "note": "Full proof that [16]'s discrete-log feature state and kernel are a special case of the covariant kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_multiplicity_one",
+          "coverage": "restricted",
+          "note": "Proves Eq. (B10) under the added multiplicity-one condition trace(Π_J) = d_J (m_J = 1 in D ⊗ D̄); unrestricted Eq. (B10) is refuted by e001."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_inversion_kernel_recovery",
+          "coverage": "full",
+          "note": "Full proof of Eq. (B7) kernel recovery and doubled-space block decomposition for arbitrary multiplicities."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.graph_fiducial_endpoints_and_stabilizer_invariance",
+          "coverage": "full",
+          "note": "Full proof of Eqs. (4)–(5) endpoints |ψ_0⟩ = |0^n⟩, |ψ_{π/2}⟩ = CZ_E|+⟩^{⊗n}, and full S_graph invariance for every finite simple graph."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_identities",
+          "coverage": "full",
+          "note": "Full proof of Eqs. (2), (B1), (B3) and U^l(x) = D_x V transition probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_invariance_and_reduction",
+          "coverage": "full",
+          "note": "Full proof of left invariance K^l(gx, gz) = K^l(x, z) and single-variable reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_kernel_doubled_space_eq",
+          "coverage": "full",
+          "note": "Full proof of doubled-space identity Eq. (B8)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.piProjectorB11_conjTranspose",
+          "coverage": "partial_support",
+          "note": "Hermitian property of the Eq. (B11) isotypic character projector."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_identities",
+          "coverage": "full",
+          "note": "Full proof of Eqs. (B2), (B4) and U^r(x) = D_x† V transition probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_invariance_and_reduction",
+          "coverage": "full",
+          "note": "Full proof of right invariance K^r(xg, zg) = K^r(x, z) and single-variable reduction."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "Asymptotic hardness/separation results for DLOG (Ref. [16]) and SVM generalization upper bounds (Eq. (D3), Ref. [40]) are cited from external works rather than proved as original asymptotic theorems in this paper."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper assumes efficient implementation of D_x and V as hypotheses (pp. 2, 6) and cites modular multiplication from Ref. [45]; the concrete 27-qubit heavy-hex device layout (Fig. 2) is an experimental instantiation, while the algebraic endpoint identity of Eq. (5) is captured under math (c013)."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "No original gate-count, query-complexity, or sample-complexity theorem is proved in the paper; 8,192 shots and 21 SPSA iterations (p. 4, Algorithm 1) are experimental parameters."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa"
+  }
+}

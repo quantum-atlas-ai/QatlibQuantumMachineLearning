@@ -5387,7 +5387,28 @@
         "Derive both covariant kernels, their identity reductions, finite Gram positivity, the fiducial overlap examples and the coset-collapse statement. Characterize coincident coset features via the projective stabilizer.",
         "Check the Fourier formulas with correct conjugation and irrep multiplicity, deriving a typed coefficient or counterexample to the rank-one reading. Connect the alignment objective and two perturbations per iteration to kernel calls under the stated solver and generalization assumptions."
       ],
-      "proof_status": "pending"
+      "proof_status": "published",
+      "paper_id": "CovarQKern21",
+      "coverage_record": "metadata/papers/CovarQKern21.json",
+      "coverage_audit": {
+        "checked_metadata_sha256": "3aaf364faf6faa9e3cd7199bf88b7821981b7227290c99139fca80d27b792969",
+        "metadata_lean_commit": "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa",
+        "score_review": "workflow/source-reviews/CovarQKern21-score.json",
+        "score_report": "workflow/source-reviews/CovarQKern21-report.json",
+        "proved": [
+          "c001–c005, c012: left/right covariant kernels, invariance, single-variable reductions, Eq. (B8), and coset collapse Eqs. (C3)–(C4) (CovariantKernels.lean) [Grade A].",
+          "c007: Eq. (B7) non-Abelian Fourier inversion recovery on doubled-space isotypic blocks for arbitrary multiplicities (FourierRecoveryAndCounterexamples.lean) [Grade A].",
+          "c009: discrete-log special case Eqs. (B13)–(B14) (DiscreteLogAndErrata.lean) [Grade A; boundary e005].",
+          "c013: graph-state fiducial family endpoints and full S_graph stabilizer invariance Eqs. (4)–(5) (GraphStateFiducial.lean) [Grade A]."
+        ],
+        "partial": [
+          "c006 Grade C: Eq. (B10) refuted for m_J > 1 (e001); multiplicity-one repair proved (FourierMultiplicityOneRepair.lean).",
+          "c008 Grade C: p. 8 rank-one projector prose claim refuted (e002); trace-normalized projector repair proved (FourierRecoveryAndCounterexamples.lean).",
+          "c010 Grade C: B.1.a literal |0^n⟩ action refuted (e003, e005); |1⟩ repair proved (DiscreteLogAndErrata.lean).",
+          "c011 Grade C: Eq. (B15) literal |0^n⟩ kernel refuted (e004, e005); nonzero unit |u⟩ repair proved (DiscreteLogAndErrata.lean)."
+        ],
+        "open": []
+      }
     },
     {
       "arxiv_id": "2508.20975",

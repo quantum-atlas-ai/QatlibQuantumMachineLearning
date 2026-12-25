@@ -669,6 +669,33 @@
     "title": "Cost Function Dependent Barren Plateaus in Shallow Parametrized Quantum Circuits",
     "year": "2020"
   },
+  "CovarQKern21": {
+    "arxiv_id": "2105.03406",
+    "authors": [
+      "Jennifer R. Glick",
+      "Tanvi P. Gujarati",
+      "Antonio D. Córcoles",
+      "Youngseok Kim",
+      "Abhinav Kandala",
+      "Jay M. Gambetta",
+      "Kristan Temme"
+    ],
+    "cited_by": [],
+    "claims": 13,
+    "doi": "10.48550/arXiv.2105.03406",
+    "file": "metadata/papers/CovarQKern21.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+      "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+      "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierMultiplicityOneRepair",
+      "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+      "QatlibQuantumMachineLearning.Papers.CovarQKern21.GraphStateFiducial"
+    ],
+    "supplemental_results": 6,
+    "theorems": 20,
+    "title": "Covariant quantum kernels for data with group structure",
+    "year": "2021"
+  },
   "CovertQLearn25": {
     "arxiv_id": "2510.07193",
     "authors": [

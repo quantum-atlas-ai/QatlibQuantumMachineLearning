@@ -1,0 +1,129 @@
+{
+  "paper_id": "CovarQKern21",
+  "source_sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3",
+  "library_commit": "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c008": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c010": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e003",
+        "e005"
+      ]
+    },
+    "c011": {
+      "rank": "C",
+      "aspects": {
+        "math": "C"
+      },
+      "errata": [
+        "e004",
+        "e005"
+      ]
+    },
+    "c012": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c013": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013"
+  ],
+  "passed": true
+}

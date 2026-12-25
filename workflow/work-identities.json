@@ -2065,6 +2065,22 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2105.03406",
+      "aliases": [
+        "doi:10.48550/arxiv.2105.03406"
+      ],
+      "source_version": "2105.03406v2",
+      "source_sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/CovarQKern21.json",
+          "lean_commit": "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

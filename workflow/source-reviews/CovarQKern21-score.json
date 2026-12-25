@@ -1,0 +1,314 @@
+{
+  "paper_id": "CovarQKern21",
+  "source_sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3",
+  "library_commit": "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§Main pp. 1–2 (Eq. (2), U(x) = D_x V) & Appendix B pp. 6–7 (Eqs. (B1), (B3)): left-invariant covariant feature state and kernel": [
+        "c001"
+      ],
+      "§Main p. 2 & Appendix B p. 7 (Eqs. (B2), (B4)): right-invariant covariant feature state and kernel": [
+        "c002"
+      ],
+      "§Main p. 2 & Appendix B p. 7: left group invariance and single-variable reduction of K^l": [
+        "c003"
+      ],
+      "Appendix B p. 7: right group invariance and single-variable reduction of K^r": [
+        "c004"
+      ],
+      "Appendix B pp. 7–8 (Eq. (B8)): doubled Hilbert-space matrix element for K^l(x, 1)": [
+        "c005"
+      ],
+      "Appendix B pp. 7–8 (Eqs. (B6), (B9)–(B11)): non-Abelian Fourier coefficient formula Eq. (B10)": [
+        "c006"
+      ],
+      "Appendix B pp. 7–8 (Eqs. (B7), (B10)–(B11)): non-Abelian Fourier inversion recovery of l(x)": [
+        "c007"
+      ],
+      "Appendix B p. 8 (after Eq. (B11)): rank-one projector characterization of Fourier coefficients": [
+        "c008"
+      ],
+      "§Main p. 2 & Appendix B.1 pp. 8–9 (Eqs. (B13)–(B14)): discrete-log feature state and kernel as covariant special case": [
+        "c009"
+      ],
+      "Appendix B.1.a p. 9: action D_x|ψ⟩ = |x⟩ for fiducial state |ψ⟩ = |0^n⟩": [
+        "c010"
+      ],
+      "§Main p. 2 & Appendix B.1.a p. 9 (Eq. (B15)): identity kernel K(x, x̃) = δ_{x, x̃} for computational basis fiducial state |0^n⟩": [
+        "c011"
+      ],
+      "§Main p. 3 & Appendix C pp. 9–10 (Eqs. (C1), (C3)–(C4)): subgroup-invariant fiducial state left-coset collapse": [
+        "c012"
+      ],
+      "§Main pp. 3–4 (Eqs. (4)–(5)) & Appendix C p. 10: graph-state fiducial family endpoints and S_graph stabilizer invariance": [
+        "c013"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Eq. (2), p. 2, and Eqs. (B1)/(B3) assert K^l(x,z) = tr[Φ^l(x)Φ^l(z)] = |⟨ψ|D_x† D_z|ψ⟩|² = |⟨0^n|V† D_x† D_z V|0^n⟩|² = |⟨0^n|(U^l(x))† U^l(z)|0^n⟩|²."
+      },
+      "c002": {
+        "math": "Eqs. (B2)/(B4) and p. 7 assert K^r(x,z) = tr[Φ^r(x)Φ^r(z)] = |⟨ψ|D_x D_z†|ψ⟩|² = |⟨0^n|V† D_x D_z† V|0^n⟩|² = |⟨0^n|(U^r(x))† U^r(z)|0^n⟩|²."
+      },
+      "c003": {
+        "math": "pp. 2 and 7 assert K^l(gx, gz) = K^l(x, z) for all g ∈ G and K^l(x, z) = K^l(z⁻¹x, 1) = f^l(z⁻¹x)."
+      },
+      "c004": {
+        "math": "p. 7 asserts K^r(xg, zg) = K^r(x, z) for all g ∈ G and K^r(x, z) = K^r(x z⁻¹, 1) = f^r(x z⁻¹)."
+      },
+      "c005": {
+        "math": "Eq. (B8) asserts |⟨ψ|D_x†|ψ⟩|² = ⟨ψ, ψ̄| D_{x⁻¹} ⊗ D̄_{x⁻¹} |ψ, ψ̄⟩."
+      },
+      "c006": {
+        "math": "Eq. (B10) asserts l̂(J) = (|G|/d_J) Π_J |ψ, ψ̄⟩⟨ψ, ψ̄| Π_J with Π_J given by Eq. (B11)."
+      },
+      "c007": {
+        "math": "Eq. (B7) and p. 8 assert l(x) = (1/|G|) ∑_J d_J tr[l̂(J) D^J_{x⁻¹}] via D_x ⊗ D̄_x = ∑_J Π_J D_x^J Π_J."
+      },
+      "c008": {
+        "math": "p. 8 (after Eq. (B11)) asserts that the Fourier coefficients l̂(J) are rank-one projectors induced by |ψ⟩ restricted to irrep J."
+      },
+      "c009": {
+        "math": "p. 2 and Eqs. (B13)–(B14) assert that [16]'s discrete-log feature state and kernel are obtained from the covariant construction on ℤ_p^*."
+      },
+      "c010": {
+        "math": "Appendix B.1.a p. 9 asserts D_x|ψ⟩ = |x⟩ when selecting |ψ⟩ = |0^n⟩."
+      },
+      "c011": {
+        "math": "p. 2 and Eq. (B15) assert K(x, x̃) = δ_{x, x̃} for computational basis fiducial states and specifically |ψ⟩ = |0^n⟩."
+      },
+      "c012": {
+        "math": "p. 3 and Eqs. (C3)–(C4) assert that D_s|ψ⟩ = |ψ⟩ (∀ s ∈ S) implies D_{c_± s}|ψ⟩ = D_{c_±}|ψ⟩ and a unique feature density matrix per coset C_±."
+      },
+      "c013": {
+        "math": "Eqs. (4)–(5) and pp. 3–4, 10 assert |ψ_0⟩ = |0^n⟩ and that |ψ_{π/2}⟩ is the graph state stabilized by S_graph."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF pp. 1–2 and 6–7. Algebraic trace-overlap and QKE circuit identities hold unconditionally for all n, G, unitary D, V, and X ⊆ G (left_covariant_kernel_identities).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF pp. 2 and 7. Algebraic trace-overlap and QKE circuit identities for right-invariant kernel hold unconditionally (right_covariant_kernel_identities).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF pp. 2 and 7. Left group invariance chain and reduction to g = z⁻¹ x hold unconditionally for every unitary representation D (left_covariant_kernel_invariance_and_reduction).",
+        "errata": []
+      },
+      "c004": {
+        "test": "Checked PDF p. 7. Right group invariance chain and reduction to g = x z⁻¹ hold unconditionally for every unitary representation D (right_covariant_kernel_invariance_and_reduction).",
+        "errata": []
+      },
+      "c005": {
+        "test": "Checked PDF pp. 7–8. Eq. (B8) conjugation placement verified directly on PDF image and proved for all unitary representations D (left_kernel_doubled_space_eq).",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked PDF pp. 7–8. Tested multiplicity m_J > 1 in D ⊗ D̄: refuted by G = C_2, n = 1, D = triv ⊕ sign, J = triv (m_J = 2), ψ = (3/5, 4/5) (0 vs 288/625; e001). Proved repaired version under trace(Π_J) = d_J (eqB10_fourier_coeff_multiplicity_one).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c007": {
+        "test": "Checked PDF pp. 7–8. Proved exact doubled-space block decomposition and kernel recovery l(x) for arbitrary multiplicities m_J ≥ 1 when ∑_J Π_J = I (fourier_inversion_kernel_recovery).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Checked PDF p. 8. Refuted unnormalized rank-one projector claim via G = Q_8, n = 3, regular rep, |ψ⟩ = |0^3⟩, 2D Pauli irrep (l̂(J) = I_2, trace 2 ≠ 1; e002). Proved corrected Hermitian and trace-normalized projector theorem (b10_operator_hermitian_and_normalized_projector).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c009": {
+        "test": "Checked PDF pp. 2 and 8–9. Algebraic identification holds for all prime p, n = ⌈log₂ p⌉, generator g, and k ∈ ℕ (dlog_special_case_covariant_kernel). Domain unitarity defect of literal Eq. (B13) on full ℂ^{2^n} recorded as boundary erratum e005.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c010": {
+        "test": "Checked PDF pp. 8–9. Literal |ψ⟩ = |0^n⟩ has label z = 0 ∉ ℤ_p^* and is fixed by Eq. (B13), refuted at p = 3, n = 2, x = 2 (e003; domain boundary e005). Proved repaired action for |ψ⟩ = |1⟩ (b1a_identity_fiducial_action).",
+        "errata": [
+          "e003",
+          "e005"
+        ]
+      },
+      "c011": {
+        "test": "Checked PDF pp. 2 and 9. Literal |ψ⟩ = |0^n⟩ gives K(1, 2) = 1 ≠ 0 at p = 3, n = 2 (e004; domain boundary e005). Proved repaired identity kernel for any nonzero group basis state |u⟩, u ∈ ℤ_p^* (b15_unit_basis_identity_kernel).",
+        "errata": [
+          "e004",
+          "e005"
+        ]
+      },
+      "c012": {
+        "test": "Checked PDF pp. 3 and 9–10. Subgroup invariance D_s|ψ⟩ = |ψ⟩ collapses every element of c_± S to D_{c_±}|ψ⟩ and its density matrix (coset_collapse_under_subgroup_invariance).",
+        "errata": []
+      },
+      "c013": {
+        "test": "Checked PDF pp. 3–4 and 10. Proved |ψ_0⟩ = |0^n⟩, |ψ_{π/2}⟩ = CZ_E |+⟩^{⊗n}, and exact phase-1 invariance under all generators and elements of S_graph for every finite simple graph (graph_fiducial_endpoints_and_stabilizer_invariance). Note: single-qubit Pauli X, Z lie in U(2) rather than SU(2), so S_graph is realized in U(2^n).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Covariant quantum kernel definitions and invariance (Eqs. (2), (B1)–(B4); c001–c004), doubled-space and non-Abelian Fourier formulas (Eqs. (B6)–(B11); c005–c008), discrete-log special case and computational-basis fiducial analysis (Eqs. (B13)–(B15); c009–c011), subgroup-invariant coset collapse (Eqs. (C3)–(C4); c012), and graph-state fiducial stabilizer invariance (Eqs. (4)–(5); c013).",
+      "boundary": "Nine claims (c001–c005, c007, c009, c012, c013) are Grade A (full): all algebraic identities, doubled-space block Fourier inversion for arbitrary multiplicities, discrete-log identification, coset collapse, and general simple-graph stabilizer invariance are fully proved. Four claims (c006, c008, c010, c011) are Grade C (restricted) because the printed statements are refuted by confirmed Lean counterexamples (e001–e004) and only the repaired/restricted versions are proved (multiplicity-one Eq. (B10), trace-normalized rank-one projector for Eq. (B10) when Π_J|ψ,ψ̄⟩ ≠ 0, |1⟩ action, and nonzero-unit |u⟩ identity kernel). Boundary defect e005 records that literal Eq. (B13) on full ℂ^{2^n} is non-unitary/non-injective for every odd prime p ≥ 3, and e006 records the omitted Δ_k⁻¹ factor in Algorithm 1 line 10. Finite-group counting sums follow the paper's printed Eqs. (B6)–(B11) (continuous compact-group Haar measure is not formalized); external hardness/generalization bounds [8, 16, 40] and hardware experiments are outside scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_identities": {
+              "coverage": "full",
+              "note": "Full proof of Eqs. (2), (B1), (B3) and U^l(x) = D_x V transition probability."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_identities": {
+              "coverage": "full",
+              "note": "Full proof of Eqs. (B2), (B4) and U^r(x) = D_x† V transition probability."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_invariance_and_reduction": {
+              "coverage": "full",
+              "note": "Full proof of left invariance K^l(gx, gz) = K^l(x, z) and single-variable reduction."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_invariance_and_reduction": {
+              "coverage": "full",
+              "note": "Full proof of right invariance K^r(xg, zg) = K^r(x, z) and single-variable reduction."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_kernel_doubled_space_eq": {
+              "coverage": "full",
+              "note": "Full proof of doubled-space identity Eq. (B8)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_multiplicity_one": {
+              "coverage": "restricted",
+              "note": "Proves Eq. (B10) under the added multiplicity-one condition trace(Π_J) = d_J (m_J = 1 in D ⊗ D̄); unrestricted Eq. (B10) is refuted by e001."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_inversion_kernel_recovery": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (B7) kernel recovery and doubled-space block decomposition for arbitrary multiplicities."
+            },
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.piProjectorB11_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "Hermitian property of the Eq. (B11) isotypic character projector."
+            }
+          }
+        },
+        "c008": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.b10_operator_hermitian_and_normalized_projector": {
+              "coverage": "restricted",
+              "note": "Proves the corrected trace-normalized rank-one projector property of the Eq. (B10) operator when Π_J|ψ,ψ̄⟩ ≠ 0; the unnormalized claim is refuted by e002."
+            },
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.piProjectorB11_conjTranspose": {
+              "coverage": "partial_support",
+              "note": "Hermitian property of the Eq. (B11) isotypic character projector."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.dlog_special_case_covariant_kernel": {
+              "coverage": "full",
+              "note": "Full proof that [16]'s discrete-log feature state and kernel are a special case of the covariant kernel."
+            }
+          }
+        },
+        "c010": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_identity_fiducial_action": {
+              "coverage": "restricted",
+              "note": "Proves D_x|1⟩ = |x⟩ for the group-identity basis state |1⟩; the printed |0^n⟩ claim is refuted by e003."
+            }
+          }
+        },
+        "c011": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_unit_basis_identity_kernel": {
+              "coverage": "restricted",
+              "note": "Proves K(x, z) = δ_{x, z} for every nonzero group basis state |u⟩ (u ∈ ℤ_p^*); the printed |0^n⟩ claim is refuted by e004."
+            }
+          }
+        },
+        "c012": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.coset_collapse_under_subgroup_invariance": {
+              "coverage": "full",
+              "note": "Full proof of Eqs. (C3)–(C4) and unique representing feature density matrix per coset."
+            }
+          }
+        },
+        "c013": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CovarQKern21.graph_fiducial_endpoints_and_stabilizer_invariance": {
+              "coverage": "full",
+              "note": "Full proof of Eqs. (4)–(5) endpoints |ψ_0⟩ = |0^n⟩, |ψ_{π/2}⟩ = CZ_E|+⟩^{⊗n}, and full S_graph invariance for every finite simple graph."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "claims": {},
+      "reason": "Asymptotic hardness/separation results for DLOG (Ref. [16]) and SVM generalization upper bounds (Eq. (D3), Ref. [40]) are cited from external works rather than proved as original asymptotic theorems in this paper."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper assumes efficient implementation of D_x and V as hypotheses (pp. 2, 6) and cites modular multiplication from Ref. [45]; the concrete 27-qubit heavy-hex device layout (Fig. 2) is an experimental instantiation, while the algebraic endpoint identity of Eq. (5) is captured under math (c013)."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "No original gate-count, query-complexity, or sample-complexity theorem is proved in the paper; 8,192 shots and 21 SPSA iterations (p. 4, Algorithm 1) are experimental parameters."
+    }
+  }
+}

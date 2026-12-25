@@ -1710,6 +1710,22 @@
         "sha256": "7e796057cb7e31f316356d117eb68c60384b527ec845e43679509e4ffc74f297"
       },
       "source_target": "§III, pp. 3–4: Eqs. (9), (12)–(14), (16), the temporal-mode kernel; p. 4: Eq. (15), the bunching probability (erratum e001), and Eq. (17), the coincidence count (erratum e002); pp. 4–5: Eqs. (18)–(19), the two-photon beam-splitter output; §IV.A, pp. 4–5: Eqs. (20)–(24), the kernel mean embedding and the MMD (errata e003, e006, e007), Eqs. (25)–(26), the classifier (erratum e004), and Eq. (27), the single-comparison boundary (erratum e005); §II, pp. 2–3: Eqs. (2)–(5), the Gram matrix condition."
+    },
+    {
+      "paper_id": "CovarQKern21",
+      "arxiv_id": "2105.03406",
+      "qatlas_id": "qa_01m0qvayy06hgf130d49k4a4kt",
+      "title": "Covariant quantum kernels for data with group structure",
+      "status": "published",
+      "batches": [
+        "B40"
+      ],
+      "source": {
+        "versioned_arxiv_id": "2105.03406v2",
+        "url": "https://arxiv.org/pdf/2105.03406v2",
+        "sha256": "766be81839aefb301aa502c9039bfa5a85ecf9bcff9c1206d71dd084a806fca3"
+      },
+      "source_target": "§Main pp. 1–4 & Appendix B–D: left/right covariant kernels and group invariance (Eqs. (2), (B1)–(B4)); doubled-space identity Eq. (B8) and non-Abelian Fourier formulas Eqs. (B6)–(B11) (errata e001, e002); discrete-log special case and B.1.a fiducial analysis Eqs. (B13)–(B15) (errata e003–e005); coset collapse Eqs. (C3)–(C4); graph-state fiducial stabilizer invariance Eqs. (4)–(5); Algorithm 1 line 10 SPSA update audit (erratum e006)."
     }
   ]
 }

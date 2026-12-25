@@ -43621,6 +43621,321 @@
     "statement": "theorem warmup_gradient_variances_eq : ∀ {n : ℕ},\n  0 < n →\n    (1 / 2) ^ 2 * (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ ^ 2) *\n          (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.cos (θ / 2) ^ 4) ^ (n - 1) =\n        1 / 8 * (3 / 8) ^ (n - 1) ∧\n      (1 / (2 * ↑n)) ^ 2 * (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ ^ 2) = 1 / (8 * ↑n ^ 2)",
     "statement_sha256": "997904ac93a66ebd0074b2f589ac49e2ddce1456efeabaf2efc1fb8461829998"
   },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.alg1_spsa_literal_update_differs": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Confirmed erratum (`e006`) on Algorithm 1 line 10 (p. 11): omitting the coordinatewise\nfactor `Δ_k⁻¹` shifts every coordinate identically along `1_q`, differing from standard SPSA\nby `-(a/(2c))(F_+ - F_-)(1_q - Δ)` (nonzero whenever `a, c ≠ 0`, `F_+ ≠ F_-`, and some `Δ_k = -1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem alg1_spsa_literal_update_differs : QatlibQuantumMachineLearning.Papers.CovarQKern21.SPSAErratum.Alg1SPSADiscrepancyStatement",
+    "statement_sha256": "cc43a742fa6d9aa905e34b813fc0fd29fed9656cd7bb32d02a42ab7cb2bf4182"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.b10_operator_hermitian_and_normalized_projector": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+    "note": "Corrected structural characterization of the Eq. (B10) operator `M_J = lHatB10 D pi ψ`\n(supplemental repair of `c008`): `Π_J` is a Hermitian idempotent projector, `M_J` is a scalar\nmultiple `(|G|/d_J) |v⟩⟨v|` of the outer product of `v = Π_J |ψ, ψ̄⟩` satisfying `M_Jᴴ = M_J` and\n`M_J * M_J = (trace M_J) • M_J`, and whenever `v ≠ 0`, `trace M_J ≠ 0` and the trace-normalized\noperator `P_J = (trace M_J)⁻¹ • M_J = (v† v)⁻¹ • |v⟩⟨v|` is a rank-one orthogonal projector\n(`P_Jᴴ = P_J ∧ P_J * P_J = P_J ∧ trace P_J = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem b10_operator_hermitian_and_normalized_projector : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n dJ : ℕ} (D : G →* Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n  (pi : G →* Matrix (Fin dJ) (Fin dJ) ℂ) (ψ : Fin (2 ^ n) → ℂ),\n  (∀ (g : G), D g⁻¹ = (D g).conjTranspose) →\n    0 < dJ →\n      (∀ (g : G), pi g⁻¹ = (pi g).conjTranspose) →\n        (∀ (M : Matrix (Fin dJ) (Fin dJ) ℂ), (∀ (g : G), M * pi g = pi g * M) → ∃ c, M = c • 1) →\n          have P := QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecovery.piProjectorB11 ⇑D ⇑pi;\n          have u := QatlibQuantumMachineLearning.Papers.NeuralQK25.tensorVec ψ fun i => (starRingEnd ℂ) (ψ i);\n          have v := P.mulVec u;\n          have M := QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecovery.lHatB10 (⇑D) (⇑pi) ψ;\n          have PJ := M.trace⁻¹ • M;\n          (P.conjTranspose = P ∧ P * P = P) ∧\n            M = (↑(Fintype.card G) / ↑dJ) • Matrix.vecMulVec v (star v) ∧\n              (M.conjTranspose = M ∧ M * M = M.trace • M) ∧\n                (v ≠ 0 →\n                  M.trace ≠ 0 ∧\n                    PJ.conjTranspose = PJ ∧\n                      PJ * PJ = PJ ∧ PJ.trace = 1 ∧ PJ = (star v ⬝ᵥ v)⁻¹ • Matrix.vecMulVec v (star v))",
+    "statement_sha256": "fda35963f4bb6dfb07b1974739e5f6a67abfea759873685021cfb285e10b97af"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_unit_basis_identity_kernel": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Repair of Eq. (B15) (`c011` restricted coverage): for any nonzero group basis state\n`|u⟩` with `u ∈ ℤ_p^*`, the covariant kernel reduces to `K(x, z) = δ_{x, z}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem b15_unit_basis_identity_kernel : QatlibQuantumMachineLearning.Papers.CovarQKern21.B15KernelRepair.B15UnitBasisKernelStatement",
+    "statement_sha256": "61ce663ba9415cbefff13c0187c7c5715b25fd03fdc93c3ce8a733be8405e7d5"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.b15_zero_fiducial_kernel_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Confirmed counterexample (`e004`) refuting Eq. (B15) / p. 2 (`c011`): for `p = 3`, `n = 2`,\nand `|ψ⟩ = |0^2⟩`, `K(1, 2) = 1 ≠ 0 = δ_{1, 2}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem b15_zero_fiducial_kernel_counterexample : ¬QatlibQuantumMachineLearning.Papers.CovarQKern21.B15Kernel.B15CompBasisKernelStatement",
+    "statement_sha256": "075e4b5052e433d8c75d13df50eaa4418c90ff03e8c7b995a43ae6150b13cf5a"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_identity_fiducial_action": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Repair of Appendix B.1.a (`c010` restricted coverage): replacing `|0^n⟩` with the\ngroup-identity basis state `|1⟩` yields `D_x |1⟩ = |x⟩` for all prime `p` and `x ∈ ℤ_p^*`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem b1a_identity_fiducial_action : QatlibQuantumMachineLearning.Papers.CovarQKern21.B1aActionRepair.B1aIdentityFiducialActionStatement",
+    "statement_sha256": "4aa2d96b63fdca691d415de59e9466de3bd83e9e03435e295b72cc7b5e7061cd"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.b1a_zero_fiducial_action_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Confirmed counterexample (`e003`) refuting Appendix B.1.a (`c010`): under Eq. (B13)\nwith `|ψ⟩ = |0^n⟩` (`z = 0 ∉ ℤ_p^*`), for `p = 3`, `n = 2`, `x = 2`, `D_2 |0^2⟩ = |0^2⟩ ≠ |2⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem b1a_zero_fiducial_action_counterexample : ¬QatlibQuantumMachineLearning.Papers.CovarQKern21.B1aAction.B1aZeroFiducialActionStatement",
+    "statement_sha256": "fa276614b15ea662ec084f031f6f8019086aeef9ceb668f03208495a035f3bfb"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.coset_collapse_under_subgroup_invariance": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Page 3 and Appendix C Eqs. (C1), (C3)–(C4): subgroup invariance `D_s |ψ⟩ = |ψ⟩`\ncollapses each left coset `c_± S` to a single feature vector and density matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem coset_collapse_under_subgroup_invariance : QatlibQuantumMachineLearning.Papers.CovarQKern21.CosetCollapse.CosetCollapseStatement",
+    "statement_sha256": "5a3ec1e38c79050bbd87ba1c1e142318b3ad070a0553496cae1396fa8b284abe"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.dlog_special_case_covariant_kernel": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Page 2 and Appendix B.1 Eqs. (B13)–(B14) (`c009`): the discrete-logarithm feature vector,\nfeature state, and kernel of [16] arise as a special case of the covariant kernel construction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem dlog_special_case_covariant_kernel : QatlibQuantumMachineLearning.Papers.CovarQKern21.DLogSpecialCase.DLogSpecialCaseStatement",
+    "statement_sha256": "5c9c232af5961831c6717b03809082f07b91025e3df23fdc70bb4f843016a780"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+    "note": "Confirmed counterexample (`e001`) refuting Eq. (B10) (`c006`) without multiplicity-one\nhypotheses: for `G = C_2`, `n = 1`, `D = triv ⊕ sign`, `J = triv` (`m_J = 2` in `D ⊗ D̄`),\nand `ψ = (3/5, 4/5)`, the off-diagonal `(0,0),(1,1)` entry is `0` on the left vs `288/625` on the right.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eqB10_fourier_coeff_counterexample : ¬QatlibQuantumMachineLearning.Papers.CovarQKern21.EqB10.EqB10Statement",
+    "statement_sha256": "ea893de38bacbfb71e53b0b83f551dd10631c9487e315170253391b62ab642ef"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB10_fourier_coeff_multiplicity_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierMultiplicityOneRepair.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierMultiplicityOneRepair",
+    "note": "Multiplicity-one repair of Eq. (B10) (`c006` restricted coverage): adding\n`Matrix.trace (piProjectorB11 D piJ) = (dJ : ℂ)` (multiplicity `m_J = 1` in `D ⊗ D̄`)\nrecovers Eq. (B10) identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem eqB10_fourier_coeff_multiplicity_one : QatlibQuantumMachineLearning.Papers.CovarQKern21.MultiplicityOne.EqB10MultiplicityOneStatement",
+    "statement_sha256": "6a5b0dde189218020c829d8429b78669fcb73762589502d5c4762c86938e726a"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.eqB13_literal_not_unitary_or_injective": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/DiscreteLogAndErrata.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.DiscreteLogAndErrata",
+    "note": "Confirmed boundary defect (`e005`): re-exported at paper namespace level.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem eqB13_literal_not_unitary_or_injective : QatlibQuantumMachineLearning.Papers.CovarQKern21.B13Erratum.EqB13LiteralDefectStatement",
+    "statement_sha256": "4a85e5f33b265aaae06722bb0cb42086c6a6255b59c64ae6e1fde7604a2f653e"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_coeff_not_rank_one_projector": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+    "note": "Confirmed counterexample (`e002`) refuting the p. 8 prose claim (`c008`) that\nthe Fourier coefficients `l̂(J)` are rank-one projectors: for `G = Q_8`, `n = 3`,\nthe left regular permutation representation `D`, `ψ = |0^3⟩`, and the 2D Pauli irrep `DJ`,\n`l̂(J) = I_2` has trace `2 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CovarQKern21",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem fourier_coeff_not_rank_one_projector : ¬QatlibQuantumMachineLearning.Papers.CovarQKern21.RankOneFourier.RankOneFourierStatement",
+    "statement_sha256": "676afc6309e74da572ae5a5374f906f7d9a52d03d913892aac6c23f06868fd58"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.fourier_inversion_kernel_recovery": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+    "note": "Appendix B, Eq. (B7) and p. 8 (`c007`): inserting Eq. (B10) into Eq. (B7) recovers\n`l(x) = |⟨ψ|D_x†|ψ⟩|²` on the doubled-space isotypic blocks for arbitrary multiplicities `m_J ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem fourier_inversion_kernel_recovery : QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecovery.FourierRecoveryStatement",
+    "statement_sha256": "e85e4f2900fee9f2e7d9861630af30410e1f15d6e4fba7cf3fbc4b7e1b7b8b23"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.graph_fiducial_endpoints_and_stabilizer_invariance": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/GraphStateFiducial.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.GraphStateFiducial",
+    "note": "Eqs. (4)–(5) and pp. 3–4, 10 (`c013`): for every finite simple graph `G` on `n` vertices,\n`|ψ_0⟩ = |0^n⟩`, `|ψ_{π/2}⟩ = (∏_{(k,t)∈E} CZ_{k,t}) |+⟩^{⊗n}`, and every vertex stabilizer\n`s_i` and subgroup element `s ∈ S_graph` fixes `|ψ_{π/2}⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem graph_fiducial_endpoints_and_stabilizer_invariance : QatlibQuantumMachineLearning.Papers.CovarQKern21.GraphFiducial.GraphFiducialEndpointsStatement",
+    "statement_sha256": "026e01dc60b6c4ee134c5d2d318d78ea204e19d8bf56ffaaf24ecabc72cfc84d"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_identities": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Eqs. (2), (B1), (B3) and p. 2: left-invariant covariant feature state and kernel identities\nfor `Φ^l(x) = D_x |ψ⟩⟨ψ| D_x†` and `U^l(x) = D_x V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem left_covariant_kernel_identities : QatlibQuantumMachineLearning.Papers.CovarQKern21.LeftKernel.LeftCovariantKernelStatement",
+    "statement_sha256": "a7806b8bc9010672146b3f6e5294b6620ece9742d3c30e3676821a50feaa0189"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_covariant_kernel_invariance_and_reduction": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Page 2 and p. 7 (after Eqs. (B3)–(B4)): left group invariance `K^l(gx, gz) = K^l(x, z)`\nand single-variable reduction `K^l(x, z) = K^l(z⁻¹ x, 1) = f^l(z⁻¹ x)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem left_covariant_kernel_invariance_and_reduction : QatlibQuantumMachineLearning.Papers.CovarQKern21.LeftInvariance.LeftInvarianceStatement",
+    "statement_sha256": "7cfb5120d95a35e56d68656ba3e182c51bba607dc7026768a23c29c0dd695955"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.left_kernel_doubled_space_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Eq. (B8) (pp. 7–8): doubled Hilbert-space representation\n`|⟨ψ|D_x†|ψ⟩|² = ⟨ψ, ψ̄| D_{x⁻¹} ⊗ D̄_{x⁻¹} |ψ, ψ̄⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem left_kernel_doubled_space_eq : QatlibQuantumMachineLearning.Papers.CovarQKern21.DoubledSpace.EqB8Statement",
+    "statement_sha256": "5224077587fffe668fa5eb19a1f00a92191f588f760a2bdf44fb1f0b02f7a7da"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.piProjectorB11_conjTranspose": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/FourierRecoveryAndCounterexamples.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecoveryAndCounterexamples",
+    "note": "Hermitian property of the Eq. (B11) isotypic projector `Π_J` for unitary `D` and `pi`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007",
+          "c008"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem piProjectorB11_conjTranspose : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n dJ : ℕ} (D : G →* Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n  (pi : G →* Matrix (Fin dJ) (Fin dJ) ℂ),\n  (∀ (g : G), D g⁻¹ = (D g).conjTranspose) →\n    (∀ (g : G), pi g⁻¹ = (pi g).conjTranspose) →\n      (QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecovery.piProjectorB11 ⇑D ⇑pi).conjTranspose =\n        QatlibQuantumMachineLearning.Papers.CovarQKern21.FourierRecovery.piProjectorB11 ⇑D ⇑pi",
+    "statement_sha256": "6de87258c00a220471d6694cef36791fdf5c73e2a21bb325b4c283d6e94f2f41"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_identities": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Eqs. (B2), (B4) and p. 7: right-invariant covariant feature state and kernel identities\nfor `Φ^r(x) = D_x† |ψ⟩⟨ψ| D_x` and `U^r(x) = D_x† V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem right_covariant_kernel_identities : QatlibQuantumMachineLearning.Papers.CovarQKern21.RightKernel.RightCovariantKernelStatement",
+    "statement_sha256": "4f1c1b91a6e7cd45382f2147425f5b7de2917b1459a07e09fa0ec3c533e29351"
+  },
+  "QatlibQuantumMachineLearning.Papers.CovarQKern21.right_covariant_kernel_invariance_and_reduction": {
+    "file": "QatlibQuantumMachineLearning/Papers/CovarQKern21/CovariantKernels.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CovarQKern21.CovariantKernels",
+    "note": "Page 7 (after Eqs. (B3)–(B4)): right group invariance `K^r(xg, zg) = K^r(x, z)`\nand single-variable reduction `K^r(x, z) = K^r(x z⁻¹, 1) = f^r(x z⁻¹)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "CovarQKern21"
+      }
+    ],
+    "statement": "theorem right_covariant_kernel_invariance_and_reduction : QatlibQuantumMachineLearning.Papers.CovarQKern21.RightInvariance.RightInvarianceStatement",
+    "statement_sha256": "d2a48c672bc556f3f735be33d1747659b7f464e787e2cc94fa286ad49c63cc6c"
+  },
   "QatlibQuantumMachineLearning.Papers.CovertQLearn25.abs_dotR_le_sqrt_mul_sqrt": {
     "file": "QatlibQuantumMachineLearning/Papers/CovertQLearn25/CovertSQAndTemplates.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
