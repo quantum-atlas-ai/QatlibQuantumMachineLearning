@@ -8,6 +8,7 @@
     "0ae9afdef24c4066f776192bf2fecfd6312feefd",
     "0be4aab39b99e944a3cf0f9b3c4c68d811c571e8",
     "0c804a9f559c24082825f61a1869ebc1dd3952b4",
+    "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
     "0f505417f039408c207b21df8c89a108eb019c5f",
     "1b3b4ae090c354ffc0995cc527b3d8795585d5a2",
     "1d370856ef354cc6dadcdbccfe09bdbdc539284c",
@@ -19,9 +20,7 @@
     "2d628e4181d559aa708876840dd4e54650fccfb1",
     "2dbd16860bec574c7074bfaca8d8dbc1a9770572",
     "31177de6415e58b79cd45520e4a4c4af5534e46a",
-    "3549d109c35494e3e0c3696de1c46b785b2a08f4",
     "386a0c85a9381fa9e514b59bb75b1b8818417bca",
-    "3c13b8e12aa488d44ec3329805a74181e0aedb23",
     "447e66fe325fe43bc732498d8f4d3461f3e1e47c",
     "45c121d60ef96106552459acd052970a38f92063",
     "4743beab21003e94668c3db807453081a67c1557",
@@ -30,7 +29,6 @@
     "51c9092aef8c7b241c1c7a0e9aaa63b3545db8fa",
     "55d2e21ca2cad636b05e0d363e684c9f71421e4d",
     "578fb1967c98da57e6cf99ae9023d161614f72b4",
-    "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
     "5c29f768c82d51f6aaebd5ce7121fdde64f44d54",
     "5db5871bb1e9eabead268624d3e899e17992cd71",
     "5ddec54879da6189e515b34cd4203021e224acf1",
@@ -97,16 +95,14 @@
     "eb0537a9a21012f1b83d9ad45581bcd1f42c6b9b",
     "ee835a74160c5f283af3da0b13996b500052c49c",
     "f384dc745186089568575e219dcc676527464d1a",
-    "f56c6f3744887b3ff5c4d9e1c762dbb327657f39",
     "f6483ae4b3b30ce28e4edce858d725a437ea8bd6",
     "f83a8b5344e40c1d744512201066c7feeef54146",
     "fc854c256d82e4e05dd8a0f40e962ac3d610e96c",
-    "fe64873aa2a4dcba29354a3a50539ea5d876adb0",
     "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   ],
   "libraries": [
     {
-      "commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
+      "commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumMachineLearning",
       "repository": "quantum-atlas-ai/QatlibQuantumMachineLearning"
@@ -119,5 +115,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "64dd8fcc84c0cdc4899f2dfd3b4bfd9bc0dab5df87a66ee46db91a2f4e5b71b9"
+  "transition_sha256": "3c1b867450fab59b6b9ea138d51cc4ce595e09478878e8a37cd8bb29870314c4"
 }

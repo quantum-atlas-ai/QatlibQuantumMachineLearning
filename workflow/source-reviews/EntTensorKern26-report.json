@@ -1,16 +1,19 @@
 {
   "paper_id": "EntTensorKern26",
   "source_sha256": "ff22b475c19766d544b1cf5115bcdb96e89f49a03379d3020d5ea7588760f8de",
-  "library_commit": "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
   "scope": "paper",
-  "paper_rank": "B",
+  "paper_rank": "A",
   "claims": {
     "c001": {
       "rank": "A",
       "aspects": {
         "math": "A"
       },
-      "errata": []
+      "errata": [
+        "e003",
+        "e004"
+      ]
     },
     "c002": {
       "rank": "A",
@@ -20,18 +23,22 @@
       "errata": []
     },
     "c003": {
-      "rank": "B",
+      "rank": "A",
       "aspects": {
-        "math": "B",
-        "circuit": "B"
+        "math": "A",
+        "circuit": "A"
       },
-      "errata": []
+      "errata": [
+        "e001",
+        "e002",
+        "e005"
+      ]
     },
     "c004": {
-      "rank": "B",
+      "rank": "A",
       "aspects": {
-        "asymptotic": "B",
-        "resource": "B"
+        "asymptotic": "A",
+        "resource": "A"
       },
       "errata": []
     }

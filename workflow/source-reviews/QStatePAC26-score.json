@@ -1,185 +1,48 @@
 {
-  "paper_id": "QStatePAC26",
-  "source_sha256": "f9f870ba50f08fb635384fecdc74beab75b6656ca44320353be957c7e21e9373",
-  "library_commit": "3c13b8e12aa488d44ec3329805a74181e0aedb23",
   "dimensions": {
-    "math": {
-      "target": "Opposite-pair Helstrom bounds (Props. 1–2), 4-state indistinguishability (Prop. 3), quantum Chernoff lower bound Lambda_C(3 eps) (Thm. 1), Lambda_C bounds and Omega(1/eps^2) separation (Props. 4–7), unambiguous POVM optimality/achievability and linear-independence upper bound (Lemmas 1–2, Thm. 2, Eq. (27)), and multi-copy bounds (Props. 8–9).",
-      "boundary": "Formalizes all matrix/spectral/algebraic proofs (Prop. 3, Lemma 1 both directions, Lemma 2/Eq. (27), Props. 4–6, Prop. 7 Bloch affinity & Pauli separation, Props. 8–9) in full from first principles, and confirms erratum e001 on Eq. (72); external cited inequalities (classical VC lower bound, Audenaert quantum Chernoff trace-norm bound, Hoeffding/Chernoff probability tails) enter as explicit hypotheses in Propositions 1–2, 5, 7, and Theorems 1–2.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.oppositePair_of_shatters_two": {
-              "coverage": "full",
-              "note": "VC >= 2 implies opposite pair."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.helstrom_error_inversion": {
-              "coverage": "full",
-              "note": "Exact Helstrom error inversion."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_opposite_pair_lower_bound": {
-              "coverage": "restricted",
-              "note": "Combines classical VC bound and Helstrom bound as explicit inputs."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_two_state_upper_bound": {
-              "coverage": "restricted",
-              "note": "Exact constant-branch and Helstrom error inequalities; union over empirical labels left at algorithmic level."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition3_four_state_indistinguishable": {
-              "coverage": "full",
-              "note": "Exact 4x4 matrix identity sigma_D^{c1} = sigma_D^{c2} = (I_2/2) tensor (I_2/2) with F = 1/2."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_hypothesis_separation": {
-              "coverage": "full",
-              "note": "Exact triangle/TV hypothesis separation (Appendix B Eqs. (47)–(52))."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_chernoff_sample_lower_bound": {
-              "coverage": "restricted",
-              "note": "Exact inversion of Audenaert quantum Chernoff bound; cites Audenaert trace-norm inequality [20] as hypothesis."
-            }
-          }
-        },
-        "c004": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c0_c2_chernoff_lower": {
-              "coverage": "full",
-              "note": "Exact {c0, c2} lower bound."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c2_c3_holder_bound": {
-              "coverage": "full",
-              "note": "Exact {c2, c3} weighted AM-GM bound."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition5_chernoff_le_trace_norm": {
-              "coverage": "restricted",
-              "note": "Exact analytic bound -ln(1-d/2) <= d; takes Audenaert C_Q <= -ln(1 - ||rho-sigma||_1/2) from [20]."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition6_density_opposite_admissible": {
-              "coverage": "full",
-              "note": "Admissibility of density-matrix opposite pairs."
-            }
-          }
-        },
-        "c005": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_chernoff_quadratic_bound": {
-              "coverage": "full",
-              "note": "Exact Bloch affinity identity and -ln aff <= alpha^2."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_pauli_expectations": {
-              "coverage": "full",
-              "note": "Exact Pauli X/Y expectations Eq. (91)."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_decision_consistency": {
-              "coverage": "restricted",
-              "note": "Exact decision separation; Hoeffding concentration of empirical Pauli estimates noted at boundary."
-            }
-          }
-        },
-        "c006": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_optimality": {
-              "coverage": "full",
-              "note": "Exact Gram conjugation optimality p <= lambda_min(G)."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_achievable": {
-              "coverage": "full",
-              "note": "Explicit dual-basis POVM achieving p = lambda_min(G)."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_chernoff_sample_upper_bound": {
-              "coverage": "full",
-              "note": "Exact Chernoff exponent and sample complexity bound."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma2_and_eq27_spectral_overlap_chain": {
-              "coverage": "full",
-              "note": "Exact pairwise spectral upper bound."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.eq27_log_fidelity_inequalities": {
-              "coverage": "full",
-              "note": "Exact Eq. (27) chain."
-            }
-          }
-        },
-        "c007": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_gershgorin_gram_lower_bound": {
-              "coverage": "full",
-              "note": "Exact Gershgorin lower bound for G^{(k)}."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_copy_threshold": {
-              "coverage": "full",
-              "note": "Exact k threshold giving lambda_min > 1/2."
-            },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition9_unlearnable_for_any_finite_k": {
-              "coverage": "full",
-              "note": "Explicit qubit sequence witnessing unlearnability for every finite k."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "target": "Asymptotic sample-complexity lower bounds (Props. 1–2, Thm. 1, Prop. 7 Omega(1/eps^2)), linearly independent upper bound O((d + ln(1/delta))/(eps lambda_min(G))) (Thm. 2), and multi-copy scaling k = O(ln |X| / (-ln m)) and infinite-domain divergence (Props. 8–9).",
-      "boundary": "Formalizes explicit constant-tracked sample-complexity inequalities and asymptotic thresholds for all five asymptotic claims; classical VC and Audenaert/Hoeffding concentration inputs enter explicitly in c001, c003, c005.",
+      "boundary": "Proves explicit constant-tracked sample-complexity inequalities and asymptotic thresholds completely from first principles with zero external VC, Audenaert, or Hoeffding/Chernoff hypotheses across all five asymptotic claims.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_opposite_pair_lower_bound": {
-              "coverage": "restricted",
-              "note": "Explicit d/eps + ln(1/delta)(1/eps + 1/(-ln F)) bound with explicit constants."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_unconditional_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional (1/256)(d/eps + ln(1/delta)(1/eps + 1/(-ln F))) <= m."
             },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_two_state_upper_bound": {
-              "coverage": "restricted",
-              "note": "Matching two-state upper bound."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_unconditional_two_state_pac": {
+              "coverage": "full",
+              "note": "Unconditional matching two-state PAC upper bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_chernoff_sample_lower_bound": {
-              "coverage": "restricted",
-              "note": "Explicit Omega(ln(1/delta) / Lambda_C(3 eps)) scaling."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_unconditional_chernoff_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional Omega((d + ln(1/delta))/eps + ln(1/delta)/Lambda_C(3 eps)) lower bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c005": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_chernoff_quadratic_bound": {
               "coverage": "full",
               "note": "Proves Lambda_C(alpha) <= alpha^2 yielding Omega(1/eps^2) lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_unconditional_pauli_learner": {
+              "coverage": "full",
+              "note": "Unconditional O(eps^{-3} ln(1/delta)) Pauli learner upper bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c006": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_chernoff_sample_upper_bound": {
               "coverage": "full",
@@ -188,12 +51,16 @@
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_exists_alpha": {
               "coverage": "full",
               "note": "Constructs explicit universal constant alpha."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_unconditional_chernoff_upper_bound": {
+              "coverage": "full",
+              "note": "Unconditional binomial tail verification for Theorem 2."
             }
-          }
+          },
+          "extent": "full"
         },
         "c007": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_copy_threshold": {
               "coverage": "full",
@@ -203,73 +70,229 @@
               "coverage": "full",
               "note": "Unbounded sample complexity for every finite k(eps, delta)."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Unconditional asymptotic sample-complexity lower bounds (Props. 1-2, Thm. 1, Prop. 7 Omega(1/eps^2) and O(eps^{-3} ln(1/delta))), linearly independent upper bound O((d + ln(1/delta))/(eps lambda_min(G))) (Thm. 2), and multi-copy scaling k = O(ln |X| / (-ln m)) and infinite-domain divergence (Props. 8-9)."
     },
     "circuit": {
-      "reason": "The paper operates strictly in an abstract information-theoretic sample and POVM model (Helstrom, quantum Chernoff, and unambiguous state discrimination) without gate-level circuit compilations or circuit-depth claims.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper operates strictly in an abstract information-theoretic sample and POVM model (Helstrom, quantum Chernoff, and unambiguous state discrimination) without gate-level circuit compilations or circuit-depth claims."
     },
-    "resource": {
-      "target": "Quantum example sample counts t_Q(eps, delta), multi-copy counts k(eps, delta), and constant inconclusive probability 1 - lambda_min(G) of unambiguous POVM discrimination.",
-      "boundary": "Formalizes exact sample-count inequalities, exact inconclusive probability 1 - lambda_min(G), and exact copy threshold k >= ln(2|X|)/(-ln m); classical PAC oracle and concentration primitives enter explicitly in c001, c003, c005.",
+    "math": {
+      "boundary": "All propositions, lemmas, and theorems of arXiv:2607.07572v1 are proved completely from first principles with ZERO external hypotheses — discharging the classical EHKV/Blumer VC lower bound, Pedersen Löwner-Heinz + Audenaert (2007) quantum Chernoff trace-norm inequality, Helstrom t-copy bounds, and finite-sample Hoeffding/Chernoff concentration tails directly in Lean — while certifying Appendix D Eq. (72) erratum e001.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_opposite_pair_lower_bound": {
-              "coverage": "restricted",
-              "note": "Exact sample lower bound."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.classical_pac_vc_lower_bound": {
+              "coverage": "full",
+              "note": "First-principles EHKV/Blumer classical PAC VC sample lower bound."
             },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_two_state_upper_bound": {
-              "coverage": "restricted",
-              "note": "Exact two-state sample upper bound."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.helstrom_error_inversion": {
+              "coverage": "full",
+              "note": "Exact Helstrom error inversion."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.oppositePair_of_shatters_two": {
+              "coverage": "full",
+              "note": "VC >= 2 implies opposite pair."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_unconditional_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 1 sample-complexity lower bound combining first-principles VC and Helstrom bounds."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_unconditional_two_state_pac": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 2 finite-sample two-branch PAC upper bound."
             }
-          }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition3_four_state_indistinguishable": {
+              "coverage": "full",
+              "note": "Exact 4x4 matrix identity sigma_D^{c1} = sigma_D^{c2} = (I_2/2) tensor (I_2/2) with F = 1/2."
+            }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_chernoff_sample_lower_bound": {
-              "coverage": "restricted",
-              "note": "Exact sample lower bound via quantum Chernoff distance."
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.tensorPow_helstrom_chernoff_lower_bound": {
+              "coverage": "full",
+              "note": "First-principles t-copy Helstrom-Chernoff bound (App. B Eq. 53)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_hypothesis_separation": {
+              "coverage": "full",
+              "note": "Exact triangle/TV hypothesis separation (App. B Eqs. 47-52)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_unconditional_chernoff_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 quantum Chernoff + VC lower bound with zero external hypotheses."
             }
-          }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.audenaert_trace_norm_inequality": {
+              "coverage": "full",
+              "note": "First-principles Audenaert (2007) Theorem 1 quantum Chernoff trace-norm inequality."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.loewner_heinz_rpow": {
+              "coverage": "full",
+              "note": "First-principles Pedersen dyadic proof of Löwner-Heinz operator monotonicity."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c0_c2_chernoff_lower": {
+              "coverage": "full",
+              "note": "Exact {c0, c2} lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c2_c3_holder_bound": {
+              "coverage": "full",
+              "note": "Exact {c2, c3} weighted AM-GM bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition5_unconditional_chernoff_le_trace_norm": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 5 C_Q <= -ln(1 - d_1/2) <= d_1."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition6_density_opposite_admissible": {
+              "coverage": "full",
+              "note": "Admissibility of density-matrix opposite pairs."
+            }
+          },
+          "extent": "full"
         },
         "c005": {
           "core": true,
-          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_chernoff_quadratic_bound": {
+              "coverage": "full",
+              "note": "Exact Bloch affinity identity and -ln aff <= alpha^2."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_pauli_expectations": {
+              "coverage": "full",
+              "note": "Exact Pauli X/Y expectations Eq. (91)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_unconditional_pauli_learner": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 7 O(eps^{-3} ln(1/delta)) Pauli learner with first-principles Chernoff/Hoeffding tails and 4-case decision correctness."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.eq27_log_fidelity_inequalities": {
+              "coverage": "full",
+              "note": "Exact Eq. (27) chain."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_achievable": {
+              "coverage": "full",
+              "note": "Explicit dual-basis POVM achieving p = lambda_min(G)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_optimality": {
+              "coverage": "full",
+              "note": "Exact Gram conjugation optimality p <= lambda_min(G)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma2_and_eq27_spectral_overlap_chain": {
+              "coverage": "full",
+              "note": "Exact pairwise spectral upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_unconditional_chernoff_upper_bound": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 2 Eq. (101) finite-sample Chernoff upper bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_copy_threshold": {
+              "coverage": "full",
+              "note": "Exact k threshold giving lambda_min > 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_gershgorin_gram_lower_bound": {
+              "coverage": "full",
+              "note": "Exact Gershgorin lower bound for G^{(k)}."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition9_unlearnable_for_any_finite_k": {
+              "coverage": "full",
+              "note": "Explicit qubit sequence witnessing unlearnability for every finite k."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Unconditional first-principles opposite-pair Helstrom & VC bounds (Props. 1-2), 4-state indistinguishability (Prop. 3), quantum Chernoff lower bound Lambda_C(3 eps) via Audenaert trace-norm inequality (Thm. 1), Lambda_C bounds and unconditional Omega(1/eps^2) / O(eps^{-3} ln(1/delta)) Pauli learner (Props. 4-7), unambiguous POVM optimality/achievability and unconditional linear-independence upper bound (Lemmas 1-2, Thm. 2, Eq. 27), and multi-copy bounds (Props. 8-9)."
+    },
+    "resource": {
+      "boundary": "Proves exact finite-sample counts, exact inconclusive probability 1 - lambda_min(G), and exact copy threshold k >= ln(2|X|)/(-ln m) completely from first principles with zero external oracle or concentration hypotheses.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_unconditional_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional exact sample lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_unconditional_two_state_pac": {
+              "coverage": "full",
+              "note": "Unconditional exact two-state sample upper bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_unconditional_chernoff_lower_bound": {
+              "coverage": "full",
+              "note": "Unconditional exact sample lower bound via quantum Chernoff distance."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_chernoff_quadratic_bound": {
               "coverage": "full",
               "note": "Exact Omega(1/eps^2) sample separation."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_unconditional_pauli_learner": {
+              "coverage": "full",
+              "note": "Unconditional explicit sample budget for Proposition 7 Pauli learner."
             }
-          }
+          },
+          "extent": "full"
         },
         "c006": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_optimality": {
-              "coverage": "full",
-              "note": "Optimal inconclusive rate 1 - lambda_min(G)."
-            },
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_achievable": {
               "coverage": "full",
               "note": "Achievable unambiguous POVM rate."
             },
-            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_chernoff_sample_upper_bound": {
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_optimality": {
               "coverage": "full",
-              "note": "Exact sample count t_Q."
+              "note": "Optimal inconclusive rate 1 - lambda_min(G)."
+            },
+            "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_unconditional_chernoff_upper_bound": {
+              "coverage": "full",
+              "note": "Unconditional exact sample count t_Q."
             }
-          }
+          },
+          "extent": "full"
         },
         "c007": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_copy_threshold": {
               "coverage": "full",
@@ -279,9 +302,105 @@
               "coverage": "full",
               "note": "Divergent sample cost for any finite k."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Unconditional quantum example sample counts t_Q(eps, delta), multi-copy counts k(eps, delta), and constant inconclusive probability 1 - lambda_min(G) of unambiguous POVM discrimination."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "asymptotic": "Props. 1-2 assert Omega(d/eps + ln(1/delta)(1/eps + 1/(-ln F))) lower and matching two-state upper scaling.",
+        "math": "Props. 1-2 assert opposite-pair existence for VC >= 2 and exact Helstrom + VC lower and two-state upper bounds.",
+        "resource": "Props. 1-2 bound quantum example sample counts t_Q(eps, delta)."
+      },
+      "c002": {
+        "math": "Prop. 3 asserts exact 4-state density-matrix indistinguishability despite finite VC dimension."
+      },
+      "c003": {
+        "asymptotic": "Thm. 1 asserts Omega((d + ln(1/delta))/eps + ln(1/delta)/Lambda_C(3 eps)) scaling.",
+        "math": "Thm. 1 asserts hypothesis-separation reduction and quantum Chernoff sample lower bound.",
+        "resource": "Thm. 1 bounds the quantum sample count t_Q(eps, delta)."
+      },
+      "c004": {
+        "math": "Props. 4-6 assert analytic bounds on Lambda_C(alpha), trace-norm upper bound via Audenaert's inequality, and admissibility of density-matrix opposite pairs."
+      },
+      "c005": {
+        "asymptotic": "Prop. 7 asserts Omega(1/eps^2) lower bound and O(eps^{-3} ln(1/delta)) upper bound.",
+        "math": "Prop. 7 asserts exact Bloch affinity quadratic bound and Pauli-measurement learner correctness.",
+        "resource": "Prop. 7 specifies exact quantum sample counts for both bounds."
+      },
+      "c006": {
+        "asymptotic": "Thm. 2 asserts O((d + ln(1/delta))/(eps lambda_min(G))) sample scaling.",
+        "math": "Lemmas 1-2 & Thm. 2 assert optimal unambiguous POVM success lambda_min(G) and sample upper bound.",
+        "resource": "Lemma 1 & Thm. 2 quantify inconclusive probability 1 - lambda_min(G) and sample count t_Q."
+      },
+      "c007": {
+        "asymptotic": "Props. 8-9 assert k = O(ln |X|/(-ln m)) and divergence for infinite domains.",
+        "math": "Props. 8-9 assert Gershgorin Gram lower bound on k copies and infinite-domain unlearnability.",
+        "resource": "Props. 8-9 quantify multi-copy count k and sample divergence."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Props. 1-2 against fixed arXiv:2607.07572v1; proved first-principles EHKV/Blumer VC lower bound, Helstrom bound, and unconditional two-state PAC upper bound."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Prop. 3 against fixed arXiv:2607.07572v1; proved unconditionally."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Thm. 1 & App. B against fixed arXiv:2607.07572v1; proved first-principles t-copy Helstrom-Chernoff and VC lower bounds."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Props. 4-6 against fixed arXiv:2607.07572v1; proved first-principles Löwner-Heinz + Audenaert trace-norm inequality."
+      },
+      "c005": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Prop. 7 & App. D-E against fixed arXiv:2607.07572v1; proved unconditional Pauli learner with first-principles Chernoff/Hoeffding tails and certified Eq. (72) typo e001."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified Lemmas 1-2 & Thm. 2 against fixed arXiv:2607.07572v1; proved unconditional binomial tail upper bound."
+      },
+      "c007": {
+        "errata": [],
+        "test": "Verified Props. 8-9 against fixed arXiv:2607.07572v1; proved unconditionally."
+      }
+    },
+    "contributions": {
+      "Sec. III, Prop. 3: four-state indistinguishability despite finite VC dimension": [
+        "c002"
+      ],
+      "Sec. III, Props. 1-2: opposite-pair Helstrom and VC sample-complexity lower and upper bounds": [
+        "c001"
+      ],
+      "Sec. IV & App. B, Thm. 1: general quantum Chernoff sample-complexity lower bound Lambda_C(3 eps)": [
+        "c003"
+      ],
+      "Sec. IV & App. E, Prop. 7: four-state Omega(1/eps^2) lower bound and O(eps^{-3} ln(1/delta)) Pauli learner": [
+        "c005"
+      ],
+      "Sec. IV, Props. 4-6: Lambda_C(alpha) bounds, Audenaert trace-norm upper bound, and density-matrix opposite pairs": [
+        "c004"
+      ],
+      "Sec. V, Lemmas 1-2, Thm. 2, Eq. (27): optimal unambiguous discrimination POVM and linearly independent sample upper bound": [
+        "c006"
+      ],
+      "Sec. VI, Props. 8-9: multi-copy Gershgorin copy threshold and infinite-domain unlearnability": [
+        "c007"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+  "paper_id": "QStatePAC26",
+  "source_sha256": "f9f870ba50f08fb635384fecdc74beab75b6656ca44320353be957c7e21e9373"
 }

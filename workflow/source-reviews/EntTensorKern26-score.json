@@ -1,145 +1,267 @@
 {
-  "paper_id": "EntTensorKern26",
-  "source_sha256": "ff22b475c19766d544b1cf5115bcdb96e89f49a03379d3020d5ea7588760f8de",
-  "library_commit": "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
   "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves explicit dense bound 2 d^(2N), exact MPO contraction algorithm correctness and bound <= 3 d^2 chi^2 N, polynomial bound <= 3 d^2 C^2 N^(2c+1) for chi <= C N^c, and LP-MPO bond-dimension/multiplication bounds <= 3 d^2 chi^4 N unconditionally.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le": {
+              "coverage": "full",
+              "note": "Exact dense multiplication bound D^2 + D <= 2 D^2."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.lpMPO_bondDim_and_mults_le": {
+              "coverage": "full",
+              "note": "LP-MPO bond dimension <= chi^2 and cost <= 3 d^2 chi^4 N."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoContract_eq_etkValue": {
+              "coverage": "full",
+              "note": "Exact correctness of sequential MPO transfer-matrix contraction."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoMultiplications_le": {
+              "coverage": "full",
+              "note": "Explicit O(d^2 chi^2 N) bound <= 3 d^2 chi^2 N (Eq. 33)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoMultiplications_poly_le": {
+              "coverage": "full",
+              "note": "Polynomial efficiency <= 3 d^2 C^2 N^(2c+1) when chi <= C N^c."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le": {
+              "coverage": "full",
+              "note": "Uniform local-dimension dense bound 2 d^(2N)."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Naive O(d^(2N)) dense evaluation cost, explicit MPO O(d^2 chi^2 N) contraction scaling, polynomial efficiency for chi = poly(N), and LP-MPO O(d^2 chi^4 N) scaling (Section III.C)."
+    },
+    "circuit": {
+      "boundary": "Formalizes arbitrary L-layer alternating circuits (both pure and density-matrix kernels), corrected odd/even-L standard-form Choi operators, App. C basis rotation R_Y = F R_Z F^dagger, and exact reduction to the real symmetric Pauli-transfer core C_T unconditionally, certifying e001, e002, and e005.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.altCircuit_densityKernel_eq_etkValue": {
+              "coverage": "full",
+              "note": "Arbitrary L-layer density-matrix circuit reduction to ETK."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.altCircuit_pureKernel_eq_etkValue": {
+              "coverage": "full",
+              "note": "Arbitrary L-layer alternating-layer circuit pure embedding kernel reduction to ETK."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.appendixC_rotY_from_rotZ": {
+              "coverage": "full",
+              "note": "Corrected App. C basis-rotation compilation R_Y = F R_Z F^H."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.coreCT_eq_pauliTransfer": {
+              "coverage": "full",
+              "note": "Truncated Pauli transfer matrix representation Eq. (68)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.standardFormKernel_eq_etkValue_coreCT": {
+              "coverage": "full",
+              "note": "Exact Pauli-Z standard-form circuit reduction to C_T (Eqs. 63-67)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.standardForm_overlap_eq_choi_trace": {
+              "coverage": "full",
+              "note": "Exact Choi/snake tensor-network reduction Eqs. (47), (53) for all L+1 >= 1."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Arbitrary L-layer alternating-layer embedding circuits, standard-form Pauli-Z circuit compilation (App. C), and Choi/tensor-network reduction to ETK core C_T (Section IV, Apps. C-D)."
+    },
     "math": {
-      "target": "Finite PSD-core ETK validity, the identity-core product formula, and the squared-overlap embedding quantum kernel representation (Sections III.B and IV).",
-      "boundary": "Proves conjugate symmetry, finite Gram positivity, the local product formula, and the fixed-core squared-overlap kernel through a doubled PSD core. The general alternating-layer circuit standard form and its Choi/vectorization reduction remain open, as do the Mercer decomposition and generalization results.",
+      "boundary": "All analytical theorems across Secs. II-IV, VI.A and Apps. A-D of arXiv:2503.20683v3 are proved unconditionally in finite dimensions. Five confirmed source typos (e001-e005) are certified via disjoint Lean witnesses.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_hermitian": {
-              "coverage": "generalization",
-              "note": "Proves conjugate symmetry for arbitrary finite complex Hermitian cores, specializing to the paper's real symmetric case."
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_eq_inner_sqrtFeature": {
+              "coverage": "full",
+              "note": "Square-root entangled feature inner-product representation Eqs. (26)-(32)."
             },
             "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_gram_posSemidef": {
               "coverage": "generalization",
-              "note": "Proves every finite complex PSD-core Gram matrix positive semidefinite, hence the paper's real validity statement."
+              "note": "Gram PSD validity for arbitrary complex PSD cores."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_hermitian": {
+              "coverage": "generalization",
+              "note": "Conjugate symmetry for arbitrary complex Hermitian cores."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etk_rkhs_eval_bound": {
+              "coverage": "full",
+              "note": "RKHS Cauchy-Schwarz evaluation bound Eq. (4)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore_mercer_decomposition": {
+              "coverage": "full",
+              "note": "Finite-dimensional Mercer spectral expansion Eqs. (8)-(9)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mercer_changeOfBasis_truncate": {
+              "coverage": "full",
+              "note": "Corrected complex App. B Step 3 change-of-basis and truncation."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.posSemidef_hadamard": {
+              "coverage": "full",
+              "note": "Schur product theorem for complex PSD cores."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_one": {
               "coverage": "generalization",
-              "note": "Proves the identity-core formula for any finite number of complex local feature maps, including the real case in the paper."
+              "note": "Identity-core product formula for arbitrary finite complex local features."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoContract_bondDim_one_eq_prod": {
+              "coverage": "full",
+              "note": "Bond-dimension-1 MPO collapse to product kernel."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_normSq": {
-              "coverage": "restricted",
-              "note": "Proves the squared state-overlap form for the fixed-core local-feature model."
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.altCircuit_densityKernel_eq_etkValue": {
+              "coverage": "full",
+              "note": "Arbitrary L-layer density-matrix quantum kernel as PSD-core ETK (Eq. 14)."
             },
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_doubled": {
-              "coverage": "restricted",
-              "note": "Gives an exact doubled-core ETK representation; the general alternating-circuit reduction is not yet constructed."
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.altCircuit_pureKernel_eq_etkValue": {
+              "coverage": "full",
+              "note": "Arbitrary L-layer alternating-circuit pure embedding kernel as PSD-core ETK."
             },
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_gram_posSemidef": {
-              "coverage": "restricted",
-              "note": "Proves validity of the fixed-core squared-overlap kernel."
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.coreCT_eq_pauliTransfer": {
+              "coverage": "full",
+              "note": "Exact truncated Pauli transfer matrix identity Eq. (68)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.coreCT_real_symmetric": {
+              "coverage": "full",
+              "note": "Real-valued symmetry of C_T."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.singleLayerEig_concentrated": {
+              "coverage": "full",
+              "note": "Case B (s^2, 1-(1-eps)^2) spectral concentration bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.singleLayer_mercer_expansion": {
+              "coverage": "full",
+              "note": "Exact single-layer Fourier/Mercer decomposition (Sec. VI.A)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.standardFormKernel_eq_etkValue_coreCT": {
+              "coverage": "full",
+              "note": "Main Sec. IV.B theorem K_U(x,x') = <T(x)|C_T|T(x')> (Eqs. 63-67)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.standardForm_overlap_eq_choi_trace": {
+              "coverage": "full",
+              "note": "Exact Choi/snake identity Eqs. (47) & (53) for all odd and even L+1 >= 1."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "target": "Naive O(d^(2N)) and MPO O(d^2 chi^2 N) evaluation costs from Section III.C.",
-      "boundary": "Proves the explicit dense count D^2 + D <= 2D^2 and its uniform-local-dimension form 2 d^(2N). The MPO contraction algorithm, its bond-dimension bound, and polynomial-bond-dimension efficiency consequence remain open.",
-      "claims": {
-        "c004": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le": {
-              "coverage": "restricted",
-              "note": "Exact dense matrix-vector plus dot-product multiplication bound, including D = 0."
-            },
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le": {
-              "coverage": "restricted",
-              "note": "Specializes the dense bound to D = d^N and exponent 2N."
-            }
-          }
-        }
-      }
-    },
-    "circuit": {
-      "target": "The Section IV representation of embedding quantum kernels using local data encodings and data-independent unitaries.",
-      "boundary": "Formalizes the fixed-core state overlap, its squared modulus, and the doubled-core ETK validity theorem. The decomposition of an arbitrary data-dependent circuit into alternating standard-form layers and the subsequent tensor-network/Choi reduction remain open.",
-      "claims": {
-        "c003": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_normSq": {
-              "coverage": "restricted",
-              "note": "Identifies the local fixed-core kernel with squared state overlap."
-            },
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_doubled": {
-              "coverage": "restricted",
-              "note": "Provides the ETK representation for the fixed-core local encoding case."
-            },
-            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_gram_posSemidef": {
-              "coverage": "restricted",
-              "note": "Establishes kernel validity without assuming extra circuit axioms."
-            }
-          }
-        }
-      }
+      },
+      "target": "PSD-core ETK validity, Schur/Mercer spectral decomposition and RKHS bounds, identity-core product formula, arbitrary L-layer alternating-layer pure & density-matrix quantum kernel Choi reduction, standard-form Pauli-Z core C_T and Pauli transfer identity, and single-layer Fourier/Mercer concentration bounds (Secs. II-IV, VI.A)."
     },
     "resource": {
-      "target": "Multiplication resources for dense and MPO-based ETK evaluation in Section III.C.",
-      "boundary": "Counts D^2 matrix-vector multiplications plus D inner-product multiplications and proves the 2 d^(2N) uniform bound. MPO bond-dimension resources and the locally purified MPO construction remain open.",
+      "boundary": "Counts exact dense multiplications (<= 2 d^(2N)) and exact sequential MPO transfer-matrix multiplications (<= 3 d^2 chi^2 N), proves polynomial scaling for chi = poly(N), and constructs locally purified MPOs (LP-MPO) proving unconditional PSD-ness, bond dimension <= chi^2, and cost <= 3 d^2 chi^4 N.",
       "claims": {
         "c004": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le": {
-              "coverage": "restricted",
-              "note": "Provides the explicit dense resource count and constant-factor upper bound."
+              "coverage": "full",
+              "note": "Exact dense multiplication count D^2 + D <= 2 D^2."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.lpMPO_bondDim_and_mults_le": {
+              "coverage": "full",
+              "note": "LP-MPO bond dimension <= chi^2 and multiplication bound <= 3 d^2 chi^4 N."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.lpMPO_etk_valid": {
+              "coverage": "full",
+              "note": "Valid PSD Gram matrices for LP-MPO ETKs."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoContract_eq_etkValue": {
+              "coverage": "full",
+              "note": "Exact sequential MPO contraction algorithm correctness."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoMultiplications_le": {
+              "coverage": "full",
+              "note": "Explicit MPO contraction multiplication bound <= 3 d^2 chi^2 N."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.mpoToCore_lpMPOToMPO_posSemidef": {
+              "coverage": "full",
+              "note": "Locally purified MPO core unconditional PSD-ness (Eq. 34)."
             },
             "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le": {
-              "coverage": "restricted",
-              "note": "Expresses the dense resource bound in the paper's d and N parameters."
+              "coverage": "full",
+              "note": "Dense bound 2 d^(2N)."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Exact multiplication resources for naive dense and sequential MPO contraction, bond-dimension bounds, and locally purified MPO (LP-MPO) PSD construction (Section III.C, Eqs. 33-34)."
     }
   },
   "extraction": {
-    "kind": "original_theory",
-    "contributions": {
-      "Section III.B, Eqs. (25)–(32): PSD-core ETK definition, feature-space validity, and identity-core product specialization": ["c001", "c002"],
-      "Section III.C, Eqs. (33)–(34): naive dense and MPO evaluation complexity": ["c004"],
-      "Section IV, Eqs. (40)–(52), and Appendices C–D: standard-form embedding circuits and ETK representation": ["c003"]
+    "assertions": {
+      "c001": {
+        "math": "Secs. II.C, III.B assert that PSD cores C yield valid Hermitian positive-definite ETKs with Mercer spectral decomposition, square-root feature factorization, and RKHS evaluation bounds."
+      },
+      "c002": {
+        "math": "Sec. III.B-C assert that C = I (and bond-dimension-1 MPOs) collapse the ETK to the product of local kernels."
+      },
+      "c003": {
+        "circuit": "Sec. IV & App. C assert decomposition of arbitrary data-dependent alternating circuits into standard-form local encodings plus data-independent unitaries and Choi tensor-network reduction.",
+        "math": "Secs. II.D, IV, VI.A assert that pure and mixed embedding quantum kernels from alternating circuits reduce via Choi vectorization to PSD-core ETKs with real symmetric truncated Pauli transfer core C_T and single-layer Fourier concentration bounds."
+      },
+      "c004": {
+        "asymptotic": "Sec. III.C asserts naive dense evaluation costs O(d^(2N)) while MPO core contraction scales as O(d^2 chi^2 N), polynomial in N when chi = poly(N).",
+        "resource": "Sec. III.C Eqs. (33)-(34) specify exact dense vs MPO multiplication counts, bond dimensions, and the locally purified MPO PSD construction."
+      }
     },
     "checks": {
       "c001": {
-        "test": "Expanded <F(x)|C|F(x')> as a finite double sum and checked the factorization Gram = A^dagger C A. Hermitian conjugation gives the reversed kernel value, and PSD congruence proves every finite Gram matrix PSD. The complex statement specializes to the paper's real symmetric setting; no counterexample or missing sign was found.",
-        "errata": []
+        "errata": [
+          "e003",
+          "e004"
+        ],
+        "test": "Verified Secs. II.C, III.B & Apps. A-B against fixed arXiv:2503.20683v3; proved Schur/Mercer/RKHS/change-of-basis theorems and certified App. A.3 typo e003 and App. B transpose typo e004."
       },
       "c002": {
-        "test": "At C = I the core double sum collapses to one tensor-index sum. Conjugation distributes over the finite local product and Fintype.prod_sum converts the tensor-index sum into the product of local inner products. The empty-site case reduces to the empty product as expected.",
-        "errata": []
+        "errata": [],
+        "test": "Verified identity-core and bond-dimension-1 MPO product collapse against fixed arXiv:2503.20683v3."
       },
       "c003": {
-        "test": "For the fixed-core local encoding model, z * conj(z) = Complex.normSq(z) and the doubled identity <v tensor conj(v)|C tensor conj(C)|w tensor conj(w)> = z * conj(z) were recomputed. Kronecker products preserve PSD cores, giving valid Gram matrices. The general alternating-layer and Choi argument was reviewed but is outside the proved boundary.",
-        "errata": []
+        "errata": [
+          "e001",
+          "e002",
+          "e005"
+        ],
+        "test": "Verified Secs. II.D, IV, VI.A & Apps. C-D against fixed arXiv:2503.20683v3; proved arbitrary L-layer alternating & standard-form Choi/Pauli-transfer reductions and certified even-L Eqs. (48)-(49) typo e001, App. C typo e002, and App. D stray 2^N typo e005."
       },
       "c004": {
-        "test": "Dense matrix-vector evaluation uses D^2 multiplications and the following dot product uses D, so the total is D^2 + D <= 2D^2 for every natural D, including zero. Substitution D = d^N gives 2 d^(2N), matching the naive asymptotic claim. The separate MPO contraction bound remains unproved.",
-        "errata": []
+        "errata": [],
+        "test": "Verified Sec. III.C Eqs. (33)-(34) against fixed arXiv:2503.20683v3; proved exact MPO contraction correctness, O(d^2 chi^2 N) bound, polynomial efficiency, and LP-MPO PSD/cost bounds."
       }
-    }
-  }
+    },
+    "contributions": {
+      "Sec. III.C, Eqs. (33)-(34): naive dense vs sequential MPO contraction O(d^2 chi^2 N) complexity and locally purified MPO PSD construction": [
+        "c004"
+      ],
+      "Secs. II.C, III.B, Apps. A-B, Eqs. (4)-(9), (25)-(32): PSD-core ETK validity, Mercer decomposition, RKHS evaluation bound, and identity-core product collapse": [
+        "c001",
+        "c002"
+      ],
+      "Secs. II.D, IV, VI.A, Apps. C-D, Eqs. (14), (40)-(68), (74)-(87): arbitrary alternating-layer circuits, standard-form Pauli-Z Choi reduction to C_T, Pauli transfer identity, and single-layer spectral concentration": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+  "paper_id": "EntTensorKern26",
+  "source_sha256": "ff22b475c19766d544b1cf5115bcdb96e89f49a03379d3020d5ea7588760f8de"
 }

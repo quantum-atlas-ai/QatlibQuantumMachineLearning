@@ -1,0 +1,81 @@
+{
+  "paper_id": "QStatePAC26",
+  "source_sha256": "f9f870ba50f08fb635384fecdc74beab75b6656ca44320353be957c7e21e9373",
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007"
+  ],
+  "passed": true
+}

@@ -1,67 +1,135 @@
 {
-  "paper_id": "CoherentRKHS17",
-  "source_sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520",
-  "library_commit": "f56c6f3744887b3ff5c4d9e1c762dbb327657f39",
   "dimensions": {
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper cites O(log(NP)) QSVM scaling from Rebentrost et al. (2014) without proving new asymptotic complexity theorems of its own."
+    },
+    "circuit": {
+      "boundary": "Constructs genuine unitary Weyl displacement operators D(alpha), the unitary two-mode 50-50 beam splitter B_12, and the bounded-operator four-outcome optical photodetection POVM directly on infinite-dimensional bosonic Fock space l^2(N), reproducing Eqs. (45)-(54) and certifying the Fig. 3/Eq. (38) displacement sign typo (e001).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm": {
+              "coverage": "restricted",
+              "note": "Finite 2x2 beam-splitter orthogonality and algebraic POVM identities."
+            },
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.fock_coherent_weyl_and_beamsplitter": {
+              "coverage": "full",
+              "note": "Genuine infinite-dimensional unitary Weyl displacement D(alpha) with CCR law & Stone generator and 50-50 beam splitter B_12 on two-mode Fock space."
+            },
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.optical_fock_povm_radial_kernel": {
+              "coverage": "full",
+              "note": "Bounded-operator four-outcome optical photodetection POVM constructed as W^dagger Q_k W reproducing Eqs. (45)-(54) and radial kernel."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Optical bosonic Fock-space Weyl displacement D(alpha), 50-50 beam-splitter interferometry B_12, and four-outcome photodetection POVM kernel evaluation (Section III, Eqs. 34-54)."
+    },
     "math": {
-      "target": "SVM duality, normalized kernel density operator, canonical coherent-state radial kernel & optical POVM, Mercer closure, and generalized coherent-state RKHS reproducing property.",
-      "boundary": "Proves all finite-dimensional algebraic/RKHS identities in §§II–IV; continuous-measure L^2 Hilbert-space integration and HHL linear-system runtime bounds cited from Rebentrost et al. (2014) remain external.",
+      "boundary": "All original mathematical results across Secs. II-V of arXiv:1612.03713v2 — including SVM primal-dual equality, kernel density operator, infinite-dimensional l^2(N) bosonic Fock coherent states and unitary Weyl/beam-splitter/POVM operators, Bargmann-Fock and general continuous-measure Klauder-Gazeau RKHS reproducing properties, and infinite-rank Mercer sum/Schur closure — are proved unconditionally from first principles. Two confirmed source typos (e001 Fig. 3/Eq. 38 displacement sign and e002 Eq. 75 RHS argument order) are certified via a disjoint witness.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator": {
               "coverage": "full",
               "note": "Exact primal-dual equality and kernel density operator properties."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm": {
               "coverage": "full",
               "note": "Exact radial kernel, beam-splitter orthogonality, and 4-outcome POVM identities."
+            },
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.fock_coherent_weyl_and_beamsplitter": {
+              "coverage": "full",
+              "note": "Infinite-dimensional l^2(N) bosonic Fock coherent states, unitary Weyl displacement D(alpha), and two-mode 50-50 beam splitter B_12."
+            },
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.optical_fock_povm_radial_kernel": {
+              "coverage": "full",
+              "note": "Bounded-operator 4-outcome optical POVM on Fock space reproducing Eqs. (45)-(54) and P-mode Gaussian radial kernel."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.canonical_coherent_continuous_resolution_and_rkhs": {
+              "coverage": "full",
+              "note": "Exact continuous-measure Bargmann-Fock resolution of the identity and continuous RKHS reproducing property on FockSpace."
+            },
+            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.generalized_coherent_continuous_rkhs_and_mercer": {
+              "coverage": "full",
+              "note": "General continuous-measure Klauder-Gazeau RKHS (Eqs. 56-75), radial Gazeau-Klauder instantiation, and infinite-rank Mercer sum/Schur closure."
+            },
             "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs": {
               "coverage": "restricted",
-              "note": "Exact finite-rank generalized coherent-state RKHS reproducing proof; infinite-dimensional L^2 measure-theoretic extension external."
+              "note": "Finite-rank algebraic Mercer closure and RKHS reproducing proof."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "reason": "The paper cites O(log(NP)) QSVM scaling from Rebentrost et al. (2014) without proving new asymptotic complexity theorems of its own.",
-      "claims": {}
-    },
-    "circuit": {
-      "target": "Optical 50-50 beam-splitter interferometry and four-outcome POVM kernel evaluation (Section III, Eqs. 39–54).",
-      "boundary": "Formalizes the 50-50 beam-splitter matrix orthogonality and algebraic four-outcome POVM probabilities; full bosonic Fock-space displacement operator synthesis and photodetector loss models are outside scope.",
-      "claims": {
-        "c002": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm": {
-              "coverage": "restricted",
-              "note": "Exact 2x2 beam-splitter orthogonality and POVM algebra; full Fock-space unitary compilation external."
-            }
-          }
-        }
-      }
+      },
+      "target": "SVM duality, normalized kernel density operator, infinite-dimensional bosonic Fock coherent-state radial kernel & optical POVM, Bargmann-Fock continuous-measure resolution of the identity, infinite-rank Mercer closure, and continuous-measure Klauder-Gazeau coherent-state RKHS reproducing property."
     },
     "resource": {
-      "reason": "The paper does not establish new standalone gate-count or shot-budget theorems beyond citing QSVM log(NP) scaling.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper does not establish new standalone gate-count or shot-budget theorems beyond citing QSVM log(NP) scaling."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Sec. II Eqs. (9)-(24) assert soft-margin SVM primal-dual equality under KKT stationarity and PSD unit-trace properties of the normalized kernel density operator."
+      },
+      "c002": {
+        "circuit": "Sec. III Fig. 3 and Eqs. (34)-(54) construct the optical interferometer combining 50-50 beam splitter B_12, displacement operators, and on/off vacuum/click photodetectors implementing POVM Eqs. (45)-(51).",
+        "math": "Sec. III Eqs. (34)-(54) assert that P-mode canonical coherent-state squared overlap equals the Gaussian radial kernel and is measured via 50-50 beam-splitter interferometry and 4-outcome photodetection."
+      },
+      "c003": {
+        "math": "Secs. IV-V Eqs. (56)-(75) assert Mercer sum/Schur closure and continuous-measure coherent-state resolution of the identity and RKHS reproducing property."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Sec. II Eqs. (9)-(24) against fixed arXiv:1612.03713v2 pp. 2-4; proved unconditionally."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Sec. III Eqs. (34)-(54) against fixed arXiv:1612.03713v2 pp. 4-6 on infinite-dimensional l^2(N) Fock space; discovered and certified Fig. 3/Eq. (38) displacement sign typo e001."
+      },
+      "c003": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified Secs. IV-V Eqs. (56)-(75) against fixed arXiv:1612.03713v2 pp. 6-7 on Bargmann-Fock and general measure spaces; discovered and certified Eq. (75) RHS conjugation typo e002."
+      }
+    },
+    "contributions": {
+      "Sec. II, Eqs. (9)-(24): soft-margin SVM primal-dual equality and normalized kernel density operator": [
+        "c001"
+      ],
+      "Sec. III, Eqs. (34)-(54): P-mode canonical coherent-state Gaussian radial kernel, Weyl displacement, 50-50 beam splitter, and 4-outcome optical POVM": [
+        "c002"
+      ],
+      "Secs. IV-V, Eqs. (56)-(75): infinite-rank Mercer closure, Bargmann-Fock continuous resolution of the identity, and continuous-measure Klauder-Gazeau RKHS": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+  "paper_id": "CoherentRKHS17",
+  "source_sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520"
 }

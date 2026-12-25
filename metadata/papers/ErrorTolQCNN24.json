@@ -1,201 +1,313 @@
 {
-  "id": "ErrorTolQCNN24",
-  "title": "Error-tolerant quantum convolutional neural networks for symmetry-protected topological phases",
+  "arxiv_id": "2307.03711",
   "authors": [
     "Petr Zapletal",
     "Nathan A. McMahon",
     "Michael J. Hartmann"
   ],
-  "year": "2024",
-  "venue": "Quantum 8, 1291 (2024) / arXiv:2307.03711v2",
-  "arxiv_id": "2307.03711",
-  "doi": "10.22331/q-2024-03-21-1291",
   "cite_key": "ErrorTolQCNN24",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2307.03711v2",
-    "version": "v2",
-    "sha256": "c8f807ac863f5d872243417888f97b800fd1cf48cf6e7a3f9bfed2f3314188c8"
-  },
-  "summary": "Constructs error-tolerant quantum convolutional neural networks (QCNNs) with alternating X- and Z-error correcting layers for recognizing 1D SPT phases under incoherent noise. Formalizes constant-depth disentangling + X-basis measurement + Boolean postprocessing equivalence (Eqs. (5)–(7), (B1)), exact Pauli adjoint attenuation of ZXZ string order parameters (Eqs. (8)–(9)), exact 3-bit majority and 5-bit X-layer Boolean gates with syndrome recursion (Eq. (C1)), i.i.d. probability recursions Eqs. (C2)–(C3) and (D1)–(D2) with exact threshold bracket p_th in (0.054, 0.055), and exact observable backpropagation identities with double-exponential SOP-product (> 2^{3^{d-2}}) and incompatible local Pauli basis-settings (> 3^{3^{d-4}}) lower bounds (Apps. G–H). iDMRG phase-diagram simulations and correlation-length fits are numerical.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section III & Appendix B, Eqs. (5)–(7), (B1)–(B2), pp. 4, 12–14",
-      "statement": "Any QCNN pooling unitary Q mapping X-basis eigenstates to X-basis eigenstates with unit-modulus phases Q |x> = phi(x) |G(x)> (injective G) is unitary and satisfies Tr(X_j Q rho Q^dagger) = sum_x rho_{x,x} (1 - 2 G(x)_j) (Eq. (B1)), reproducing both single-qubit and averaged QCNN outputs (Eqs. (5), (7)) by constant-depth disentangling, X-basis measurement, and classical Boolean postprocessing G.",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section III & Appendix B, Eqs. (5)–(7), (B1)–(B2), pp. 4, 12–14",
+      "statement": "Any QCNN pooling unitary Q mapping X-basis eigenstates to X-basis eigenstates with unit-modulus phases Q |x> = phi(x) |G(x)> (injective G) is unitary and satisfies Tr(X_j Q rho Q^dagger) = sum_x rho_{x,x} (1 - 2 G(x)_j) (Eq. (B1)), reproducing both single-qubit and averaged QCNN outputs (Eqs. (5), (7)) by constant-depth disentangling, X-basis measurement, and classical Boolean postprocessing G."
     },
     {
-      "id": "c002",
-      "locator": "Sections IV–V, Eqs. (2), (4), (8)–(9), pp. 2–5",
-      "statement": "Under the single-qubit Pauli noise adjoint channel E_1^dagger, the Pauli operators I, X, Y, Z are exact eigenvectors with eigenvalues 1, 1 - 2(p_Y+p_Z), 1 - 2(p_X+p_Z), 1 - 2(p_X+p_Y). Consequently, the ZXZ string order parameter S_{jk} of odd length L = 2r + 1 attenuates by length-independent (1 - 2 p_X)^2 under pure X noise (Eq. (8), vanishing iff p_X = 1/2) and by exponentially decaying (1 - 2 p_Z)^r = (1 - 2 p_Z)^{(L-1)/2} under pure Z noise (Eq. (9)).",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "id": "c002",
+      "locator": "Sections IV–V, Eqs. (2), (4), (8)–(9), pp. 2–5",
+      "statement": "Under the single-qubit Pauli noise adjoint channel E_1^dagger, the Pauli operators I, X, Y, Z are exact eigenvectors with eigenvalues 1, 1 - 2(p_Y+p_Z), 1 - 2(p_X+p_Z), 1 - 2(p_X+p_Y). Consequently, the ZXZ string order parameter S_{jk} of odd length L = 2r + 1 attenuates by length-independent (1 - 2 p_X)^2 under pure X noise (Eq. (8), vanishing iff p_X = 1/2) and by exponentially decaying (1 - 2 p_Z)^r = (1 - 2 p_Z)^{(L-1)/2} under pure Z noise (Eq. (9))."
     },
     {
-      "id": "c003",
-      "locator": "Section V & Appendices C–E, Eqs. (10), (C1)–(C3), (D1)–(D2), pp. 6, 14–16",
-      "statement": "The 3-bit majority gate M(a,b,c) = ((a xor b) and (b xor c)) xor b (Eq. (10)) and 5-bit X-error correcting Boolean gate g_X satisfy the syndrome recursion Eq. (C1). Under disjoint-syndrome i.i.d. Bernoulli(p) assumptions, majority recursion follows f_Z(p) = p^2 (3 - 2 p) (Eqs. (C2), (D2)) with output 1 - 4 p_d (1 - p_d) (Eq. (C3)), pure X-layers concentrate Z errors via f_X(p) = p^3 + p (1 - p)^2 (3 - 2 p + 4 p^2) > p on (0, 1/2) (Eq. (D1)), and alternating X/Z layers F(p) = f_Z(f_X(p)) admit a threshold fixed point p_th in (0.054, 0.055) with F(0.054) < 0.054 and F(0.055) > 0.055.",
       "aspects": [
         "math",
         "asymptotic",
         "circuit"
-      ]
+      ],
+      "id": "c003",
+      "locator": "Section V & Appendices C–E, Eqs. (10), (C1)–(C3), (D1)–(D2), pp. 6, 14–16",
+      "statement": "The 3-bit majority gate M(a,b,c) = ((a xor b) and (b xor c)) xor b (Eq. (10)) and 5-bit X-error correcting Boolean gate g_X satisfy the syndrome recursion Eq. (C1). Under disjoint-syndrome i.i.d. Bernoulli(p) assumptions, majority recursion follows f_Z(p) = p^2 (3 - 2 p) (Eqs. (C2), (D2)) with output 1 - 4 p_d (1 - p_d) (Eq. (C3)), pure X-layers concentrate Z errors via f_X(p) = p^3 + p (1 - p)^2 (3 - 2 p + 4 p^2) > p on (0, 1/2) (Eq. (D1)), and alternating X/Z layers F(p) = f_Z(f_X(p)) admit a threshold fixed point p_th in (0.054, 0.055) with F(0.054) < 0.054 and F(0.055) > 0.055."
     },
     {
-      "id": "c004",
-      "locator": "Section VIII & Appendices G–H, Eqs. (11), (G3)–(G4), (G12)–(G15), (H1)–(H6), pp. 10–11, 19–22",
-      "statement": "Heisenberg backpropagation of maj3 and g_X yields exact Pauli-string expansions Eqs. (G3)–(G4) and exact factorization B_{zeta'-4} A_{zeta'+5} = K_{zeta'} containing three mutually incompatible two-qubit local Pauli bases {X otimes Z, Z otimes X, Y otimes Y}. For every odd depth d >= 5 with l_0 = (3^d + 13)/8 and l_2 = (3^{d-2} + 13)/8, the multiscale SOP contains a string of length L = (3^d + 17)/4 (Eq. (G12)), more than 2^{3^{d-2}} SOP products (Eq. (G13)), and requires at least 3^{2 l_2} > 3^{3^{d-4}} distinct incompatible local Pauli measurement basis settings (Eq. (H2)), distinguishing measurement settings from total shots at fixed accuracy.",
       "aspects": [
         "math",
         "asymptotic",
         "circuit",
         "resource"
-      ]
+      ],
+      "id": "c004",
+      "locator": "Section VIII & Appendices G–H, Eqs. (11), (G3)–(G4), (G12)–(G15), (H1)–(H6), pp. 10–11, 19–22",
+      "statement": "Heisenberg backpropagation of maj3 and g_X yields exact Pauli-string expansions Eqs. (G3)–(G4) and exact factorization B_{zeta'-4} A_{zeta'+5} = K_{zeta'} containing three mutually incompatible two-qubit local Pauli bases {X otimes Z, Z otimes X, Y otimes Y}. For every odd depth d >= 5 with l_0 = (3^d + 13)/8 and l_2 = (3^{d-2} + 13)/8, the multiscale SOP contains a string of length L = (3^d + 17)/4 (Eq. (G12)), more than 2^{3^{d-2}} SOP products (Eq. (G13)), and requires at least 3^{2 l_2} > 3^{3^{d-4}} distinct incompatible local Pauli measurement basis settings (Eq. (H2)), distinguishing measurement settings from total shots at fixed accuracy."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact maj3 gate Eq. (10), syndrome reduction Eq. (C1), recursion f_Z Eq. (C2), and output Eq. (C3)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact unitarity and Boolean postprocessing expectation equivalence Eqs. (5)–(7), (B1)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact Pauli adjoint channel eigenvalues and ZXZ SOP attenuation Eqs. (8)–(9)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact 5-bit truth-table recursion Eq. (D1), concentration on (0, 1/2), and alternating threshold bracket p_th in (0.054, 0.055)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact backpropagation identities Eqs. (G3)–(G4), factorization (H2)–(H6), length (G12), product count 2^{3^{d-2}}, and incompatible basis settings lower bound 3^{3^{d-4}}."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "Monomial X-basis Boolean postprocessing equivalence (Eqs. (5)–(7), (B1)), Pauli channel SOP attenuation (Eqs. (8)–(9)), majority and 5-bit X-layer syndrome/probability recursions (Eqs. (10), (C1)–(C3), (D1)–(D2)) and threshold p_th, and observable backpropagation identities with double-exponential counting bounds (Apps. G–H).",
-      "boundary": "Formalizes all exact analytical identities, truth-table probability recursions, threshold bracket p_th in (0.054, 0.055), backpropagation spin-polynomials, and double-exponential counting bounds under the paper's disjoint-syndrome independence assumption; full multi-layer Appendix I non-cancellation induction across all intermediate layer operators and iDMRG ground-state simulations are outside the formal scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
-          "coverage": "full",
-          "note": "Exact majority gate, Eq. (C1) syndrome reduction, Eq. (C2) recursion, and Eq. (C3) output."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
-          "coverage": "full",
-          "note": "Exact unitarity and Boolean postprocessing expectation equivalence Eqs. (5)–(7), (B1)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
-          "coverage": "full",
-          "note": "Exact Pauli adjoint eigenvalues and ZXZ SOP attenuation Eqs. (8)–(9)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
-          "coverage": "full",
-          "note": "Exact Eq. (D1) truth-table recursion, concentration on (0, 1/2), and threshold bracket p_th in (0.054, 0.055)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
-          "coverage": "restricted",
-          "note": "Proves Eqs. (G3)–(G4), (G12)–(G15), (H2)–(H6) and double-exponential bounds 2^{3^{d-2}} and 3^{3^{d-4}}; multi-layer Appendix I non-cancellation bookkeeping for arbitrary depths is assumed via the paper's l_2 recursion."
-        }
-      ]
-    },
     "asymptotic": {
-      "rank": "A",
-      "target": "Length-independent X-noise attenuation vs exponential Z-noise decay (1 - 2 p_Z)^{(L-1)/2}, threshold contraction vs concentration with depth d, exponential SOP length L ~ 3^d, and double-exponential growth 2^{3^{d-2}} and 3^{3^{d-4}}.",
-      "boundary": "Proves exact finite-L and finite-d scaling formulas and strict double-exponential lower bounds for all odd d >= 5; correlation-length fit p_th ~ exp(-xi / xi_bar) in Sec. VII is empirical.",
+      "boundary": "Proves exact finite-L and finite-d scaling formulas, strict double-exponential lower bounds directly from full multi-layer non-cancellation induction, and classical-shadow weight/sample scaling for all odd d >= 5.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixG_H_I_multilayer_noncancellation_and_basis_cover_bound",
+          "note": "Derives full multi-layer asymptotic SOP and basis-cover bounds directly from backpropAtLayer d 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
           "note": "Exact contraction on (0, 1/2) and expansion on (1/2, 1)."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
           "note": "Exact length-independent (1 - 2 p_X)^2 vs exponential (1 - 2 p_Z)^r scaling."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
           "note": "Exact concentration f_X(p) > p and alternating threshold bracket."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
           "note": "Exact L = (3^d + 17)/4, 16^{2 l_2 + 1} > 2^{3^{d-2}}, and 3^{2 l_2} > 3^{3^{d-4}} for all odd d >= 5."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.secVIII_classical_shadow_norm_and_exponential_separation",
+          "note": "Proves exponential Pauli weight w > 3^{d-2} and classical-shadow norm squared >= 3^{(3^d+17)/4}."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Length-independent X-noise attenuation vs exponential Z-noise decay (1 - 2 p_Z)^{(L-1)/2}, threshold contraction vs concentration with depth d, exponential SOP length L ~ 3^d, double-exponential growth 2^{3^{d-2}} and 3^{3^{d-4}}, and exponential classical-shadow scaling 3^{(3^d+17)/4}."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Reduction of d-layer QCNN quantum circuits to constant-depth disentangling U_N^dagger + X-basis measurement + logarithmic-depth Boolean logic circuits (maj3 and g_X) and Heisenberg backpropagation through QEC layers.",
-      "boundary": "Formalizes the abstract monomial X-basis equivalence Eq. (6)/(B1), explicit Boolean circuits maj3 and g_X, and single-layer backpropagation Eqs. (G3)–(G4); concrete CZ/C_xC_xZ gate-level compilation of ZXXXZ QCNNs in App. F is not separately instantiated.",
+      "boundary": "Formalizes both the abstract monomial X-basis equivalence Eq. (6)/(B1) and explicit arbitrary-N gate-level unitary compilations of QEC^Z, ZXZ QEC^X, ZXXXZ QEC^C/QEC^X, and ZXZ/ZXXXZ disentanglers with all five Appendix F operator conjugations and gate-level Heisenberg backpropagation Eqs. (G3)-(G4), (G6).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixB_F_gate_level_pooling_compilation",
+          "note": "Concrete arbitrary-N gate-level ZXZ and ZXXXZ pooling unitaries (Figs. 10 & 13) realizing monomial X-basis equivalence, maj3/g_X, and Eqs. (G3)-(G4)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixF_zxz_and_zxxxz_disentangler_compilation_and_syndromes",
+          "note": "Concrete arbitrary-N gate-level ZXZ (U_N^dagger) and ZXXXZ (U_tilde_N^dagger) disentanglers, Eq. (G6), all five Appendix F conjugations, and 1-/2-layer syndrome correction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
           "note": "Explicit XOR/AND logic gates for maj3 and g_X and exact syndrome reduction."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
           "note": "Exact equivalence of monomial X-basis unitaries with Boolean postprocessing."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
           "coverage": "restricted",
-          "note": "Proves ZXZ backpropagation identities Eqs. (G3)–(G4) and incompatible basis structure; ZXXXZ gate compilation App. F not separately formalized."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+          "note": "Abstract ZXZ backpropagation Eqs. (G3)-(G4) and incompatible basis structure."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Reduction of d-layer QCNN quantum circuits to constant-depth disentangling U_N^dagger + X-basis measurement + logarithmic-depth Boolean logic circuits (maj3 and g_X), concrete arbitrary-N gate-level CZ / C_x C_x Z / C_y Y compilation of ZXZ and ZXXXZ pooling and disentangling circuits (Figs. 10 & 13, App. F), and Heisenberg backpropagation through QEC layers."
     },
-    "resource": {
-      "rank": "B",
-      "target": "Direct local Pauli measurement basis-setting lower bound b >= 3^{2 l_2} > 3^{3^{d-4}} vs constant-depth QCNN simultaneous readout (Sec. VIII & App. H), explicitly preserving the distinction between basis settings and total shots at fixed accuracy.",
-      "boundary": "Proves exact injectivity and cardinality lower bound 3^{2 l_2} > 3^{3^{d-4}} on distinct incompatible local Pauli measurement basis settings (implying >= 3^{3^{d-4}} shots at >= 1 shot per setting); variance-dependent shot bounds Var(O_m)/eps^2 and classical-shadow exponent constants are outside the theorem scope.",
+    "math": {
+      "boundary": "All analytical theorems across Secs. II-VIII and Appendices B-I of arXiv:2307.03711v2 — including monomial X-basis equivalence, Pauli noise attenuation, exact truth-table recursions and ZXZ/ZXXXZ threshold brackets, full multi-layer Appendix I inductive non-cancellation across all layers f = d..0, Chebyshev variance-weighted shot allocation, and HKP classical-shadow norm 3^w separation — are proved unconditionally from first principles.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixB_F_gate_level_pooling_compilation",
+          "note": "Concrete arbitrary-N gate-level unitary verification of monomial X-basis equivalence Eq. (B1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixF_zxz_and_zxxxz_disentangler_compilation_and_syndromes",
+          "note": "Exact ZXXXZ syndrome correction and reduced threshold bracket p_tilde_th in [0.018, 0.019]."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixG_H_I_multilayer_noncancellation_and_basis_cover_bound",
+          "note": "Full multi-layer Appendix I non-cancellation induction across all layers f = d..0 directly yielding > 2^{3^{d-2}} SOP terms and > 3^{3^{d-4}} incompatible bases."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixH_chebyshev_shot_budget_vs_constant_depth_qcnn",
+          "note": "Discrete Chebyshev variance-weighted multi-setting shot allocation bound vs constant-depth QCNN."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
+          "note": "Exact majority gate, Eq. (C1) syndrome reduction, Eq. (C2) recursion, and Eq. (C3) output."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
+          "note": "Exact unitarity and Boolean postprocessing expectation equivalence Eqs. (5)-(7), (B1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
+          "note": "Exact Pauli adjoint eigenvalues and ZXZ SOP attenuation Eqs. (8)-(9)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
+          "note": "Exact Eq. (D1) truth-table recursion, concentration on (0, 1/2), and threshold bracket p_th in (0.054, 0.055)."
+        },
+        {
           "coverage": "restricted",
-          "note": "Exact incompatible basis-settings count lower bound 3^{2 l_2} > 3^{3^{d-4}}; fixed-accuracy variance-weighted shot analysis noted separately."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+          "note": "Single-layer backpropagation Eqs. (G3)-(G4) and double-exponential counting from l_2 recursion."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.secVIII_classical_shadow_norm_and_exponential_separation",
+          "note": "First-principles HKP classical-shadow norm 3^w and exponential separation on S_M."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Monomial X-basis Boolean postprocessing equivalence (Eqs. 5-7, B1), Pauli channel SOP attenuation (Eqs. 8-9), majority and 5-bit X-layer syndrome/probability recursions and thresholds (Eqs. 10, C1-C3, D1-D2, App. F), full multi-layer Appendix I non-cancellation induction across all intermediate layers, and double-exponential SOP/basis/shadow bounds (Apps. G-I, Sec. VIII)."
+    },
+    "resource": {
+      "boundary": "Proves exact incompatible local Pauli basis-setting bound >= 3^{2 l_2} > 3^{3^{d-4}} tied directly to backpropAtLayer (2k+5) 0, discrete Chebyshev variance-weighted multi-setting shot allocation vs O(1/(delta eps^2)) constant-depth QCNN readout, and first-principles HKP randomized Pauli classical-shadow norm squared 3^w and median-of-means sample complexity with exponential weight separation w > 3^{d-2}.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixG_H_I_multilayer_noncancellation_and_basis_cover_bound",
+          "note": "Full multi-layer proof of >= 3^{2 l_2} > 3^{3^{d-4}} mutually incompatible local Pauli measurement settings."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixH_chebyshev_shot_budget_vs_constant_depth_qcnn",
+          "note": "Chebyshev variance-weighted multi-setting shot allocation bound vs constant-depth O(1/(delta eps^2)) QCNN readout."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+          "note": "Incompatible basis-setting count lower bound 3^{2 l_2} > 3^{3^{d-4}}."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.secVIII_classical_shadow_norm_and_exponential_separation",
+          "note": "First-principles HKP classical-shadow norm squared 3^w, median-of-means O(3^w log(M/delta)/eps^2) bound, and exponential weight separation on S_M."
+        }
+      ],
+      "rank": "A",
+      "target": "Direct local Pauli measurement basis-setting lower bound b >= 3^{2 l_2} > 3^{3^{d-4}}, Chebyshev variance-weighted multi-setting shot allocation vs constant-depth QCNN simultaneous readout, and Huang-Kueng-Preskill randomized-Pauli classical-shadow sample complexity O(3^w log(M/delta)/eps^2) (Sec. VIII & App. H)."
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "fe64873aa2a4dcba29354a3a50539ea5d876adb0"
-  }
+    "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+    "status": "reviewed"
+  },
+  "doi": "10.22331/q-2024-03-21-1291",
+  "errata": [],
+  "id": "ErrorTolQCNN24",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "c8f807ac863f5d872243417888f97b800fd1cf48cf6e7a3f9bfed2f3314188c8",
+    "url": "https://arxiv.org/pdf/2307.03711v2",
+    "version": "v2"
+  },
+  "summary": "Formalizes the complete analytical, circuit-compilation, asymptotic, and sampling-resource theory of error-tolerant QCNNs for ZXZ and ZXXXZ symmetry-protected topological phases (arXiv:2307.03711v2): monomial X-basis Boolean postprocessing equivalence (Eqs. 5-7, B1), Pauli-noise SOP attenuation (Eqs. 8-9), majority-3 and 5-bit X-error correction recursions and threshold bracket p_th in (0.054, 0.055) (Eqs. 10, C1-C3, D1-D2), full multi-layer Appendix I inductive non-cancellation across all layers f = d..0 proving double-exponential SOP count > 2^{3^{d-2}} and incompatible local Pauli basis-setting bound >= 3^{2 l_2} > 3^{3^{d-4}} directly on backpropAtLayer d 0 (Apps. G-I), explicit arbitrary-N gate-level unitary compilation of ZXZ and ZXXXZ pooling circuits and disentanglers with all five Appendix F U_tilde_N^dagger conjugations and reduced threshold p_tilde_th in [0.018, 0.019], Chebyshev variance-weighted multi-setting shot budgets vs constant-depth QCNN readout (App. H), and first-principles Huang-Kueng-Preskill classical-shadow norm 3^w exponential separation (Sec. VIII).",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
+      "note": "Exact maj3 gate Eq. (10), syndrome reduction Eq. (C1), recursion f_Z Eq. (C2), and output Eq. (C3)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
+      "note": "Exact unitarity and Boolean postprocessing expectation equivalence Eqs. (5)–(7), (B1)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
+      "note": "Exact Pauli adjoint channel eigenvalues and ZXZ SOP attenuation Eqs. (8)–(9)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
+      "note": "Exact 5-bit truth-table recursion Eq. (D1), concentration on (0, 1/2), and alternating threshold bracket p_th in (0.054, 0.055)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+      "note": "Exact backpropagation identities Eqs. (G3)–(G4), factorization (H2)–(H6), length (G12), product count 2^{3^{d-2}}, and incompatible basis settings lower bound 3^{3^{d-4}}."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixG_H_I_multilayer_noncancellation_and_basis_cover_bound",
+      "note": "Full multi-layer Appendix I non-cancellation induction across all layers f = d..0, Walsh-Hadamard X-string algebra, and direct double-exponential SOP (> 2^{3^{d-2}}) & incompatible basis (> 3^{3^{d-4}}) lower bounds."
+    },
+    {
+      "claims": [
+        "c001",
+        "c003",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixB_F_gate_level_pooling_compilation",
+      "note": "Explicit arbitrary-N gate-level unitary compilation of QEC^Z, ZXZ QEC^X, and ZXXXZ QEC^C/QEC^X pooling circuits (Figs. 10 & 13) with monomial X-basis equivalence and Heisenberg conjugations Eqs. (G3)-(G4)."
+    },
+    {
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixF_zxz_and_zxxxz_disentangler_compilation_and_syndromes",
+      "note": "Explicit arbitrary-N gate-level compilation of ZXZ (U_N^dagger) and ZXXXZ (U_tilde_N^dagger) disentanglers, all five Appendix F conjugations, 1-/2-layer syndrome correction, and reduced threshold p_tilde_th in [0.018, 0.019]."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.appendixH_chebyshev_shot_budget_vs_constant_depth_qcnn",
+      "note": "Discrete Chebyshev variance-weighted multi-setting shot allocation bound tied directly to backpropAtLayer (2k+5) 0 vs constant-depth O(1/(delta eps^2)) QCNN simultaneous readout."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.secVIII_classical_shadow_norm_and_exponential_separation",
+      "note": "First-principles HKP randomized Pauli classical-shadow channel, shadow norm squared 3^w, median-of-means sample bound, and exponential weight/shadow-norm separation on S_M."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.XOp.ext",
+      "note": "Extensionality lemma for commutative X-string operator algebra XOp."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.XOp.ext_iff",
+      "note": "Extensionality iff characterization for commutative X-string operator algebra XOp."
+    }
+  ],
+  "title": "Error-tolerant quantum convolutional neural networks for symmetry-protected topological phases",
+  "venue": "Quantum 8, 1291 (2024) / arXiv:2307.03711v2",
+  "year": "2024"
 }

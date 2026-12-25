@@ -1,139 +1,129 @@
 {
-  "id": "UnifiedQRC24",
-  "title": "Universality conditions of unified classical and quantum reservoir computing",
+  "arxiv_id": "2401.15067",
   "authors": [
     "Francesco Monzani",
     "Enrico Prati"
   ],
-  "year": "2024",
-  "venue": "arXiv:2401.15067v3",
-  "arxiv_id": "2401.15067",
-  "doi": "10.48550/arXiv.2401.15067",
   "cite_key": "UnifiedQRC24",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2401.15067v3",
-    "version": "v3",
-    "sha256": "eb81eba04d85463541951a26b40ccdb927599b33db9f6dd335ffc9d903132e58"
-  },
-  "summary": "Develops a unified Stone-Weierstrass universality framework for classical and quantum echo reservoir computers. Formalizes the BCTI filter-functional bijection (Lemma 2.6, Remark 2.10), Tychonoff compactness of bounded input-history spaces and sequential equivalence with the fading-memory sup-metric (Lemma 2.19), Stone-Weierstrass uniform density of separating polynomial algebras (Lemma 2.14, Theorem 2.15), quantitative echo state property and fading memory under strict contraction contrasted with trace-preserving nonexpansive counterexamples (Lemma 3.3, §4.1–4.2 Eq. (11)), and spatial-multiplexing algebra closure with exact Kronecker trace product readout (§4.3).",
   "claims": [
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c001",
       "locator": "Section 2.1, Lemma 2.6 & Remark 2.10 (PDF pp. 3–4)",
-      "statement": "There is an exact bijection between causal, time-invariant filters B : (Z -> U) -> (Z -> V) and past-dependent functionals H : (Z -> U) -> V via H_B(u) = (B u)_0 and (B_H u)_t = H(u_{-t}).",
-      "aspects": [
-        "math"
-      ]
+      "statement": "There is an exact bijection between causal, time-invariant filters B : (Z -> U) -> (Z -> V) and past-dependent functionals H : (Z -> U) -> V via H_B(u) = (B u)_0 and (B_H u)_t = H(u_{-t})."
     },
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c002",
       "locator": "Sections 2.2–2.3, Lemma 2.14, Theorem 2.15, & Lemma 2.19 (PDF pp. 4–6)",
-      "statement": "For any compact input alphabet K (in particular [0, 1] of §4.2), the left-infinite history space N -> K is compact, and sequential convergence in the compact product topology coincides with vanishing fading-memory sup-distance d_omega(u, v) = sup_k omega_k dist(u_k, v_k) (Lemma 2.19). Any family H of continuous real functionals on a compact history space containing constants, closed under linear combinations and products, and separating orbits is uniformly dense in C(X, R) (Lemma 2.14, Theorem 2.15).",
-      "aspects": [
-        "math"
-      ]
+      "statement": "For any compact input alphabet K (in particular [0, 1] of §4.2), the left-infinite history space N -> K is compact, and sequential convergence in the compact product topology coincides with vanishing fading-memory sup-distance d_omega(u, v) = sup_k omega_k dist(u_k, v_k) (Lemma 2.19). Any family H of continuous real functionals on a compact history space containing constants, closed under linear combinations and products, and separating orbits is uniformly dense in C(X, R) (Lemma 2.14, Theorem 2.15)."
     },
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c003",
       "locator": "Section 3.1 Lemma 3.3 & Sections 4.1–4.2 Eqs. (10)–(11) (PDF pp. 7, 9–10)",
-      "statement": "Under uniform r-contraction in state and L-Lipschitz input dependence, T-step reservoir evolution contracts initial-state distance by r^T (Echo State Property) and damps input perturbations at lag m by L r^m (Fading Memory). By contrast, trace-preserving 1-nonexpansive maps (such as the identity channel and the uncoupled 2-qubit Eq. (11) reset map with U_H^tau = I) fail the Echo State Property on distinct density matrices for every horizon T.",
+      "statement": "Under uniform r-contraction in state and L-Lipschitz input dependence, T-step reservoir evolution contracts initial-state distance by r^T (Echo State Property) and damps input perturbations at lag m by L r^m (Fading Memory). By contrast, trace-preserving 1-nonexpansive maps (such as the identity channel and the uncoupled 2-qubit Eq. (11) reset map with U_H^tau = I) fail the Echo State Property on distinct density matrices for every horizon T."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c004",
       "locator": "Section 4.3 Spatial Multiplexing (PDF p. 10)",
-      "statement": "Parallel filter composition preserves causality and time-invariance and realizes linear combinations and products of reservoir functionals; on uncoupled tensor-product quantum registers rho_1 tensor rho_2, the product of linear observable expectations equals the single linear trace expectation Tr((O_1 tensor O_2)(rho_1 tensor rho_2)) = Tr(O_1 rho_1) Tr(O_2 rho_2).",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "Parallel filter composition preserves causality and time-invariance and realizes linear combinations and products of reservoir functionals; on uncoupled tensor-product quantum registers rho_1 tensor rho_2, the product of linear observable expectations equals the single linear trace expectation Tr((O_1 tensor O_2)(rho_1 tensor rho_2)) = Tr(O_1 rho_1) Tr(O_2 rho_2)."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_14_thm2_15_lemma2_19_compact_history_universality",
-      "claims": [
-        "c002"
-      ],
-      "note": "Tychonoff compactness of N -> K and UnitHistory, sequential equivalence with fadingSupDist, and Stone-Weierstrass uniform density (Lemmas 2.14, 2.19 & Theorem 2.15)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_6_bcti_filter_functional_bijection",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact bijection between causal time-invariant filters and past-dependent functionals (Lemma 2.6 & Remark 2.10)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
-      "claims": [
-        "c003"
-      ],
-      "note": "Quantitative r^T ESP and L r^m fading-memory bounds under contraction, contrasted with trace-preserving nonexpansive identity and uncoupled Eq. (11) reset witnesses."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
-      "claims": [
-        "c004"
-      ],
-      "note": "Causality/time-invariance preservation of parallel filters, linear/product readout realization, and exact Kronecker trace factorization."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "BCTI filter-functional bijection (Lemma 2.6), compact fading-memory history topology (Lemma 2.19), Stone-Weierstrass universality (Lemma 2.14, Theorem 2.15), contraction-induced ESP/fading memory vs. nonexpansive failure (Lemma 3.3, §4.1), and spatial-multiplexing algebra closure (§4.3).",
-      "boundary": "Proves the full discrete-time BCTI bijection, Tychonoff compactness with sequential fading-metric equivalence, general Stone-Weierstrass density, finite-horizon contraction bounds, nonexpansive separation witnesses, and Kronecker trace factorization; continuous-time spike-train LSMs (Theorem 3.7), explicit point-separation proofs for concrete quantum Hamiltonians, and complete positivity of the reset witness are outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_14_thm2_15_lemma2_19_compact_history_universality",
-          "coverage": "restricted",
-          "note": "Proves Tychonoff compactness, sequential fading-metric equivalence, and full Stone-Weierstrass density on arbitrary compact spaces including UnitHistory; continuous-time spike-train metric space (Def. 2.23) not formalized."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_6_bcti_filter_functional_bijection",
-          "coverage": "full",
-          "note": "Exact bijection for arbitrary input/output types."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
-          "coverage": "restricted",
-          "note": "Proves quantitative r^T ESP and L r^m fading memory for arbitrary T and trace-preserving nonexpansive counterexamples; infinite-horizon Banach fixed-point uniqueness and CP verification of the reset map not formalized."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
-          "coverage": "full",
-          "note": "Exact parallel filter preservation, algebra closure, and Kronecker trace factorization."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "The paper establishes topological density and qualitative universality conditions without quantitative convergence-rate, sample-complexity, or asymptotic resource scaling theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Quantum echo state network reset-plus-unitary evolution (Eq. (11)) and uncoupled spatially multiplexed parallel quantum registers with product observable readout (§4.3).",
-      "boundary": "Formalizes the uncoupled 2-qubit Eq. (11) reset witness and exact Kronecker trace readout for arbitrary finite registers; full multi-qubit Hamiltonian dynamics U_H^tau and point separation of concrete Ising reservoirs are outside scope.",
+      "boundary": "Constructs explicit Kraus operators proving complete positivity of Eq. (11) for arbitrary (1+n_R)-qubit registers, proves exact matrix-exponential unitary dynamics U_H^tau = exp(-i tau H(J)) for the 2-qubit interacting XXZ/Ising Hamiltonian with strict contraction and point separation, and proves end-to-end Stone-Weierstrass universality on spatially multiplexed 2M-qubit registers (with identity bias, certifying e001-e002).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
-          "coverage": "restricted",
-          "note": "Formalizes the uncoupled U_H^tau = I Eq. (11) reset witness and nonexpansive separation; entangling Hamiltonian evolution U_H^tau not formalized."
+          "coverage": "equivalent",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.concrete_xxz_qrc_dynamics_esp_separation_and_universality",
+          "note": "Concrete 2-qubit interacting XXZ Hamiltonian unitary U_H^tau = exp(-i tau H(J)), strict contraction, point separation, and spatially multiplexed 2M-qubit register algebra closure and universality."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.eq11_cptp_kraus_representation",
+          "note": "Explicit Kraus CPTP representation of Eq. (11) reset-plus-unitary channels for arbitrary (1+n_R)-qubit spaces."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
+          "note": "Uncoupled U_H^tau = I reset witness and nonexpansive separation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
           "note": "Exact parallel register composition and Kronecker product observable trace factorization."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Quantum echo state network reset-plus-unitary CPTP channel (Eq. 11), concrete multi-qubit Hamiltonian dynamics U_H^tau = exp(-i tau H), and spatially multiplexed parallel quantum registers with product observable readout (Sec. 4)."
+    },
+    "math": {
+      "boundary": "All discrete-time and continuous-time universality theorems of arXiv:2401.15067v3 (Lemmas 2.6, 2.14, 2.19, 2.24, 3.2, 3.3, Theorems 2.15, 3.7, and Sec. 4 concrete XXZ QRC CPTP dynamics, ESP, point separation, and end-to-end Stone-Weierstrass density) are proved unconditionally from first principles. Three confirmed source errata (e001 Frobenius-norm CPTP expansion, e002 omitted Eq. 11 identity bias, e003 literal LSM lag/t != s typos) are certified via disjoint Lean witnesses.",
+      "covered_by": [
+        {
+          "coverage": "equivalent",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.concrete_xxz_qrc_dynamics_esp_separation_and_universality",
+          "note": "Concrete 2-qubit XXZ Hamiltonian unitary U_H^tau = exp(-i tau H(J)), strict |cos tau| contraction, explicit point separation, and end-to-end Stone-Weierstrass density on spatially multiplexed 2M-qubit registers (with identity bias, certifying e001-e002)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.eq11_cptp_kraus_representation",
+          "note": "Explicit Kraus operators, trace preservation, and complete positivity of Eq. (11) reset-plus-unitary channels."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_14_thm2_15_lemma2_19_compact_history_universality",
+          "note": "Discrete-time Tychonoff compactness, fading-metric equivalence, and Stone-Weierstrass density."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_24_spike_train_compact_metric_space",
+          "note": "Compactness of continuous-time Delta-separated spike-train space (SpikeTrain Delta, d_omega^c) (Def. 2.23, Lemma 2.24)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_6_bcti_filter_functional_bijection",
+          "note": "Exact bijection for arbitrary input/output types."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_2_lemma3_3_infinite_horizon_esp_and_fading_memory",
+          "note": "Infinite-horizon bi-infinite ESP uniqueness, causal time-invariant filter, and fading-memory continuity."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
+          "note": "Finite-horizon r^T ESP, L r^m fading memory, and nonexpansive counterexamples."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
+          "note": "Exact parallel filter preservation, algebra closure, and Kronecker trace factorization."
+        },
+        {
+          "coverage": "equivalent",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.thm3_7_spike_train_lsm_universality",
+          "note": "Theorem 3.7 continuous-time spike-train LSM universality for corrected lag-dependent exponential filters (certifying e003)."
+        }
+      ],
+      "rank": "A",
+      "target": "BCTI filter-functional bijection (Lemma 2.6), compact fading-memory history topology (Lemma 2.19), Stone-Weierstrass universality (Lemma 2.14, Thm. 2.15), compact continuous-time spike-train metric space (Def. 2.23, Lemma 2.24) and Thm. 3.7 LSM universality, infinite-horizon contraction ESP/fading memory (Lemmas 3.2-3.3), Kraus CPTP Eq. (11) channel, concrete XXZ Hamiltonian QRC point separation and end-to-end universality, and spatial-multiplexing algebra closure (Sec. 4)."
     },
     "resource": {
       "rank": "not_applicable",
@@ -141,7 +131,259 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "3549d109c35494e3e0c3696de1c46b785b2a08f4"
-  }
+    "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2401.15067",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked 2-qubit density-matrix witness erratum_sec4_cptp_expands_frobenius_norm; concrete_xxz_qrc_dynamics_esp_separation_and_universality establishes strict contraction on the reduced reservoir state.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnifiedQRC24/ConcreteQRCAndSpikeLSM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec4_cptp_expands_frobenius_norm"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2401.15067v3"
+        ],
+        "locator": "Sec. 4.1, pp. 9-10 of arXiv:2401.15067v3"
+      },
+      "summary": "Sec. 4.1 equips B(H) with the Hilbert-Schmidt/Frobenius norm (printed without square root as Tr(A^dagger A)) and asserts every CPTP map is nonexpansive citing Nielsen-Chuang Theorem 9.2 (which holds for the Schatten-1 trace norm, not Frobenius norm). On 2 qubits, the Eq. (11) CPTP reset channel expands the Frobenius distance from sqrt(3/2) to sqrt(2)."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked witness erratum_sec4_eq11_pure_Z_readout_vanishes_at_half for all finite registers and unitaries; concrete_xxz_qrc_dynamics_esp_separation_and_universality proves Stone-Weierstrass universality with identity bias included.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnifiedQRC24/ConcreteQRCAndSpikeLSM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec4_eq11_pure_Z_readout_vanishes_at_half"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2401.15067v3"
+        ],
+        "locator": "Sec. 4.2-4.3, Eq. (11), p. 10 of arXiv:2401.15067v3"
+      },
+      "summary": "The literal Eq. (11) readout y = sum_{i=1}^N w_i z^i omits an identity/constant bias term w_0 Tr(I rho). For every finite register and every unitary U, at constant input s = 1/2 the maximally mixed state is a fixed point where every traceless Pauli observable vanishes identically, violating the constant-functional hypothesis of Theorem 2.15 unless a constant/identity bias term is included."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked witness erratum_sec3_literal_lsm_filter_not_time_invariant; lemma2_24_spike_train_compact_metric_space and thm3_7_spike_train_lsm_universality prove Lemma 2.24 and Theorem 3.7 with lag b_i(s - t) and t != s.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnifiedQRC24/ConcreteQRCAndSpikeLSM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec3_literal_lsm_filter_not_time_invariant"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2401.15067v3"
+        ],
+        "locator": "Sec. 2.3 p. 6 and Sec. 3.2 p. 8 of arXiv:2401.15067v3"
+      },
+      "summary": "The literal Sec. 3.2 LSM filter writes b_i(s) instead of lag b_i(s - t), breaking time-invariance for non-constant b_i (while restricting b_i to constants destroys point separation on SpikeTrain 1); additionally, Sec. 2.3's definition of I^Delta omits t != s in u_t + u_s < 2, which literally forces u = 0."
+    }
+  ],
+  "id": "UnifiedQRC24",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "eb81eba04d85463541951a26b40ccdb927599b33db9f6dd335ffc9d903132e58",
+    "url": "https://arxiv.org/pdf/2401.15067v3",
+    "version": "v3"
+  },
+  "summary": "Unifies discrete-time classical/quantum reservoir computing and continuous-time liquid state machines via Stone-Weierstrass universality. Proves the BCTI filter-functional bijection (Lemma 2.6), compact fading-memory history topology (Lemma 2.19), Stone-Weierstrass density (Lemma 2.14, Theorem 2.15), compact continuous-time Delta-separated spike-train metric space (Def. 2.23, Lemma 2.24) and Theorem 3.7 spike-train LSM universality for corrected lag-dependent exponential filters, infinite-horizon Banach echo-state uniqueness and fading-memory continuity (Lemmas 3.2-3.3), explicit Kraus CPTP representation for arbitrary (1+n_R)-qubit Eq. (11) reset-plus-unitary channels, concrete 2-qubit XXZ/Ising Hamiltonian exponential dynamics U_H^tau with strict |cos tau| contraction, point separation on UnitHistory, and end-to-end Stone-Weierstrass universality of spatially multiplexed QRC registers (Sec. 4). Certifies three confirmed source errata via disjoint witnesses: Frobenius-norm CPTP nonexpansiveness failure (e001), omitted identity bias in Eq. (11) pure-Z readouts (e002), and literal Sec. 3.2 absolute-time LSM filter / Sec. 2.3 t != s omission (e003).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint Lean witness certifying source erratum e001: Sec. 4.1 equips B(H) with the Hilbert-Schmidt/Frobenius norm (printed without square root as Tr(A^dagger A)) and asserts every CPTP map is nonexpansive citing Nielsen-Chuang Theorem 9.2 (which holds for the Schatten-1 trace norm, not Frobenius norm). On 2 qubits, the Eq. (11) CPTP reset channel expands the Frobenius distance from sqrt(3/2) to sqrt(2)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Disjoint Lean witness certifying source erratum e002: The literal Eq. (11) readout y = sum_{i=1}^N w_i z^i omits an identity/constant bias term w_0 Tr(I rho). For every finite register and every unitary U, at constant input s = 1/2 the maximally mixed state is a fixed point where every traceless Pauli observable vanishes identically, violating the constant-functional hypothesis of Theorem 2.15 unless a constant/identity bias term is included."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "Disjoint Lean witness certifying source erratum e003: The literal Sec. 3.2 LSM filter writes b_i(s) instead of lag b_i(s - t), breaking time-invariance for non-constant b_i (while restricting b_i to constants destroys point separation on SpikeTrain 1); additionally, Sec. 2.3's definition of I^Delta omits t != s in u_t + u_s < 2, which literally forces u = 0."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_14_thm2_15_lemma2_19_compact_history_universality",
+      "note": "Tychonoff compactness of N -> K and UnitHistory, sequential equivalence with fadingSupDist, and Stone-Weierstrass uniform density (Lemmas 2.14, 2.19 & Theorem 2.15)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_6_bcti_filter_functional_bijection",
+      "note": "Exact bijection between causal time-invariant filters and past-dependent functionals (Lemma 2.6 & Remark 2.10)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_3_contraction_vs_nonexpansive_cptp",
+      "note": "Quantitative r^T ESP and L r^m fading-memory bounds under contraction, contrasted with trace-preserving nonexpansive identity and uncoupled Eq. (11) reset witnesses."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.sec4_spatial_multiplexing_algebra_and_readout",
+      "note": "Causality/time-invariance preservation of parallel filters, linear/product readout realization, and exact Kronecker trace factorization."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.eq11_cptp_kraus_representation",
+      "note": "Explicit Kraus operator representation, trace preservation, and complete positivity (for all ancilla dimensions d) of Eq. (11) reset-plus-unitary channels on arbitrary (1 + n_R)-qubit spaces."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma3_2_lemma3_3_infinite_horizon_esp_and_fading_memory",
+      "note": "Infinite-horizon bi-infinite existence/uniqueness under uniform r-contraction (ESP, Def. 3.1), causal time-invariant filter (Lemma 3.2), and fading-memory continuity (Lemma 3.3)."
+    },
+    {
+      "claims": [
+        "c003",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.concrete_xxz_qrc_dynamics_esp_separation_and_universality",
+      "note": "Concrete 2-qubit XXZ/Ising Hamiltonian unitary U_H^tau = exp(-i tau H(J)), CPTP Eq. (11) strict |cos tau| contraction, infinite-series Z_2 readout, explicit point separation on UnitHistory, and end-to-end Stone-Weierstrass universality on spatially multiplexed registers."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.lemma2_24_spike_train_compact_metric_space",
+      "note": "Continuous-time Delta-separated spike-train space SpikeTrain Delta with integral fading-memory metric d_omega^c (Def. 2.23) proved compact via homeomorphism with closed subset Y_Delta subset UnitHistory (Lemma 2.24)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.thm3_7_spike_train_lsm_universality",
+      "note": "Theorem 3.7 continuous-time spike-train LSM universality via causal time-invariant lag-dependent exponential filters, point separation, polynomial readout Stone-Weierstrass density, and universal analog readouts."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec4_cptp_expands_frobenius_norm",
+      "note": "Disjoint Lean witness certifying source erratum e001.",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec4_eq11_pure_Z_readout_vanishes_at_half",
+      "note": "Disjoint Lean witness certifying source erratum e002.",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.erratum_sec3_literal_lsm_filter_not_time_invariant",
+      "note": "Disjoint Lean witness certifying source erratum e003.",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.FullSpikeTrain.ext",
+      "note": "Extensionality lemma for bi-infinite Delta-separated spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.FullSpikeTrain.ext_iff",
+      "note": "Extensionality iff for bi-infinite Delta-separated spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.FullSpikeTrain.sep",
+      "note": "Minimum inter-spike separation >= Delta for bi-infinite spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.SpikeTrain.ext",
+      "note": "Extensionality lemma for past-time Delta-separated spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.SpikeTrain.ext_iff",
+      "note": "Extensionality iff for past-time Delta-separated spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.SpikeTrain.nonpos",
+      "note": "Past-time support s <= 0 for restricted spike trains."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.SpikeTrain.sep",
+      "note": "Minimum inter-spike separation >= Delta for past-time spike trains."
+    }
+  ],
+  "title": "Universality conditions of unified classical and quantum reservoir computing",
+  "venue": "arXiv:2401.15067v3",
+  "year": "2024"
 }

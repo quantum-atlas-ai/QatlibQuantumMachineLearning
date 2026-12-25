@@ -1,0 +1,42 @@
+{
+  "paper_id": "CoherentRKHS17",
+  "source_sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520",
+  "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

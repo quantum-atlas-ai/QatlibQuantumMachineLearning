@@ -1,113 +1,105 @@
 {
-  "id": "CoherentRKHS17",
-  "title": "Generalized Coherent States, Reproducing Kernels, and Quantum Support Vector Machines",
+  "arxiv_id": "1612.03713",
   "authors": [
     "Rupak Chatterjee",
     "Ting Yu"
   ],
-  "year": "2017",
-  "venue": "arXiv:1612.03713v2",
-  "arxiv_id": "1612.03713",
-  "doi": "10.48550/arXiv.1612.03713",
   "cite_key": "CoherentRKHS17",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1612.03713v2",
-    "version": "v2",
-    "sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520"
-  },
-  "summary": "Connects canonical and generalized coherent states to reproducing kernel Hilbert spaces (RKHS) for quantum support vector machines. Formalizes the soft-margin SVM primal-to-dual Lagrangian equivalence Eqs. (9)–(13) and symmetry/unit-trace/PSD properties of the normalized kernel density operator K / Tr K (Eqs. 21–24), the P-mode canonical coherent-state Gaussian radial kernel Eqs. (36)–(37), 50-50 beam-splitter orthogonality Eq. (39), and four-outcome optical POVM probabilities Eqs. (48)–(54), plus finite-dimensional Mercer positive-semidefinite closure under nonnegative combinations and Schur products together with generalized coherent-state normalization, resolution of the identity, and RKHS reproducing kernel identity Eqs. (55)–(67).",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section II, Eqs. (9)–(24) (pp. 2–4)",
-      "statement": "Under KKT stationarity Eq. (11), the primal soft-margin SVM Lagrangian Eq. (9) equals the dual Lagrangian Eq. (13) identically; and for any training set with Tr K = sum_i ||X_i||^2 > 0, the normalized kernel density operator rho_aux = K / Tr K (Eqs. 21–24) is symmetric, has unit trace, and is positive semidefinite.",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section II, Eqs. (9)–(24) (pp. 2–4)",
+      "statement": "Under KKT stationarity Eq. (11), the primal soft-margin SVM Lagrangian Eq. (9) equals the dual Lagrangian Eq. (13) identically; and for any training set with Tr K = sum_i ||X_i||^2 > 0, the normalized kernel density operator rho_aux = K / Tr K (Eqs. 21–24) is symmetric, has unit trace, and is positive semidefinite."
     },
     {
-      "id": "c002",
-      "locator": "Section III, Eqs. (34)–(54) (pp. 5–7)",
-      "statement": "For P-mode canonical coherent states, the squared overlap product equals the Gaussian radial kernel exp(-sum_p ||alpha_{1,p} - alpha_{2,p}||^2) in (0, 1] (Eqs. 36–37); the 50-50 beam-splitter Hadamard matrix Eq. (39) is orthogonal; and the four-outcome optical POVM Eqs. (48)–(54) partitions unity with p_1 = 1 - exp(-||a_1 - a_2||^2 / 2), p_3 = exp(-||a_1 - a_2||^2 / 2), p_1 + p_3 = 1, and p_3^2 = exp(-||a_1 - a_2||^2).",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c002",
+      "locator": "Section III, Eqs. (34)–(54) (pp. 5–7)",
+      "statement": "For P-mode canonical coherent states, the squared overlap product equals the Gaussian radial kernel exp(-sum_p ||alpha_{1,p} - alpha_{2,p}||^2) in (0, 1] (Eqs. 36–37); the 50-50 beam-splitter Hadamard matrix Eq. (39) is orthogonal; and the four-outcome optical POVM Eqs. (48)–(54) partitions unity with p_1 = 1 - exp(-||a_1 - a_2||^2 / 2), p_3 = exp(-||a_1 - a_2||^2 / 2), p_1 + p_3 = 1, and p_3^2 = exp(-||a_1 - a_2||^2)."
     },
     {
-      "id": "c003",
-      "locator": "Section IV, Eqs. (55)–(67) (pp. 7–9)",
-      "statement": "Finite feature-map Mercer kernels are closed under nonnegative linear combinations and Hadamard (Schur) products; and finite-rank Gazeau-Klauder/Perelomov-type generalized coherent states |x> = (1/sqrt(N(x))) sum_n conj(psi_n(x)) |n> are normalized, satisfy the resolution of the identity with weight N(x) mu(x), and induce the reproducing kernel K(x', x) = sqrt(N(x) N(x')) <x'|x> satisfying the RKHS reproducing identity f(x) = sum_{x'} K(x', x) f(x') mu(x') (Eqs. 55–67).",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c003",
+      "locator": "Section IV, Eqs. (55)–(67) (pp. 7–9)",
+      "statement": "Finite feature-map Mercer kernels are closed under nonnegative linear combinations and Hadamard (Schur) products; and finite-rank Gazeau-Klauder/Perelomov-type generalized coherent states |x> = (1/sqrt(N(x))) sum_n conj(psi_n(x)) |n> are normalized, satisfy the resolution of the identity with weight N(x) mu(x), and induce the reproducing kernel K(x', x) = sqrt(N(x) N(x')) <x'|x> satisfying the RKHS reproducing identity f(x) = sum_{x'} K(x', x) f(x') mu(x') (Eqs. 55–67)."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
-      "claims": [
-        "c002"
-      ],
-      "note": "P-mode coherent-state Gaussian radial kernel Eqs. (36)–(37), orthogonal 50-50 beam splitter Eq. (39), and four-outcome optical POVM Eqs. (48)–(54)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs",
-      "claims": [
-        "c003"
-      ],
-      "note": "Mercer PSD closure under nonnegative linear combinations and Schur products, plus generalized coherent-state normalization, identity resolution, and RKHS reproducing property Eqs. (55)–(67)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact soft-margin SVM primal-to-dual equivalence Eqs. (9)–(13) and symmetry/trace-1/PSD properties of rho_aux = K / Tr K Eqs. (21)–(24)."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "SVM duality, normalized kernel density operator, canonical coherent-state radial kernel & optical POVM, Mercer closure, and generalized coherent-state RKHS reproducing property.",
-      "boundary": "Proves all finite-dimensional algebraic/RKHS identities in §§II–IV; continuous-measure L^2 Hilbert-space integration and HHL linear-system runtime bounds cited from Rebentrost et al. (2014) remain external.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
-          "coverage": "full",
-          "note": "Exact radial kernel, beam-splitter orthogonality, and 4-outcome POVM identities."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs",
-          "coverage": "restricted",
-          "note": "Exact finite-rank generalized coherent-state RKHS reproducing proof; infinite-dimensional L^2 measure-theoretic extension external."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator",
-          "coverage": "full",
-          "note": "Exact primal-dual equality and kernel density operator properties."
-        }
-      ]
-    },
     "asymptotic": {
       "rank": "not_applicable",
       "reason": "The paper cites O(log(NP)) QSVM scaling from Rebentrost et al. (2014) without proving new asymptotic complexity theorems of its own."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Optical 50-50 beam-splitter interferometry and four-outcome POVM kernel evaluation (Section III, Eqs. 39–54).",
-      "boundary": "Formalizes the 50-50 beam-splitter matrix orthogonality and algebraic four-outcome POVM probabilities; full bosonic Fock-space displacement operator synthesis and photodetector loss models are outside scope.",
+      "boundary": "Constructs genuine unitary Weyl displacement operators D(alpha), the unitary two-mode 50-50 beam splitter B_12, and the bounded-operator four-outcome optical photodetection POVM directly on infinite-dimensional bosonic Fock space l^2(N), reproducing Eqs. (45)-(54) and certifying the Fig. 3/Eq. (38) displacement sign typo (e001).",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
           "coverage": "restricted",
-          "note": "Exact 2x2 beam-splitter orthogonality and POVM algebra; full Fock-space unitary compilation external."
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
+          "note": "Finite 2x2 beam-splitter orthogonality and algebraic POVM identities."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.fock_coherent_weyl_and_beamsplitter",
+          "note": "Genuine infinite-dimensional unitary Weyl displacement D(alpha) with CCR law & Stone generator and 50-50 beam splitter B_12 on two-mode Fock space."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.optical_fock_povm_radial_kernel",
+          "note": "Bounded-operator four-outcome optical photodetection POVM constructed as W^dagger Q_k W reproducing Eqs. (45)-(54) and radial kernel."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Optical bosonic Fock-space Weyl displacement D(alpha), 50-50 beam-splitter interferometry B_12, and four-outcome photodetection POVM kernel evaluation (Section III, Eqs. 34-54)."
+    },
+    "math": {
+      "boundary": "All original mathematical results across Secs. II-V of arXiv:1612.03713v2 — including SVM primal-dual equality, kernel density operator, infinite-dimensional l^2(N) bosonic Fock coherent states and unitary Weyl/beam-splitter/POVM operators, Bargmann-Fock and general continuous-measure Klauder-Gazeau RKHS reproducing properties, and infinite-rank Mercer sum/Schur closure — are proved unconditionally from first principles. Two confirmed source typos (e001 Fig. 3/Eq. 38 displacement sign and e002 Eq. 75 RHS argument order) are certified via a disjoint witness.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.canonical_coherent_continuous_resolution_and_rkhs",
+          "note": "Exact continuous-measure Bargmann-Fock resolution of the identity and continuous RKHS reproducing property on FockSpace."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
+          "note": "Exact radial kernel, beam-splitter orthogonality, and 4-outcome POVM identities."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.fock_coherent_weyl_and_beamsplitter",
+          "note": "Infinite-dimensional l^2(N) bosonic Fock coherent states, unitary Weyl displacement D(alpha), and two-mode 50-50 beam splitter B_12."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.generalized_coherent_continuous_rkhs_and_mercer",
+          "note": "General continuous-measure Klauder-Gazeau RKHS (Eqs. 56-75), radial Gazeau-Klauder instantiation, and infinite-rank Mercer sum/Schur closure."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs",
+          "note": "Finite-rank algebraic Mercer closure and RKHS reproducing proof."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.optical_fock_povm_radial_kernel",
+          "note": "Bounded-operator 4-outcome optical POVM on Fock space reproducing Eqs. (45)-(54) and P-mode Gaussian radial kernel."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator",
+          "note": "Exact primal-dual equality and kernel density operator properties."
+        }
+      ],
+      "rank": "A",
+      "target": "SVM duality, normalized kernel density operator, infinite-dimensional bosonic Fock coherent-state radial kernel & optical POVM, Bargmann-Fock continuous-measure resolution of the identity, infinite-rank Mercer closure, and continuous-measure Klauder-Gazeau coherent-state RKHS reproducing property."
     },
     "resource": {
       "rank": "not_applicable",
@@ -115,7 +107,143 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "f56c6f3744887b3ff5c4d9e1c762dbb327657f39"
-  }
+    "library_commit": "e16e674b9cbb1b3b4518059fd5491b85955310ef",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1612.03713",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked witness source_errata_witnesses at alpha = alpha_1 = 1, alpha_2 = 0; optical_fock_povm_radial_kernel proves Eqs. (45)-(54) unconditionally using the inverse displacement D(-alpha_i/sqrt(2)).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CoherentRKHS17/FockOpticalAndContinuousRKHS.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.source_errata_witnesses"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/1612.03713v2"
+        ],
+        "locator": "Sec. III, Fig. 3 and text below Eq. (38), p. 5 of arXiv:1612.03713v2"
+      },
+      "summary": "Fig. 3 and the prose below Eq. (38) state that the 50-50 beam-splitter outputs undergo D(+alpha_i/sqrt(2)) before vacuum detection |0><0|. Implementing projection onto |beta_i> = D(+alpha_i/sqrt(2))|0> requires applying the inverse displacement D(-alpha_i/sqrt(2)) = D(alpha_i/sqrt(2))^dagger; using +alpha_i/sqrt(2) yields vacuum-vacuum probability exp(-5/2) != exp(-1/2) at alpha = alpha_1 = 1, alpha_2 = 0, contradicting Eq. (54)."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked witness source_errata_witnesses on canonical coherent-state wavefunction psi_1 at alpha = 1; canonical_coherent_continuous_resolution_and_rkhs and generalized_coherent_continuous_rkhs_and_mercer prove the exact integral and <K(x, .)|psi(.)> identities.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CoherentRKHS17/FockOpticalAndContinuousRKHS.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.source_errata_witnesses"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/1612.03713v2"
+        ],
+        "locator": "Sec. V, Eq. (75), p. 7 of arXiv:1612.03713v2"
+      },
+      "summary": "In Eq. (75), under Eq. (65)'s physicist inner product <g|f> = int g* f dmu and Eq. (74)'s kernel K(x', x) = sqrt(N(x)N(x'))<x|x'>, the integral identity psi(x) = int K(x', x) psi(x') dmu(x') holds, but writing = <K(., x)|psi(.)> conjugates the first argument and fails for complex bases (giving 0 != psi_1(1) on canonical coherent state psi_1(alpha) = e^{-|alpha|^2/2} alpha* at alpha = 1). The true inner-product form is <K(x, .)|psi(.)> = psi(x)."
+    }
+  ],
+  "id": "CoherentRKHS17",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520",
+    "url": "https://arxiv.org/pdf/1612.03713v2",
+    "version": "v2"
+  },
+  "summary": "Develops the reproducing-kernel Hilbert space (RKHS) formulation of quantum support vector machines using canonical and generalized coherent states. Proves primal-dual soft-margin SVM duality and kernel density-operator properties (Sec. II), infinite-dimensional bosonic Fock space l^2(N) canonical coherent states, unitary Weyl displacement operators with CCR group law and Stone generator derivative, two-mode 50-50 beam-splitter unitary action, bounded-operator four-outcome optical photodetection POVM reproducing Eqs. (45)-(54) and the P-mode Gaussian radial kernel (Sec. III), Bargmann-Fock continuous-measure resolution of the identity and reproducing property, and general continuous-measure Klauder-Gazeau RKHS with infinite-rank Mercer sum and Schur-product closure (Secs. IV-V). Certifies two source errata via a disjoint Lean witness: Fig. 3/Eq. (38) displacement sign slip (e001) and Eq. (75) RHS conjugation/argument-order slip (e002).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "s001",
+      "statement": "Disjoint Lean witness certifying two confirmed source errata in arXiv:1612.03713v2: Fig. 3 / below Eq. (38) Schrödinger-picture displacement sign D(+alpha_i/sqrt(2)) vs inverse D(-alpha_i/sqrt(2)), and Eq. (75) RHS complex-conjugation argument order <K(., x) | psi(.)> vs <K(x, .) | psi(.)>."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
+      "note": "P-mode coherent-state Gaussian radial kernel Eqs. (36)–(37), orthogonal 50-50 beam splitter Eq. (39), and four-outcome optical POVM Eqs. (48)–(54)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs",
+      "note": "Mercer PSD closure under nonnegative linear combinations and Schur products, plus generalized coherent-state normalization, identity resolution, and RKHS reproducing property Eqs. (55)–(67)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator",
+      "note": "Exact soft-margin SVM primal-to-dual equivalence Eqs. (9)–(13) and symmetry/trace-1/PSD properties of rho_aux = K / Tr K Eqs. (21)–(24)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.fock_coherent_weyl_and_beamsplitter",
+      "note": "Infinite-dimensional l^2(N) bosonic Fock coherent states, unitary Weyl displacement D(alpha) with CCR law and Stone generator, and two-mode 50-50 beam-splitter unitary B_12 (Sec. III Eqs. 34-39)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.optical_fock_povm_radial_kernel",
+      "note": "Bounded-operator four-outcome optical photodetection POVM on Fock space reproducing Eqs. (45)-(54) and single-/P-mode Gaussian radial kernel exp(-||alpha_1 - alpha_2||^2)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.canonical_coherent_continuous_resolution_and_rkhs",
+      "note": "Continuous-measure Bargmann-Fock resolution of the identity (1/pi) int_C <phi|alpha><alpha|psi> d^2alpha = <phi|psi> and exact continuous RKHS reproducing property (Sec. V p. 7)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.generalized_coherent_continuous_rkhs_and_mercer",
+      "note": "Continuous-measure Klauder-Gazeau RKHS on arbitrary measure spaces (Eqs. 56-75), radial moment-condition Gazeau-Klauder instantiation, and infinite-rank Mercer sum & Schur-product closure."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.source_errata_witnesses",
+      "note": "Disjoint witness certifying source errata e001 (Fig. 3/Eq. 38 displacement sign) and e002 (Eq. 75 RHS inner-product argument order).",
+      "supplemental": "s001"
+    }
+  ],
+  "title": "Generalized Coherent States, Reproducing Kernels, and Quantum Support Vector Machines",
+  "venue": "arXiv:1612.03713v2",
+  "year": "2017"
 }

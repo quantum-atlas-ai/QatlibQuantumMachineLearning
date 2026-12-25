@@ -586,10 +586,11 @@
     "doi": "10.48550/arXiv.1612.03713",
     "file": "metadata/papers/CoherentRKHS17.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS"
+      "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+      "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.FockOpticalAndContinuousRKHS"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 8,
     "title": "Generalized Coherent States, Reproducing Kernels, and Quantum Support Vector Machines",
     "year": "2017"
   },
@@ -1040,10 +1041,11 @@
     "doi": "10.48550/arXiv.2503.20683",
     "file": "metadata/papers/EntTensorKern26.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.EntTensorKern26.AlternatingCircuitAndMPO",
       "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel"
     ],
-    "supplemental_results": 0,
-    "theorems": 12,
+    "supplemental_results": 5,
+    "theorems": 61,
     "title": "Quantum kernels through the lens of entangled tensor kernels",
     "year": "2026"
   },
@@ -1059,10 +1061,11 @@
     "doi": "10.22331/q-2024-03-21-1291",
     "file": "metadata/papers/ErrorTolQCNN24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.MultiLayerCircuitAndShadows",
       "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance"
     ],
     "supplemental_results": 0,
-    "theorems": 5,
+    "theorems": 12,
     "title": "Error-tolerant quantum convolutional neural networks for symmetry-protected topological phases",
     "year": "2024"
   },
@@ -2948,10 +2951,11 @@
     "file": "metadata/papers/QStatePAC26.json",
     "modules": [
       "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+      "QatlibQuantumMachineLearning.Papers.QStatePAC26.FirstPrinciplesConcentrAndVC",
       "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds"
     ],
     "supplemental_results": 2,
-    "theorems": 30,
+    "theorems": 45,
     "title": "Analysis of the sample complexity for PAC-learning functions defined over quantum states",
     "year": "2026"
   },
@@ -3847,10 +3851,11 @@
     "doi": "10.48550/arXiv.2401.15067",
     "file": "metadata/papers/UnifiedQRC24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.ConcreteQRCAndSpikeLSM",
       "QatlibQuantumMachineLearning.Papers.UnifiedQRC24.ReservoirUniversality"
     ],
-    "supplemental_results": 0,
-    "theorems": 4,
+    "supplemental_results": 3,
+    "theorems": 19,
     "title": "Universality conditions of unified classical and quantum reservoir computing",
     "year": "2024"
   },
