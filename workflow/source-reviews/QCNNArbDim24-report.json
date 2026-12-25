@@ -1,0 +1,40 @@
+{
+  "paper_id": "QCNNArbDim24",
+  "source_sha256": "0311ea499ff6d05fe1c52ccbc0f3ac9f7157af736bf8b9214a60111c5aabaaa2",
+  "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

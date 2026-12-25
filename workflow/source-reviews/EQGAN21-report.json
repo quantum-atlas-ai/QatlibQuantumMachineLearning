@@ -1,0 +1,31 @@
+{
+  "paper_id": "EQGAN21",
+  "source_sha256": "6d3c8096d9b312c46ed2faa10bd406d64a2a236a5fd1e1fee0508eb369dd8eed",
+  "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

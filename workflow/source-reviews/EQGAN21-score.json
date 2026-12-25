@@ -1,7 +1,7 @@
 {
   "paper_id": "EQGAN21",
   "source_sha256": "6d3c8096d9b312c46ed2faa10bd406d64a2a236a5fd1e1fee0508eb369dd8eed",
-  "library_commit": "ad82dde564b7ca7dfe432b5b8db2c88a79654de6",
+  "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f",
   "dimensions": {
     "math": {
       "target": "Controlled partial-swap readout Eq. (6)–(7), minimax Nash equilibrium Eq. (5), and Supplement QuGAN two-cycle Helstrom mode collapse Eqs. (8)–(9).",
@@ -38,16 +38,28 @@
       "claims": {}
     },
     "circuit": {
-      "target": "Controlled partial-swap ancilla discriminator circuit H exp(-i theta_d CSWAP) H and Helstrom projective discriminator measurement.",
-      "boundary": "Formalizes the exact ancilla-assisted partial-swap circuit Eq. (6)–(7) and exact Helstrom projectors; hardware CZ-compiled destructive ancilla-free swap test (Fig. 9) and G(theta) Sycamore ansatz (Fig. 10) are hardware-specific.",
+      "target": "Controlled partial-swap ancilla discriminator circuit H exp(-i theta_d CSWAP) H (Eqs. 6–7), CZ-compiled ancilla-free destructive swap test with Rz phase-error mitigation (Supplement p. 8, Fig. 9), two-CZ compilation of Eq. (10) G(theta) (Fig. 10), and Helstrom projective discriminator measurements (Eqs. 8–9).",
+      "boundary": "Formalizes the exact ancilla-assisted partial-swap circuit (Eqs. 6–7), exact native-CZ CNOT decomposition and Rz phase-error mitigation (Supplement p. 8), exact ancilla-free destructive swap test for arbitrary n-qubit pure states (Fig. 9), exact two-CZ compilation of G(theta) (Eq. 10, Fig. 10), and exact single-qubit Helstrom projectors; physical Sycamore device noise experiments are empirical.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout": {
-              "coverage": "restricted",
-              "note": "Exact ancilla partial-swap circuit; destructive ancilla-free Fig. 9 compilation left out."
+              "coverage": "full",
+              "note": "Exact ancilla-assisted controlled partial-swap circuit Eqs. (6)–(7)."
+            },
+            "QatlibQuantumMachineLearning.Papers.EQGAN21.fig9_destructive_swap_test_exact": {
+              "coverage": "full",
+              "note": "Exact Fig. 9 ancilla-free destructive swap test for arbitrary n-qubit pure states matching Eq. (7) at theta_d = pi/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_p8_cnot_cz_decomp_and_phase_mitigation": {
+              "coverage": "full",
+              "note": "Exact Supplement p. 8 CNOT = (I otimes H) CZ (I otimes H) compilation and Rz phase-error mitigation."
+            },
+            "QatlibQuantumMachineLearning.Papers.EQGAN21.eq10_fig10_entanglingGateG_cz_compilation": {
+              "coverage": "full",
+              "note": "Exact Eq. (10) & Fig. 10 two-CZ compilation of rank-4 entangling gate G(theta)."
             }
           }
         },
@@ -66,6 +78,37 @@
     "resource": {
       "reason": "The paper discusses O(n) exact QRAM state preparation heuristically without proving new gate- or sample-complexity resource theorems.",
       "claims": {}
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Main Text Eqs. (5)–(7) & Fig. 1; Supplement pp. 8–9, Figs. 9–10 & Eq. (10): controlled partial-swap readout, Nash equilibrium, CZ-compiled ancilla-free destructive swap test, and G(theta) decomposition": [
+        "c001"
+      ],
+      "Supplementary Material Eqs. (8)–(9), p. 7: qubit Helstrom two-cycle mode-collapse counterexample": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Main Text Eqs. (5)–(7) derive D_sigma(theta_d, rho) = (1/2)(1 + cos^2 theta_d + sin^2 theta_d |<psi|zeta>|^2) and minimax Nash equilibrium (F=1, theta_d=pi/2).",
+        "circuit": "Main Text Fig. 1 & Supplement pp. 8–9 Figs. 9–10 specify the ancilla partial-swap circuit, the native-CZ ancilla-free destructive swap test with Rz phase-error mitigation, and the two-CZ decomposition of G(theta) (Eq. 10)."
+      },
+      "c002": {
+        "math": "Supplement Eqs. (8)–(9) prove alternating Helstrom two-cycle oscillation with constant fidelity 3/4 < 1.",
+        "circuit": "Supplement Eqs. (8)–(9) construct explicit single-qubit Helstrom projective discriminator measurements achieving trace-distance advantage 1/2."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Eqs. (5)–(7), native CNOT = (I otimes H) CZ (I otimes H) and Rz phase cancellation, exact n-qubit Fig. 9 destructive swap test parity expectation = |<psi|zeta>|^2 (matching Eq. 7 at theta_d = pi/2 with zero ancillas), and exact Fig. 10 two-CZ compilation of G(theta) (Eq. 10) up to global phase.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified Supplement Eqs. (8)–(9) purity, spectral differences, Helstrom projectors, and constant 3/4 fidelity.",
+        "errata": []
+      }
     }
   }
 }

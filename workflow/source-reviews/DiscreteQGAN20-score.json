@@ -1,7 +1,7 @@
 {
   "paper_id": "DiscreteQGAN20",
   "source_sha256": "7ad715a249c994806f781ecc47d9444a5bd2e5424a8ed50401755e80d9475d1b",
-  "library_commit": "c45a6813fad232ef676264c8e9ae2b398799e9e4",
+  "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f",
   "dimensions": {
     "math": {
       "target": "Analytic parameter-shift derivatives for controlled-phase and rotation gates (Eqs. (16)–(20)), generator gradient Eq. (21), two-mini-batch estimator unbiasedness/variance Eq. (22), BAS count, and equilibrium loss.",
@@ -48,26 +48,46 @@
       "claims": {}
     },
     "circuit": {
-      "target": "Single-qubit rotation gates Eq. (4), controlled-phase gate Eq. (7), arbitrary circuit placement U_L G(theta) U_R, and general/MPS layer structure.",
-      "boundary": "Formalizes exact matrix semantics and embedded parameter-shift calculus for arbitrary projector and Pauli-rotation gates; explicit multi-qubit tensor-product layout of the cyclic entangler Eq. (6) and mid-circuit qubit-reset equivalence of Fig. 5 remain at the layout-instantiation boundary.",
+      "target": "Single-qubit rotation layer Eq. (3)–(4), N-qubit cyclic ring entangler Eq. (6)–(7), arbitrary circuit placement U_L G(theta) U_R, and Figs. 4–5 MPS mid-circuit qubit-reset equivalence.",
+      "boundary": "Formalizes exact single-qubit and CP(theta) gate semantics, full N-qubit Eq. (3) rotation layer and Eq. (6) cyclic ring entangler unitarity and embedded parameter-shift calculus for all N >= 2, and exact Figs. 4–5 equivalence between unrolled (N+V)-qubit MPS circuits and recycled (V+1)-qubit MPS circuits with mid-circuit measurement and classical-X reset; Section 3 training trajectories over 5000 epochs are empirical.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.eq3_eq6_cyclic_generator_unitary_and_param_shift": {
+              "coverage": "full",
+              "note": "Exact N-qubit Eq. (3) rotation layer, Eq. (6) cyclic ring entangler unitarity, distinct neighbor edges, and direct N-qubit CP/Rx/Rz parameter-shift calculus for all N >= 2."
+            },
             "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.eq16_to_eq19_cp_projector_parameter_shift": {
-              "coverage": "restricted",
-              "note": "Exact 2-qubit CP(theta) and arbitrary-register projector-gate embedding; full N-qubit ring layout Eq. (6) at boundary."
+              "coverage": "full",
+              "note": "Exact 2-qubit CP(theta) matrix semantics and general embedded projector parameter-shift calculus."
+            },
+            "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.embedCP_unitary_and_apply": {
+              "coverage": "partial_support",
+              "note": "Unitarity and exact diagonal action of N-qubit embedded CP_{c,t}(theta)."
             }
           }
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.fig4_fig5_mps_reset_equivalence": {
+              "coverage": "full",
+              "note": "Exact Figs. 4–5 distribution equality between unrolled (N+V)-qubit and recycled (V+1)-qubit MPS circuits with mid-circuit measurement and classical-X reset."
+            },
+            "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.fig5_midCircuitReset_eq_ket0_tensor": {
+              "coverage": "full",
+              "note": "Exact Fig. 5 single-step mid-circuit measurement and classical-X reset identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.eq3_eq6_cyclic_generator_unitary_and_param_shift": {
+              "coverage": "full",
+              "note": "Exact N-qubit Eq. (3) rotation layer, Eq. (6) cyclic ring entangler unitarity, distinct neighbor edges, and direct N-qubit CP/Rx/Rz parameter-shift calculus for all N >= 2."
+            },
             "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.eq20_rotation_parameter_shift": {
-              "coverage": "restricted",
-              "note": "Exact 1-qubit Pauli generators and arbitrary-register involutory rotation embedding; MPS reset diagram Fig. 5 at boundary."
+              "coverage": "full",
+              "note": "Exact 1-qubit Pauli generators and arbitrary-register involutory rotation embedding."
             }
           }
         }
@@ -97,6 +117,49 @@
             }
           }
         }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Secs. 2.1–2.2 & Sec. 3, pp. 4–6, 9–11: general 5NL and MPS 5NL(V+1) parameter counts, BAS count 2^{m+1}-2, equilibrium loss log 2": [
+        "c001"
+      ],
+      "Sec. 2.1 Eqs. (6)–(7) & Sec. 2.4 Eqs. (16)–(19): CP(theta) cyclic entangler and analytic parameter-shift derivative": [
+        "c002"
+      ],
+      "Sec. 2.1–2.2 Eqs. (3)–(4), Figs. 4–5 & Sec. 2.4 Eqs. (11)–(12), (20)–(22): rotation-gate parameter shift, MPS qubit-reset circuit equivalence, generator gradient, and two-mini-batch estimator": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Secs. 2.1–2.2 & 3 assert 5NL general parameters, 5NL(V+1) MPS parameters (80/120/160/180 for N=4), 2^{m+1}-2 BAS patterns, and J_D = J_G = log 2 at D = 1/2.",
+        "resource": "Secs. 2.1–2.2 assert exact parameter counts 5NL for general N-qubit L-layer circuits and 5NL(V+1) for V-virtual-qubit MPS circuits."
+      },
+      "c002": {
+        "math": "Sec. 2.4 Eqs. (16)–(19) prove unitarity, group law, Eq. (18) commutator identity, and analytic parameter-shift derivative Eq. (19) for CP(theta).",
+        "circuit": "Sec. 2.1 Eqs. (6)–(7) specify the N-qubit cyclic ring entangler prod_{i=1}^N Rx_{(i mod N)+1} CP_{i,(i mod N)+1} and its embedded parameter-shift semantics."
+      },
+      "c003": {
+        "math": "Sec. 2.4 Eqs. (20)–(22) prove rotation-gate parameter shift, generator gradient Eq. (21), and exact unbiasedness and variance (v^-+v^+)/(4B) of the two-mini-batch estimator Eq. (22).",
+        "circuit": "Sec. 2.1–2.2 Eqs. (3)–(4) and Figs. 4–5 specify single-qubit rotation layers and prove the recycled (V+1)-qubit MPS circuit with mid-circuit measurement and classical-X reset reproduces the unrolled (N+V)-qubit MPS distribution.",
+        "resource": "Sec. 2.4 Eq. (22) yields O(1/B) exact variance (Var_{P-}(log D) + Var_{P+}(log D))/(4B) in mini-batch size B."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified 5NL, 5NL(V+1) (80/120/160/180), BAS 2^{m+1}-2, and equilibrium log 2 against fixed arXiv:1807.01235v6 pp. 4–6, 9–11.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified CP(theta) unitarity, Eq. (18), Eq. (19), and full N-qubit Eq. (6) cyclic ring entangler unitarity and direct parameter-shift differentiability for all N >= 2.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified Eq. (20)–(22) and proved exact Figs. 4–5 MPS mid-circuit measurement + classical-X qubit-reset distribution equality mpsRecycledProb = mpsUnrolledProb for arbitrary N, virtual basis beta, and node unitaries.",
+        "errata": []
       }
     }
   }

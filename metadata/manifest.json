@@ -21,7 +21,6 @@
     "3549d109c35494e3e0c3696de1c46b785b2a08f4",
     "386a0c85a9381fa9e514b59bb75b1b8818417bca",
     "3c13b8e12aa488d44ec3329805a74181e0aedb23",
-    "4353b2e126664278591c659701cd7a167fccac8e",
     "4a3384dd3613871b84221339a872183e20db77c6",
     "4aad82d6e779289cbf3c512962b3ea6eb7fd611c",
     "4c4a19b355ec84dd1d7d6234501507efb8b76521",
@@ -60,7 +59,6 @@
     "a45bfd48f83a7ac059cd52df6123a0ca598f8047",
     "a58968d06e995bd533d98c14eadb660f3b70790e",
     "a7f408e226c431ca49f08004a87bd53433eb6093",
-    "ad82dde564b7ca7dfe432b5b8db2c88a79654de6",
     "af12c5000a607d2b5fd8c8b7875a88f99f50cd41",
     "afc79279e9443c018184495be96a0bc780c8a82f",
     "b1deb9cdd7eb19409b271de43abf6d0a3de35186",
@@ -72,7 +70,6 @@
     "c08a990d1e1a3eba758bb15984efdbdad67e6ff4",
     "c1fda34076dd3e2b161a8c6325c0b17413a4cd8e",
     "c45323620ee23a444b2722aec732f40a81fd6019",
-    "c45a6813fad232ef676264c8e9ae2b398799e9e4",
     "c4b63ff46149d34aabac4c10fd431c55eac920c1",
     "c5d2bc0c1ef9e3b82ec7294dfe0183858a576b97",
     "c9625ed52e38b6ae60f0f55727265eb98a230e4e",
@@ -114,11 +111,12 @@
     "03824986fd4cd4367716985a5f35e0fb543e44c7",
     "5ddec54879da6189e515b34cd4203021e224acf1",
     "ddd36455c6bf9b70141c00369cfa9f0b554411ad",
-    "d43ee82be9868f4dc5e6cc83f9e33b85034efe23"
+    "d43ee82be9868f4dc5e6cc83f9e33b85034efe23",
+    "a7b48d22442ece2d0674f4c13b98e6476c2a1326"
   ],
   "libraries": [
     {
-      "commit": "a7b48d22442ece2d0674f4c13b98e6476c2a1326",
+      "commit": "0f505417f039408c207b21df8c89a108eb019c5f",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumMachineLearning",
       "repository": "quantum-atlas-ai/QatlibQuantumMachineLearning"
@@ -131,5 +129,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "b3abcf353afaa8149166c734af7e8af803c13ec9445e47ff501307940d4ec6b4"
+  "transition_sha256": "41b8a940bdf41bc9483da3813752faaffbc6f33824ccf91ada1c892c015b74e4"
 }

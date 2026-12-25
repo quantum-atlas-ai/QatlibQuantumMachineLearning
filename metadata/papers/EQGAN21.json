@@ -21,7 +21,7 @@
     "version": "v2",
     "sha256": "6d3c8096d9b312c46ed2faa10bd406d64a2a236a5fd1e1fee0508eb369dd8eed"
   },
-  "summary": "Introduces the entangling quantum GAN (EQ-GAN) using a parameterized swap-test discriminator to resolve non-convergence in prior QuGANs. Formalizes the exact controlled partial-swap circuit state evolution Eq. (6) and readout probability Eq. (7) for arbitrary finite-dimensional normalized pure states, exact minimax best-response and Nash-equilibrium conditions (separating equilibrium optimality from gradient-descent convergence), and the full Supplement p. 7 qubit two-cycle mode-collapse example (Eqs. (8)–(9)) verifying optimal Helstrom projectors and constant fidelity 3/4. Sycamore hardware error-suppression experiments and approximate QRAM demonstrations are empirical.",
+  "summary": "Introduces the entangling quantum GAN (EQ-GAN) using a parameterized swap-test discriminator to resolve non-convergence in prior QuGANs. Formalizes the exact controlled partial-swap circuit state evolution Eq. (6) and readout probability Eq. (7) for arbitrary finite-dimensional normalized pure states, exact minimax best-response and Nash-equilibrium conditions, the Supplement p. 7 qubit two-cycle mode-collapse example (Eqs. (8)–(9)) verifying optimal Helstrom projectors and constant fidelity 3/4, the Supplement p. 8 native Sycamore CZ-compiled CNOT = (I otimes H) CZ (I otimes H) and single-qubit Rz phase-error cancellation, the Fig. 9 ancilla-free destructive swap test proving exact parity expectation |<psi|zeta>|^2 for arbitrary n-qubit pure states, and the Eq. (10) / Fig. 10 two-CZ decomposition of the rank-4 entangling gate G(theta). Sycamore hardware runs and approximate QRAM benchmarks are empirical.",
   "claims": [
     {
       "id": "c001",
@@ -63,6 +63,48 @@
         "c002"
       ],
       "note": "Exact purity, spectral differences, optimal Helstrom projectors, and constant 3/4 fidelity of the Supplement two-cycle (Eqs. (8)–(9))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.fig9_destructive_swap_test_exact",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Fig. 9 ancilla-free destructive swap test on arbitrary n-qubit normalized pure states: total probability 1, parity expectation |<psi|zeta>|^2, and even/odd classical-bit probabilities (1 +/- |<psi|zeta>|^2)/2 matching Eq. (7) at theta_d = pi/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_p8_cnot_cz_decomp_and_phase_mitigation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Supplement p. 8 native CZ compilation CNOT = (I otimes H) CZ (I otimes H), CZ/CNOT unitarity, and exact single-qubit Rz(-phi_1) otimes Rz(-phi_2) phase-error mitigation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq10_fig10_entanglingGateG_cz_compilation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact unitarity, group law, and Fig. 10 two-CZ circuit compilation of the Supplement Eq. (10) rank-4 entangling gate G(theta) = diag(1, e^{-i theta}, e^{-i theta}, 1) up to global phase."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.fig10HadBlock_eq_neg_I_hadamard",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact single-qubit identity Rz(pi/2) Rx(pi/2) Rz(pi/2) = -i H used in Fig. 10."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.hadamardMat_herm_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity and unitarity of the single-qubit Hadamard gate."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.rzMat_mul_and_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Group law and unitarity of the single-qubit Rz(theta) gate."
     }
   ],
   "supplemental_results": [],
@@ -96,14 +138,29 @@
       "reason": "The paper derives exact finite-dimensional minimax equilibrium and two-cycle identities alongside Sycamore and QRAM experiments without asymptotic convergence-rate or sample-complexity theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Controlled partial-swap ancilla discriminator circuit H exp(-i theta_d CSWAP) H and Helstrom projective discriminator measurement.",
-      "boundary": "Formalizes the exact ancilla-assisted partial-swap circuit Eq. (6)–(7) and exact Helstrom projectors; hardware CZ-compiled destructive ancilla-free swap test (Fig. 9) and G(theta) Sycamore ansatz (Fig. 10) are hardware-specific.",
+      "rank": "A",
+      "target": "Controlled partial-swap ancilla discriminator circuit H exp(-i theta_d CSWAP) H (Eqs. 6–7), CZ-compiled ancilla-free destructive swap test with Rz phase-error mitigation (Supplement p. 8, Fig. 9), two-CZ compilation of Eq. (10) G(theta) (Fig. 10), and Helstrom projective discriminator measurements (Eqs. 8–9).",
+      "boundary": "Formalizes the exact ancilla-assisted partial-swap circuit (Eqs. 6–7), exact native-CZ CNOT decomposition and Rz phase-error mitigation (Supplement p. 8), exact ancilla-free destructive swap test for arbitrary n-qubit pure states (Fig. 9), exact two-CZ compilation of G(theta) (Eq. 10, Fig. 10), and exact single-qubit Helstrom projectors; physical Sycamore device noise experiments are empirical.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq10_fig10_entanglingGateG_cz_compilation",
+          "coverage": "full",
+          "note": "Exact Eq. (10) & Fig. 10 two-CZ compilation of rank-4 entangling gate G(theta)."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout",
-          "coverage": "restricted",
-          "note": "Exact ancilla partial-swap circuit; destructive ancilla-free Fig. 9 compilation left out."
+          "coverage": "full",
+          "note": "Exact ancilla-assisted controlled partial-swap circuit Eqs. (6)–(7)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.fig9_destructive_swap_test_exact",
+          "coverage": "full",
+          "note": "Exact Fig. 9 ancilla-free destructive swap test for arbitrary n-qubit pure states matching Eq. (7) at theta_d = pi/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_p8_cnot_cz_decomp_and_phase_mitigation",
+          "coverage": "full",
+          "note": "Exact Supplement p. 8 CNOT = (I otimes H) CZ (I otimes H) compilation and Rz phase-error mitigation."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_qugan_two_cycle_mode_collapse",
@@ -119,6 +176,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "ad82dde564b7ca7dfe432b5b8db2c88a79654de6"
+    "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f"
   }
 }

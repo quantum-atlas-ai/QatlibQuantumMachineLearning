@@ -852,10 +852,11 @@
     "doi": "10.48550/arXiv.1807.01235",
     "file": "metadata/papers/DiscreteQGAN20.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.CyclicEntanglerAndMpsReset",
       "QatlibQuantumMachineLearning.Papers.DiscreteQGAN20.ParamShiftAndEstimator"
     ],
     "supplemental_results": 0,
-    "theorems": 4,
+    "theorems": 12,
     "title": "Quantum generative adversarial network for generating discrete distribution",
     "year": "2020"
   },
@@ -950,10 +951,11 @@
     "doi": "10.48550/arXiv.2105.00080",
     "file": "metadata/papers/EQGAN21.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.EQGAN21.DestructiveSwapAndAnsatz",
       "QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 9,
     "title": "Entangling Quantum Generative Adversarial Networks",
     "year": "2021"
   },
@@ -2562,10 +2564,11 @@
     "doi": "10.48550/arXiv.2403.19099",
     "file": "metadata/papers/QCNNArbDim24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.AnsatzAndCircuitSemantics",
       "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ArbitraryDimQCNNResources"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 9,
     "title": "Optimizing Quantum Convolutional Neural Network Architectures for Arbitrary Data Dimension",
     "year": "2024"
   },

@@ -21,7 +21,7 @@
     "version": "v1",
     "sha256": "0311ea499ff6d05fe1c52ccbc0f3ac9f7157af736bf8b9214a60111c5aabaaa2"
   },
-  "summary": "Analyzes four QCNN strategies for arbitrary non-power-of-two input widths K >= 2 (classical data padding, skip pooling, layer-wise qubit padding, and single-ancilla qubit padding). Formalizes the exact ceiling-halving width recursion w_{i+1} = (w_i + Y_i)/2 and final width w_{m-1} = 2, the exact binary-complement ancilla identity 2^m - K = sum_{i < m - 1} Y_i 2^i proving layer-wise ancillas never exceed classical padding and characterizing the unused-ancilla boundary K = 2^m, exact parameterized gate-count and depth comparisons across all four strategies with full Table 3 reconstruction at K = 5, and a 2-layer SWAP witness proving fresh vs. reused ancillas implement distinct quantum channels despite identical resource counts.",
+  "summary": "Analyzes four QCNN strategies for arbitrary non-power-of-two input widths K >= 2 (classical data padding, skip pooling, layer-wise qubit padding, and single-ancilla qubit padding). Formalizes the exact ceiling-halving width recursion w_{i+1} = (w_i + Y_i)/2 and final width w_{m-1} = 2, the exact binary-complement ancilla identity 2^m - K = sum_{i < m - 1} Y_i 2^i proving layer-wise ancillas never exceed classical padding and characterizing the unused-ancilla boundary K = 2^m, exact parameterized gate-count and depth comparisons across all four strategies with full Table 3 reconstruction at K = 5, concrete Fig. 5 / Appendix A parameterized 2-qubit ansätze (U3 compilation, 2-parameter conv/pool Ansatz Set 1 with trace-preserving pooled Kraus channel, and 15-parameter 3-CNOT SU(4) Ansatz Set 2 realizing SWAP at theta = 0), arbitrary-width nearest-neighbor QCNN ring layer unitarity with even/odd chromatic depth steps, and the 2-layer SWAP witness proving fresh vs. reused ancillas implement distinct quantum channels despite identical resource counts.",
   "claims": [
     {
       "id": "c001",
@@ -72,6 +72,48 @@
         "c002"
       ],
       "note": "Exact strategy parameter-count difference and ordering for all K >= 2 plus complete Table 3 five-qubit reconstruction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5_u3_compilation_and_unitary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact Fig. 5 caption & Appendix A U3 five-rotation compilation u3Decomp = exp(-i(phi+lam)/2) u3Gate, Rx(-pi/2) Rz(theta) Rx(pi/2) = Ry(theta), and unitarity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5_ansatz_set1_unitary_and_pool_channel",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact Fig. 5(a)-(b) Ansatz Set 1 unitarity, pooled Kraus-sum channel Ry(theta_2) rho_00 Ry(theta_2)^dag + Ry(theta_1) rho_11 Ry(theta_1)^dag, trace preservation, and theta=0 reduction to pure partial trace."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5c_ansatz_set2_unitary_and_swap_realization",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact Fig. 5(c) 15-parameter 3-CNOT SU(4) Ansatz Set 2 unitarity and explicit SWAP realization at theta = 0 matching swap2Q."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.qcnnConvRingLayer_unitary_and_depth_steps",
+      "claims": [
+        "c003"
+      ],
+      "note": "Arbitrary-width w >= 2 nearest-neighbor QCNN brick-wall convolutional ring layer unitarity, distinct wire pairs, and 2-vs-3 chromatic depth step partition matching Tables 1–2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.embedTwoQubit_unitary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Unitarity of arbitrary 2-qubit gate embedding on distinct wires (q_1, q_2) of a w-qubit QCNN register."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.singleQubitRot_unitary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Unitarity of elementary single-qubit rotation gates Rx, Ry, Rz."
     }
   ],
   "supplemental_results": [],
@@ -105,14 +147,34 @@
       "reason": "The paper derives exact finite-K resource count tables (Tables 1–3) without asymptotic big-O generalization or query-complexity theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Multi-layer QCNN convolutional/pooling wiring and fresh vs. reused ancilla mid-circuit channel structure (§3.2.2).",
-      "boundary": "Formalizes the explicit 2-qubit SWAP channel-separation circuit and layer-width/ancilla schedules; concrete parameterized 2-qubit ansatz compilation (Fig. 6) is outside scope.",
+      "rank": "A",
+      "target": "Multi-layer QCNN convolutional/pooling wiring (Figs. 2–3), concrete parameterized 2-qubit Ansatz Sets 1 & 2 and U3 compilation (Fig. 5 & Appendix A), and fresh vs. reused ancilla mid-circuit channel structure (§3.2.2).",
+      "boundary": "Formalizes the exact U3 hardware compilation, Ansatz Set 1 convolutional/pooling unitaries and trace-preserving Kraus channel, Ansatz Set 2 15-parameter 3-CNOT SU(4) circuit (explicitly realizing SWAP at theta = 0), arbitrary-width w-qubit nearest-neighbor ring convolutional wiring with 2-vs-3 chromatic depth steps, and the 2-layer SWAP fresh-vs-reused ancilla channel separation; §4 MNIST/Breast Cancer accuracy benchmarks and Appendix B IBM noise simulations are empirical.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ancilla_reuse_channel_nonequivalence",
-          "coverage": "restricted",
-          "note": "Exact 2-layer SWAP circuit witness; full 15-parameter SU(4) convolutional compilation external."
+          "coverage": "full",
+          "note": "Exact 2-layer SWAP witness separating fresh vs. reused ancilla quantum channels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5_ansatz_set1_unitary_and_pool_channel",
+          "coverage": "full",
+          "note": "Exact Fig. 5(a)–(b) Ansatz Set 1 unitarity, pooled Kraus-sum channel, and trace preservation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5_u3_compilation_and_unitary",
+          "coverage": "full",
+          "note": "Exact Fig. 5 caption & Appendix A U3 five-rotation hardware compilation identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.fig5c_ansatz_set2_unitary_and_swap_realization",
+          "coverage": "full",
+          "note": "Exact Fig. 5(c) 15-parameter 3-CNOT SU(4) Ansatz Set 2 unitarity realizing swap2Q at theta = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.qcnnConvRingLayer_unitary_and_depth_steps",
+          "coverage": "full",
+          "note": "Arbitrary-width w >= 2 nearest-neighbor QCNN convolutional ring layer unitarity and 2-vs-3 depth step schedule."
         }
       ]
     },
@@ -136,6 +198,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "4353b2e126664278591c659701cd7a167fccac8e"
+    "library_commit": "0f505417f039408c207b21df8c89a108eb019c5f"
   }
 }
