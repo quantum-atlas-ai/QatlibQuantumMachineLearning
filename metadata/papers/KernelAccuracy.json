@@ -69,6 +69,40 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "c007",
+      "locator": "§2, pp. 3–5, Eqs. (3)–(10)",
+      "statement": "For any nonempty finite binary dataset and nonempty finite real feature space, the count-based generalized minimum accuracy max_{1 ≤ i ≤ d} sup_{τ ∈ ℝ} R_i^τ (Eq. (7)) equals sup_{f ∈ F_axis} R(f) (Eq. (10)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "§2, p. 4 (after Eq. (6)) & §5.1, p. 8",
+      "statement": "Along any feature axis i, R_i^τ depends only on the threshold cut {k : a_i(x_k) < τ}, takes finitely many values, and attains its supremum r_i = max_{τ ∈ {a_i(x_k)}} R_i^τ on the N sample feature values; exhaustively scanning all axes and finite sample thresholds computes R_min exactly.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "§1, p. 3; §2, p. 4; §5.1, p. 8; §7, p. 14",
+      "statement": "Sorting and scanning thresholds takes O(N log N) classical operations per axis, O(4^n · N log N) for deterministic exhaustive evaluation over all d = 4^n Pauli axes, and O(t · N log N) classical operations for t-axis Monte Carlo with t = ⌈p^{-1} log(1/δ)⌉.",
+      "aspects": [
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c010",
+      "locator": "§5.3, pp. 8–9; §5.4, p. 9",
+      "statement": "The two-stage pilot sampling method sets η to the 75th percentile of n_pilot pilot axis accuracies, estimates p̂ = |{i ∈ T_pilot : R_i^* ≥ η}| / n_pilot, completes to t_required = ⌈p̂^{-1} log(1/δ)⌉ (optionally capped at a fraction of d), and claims to retain the same form of 1 − δ probabilistic confidence guarantee as the conservative method.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
     }
   ],
   "theorem_bindings": [
@@ -271,6 +305,52 @@
       "claims": [],
       "note": "Whenever `t_eff = min cap (max m ⌈log(1 / δ)⌉₊)` satisfies\n`t_eff < (1 - δ) * 4^n`, the Section 5.3 plug-in two-stage rule on the `n`-qubit\nPauli parity dataset misses the optimal axis with probability strictly greater\nthan `δ`, violating the nominal failure bound at arbitrary pilot size `m` and\noptional cap `cap`.",
       "supplemental": "s024"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.generalized_min_accuracy_eq_axis_sup",
+      "claims": [
+        "c007"
+      ],
+      "note": "§2, Eqs. (3)–(10): proves exact equality between count-based Eq. (7), hypothesis-class supremum Eq. (10), and minAxisAccuracy."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.finite_threshold_scan_exact",
+      "claims": [
+        "c008"
+      ],
+      "note": "§2 p. 4 & §5.1 p. 8: proves piecewise-constant cut dependence, finite range, and exact attainment of r_i and R_min over the N sample thresholds {a_i(x_k)}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.classical_threshold_scan_complexity",
+      "claims": [
+        "c009"
+      ],
+      "note": "§§1, 2, 5.1, 7: proves O(N log N) per-axis, O(4^n N log N) exhaustive, and O(t N log N) Monte Carlo classical scan operation bounds together with t = ⌈p^{-1} log(1/δ)⌉ scaling."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_calibrated_two_stage_repair",
+      "claims": [
+        "c010"
+      ],
+      "note": "Repaired §5.3 two-stage guarantee (Grade C restricted): replacing uncalibrated plug-in p̂ (refuted by e002) with exact hypergeometric pilotLowerFraction gives uncapped 1 − α − δ hit probability and capped residual-tail bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.corollary1_missing_pos_p_boundary",
+      "claims": [],
+      "supplemental": "s025",
+      "note": "Lean evidence for confirmed boundary erratum e001 (Corollary 1 omits 0 < p; refuted at p = -1, t = 1 and p = 0, t = 0)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.section53_pilot_plug_in_counterexample",
+      "claims": [],
+      "supplemental": "s026",
+      "note": "Lean evidence for confirmed counterexample erratum e002 (Section 5.3 uncapped plug-in pilot rule fails at n = 2, m = 1, δ = 1/2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.between_sorted_thresholds_strict_interior_counterexample",
+      "claims": [],
+      "supplemental": "s027",
+      "note": "Lean evidence for confirmed boundary erratum e003 (strictly-between sorted thresholds miss outer intervals at N = 2 and N = 1)."
     }
   ],
   "supplemental_results": [
@@ -452,90 +532,259 @@
         "asymptotic",
         "resource"
       ]
+    },
+    {
+      "id": "s025",
+      "statement": "Boundary witness for Corollary 1 without 0 < p (e001): taking p = -1 < 0 at N = 2, d = 2, t = 1, δ = 1/2, η = 4/5 gives S(4/5) = 0 ≥ -1 and (1/p) log(1/δ) < 0 ≤ 1 yet P(R̂_min(T) ≥ 4/5) = 0 < 1/2 = 1 − δ (plus p = 0, t = 0 boundary).",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§4.2, p. 7, Corollary 1 Eq. (19)",
+        "note": "Lean proof backing confirmed boundary erratum e001."
+      }
+    },
+    {
+      "id": "s026",
+      "statement": "Direct refutation of the Section 5.3 fixed-target plug-in two-stage confidence guarantee (e002): using the 75th-percentile pilot rule on the 2-qubit Pauli parity dataset (n = 2, d = 16, m = 1, uncapped cap = 16, δ = 1/2), exact miss probability is 15/16 > 1/2.",
+      "aspects": [
+        "math",
+        "resource"
+      ],
+      "basis": {
+        "locator": "§5.3, pp. 8–9 & §5.4, p. 9",
+        "note": "Lean proof backing confirmed counterexample erratum e002."
+      }
+    },
+    {
+      "id": "s027",
+      "statement": "Strict-interior scan counterexample to p. 4 wording (e003): scanning only thresholds strictly between consecutive sorted feature values omits outer intervals; even on non-degenerate N = 2 distinct features (0, 1) with labels (+1, +1), strictly interior thresholds (0, 1) yield accuracy 1/2 < 1 = coordinateAccuracy (and 0 < 1 at N = 1).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§2, p. 4 (paragraph after Eq. (6))",
+        "note": "Lean proof backing confirmed boundary erratum e003."
+      }
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "§4.2, p. 7, Corollary 1 (Eq. (19)): the theorem states 'Fix δ ∈ (0, 1) and suppose S(η) ≥ p. If T is sampled uniformly without replacement with size t ≥ (1/p) log(1/δ), then P(R̂_min(T) ≥ η) ≥ 1 − δ' without requiring p > 0 (or t ≤ d). For p = -1 < 0, S(η) ≥ p holds vacuously and (1/p) log(1/δ) < 0 ≤ t, yielding P(R̂_min(T) ≥ 4/5) = 0 < 1/2 at N = 2, d = 2, t = 1, δ = 1/2; at p = 0, 1/p is undefined. Adding 0 < p (and t ≤ d) restores Corollary 1.",
+      "source": {
+        "locator": "§4.2, p. 7, Corollary 1 & Eq. (19); §5.2, p. 8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.20588v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2512.20588v1 p. 7. corollary1_missing_pos_p_boundary proves the non-degenerate p = -1, t = 1 witness and p = 0, t = 0 boundary in Lean; axis_quantile_coverage_of_log_samples proves Corollary 1 under 0 < p and t ≤ d."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.corollary1_missing_pos_p_boundary",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/ThresholdScanAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c010"
+      ],
+      "classification": "counterexample",
+      "summary": "§5.3, pp. 8–9 & §5.4, p. 9: the two-stage pilot sampling method defines η as the 75th percentile of the pilot accuracies, sets p̂ = |{i ∈ T_pilot : R_i^* ≥ η}| / n_pilot, plugs p = p̂ into Corollary 1's budget t_required = ⌈p̂^{-1} log(1/δ)⌉ (with optional proportional cap), and claims to retain 'the same form of probabilistic guarantee as the conservative method' ('formal confidence guarantees'). Under fixed-target semantics this fails even without budget capping: on the n-qubit Pauli parity dataset, every pilot missing Z^{⊗n} estimates p̂ = 1, giving exact miss probability (4^n − t_eff)/4^n > δ whenever t_eff < (1 − δ)4^n (e.g. n = 2, d = 16, m = 1, uncapped cap = 16, δ = 1/2 gives miss probability 15/16 > 1/2). Conversely, evaluating P(R̂_min(T) ≥ η) at the pilot-defined random 75th percentile η is tautologically 1 because T ⊇ T_pilot.",
+      "source": {
+        "locator": "§5.3, pp. 8–9 & §5.4, p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.20588v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2512.20588v1 pp. 8–9. section53_pilot_plug_in_counterexample, parity_pauli_general_pilot_exceeds_delta, and singleton_pilot_fixed_optimum_miss refute the plug-in guarantee in Lean; pilot_calibrated_two_stage_repair (wrapping two_stage_calibrated_guarantee and two_stage_calibrated_capped_guarantee) establishes the repaired hypergeometric lower-confidence-bound guarantee."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.section53_pilot_plug_in_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/ThresholdScanAndErrata.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.parity_pauli_general_pilot_exceeds_delta",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotTwoStage.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.singleton_pilot_fixed_optimum_miss",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotFraction.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c008"
+      ],
+      "classification": "boundary",
+      "summary": "§2, p. 4 (paragraph after Eq. (6)): the paper states that the supremum r_i = sup_{τ ∈ ℝ} R_i^τ 'can be found by scanning thresholds between consecutive sorted feature values along axis i'. Restricting strictly to interior thresholds between consecutive sorted values omits the outer threshold intervals (τ ≤ min_k a_i(x_k) and τ > max_k a_i(x_k)). Even on a non-degenerate N = 2 dataset with distinct features (0, 1) and uniform labels (+1, +1), every threshold in (0, 1) achieves accuracy 1/2 < 1 = r_i (and at N = 1 the interior set is empty, giving 0 < 1). Scanning the N sample values {a_i(x_k)} (which includes τ = min_k a_i(x_k)) restores exactness.",
+      "source": {
+        "locator": "§2, p. 4 (after Eq. (6))",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2512.20588v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2512.20588v1 p. 4. between_sorted_thresholds_strict_interior_counterexample proves both the N = 2 distinct-value witness (1/2 < 1) and the N = 1 witness (0 < 1) in Lean; finite_threshold_scan_exact proves exactness over {a_i(x_k)}."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.between_sorted_thresholds_strict_interior_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/ThresholdScanAndErrata.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Certified accuracy inequalities for real feature maps.",
-      "boundary": "The accuracy order in Theorems 1 and 2 is proved for actual empirical coordinate accuracies on finite nonempty samples. The uniform without-replacement expected maximum is nondecreasing at all positive feasible sizes and its full-population endpoint equals the generalized minimum accuracy. Theorem 3 and Corollary 1 give the exact hit probability, the lower bound and the logarithmic threshold. Section 5.3 chooses its target from the pilot. Retaining the pilot guarantees a hit at any threshold already reached in the pilot (s003), while the empirical fraction can overestimate the population fraction (s004). Exact hypergeometric lower confidence bounds handle fixed and adaptive pilot thresholds (s005–s008). The full two-stage pilot-and-completion distribution of final maximum scores R̂_min(T) is formalized for arbitrary pilot size m and data-dependent or capped budgets (s010–s018), including exact order-statistic exceedance probabilities, constant-budget equivalence, budget monotonicity, and universal cap-induced miss lower bounds (at least 1 − c for a fraction-c cap with a single good axis). Replacing plug-in p̂ with the calibrated lower bound yields uncapped alpha + delta and capped residual-tail guarantees (s019–s021). Conversely, on the n-qubit Pauli parity feature map, the raw Section 5.3 plug-in rule with any pilot size m, optional cap, and in-range quantile rule (including the 75th percentile) misses the unique optimal axis Z^{⊗n} with exact probability (4^n − t_eff) / 4^n, strictly exceeding delta whenever t_eff < (1 − delta) * 4^n (s009, s022–s024). Faithful source interpretation assumes the non-degenerate domain 1 ≤ m ≤ d, 0 < delta < 1, 0 ≤ alpha ≤ 1, 0 ≤ c ≤ 1, and n ≥ 1, m < 4^n for the Pauli counterexample.",
+      "target": "Generalized minimum accuracy equivalence (Eqs. (3)–(10)), finite threshold scan exactness, Theorems 1–3, and the Section 5.3 two-stage pilot confidence guarantee.",
+      "boundary": "All eight core mathematical claims (c001–c003, c005–c008) are proved at Grade A (full) on finite nonempty datasets and feature spaces, with boundary erratum e003 documenting that p. 4's 'strictly between consecutive sorted values' wording omits outer intervals. The Section 5.3 two-stage plug-in pilot confidence claim (c010, non-core algorithmic extension) is refuted under fixed-target semantics even without budget capping by confirmed counterexample e002 (n = 2 Pauli parity, miss probability 15/16 > 1/2; general family in s022–s024), while pilot_calibrated_two_stage_repair (wrapping s020–s021) establishes the repaired hypergeometric lower-confidence-bound guarantee at Grade C (restricted).",
       "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum",
-          "coverage": "full",
-          "note": "The finite empirical score optimized over all feature-axis thresholds and either label orientation is bounded by the optimum over all affine classifiers. The proof handles tied feature values in the flipped case."
-        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq",
           "coverage": "full",
-          "note": "The exact hit probability in Eq. (18). The numerator for misses is the\nnumber of size-t subsets of the below-threshold axes."
+          "note": "Exact hypergeometric hit probability in Eq. (18)."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage",
           "coverage": "full",
-          "note": "The quantile coverage guarantee in Theorem 3, for uniform sampling\nwithout replacement from a nonempty set of axes."
+          "note": "Quantile coverage inequality 1 − (1 − p)^t ≤ P(R̂_min(T) ≥ η)."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.finite_threshold_scan_exact",
           "coverage": "full",
-          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+          "note": "Full proof of piecewise-constant cut dependence and exact attainment over the N sample values {a_i(x_k)}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.generalized_min_accuracy_eq_axis_sup",
+          "coverage": "full",
+          "note": "Full proof of Eq. (7) = Eq. (10) = minAxisAccuracy."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff",
           "coverage": "full",
-          "note": "The sampled estimator reaches the target exactly when a sampled axis does."
+          "note": "Equivalence η ≤ R̂_min(T) ↔ ∃ j ∈ T, η ≤ r_j."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum",
+          "coverage": "full",
+          "note": "Full proof of Theorem 1 on finite nonempty datasets and feature spaces."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_calibrated_two_stage_repair",
+          "coverage": "restricted",
+          "note": "Repaired two-stage guarantee using exact hypergeometric pilotLowerFraction (uncapped 1 − α − δ and capped tail); raw §5.3 plug-in rule refuted by e002."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
-          "coverage": "partial_support",
-          "note": "The sampled accuracy is below the full axis accuracy, and hence below\nthe full linear accuracy, as in the deterministic part of Theorem 2."
+          "coverage": "full",
+          "note": "Full proof of Theorem 2 deterministic chain R̂_min(T) ≤ R_min ≤ R* for nonempty sampled subsets T."
         },
         {
-          "coverage": "full",
-          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_mono",
-          "note": "For Theorem 2, the expected maximum score is nondecreasing as the size of\na nonempty uniform sample increases."
-        },
-        {
-          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_full_eq_min_axis_accuracy",
-          "note": "At full sample size, Theorem 2's estimator has expectation exactly the\ngeneralized minimum accuracy across all feature axes."
+          "coverage": "full",
+          "note": "Full proof that full-population expected maximum equals R_min."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_mono",
+          "coverage": "full",
+          "note": "Full proof that E[R̂_min(T)] is nondecreasing in sample size t."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Sample-size dependence on the accuracy threshold and failure probability.",
-      "boundary": "The logarithmic threshold for a known positive lower bound on the good-axis fraction is proved with the exact finite-population restriction. Section 5.3 chooses its target from the pilot. Retaining the pilot guarantees a hit at any threshold already reached in the pilot (s003), while the empirical fraction can overestimate the population fraction (s004). Exact hypergeometric lower confidence bounds handle fixed and adaptive pilot thresholds (s005–s008). The full two-stage pilot-and-completion distribution of final maximum scores R̂_min(T) is formalized for arbitrary pilot size m and data-dependent or capped budgets (s010–s018), including exact order-statistic exceedance probabilities, constant-budget equivalence, budget monotonicity, and universal cap-induced miss lower bounds (at least 1 − c for a fraction-c cap with a single good axis). Replacing plug-in p̂ with the calibrated lower bound yields uncapped alpha + delta and capped residual-tail guarantees (s019–s021). Conversely, on the n-qubit Pauli parity feature map, the raw Section 5.3 plug-in rule with any pilot size m, optional cap, and in-range quantile rule (including the 75th percentile) misses the unique optimal axis Z^{⊗n} with exact probability (4^n − t_eff) / 4^n, strictly exceeding delta whenever t_eff < (1 − delta) * 4^n (s009, s022–s024). Faithful source interpretation assumes the non-degenerate domain 1 ≤ m ≤ d, 0 < delta < 1, 0 ≤ alpha ≤ 1, 0 ≤ c ≤ 1, and n ≥ 1, m < 4^n for the Pauli counterexample.",
+      "rank": "A",
+      "target": "Logarithmic sample-size scaling t ≥ p^{-1} log(1/δ) (Corollary 1, c004) and classical sort-and-scan operation complexities O(N log N), O(4^n N log N), and O(t N log N) (c009).",
+      "boundary": "Both asymptotic claims (c004, c009) are proved at Grade A (full). Confirmed boundary erratum e001 documents Corollary 1's omitted 0 < p positivity precondition. As explicitly stated by the authors on p. 14, classical scan bounds treat the pre-estimated feature values {a_i(x_k)} as inputs and exclude quantum measurement shot costs; p. 14's prose 'from exponential to logarithmic in terms of the feature dimension' corresponds to exponential in qubit count n vs logarithmic in 1/δ.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
           "coverage": "full",
-          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+          "note": "Full proof of Corollary 1's logarithmic sample-size bound under 0 < p and t ≤ d (omitted 0 < p documented in e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.classical_threshold_scan_complexity",
+          "coverage": "full",
+          "note": "Full proof of O(N log N) per-axis, O(4^n N log N) exhaustive, and O(t N log N) Monte Carlo classical bounds with t = ⌈p^{-1} log(1/δ)⌉."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The accuracy results take real-valued features as inputs and do not specify a theorem about implementing the embedding circuit."
+      "reason": "The accuracy, sampling, and classical threshold-scanning theorems take real-valued feature coordinates as inputs and make no formal circuit-synthesis or gate-depth claims."
     },
     "resource": {
       "rank": "C",
-      "target": "Number of sampled Pauli directions and estimation guarantees.",
-      "boundary": "The number of distinct feature axes needed for the target hit probability is explicit for both single-stage sampling and two-stage pilot-and-completion budgets (uncapped, capped at a fraction c of the population, and hypergeometrically calibrated, s015–s017, s020–s021, s023–s024). The proof does not count quantum measurement shots or state copies.",
+      "target": "Sampled Pauli axis counts and classical scan operations in Theorems 2–3, Corollary 1, Sections 5.1–5.2, and the Section 5.3 adaptive pilot sampling rule.",
+      "boundary": "Four resource claims (c002, c003, c004, c009) are proved at Grade A (full), covering axis subset bounds, without-replacement hit probabilities, Corollary 1's logarithmic sample count (with omitted 0 < p recorded in e001), and classical O(N log N) / O(4^n N log N) / O(t N log N) scan costs. Section 5.3's adaptive plug-in pilot sample-size rule (c010) is refuted by confirmed counterexample e002 (both uncapped and proportionally capped, s015–s017, s022–s024, s026) and repaired at Grade C (restricted) via calibrated hypergeometric lower confidence bounds (pilot_calibrated_two_stage_repair). Quantum measurement shot costs for estimating Pauli expectations {a_i(x)} are explicitly outside the paper's classical bounds (p. 14).",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq",
+          "coverage": "full",
+          "note": "Exact finite-population hit probability for t sampled axes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage",
+          "coverage": "full",
+          "note": "Quantile coverage lower bound for t sampled axes."
+        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
           "coverage": "full",
-          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+          "note": "Logarithmic sampled-axis requirement t ≥ p^{-1} log(1/δ) under 0 < p and t ≤ d."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.classical_threshold_scan_complexity",
+          "coverage": "full",
+          "note": "Explicit classical sort-and-scan operation counts for per-axis, exhaustive 4^n, and t-axis Monte Carlo."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff",
+          "coverage": "full",
+          "note": "Target-hit characterization on sampled subset."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_calibrated_two_stage_repair",
+          "coverage": "restricted",
+          "note": "Calibrated hypergeometric two-stage budget repair; uncalibrated plug-in rule refuted by e002."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
+          "coverage": "full",
+          "note": "Full proof of subset-restricted certified lower bound."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "26ec6d9b6f4efb845e41dfd6dd7febe45a9e45d7",
-    "note": "Theorems 1–3 and Corollary 1 are covered in the recorded finite scopes. Section 5.3 chooses its target from the pilot. Retaining the pilot guarantees a hit at any threshold already reached in the pilot (s003), while the empirical fraction can overestimate the population fraction (s004). Exact hypergeometric lower confidence bounds handle fixed and adaptive pilot thresholds (s005–s008). The full two-stage pilot-and-completion distribution of final maximum scores R̂_min(T) is formalized for arbitrary pilot size m and data-dependent or capped budgets (s010–s018), including exact order-statistic exceedance probabilities, constant-budget equivalence, budget monotonicity, and universal cap-induced miss lower bounds (at least 1 − c for a fraction-c cap with a single good axis). Replacing plug-in p̂ with the calibrated lower bound yields uncapped alpha + delta and capped residual-tail guarantees (s019–s021). Conversely, on the n-qubit Pauli parity feature map, the raw Section 5.3 plug-in rule with any pilot size m, optional cap, and in-range quantile rule (including the 75th percentile) misses the unique optimal axis Z^{⊗n} with exact probability (4^n − t_eff) / 4^n, strictly exceeding delta whenever t_eff < (1 − delta) * 4^n (s009, s022–s024). Faithful source interpretation assumes the non-degenerate domain 1 ≤ m ≤ d, 0 < delta < 1, 0 ≤ alpha ≤ 1, 0 ≤ c ≤ 1, and n ≥ 1, m < 4^n for the Pauli counterexample."
+    "library_commit": "14518374fed2ccf6a9ecf65b92414ab25b755fcc"
   }
 }

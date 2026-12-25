@@ -57,7 +57,7 @@
         {
           "library": "QatlibQuantumMachineLearning",
           "paper_path": "metadata/papers/KernelAccuracy.json",
-          "lean_commit": "26ec6d9b6f4efb845e41dfd6dd7febe45a9e45d7",
+          "lean_commit": "14518374fed2ccf6a9ecf65b92414ab25b755fcc",
           "rating_source": "paper_record"
         }
       ]

@@ -1,0 +1,315 @@
+{
+  "paper_id": "KernelAccuracy",
+  "source_sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c",
+  "library_commit": "14518374fed2ccf6a9ecf65b92414ab25b755fcc",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§3, Theorem 1, Eqs. (11)–(14): generalized minimum accuracy lower bounds optimal linear accuracy": [
+        "c001"
+      ],
+      "§4.1, Theorem 2 (Eq. (16)): sampled subset accuracy lower bounds R_min and R*": [
+        "c002"
+      ],
+      "§4.2, Theorem 3 & Eq. (18): exact hypergeometric hit probability and quantile coverage lower bound": [
+        "c003"
+      ],
+      "§4.2, Corollary 1 & Eq. (19): logarithmic sample size t ≥ p^{-1} log(1/δ) for 1 − δ coverage": [
+        "c004"
+      ],
+      "§4.1, Theorem 2 (p. 6): uniform subset expected maximum is nondecreasing in sample size t": [
+        "c005"
+      ],
+      "§4.1, Theorem 2 (p. 6): full-population expected maximum equals R_min": [
+        "c006"
+      ],
+      "§2, Eqs. (3)–(10): equivalence between count-based R_min (Eq. (7)) and sup_{f ∈ F_axis} R(f) (Eq. (10))": [
+        "c007"
+      ],
+      "§2 p. 4 & §5.1 p. 8: exactness of finite threshold scanning over sample projections": [
+        "c008"
+      ],
+      "§§1, 2, 5.1, 7: classical scan complexities O(N log N) per axis, O(4^n N log N) exhaustive, O(t N log N) Monte Carlo": [
+        "c009"
+      ],
+      "§5.3 pp. 8–9 & §5.4 p. 9: two-stage pilot sampling probabilistic confidence claim": [
+        "c010"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§3, Theorem 1 (pp. 5–6, Eqs. (11)–(14)) asserts R_min ≤ R* for any real feature map and finite binary dataset."
+      },
+      "c002": {
+        "math": "§4.1, Theorem 2 (p. 6, Eq. (16)) asserts R̂_min(T) ≤ R_min ≤ R* for any subset T of feature axes.",
+        "resource": "§4.1, Eq. (15) & Theorem 2 restrict evaluation to a size-t subset T of the d feature axes while preserving a certified lower bound."
+      },
+      "c003": {
+        "math": "§4.2, Theorem 3 (p. 7, Eq. (18)) asserts P(R̂_min(T) ≥ η) = 1 − C(d−⌊pd⌋,t)/C(d,t) ≥ 1 − (1−p)^t.",
+        "resource": "§4.2, Theorem 3 quantifies hit probability as a function of the number t of uniformly sampled axes without replacement."
+      },
+      "c004": {
+        "asymptotic": "§4.2, Corollary 1 (p. 7, Eq. (19)) asserts logarithmic dependence t ≥ p^{-1} log(1/δ) on inverse failure probability 1/δ.",
+        "resource": "§4.2, Corollary 1 & §5.2 specify the required sampled-axis count t = ⌈p^{-1} log(1/δ)⌉ to reach confidence 1 − δ."
+      },
+      "c005": {
+        "math": "§4.1, Theorem 2 (p. 6) asserts E[R̂_min(T)] is non-decreasing in t for uniform without-replacement subsets of size t."
+      },
+      "c006": {
+        "math": "§4.1, Theorem 2 (p. 6) asserts lim_{t → d} E[R̂_min(T)] = R_min."
+      },
+      "c007": {
+        "math": "§2, pp. 4–5 (Eqs. (7), (10)) asserts max_{1 ≤ i ≤ d} sup_{τ ∈ ℝ} R_i^τ = sup_{f ∈ F_axis} R(f)."
+      },
+      "c008": {
+        "math": "§2 p. 4 & §5.1 p. 8 assert R_i^τ changes only across sample feature values so finite threshold scanning computes r_i and R_min exactly."
+      },
+      "c009": {
+        "asymptotic": "§§1, 2, 5.1, 7 assert O(N log N) per-axis, O(4^n N log N) exhaustive, and O(t N log N) Monte Carlo asymptotic scaling.",
+        "resource": "§§2, 5.1, 7 state classical operation counts O(N log N), O(4^n N log N), and O(t N log N) with t = ⌈p^{-1} log(1/δ)⌉."
+      },
+      "c010": {
+        "math": "§5.3 pp. 8–9 & §5.4 p. 9 assert the two-stage pilot plug-in rule retains the same form of 1 − δ formal confidence guarantee as the conservative method.",
+        "resource": "§5.3 pp. 8–9 specify adaptive two-stage axis count t_required = ⌈p̂^{-1} log(1/δ)⌉ (with optional proportional cap) claiming to preserve the 1 − δ guarantee."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Checked PDF pp. 5–6. Proved for arbitrary finite nonempty binary datasets and real feature maps (min_axis_accuracy_le_optimum).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked PDF p. 6. Proved for all nonempty subsets sample ⊆ J (sampled_axis_accuracy_le_optimum); empty max is undefined on ℝ.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Checked PDF p. 7. Proved exact hypergeometric identity (axis_hit_probability_eq) and binomial lower bound (axis_quantile_coverage).",
+        "errata": []
+      },
+      "c004": {
+        "test": "Checked PDF p. 7. Proved under 0 < p and t ≤ d (axis_quantile_coverage_of_log_samples); omitted 0 < p boundary recorded as e001 (corollary1_missing_pos_p_boundary).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c005": {
+        "test": "Checked PDF p. 6. Proved monotonicity for all 0 < r ≤ t ≤ d (uniform_subset_expectation_mono).",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked PDF p. 6. Proved full-population equality at t = d (uniform_subset_expectation_full_eq_min_axis_accuracy).",
+        "errata": []
+      },
+      "c007": {
+        "test": "Checked PDF pp. 4–5. Proved exact equality between Eq. (7), Eq. (10), and minAxisAccuracy (generalized_min_accuracy_eq_axis_sup).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Checked PDF pp. 4, 8. Proved exactness over the N sample values {a_i(x_k)} (finite_threshold_scan_exact); p. 4 strictly-between-consecutive wording omits outer intervals, recorded as e003.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c009": {
+        "test": "Checked PDF pp. 3, 4, 8, 14. Proved O(N log N) per-axis, O(4^n N log N) exhaustive, O(t N log N) Monte Carlo classical bounds and ceil budget bound (classical_threshold_scan_complexity). Note p. 14 prose 'exponential to logarithmic in terms of the feature dimension' refers to qubit count n vs 1/δ.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Checked PDF pp. 8–9. Refuted fixed-target plug-in 1 − δ guarantee even without budget capping at n = 2, m = 1, δ = 1/2 (e002: section53_pilot_plug_in_counterexample, parity_pauli_general_pilot_exceeds_delta, singleton_pilot_fixed_optimum_miss); proved calibrated hypergeometric two-stage repair (pilot_calibrated_two_stage_repair).",
+        "errata": [
+          "e002"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Generalized minimum accuracy equivalence (Eqs. (3)–(10)), finite threshold scan exactness, Theorems 1–3, and the Section 5.3 two-stage pilot confidence guarantee.",
+      "boundary": "All eight core mathematical claims (c001–c003, c005–c008) are proved at Grade A (full) on finite nonempty datasets and feature spaces, with boundary erratum e003 documenting that p. 4's 'strictly between consecutive sorted values' wording omits outer intervals. The Section 5.3 two-stage plug-in pilot confidence claim (c010, non-core algorithmic extension) is refuted under fixed-target semantics even without budget capping by confirmed counterexample e002 (n = 2 Pauli parity, miss probability 15/16 > 1/2; general family in s022–s024), while pilot_calibrated_two_stage_repair (wrapping s020–s021) establishes the repaired hypergeometric lower-confidence-bound guarantee at Grade C (restricted).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum": {
+              "coverage": "full",
+              "note": "Full proof of Theorem 1 on finite nonempty datasets and feature spaces."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum": {
+              "coverage": "full",
+              "note": "Full proof of Theorem 2 deterministic chain R̂_min(T) ≤ R_min ≤ R* for nonempty sampled subsets T."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq": {
+              "coverage": "full",
+              "note": "Exact hypergeometric hit probability in Eq. (18)."
+            },
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage": {
+              "coverage": "full",
+              "note": "Quantile coverage inequality 1 − (1 − p)^t ≤ P(R̂_min(T) ≥ η)."
+            },
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff": {
+              "coverage": "full",
+              "note": "Equivalence η ≤ R̂_min(T) ↔ ∃ j ∈ T, η ≤ r_j."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_mono": {
+              "coverage": "full",
+              "note": "Full proof that E[R̂_min(T)] is nondecreasing in sample size t."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_full_eq_min_axis_accuracy": {
+              "coverage": "full",
+              "note": "Full proof that full-population expected maximum equals R_min."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.generalized_min_accuracy_eq_axis_sup": {
+              "coverage": "full",
+              "note": "Full proof of Eq. (7) = Eq. (10) = minAxisAccuracy."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.finite_threshold_scan_exact": {
+              "coverage": "full",
+              "note": "Full proof of piecewise-constant cut dependence and exact attainment over the N sample values {a_i(x_k)}."
+            }
+          }
+        },
+        "c010": {
+          "core": false,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_calibrated_two_stage_repair": {
+              "coverage": "restricted",
+              "note": "Repaired two-stage guarantee using exact hypergeometric pilotLowerFraction (uncapped 1 − α − δ and capped tail); raw §5.3 plug-in rule refuted by e002."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Logarithmic sample-size scaling t ≥ p^{-1} log(1/δ) (Corollary 1, c004) and classical sort-and-scan operation complexities O(N log N), O(4^n N log N), and O(t N log N) (c009).",
+      "boundary": "Both asymptotic claims (c004, c009) are proved at Grade A (full). Confirmed boundary erratum e001 documents Corollary 1's omitted 0 < p positivity precondition. As explicitly stated by the authors on p. 14, classical scan bounds treat the pre-estimated feature values {a_i(x_k)} as inputs and exclude quantum measurement shot costs; p. 14's prose 'from exponential to logarithmic in terms of the feature dimension' corresponds to exponential in qubit count n vs logarithmic in 1/δ.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples": {
+              "coverage": "full",
+              "note": "Full proof of Corollary 1's logarithmic sample-size bound under 0 < p and t ≤ d (omitted 0 < p documented in e001)."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.classical_threshold_scan_complexity": {
+              "coverage": "full",
+              "note": "Full proof of O(N log N) per-axis, O(4^n N log N) exhaustive, and O(t N log N) Monte Carlo classical bounds with t = ⌈p^{-1} log(1/δ)⌉."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "The accuracy, sampling, and classical threshold-scanning theorems take real-valued feature coordinates as inputs and make no formal circuit-synthesis or gate-depth claims.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Sampled Pauli axis counts and classical scan operations in Theorems 2–3, Corollary 1, Sections 5.1–5.2, and the Section 5.3 adaptive pilot sampling rule.",
+      "boundary": "Four resource claims (c002, c003, c004, c009) are proved at Grade A (full), covering axis subset bounds, without-replacement hit probabilities, Corollary 1's logarithmic sample count (with omitted 0 < p recorded in e001), and classical O(N log N) / O(4^n N log N) / O(t N log N) scan costs. Section 5.3's adaptive plug-in pilot sample-size rule (c010) is refuted by confirmed counterexample e002 (both uncapped and proportionally capped, s015–s017, s022–s024, s026) and repaired at Grade C (restricted) via calibrated hypergeometric lower confidence bounds (pilot_calibrated_two_stage_repair). Quantum measurement shot costs for estimating Pauli expectations {a_i(x)} are explicitly outside the paper's classical bounds (p. 14).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum": {
+              "coverage": "full",
+              "note": "Full proof of subset-restricted certified lower bound."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq": {
+              "coverage": "full",
+              "note": "Exact finite-population hit probability for t sampled axes."
+            },
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage": {
+              "coverage": "full",
+              "note": "Quantile coverage lower bound for t sampled axes."
+            },
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff": {
+              "coverage": "full",
+              "note": "Target-hit characterization on sampled subset."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples": {
+              "coverage": "full",
+              "note": "Logarithmic sampled-axis requirement t ≥ p^{-1} log(1/δ) under 0 < p and t ≤ d."
+            }
+          }
+        },
+        "c009": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.classical_threshold_scan_complexity": {
+              "coverage": "full",
+              "note": "Explicit classical sort-and-scan operation counts for per-axis, exhaustive 4^n, and t-axis Monte Carlo."
+            }
+          }
+        },
+        "c010": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_calibrated_two_stage_repair": {
+              "coverage": "restricted",
+              "note": "Calibrated hypergeometric two-stage budget repair; uncalibrated plug-in rule refuted by e002."
+            }
+          }
+        }
+      }
+    }
+  }
+}

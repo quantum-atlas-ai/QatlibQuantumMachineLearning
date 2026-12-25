@@ -1660,7 +1660,7 @@
       "João T. Dias"
     ],
     "cited_by": [],
-    "claims": 6,
+    "claims": 10,
     "doi": "10.48550/arXiv.2512.20588",
     "file": "metadata/papers/KernelAccuracy.json",
     "modules": [
@@ -1669,10 +1669,11 @@
       "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
       "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
       "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
-      "QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation"
+      "QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation",
+      "QatlibQuantumMachineLearning.Papers.KernelAccuracy.ThresholdScanAndErrata"
     ],
-    "supplemental_results": 24,
-    "theorems": 32,
+    "supplemental_results": 27,
+    "theorems": 39,
     "title": "Certified Lower Bounds and Efficient Estimation of Minimum Accuracy in Quantum Kernel Methods",
     "year": "2025"
   },
