@@ -70762,6 +70762,432 @@
     "statement": "theorem unitary_learner_distinguisher_correct : ∀ {n q : ℕ} {S : Type u_1} (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S)\n  (ε τ : ℝ),\n  0 ≤ ε →\n    ∀ (hτ : 0 ≤ τ),\n      ε + 2 * τ < 1 - 1 / 2 ^ n →\n        (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n          have dist := learner.toDistinguisher ε τ hτ;\n          (∀ (s : S) (i : Fin (q + 1)) (history : Fin ↑i → ℝ), (dist.query s i history).tolerance = τ) ∧\n            (∀ (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                  (∃ Φ,\n                      learner.output s (learner.transcript s oracle) = some Φ ∧\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance (CPTPMap.ofUnitary U) Φ ≤\n                          ENNReal.ofReal ε) →\n                    dist.decide s (dist.transcript s oracle) = true) ∧\n              ∀ (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                      (oracle qry)) →\n                  dist.decide s (dist.transcript s oracle) = false",
     "statement_sha256": "7387d3fe5bbec18575db4eb6f89a4da731919201d8a47e1df4e433e85782a342"
   },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.E001.eq13_printed_factor_not_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "Confirmed erratum `e001` (p. 5, Eq. (13)): omitting the imaginary unit `i` makes the printed Trotter exponential factor non-unitary at `n = 1, T = 20, t = 1/3, x_{11} = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eq13_printed_factor_not_unitary : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.E001.Candidate",
+    "statement_sha256": "0ef3217acbe60e2979399992591a0084b9db942c36feb7f851e6870e360f4726"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_gram_cost_pqk_and_svm": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c013`): classical Gram-matrix construction for PQK and classical SVM costs `O(N² · n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem classical_gram_cost_pqk_and_svm : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C013.Candidate",
+    "statement_sha256": "c6e771c24e54bcaab00e07efc4f00301172de0cccbd4657c6e97005328a07d94"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_bounded_n_repair": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Repaired classical-component simplification (`c017`, restricted): replacing the insufficient\n`n = o(N)` condition with bounded feature count `n = O(1)` yields `O(N²)` classical time for all\nthree algorithms (SVM, PQK, QK).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem classical_simplification_bounded_n_repair : ∀ (n N : ℕ → ℕ) (svmTime pqkTime qkTime : ℕ → ℝ),\n  ((fun k => ↑(n k)) =O[Filter.atTop] fun x => 1) →\n    (svmTime =O[Filter.atTop] fun k => ↑(N k) ^ 2 * ↑(n k)) →\n      (pqkTime =O[Filter.atTop] fun k => ↑(N k) ^ 2 * ↑(n k)) →\n        (qkTime =O[Filter.atTop] fun k => ↑(N k) ^ 2) →\n          (svmTime =O[Filter.atTop] fun k => ↑(N k) ^ 2) ∧\n            (pqkTime =O[Filter.atTop] fun k => ↑(N k) ^ 2) ∧ qkTime =O[Filter.atTop] fun k => ↑(N k) ^ 2",
+    "statement_sha256": "c9b9519a149b91c644dbcb81a8b3a30bb1f0d7fe583c9be5aef5e21c6e3fa310"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_little_o_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Confirmed erratum `e002` (`c017`, §5.1 p. 8): `n = o(N)` (`n(k) = k, N(k) = k²`) does not imply `O(N² · n) = O(N²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem classical_simplification_little_o_counterexample : ¬QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C017.Candidate",
+    "statement_sha256": "3349d1391ff9406584df08eb0751631511bafbeee02228914ad240163ceb5806"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_sqrt_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Confirmed erratum `e002` (`c017`, §5.1 p. 8): `n(N) = ⌊√N⌋ = o(N)` yields `N² · ⌊√N⌋ ≠ O(N²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem classical_simplification_sqrt_counterexample : ¬QatlibQuantumMachineLearning.Papers.ProjQKIoT25.E002.Candidate",
+    "statement_sha256": "a6672df40670f13d34c303965e41b46cff9a163653e84d5cb5c671ac9aa8dc47"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_smo_qp_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c014`): SMO QP training with a precomputed Gram matrix costs `O(N²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem classical_smo_qp_cost : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C014.Candidate",
+    "statement_sha256": "d3666dbb8817c5b4469f1a8676fd97a2ee1dbaf09750a07d56522c4e6f9cd921"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.fmap_cost_product_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c010`): feature-map cost `C_Fmap = O(D · J · S)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem fmap_cost_product_bound : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C010.Candidate",
+    "statement_sha256": "06533c68935a8d81a9d04080ea248352e1508a5b6bfc9b904a57dec323da08ad"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.iqp_two_qubit_depth_quadratic": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c006`): the IQP feature map (Fig. 6(d)) has O(n²) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem iqp_two_qubit_depth_quadratic : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C006.Candidate",
+    "statement_sha256": "a055fea46bb4df40142fef2e96ee01e7008a4281b7f2a3810f6282684453d487"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_quadratic_lower_bound_repair": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Repaired PQK classical-dominance theorem (`c019`, restricted): when `pqkQuantumTime = O(N)`\nand `pqkClassicalTime` satisfies an explicit quadratic lower bound `N² = O(pqkClassicalTime)` (as\nfor Gram matrix construction and SMO QP solving), the quantum part is `o(pqkClassicalTime)` and the\ntotal runtime `pqkQuantumTime + pqkClassicalTime` is `Θ(pqkClassicalTime)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_classical_dominance_quadratic_lower_bound_repair : ∀ (pqkQuantumTime pqkClassicalTime : ℕ → ℝ),\n  (pqkQuantumTime =O[Filter.atTop] fun N => ↑N) →\n    (fun N => ↑N ^ 2) =O[Filter.atTop] pqkClassicalTime →\n      pqkQuantumTime =o[Filter.atTop] pqkClassicalTime ∧\n        (fun N => pqkQuantumTime N + pqkClassicalTime N) =Θ[Filter.atTop] pqkClassicalTime",
+    "statement_sha256": "5a342524296d8b7c52f5b6280156d2d67df0301ec62cae3f010b585ec8bd258d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_upper_bounds_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Confirmed erratum `e003` (`c019`, §5.1 p. 8): upper bounds `T_q = O(N)` and `T_c = O(N² n)` alone do not imply `T_q = o(T_c)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem pqk_classical_dominance_upper_bounds_counterexample : ¬QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C019.Candidate",
+    "statement_sha256": "e56b33f617df3b257f8a71651f62b7c30d2139ec5d148866268aed0ac26fb6e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m12_union_36_observables": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/PauliProjectionsAndGroups.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.PauliProjectionsAndGroups",
+    "note": "§4, p. 7 & Table 1 (`c009`): for n = 6, m = {1, 2}, the union of single-qubit and adjacent-pair Pauli observables produces 36 features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_m12_union_36_observables : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C009.Candidate",
+    "statement_sha256": "611304be09572ddf312fff5f63f2e8ed00e14bd168f10419d5f46ea5c71c0a43"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m1_single_qubit_18_observables": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/PauliProjectionsAndGroups.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.PauliProjectionsAndGroups",
+    "note": "§4, p. 6 (`c007`): for n = 6, m = 1, measuring {X, Y, Z} on each qubit produces 18 single-qubit RDM expectation features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_m1_single_qubit_18_observables : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C007.Candidate",
+    "statement_sha256": "10c50614caff13ae72104cc687cdfa413b2862879e789878f77ffdc447e2e7d9"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m2_adjacent_pair_18_observables": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/PauliProjectionsAndGroups.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.PauliProjectionsAndGroups",
+    "note": "§4, pp. 6–7 (`c008`): for n = 6, m = 2, measuring {XX, YY, ZZ} on 6 adjacent qubit pairs produces 18 two-qubit RDM expectation features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_m2_adjacent_pair_18_observables : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C008.Candidate",
+    "statement_sha256": "8c00b8ee4f2997c5aa0fca498c873e0e116a5faf00bc86be73c900f76a6ddb72"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_advantage_unbounded_params_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Confirmed erratum `e004` (`c021`, §5.1 p. 8 & §6 p. 9): without bounded `D · S` and `n`, PQK's `O(N)` quantum bound and overall complexity comparison fail.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem pqk_overall_advantage_unbounded_params_counterexample : ¬QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C021.Candidate",
+    "statement_sha256": "3430adc6f4a6e32ef4a20c81d04128bfd8be554845858d0d29b3384caf2a004e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_scalability_fixed_params_repair": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Repaired scalability theorem (`c021`, restricted): adding `D · S = O(1)` and `n = O(1)` yields PQK quantum `O(N)`, QK quantum `O(N²)`, classical dominance, and `pqkOverallTime = O(qkOverallTime)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c021"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_overall_scalability_fixed_params_repair : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.R021.Candidate",
+    "statement_sha256": "fdefc53a9817fdfb08e3274e8aeae1be2ae82025e626e058f91d5f71c54b864d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_quantum_time_linear_fixed_params": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c018`): PQK quantum computing time scales as `O(N)` for fixed `D, J, S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c018"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem pqk_quantum_time_linear_fixed_params : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C018.Candidate",
+    "statement_sha256": "ed62f4f8f8463d5245cb1e58d6bf96b376785316daef6e8fa5b54194f418043d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_and_pqk_measurement_groups_const": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/PauliProjectionsAndGroups.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.PauliProjectionsAndGroups",
+    "note": "§5.1, p. 8 (`c011`): QK requires J = 1 computational-basis measurement group while PQK requires J = 3 commuting Pauli basis groups (X, Y, Z) recovering all 18/36 observables, so J is O(1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem qk_and_pqk_measurement_groups_const : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C011.Candidate",
+    "statement_sha256": "35af48564ded8cedaebe64ca457f17d295c781e1e0186514066a22bb6084a074"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_classical_total_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c016`): classical QP cost for QK with quantum-supplied Gram matrix is `O(N²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem qk_classical_total_cost : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C016.Candidate",
+    "statement_sha256": "f66711aeb2da73bc35eafe6419f2ed34f9718a2639b687def1e611b0306b6653"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_pqk_uncached_execution_counts": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c012`, restricted): explicit uncached ordered-pair QK schedule uses `N²` executions and per-record PQK projection uses `N` executions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem qk_pqk_uncached_execution_counts : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C012.Candidate",
+    "statement_sha256": "9bca5d9c1ce0a4576202d15a5807eadcc3c7c92aaa9329f2052e694b7f3dc577"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_quantum_and_classical_quadratic_fixed_params": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c020`): both quantum and classical sections of QK scale as `O(N²)` for fixed `D, J, S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c020"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem qk_quantum_and_classical_quadratic_fixed_params : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C020.Candidate",
+    "statement_sha256": "5e5b8972adf0cd2a24f093f40704c19d7b4acefb050232f9894c43b9c5d0af15"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_symmetry_unit_diagonal_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "Confirmed counterexample `e005` (`c012`, §5.1 p. 8): for any normalized pure-state quantum\nkernel `K(x, x') = |⟨φ(x) | φ(x')⟩|²` (Eqs. (8)–(9)), symmetry `K(x, x') = K(x', x)` and unit\ndiagonal `K(x, x) = 1` allow reconstructing the entire `N × N` Gram matrix from only the\n`N * (N - 1) / 2` strictly upper-triangular overlap evaluations, which is strictly smaller than\n`N ^ 2` for every `N ≥ 1` (and specifically `1 < 4` at `N = 2`), refuting universal necessity of\n`N ^ 2` quantum overlap executions across all QK implementations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProjQKIoT25",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem qk_symmetry_unit_diagonal_counterexample : (∀ (N : ℕ), 1 ≤ N → {p | ↑p.1 < ↑p.2}.card = N * (N - 1) / 2 ∧ N * (N - 1) / 2 < N ^ 2) ∧\n  ({p | ↑p.1 < ↑p.2}.card = 1 ∧ 1 < 2 ^ 2) ∧\n    ∀ (α : Type u_1) [inst : Fintype α] (φ : ℕ → α → ℂ),\n      (∀ (i : ℕ), ∑ a, star (φ i a) * φ i a = 1) →\n        (∀ (i : ℕ), ‖∑ a, star (φ i a) * φ i a‖ ^ 2 = 1) ∧\n          ∀ (i j : ℕ), ‖∑ a, star (φ i a) * φ j a‖ ^ 2 = ‖∑ a, star (φ j a) * φ i a‖ ^ 2",
+    "statement_sha256": "6d146b5a3a1f38c9f49ef50a3b16acbc7e68e3d97a7d756f5d56f98a0699579e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.rotx_two_qubit_depth_const": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c001`): the RotX feature map (Eq. (12)) has O(1) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem rotx_two_qubit_depth_const : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C001.Candidate",
+    "statement_sha256": "f4bf4969fba21a37d12099dd60800886d35282f65baa776295925c9f9b2e617e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.svm_and_pqk_classical_total_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit",
+    "note": "§5.1, p. 8 (`c015`): combined classical Gram + QP cost for SVM and PQK is `O(N² · n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem svm_and_pqk_classical_total_cost : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C015.Candidate",
+    "statement_sha256": "bd67ace07c3acd56bc4e70a3216357dcf65e40ae0807a56c0c18ab89394fcfd1"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_cnot_two_qubit_depth_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c003`): the 3D-CNOT feature map with circular CNOT ring (Fig. 5) has O(n) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem three_d_cnot_two_qubit_depth_linear : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C003.Candidate",
+    "statement_sha256": "8d21adaee0f5b0ab99396577e4195281281c332f8b8dd5177f24e50c11d70e39"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_two_qubit_depth_const": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c002`): the 3D feature map without CNOTs (Fig. 5) has O(1) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem three_d_two_qubit_depth_const : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C002.Candidate",
+    "statement_sha256": "161b82bbf21c0f8d5b925d52f58b2fe5f547af1b3469e8e71aace3ea784e76e2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.trotterized_two_qubit_depth_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c004`): the Trotterized feature map (Eq. (13), Fig. 6(e), T = 20) has O(n) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem trotterized_two_qubit_depth_linear : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C004.Candidate",
+    "statement_sha256": "72170364732d64c36428b34fc9686e482bb4d4805f70196ee5866eddc3ea48d2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.zz_feature_map_two_qubit_depth_quadratic": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+    "note": "§5.1, p. 8 (`c005`): the ZZFeatureMap (reps = 2, full entanglement, Fig. 6(c)) has O(n²) two-qubit gate depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProjQKIoT25"
+      }
+    ],
+    "statement": "theorem zz_feature_map_two_qubit_depth_quadratic : QatlibQuantumMachineLearning.Papers.ProjQKIoT25.C005.Candidate",
+    "statement_sha256": "80e10cb98ebd50571f23e6f3e46c347d4b6ba48b61ac66b377c1ec67c4bd9d24"
+  },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist_expected_symDiff_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",

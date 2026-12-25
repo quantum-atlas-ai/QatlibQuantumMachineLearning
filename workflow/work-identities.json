@@ -2113,6 +2113,22 @@
           "rating_source": "paper_record"
         }
       ]
+    },
+    {
+      "id": "arxiv:2505.14593",
+      "aliases": [
+        "doi:10.1016/j.array.2026.100695"
+      ],
+      "source_version": "2505.14593v2",
+      "source_sha256": "0c1215674e3797c21e482b94e31d40752b065e77d35937a5031607245e04ca05",
+      "implementations": [
+        {
+          "library": "QatlibQuantumMachineLearning",
+          "paper_path": "metadata/papers/ProjQKIoT25.json",
+          "lean_commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
+          "rating_source": "paper_record"
+        }
+      ]
     }
   ]
 }

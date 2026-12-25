@@ -1758,6 +1758,22 @@
         "sha256": "ec5452870b382d0637e25fdac1d3b5aed9e90a5a059a7b892b52eaa27b5be9ae"
       },
       "source_target": "§III.B–III.C, pp. 5–7 & §IV.E, pp. 11–12: R_Y composition Eq. (5), 8-qubit QSVM overlap circuit and Born-measurement identities Eqs. (6), (8), Fig. 2; Eq. (7) observable/projector audit (erratum e001 and Ô = P_0 repair); QSVM/QCNN training and prediction execution counts and Eq. (9) runtime scaling Eqs. (9)–(11), (14)–(15) (including Case 2 batched training and Eq. (14) notation boundary e002)."
+    },
+    {
+      "paper_id": "ProjQKIoT25",
+      "arxiv_id": "2505.14593",
+      "qatlas_id": "qa_01m0qvj72xqd9p0agteaemap6t",
+      "title": "Assessing projected quantum kernels for the classification of IoT data",
+      "status": "published",
+      "batches": [
+        "B41"
+      ],
+      "source": {
+        "versioned_arxiv_id": "2505.14593v2",
+        "url": "https://arxiv.org/pdf/2505.14593v2",
+        "sha256": "0c1215674e3797c21e482b94e31d40752b065e77d35937a5031607245e04ca05"
+      },
+      "source_target": "§3.2–§5.1, pp. 4–8 & §6, p. 9: two-qubit gate depths across six feature maps (O(1)/O(n)/O(n²)), Eq. (13) missing `-i` non-unitarity erratum e001, 18/18/36 Pauli RDM projection observables and J = 1 vs J = 3 commuting basis groups, QK/PQK execution counts (symmetry/unit-diagonal erratum e005), and classical/quantum/overall scalability bounds with errata e002–e004 and repairs."
     }
   ]
 }

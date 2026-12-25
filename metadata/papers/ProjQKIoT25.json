@@ -1,0 +1,858 @@
+{
+  "id": "ProjQKIoT25",
+  "title": "Assessing projected quantum kernels for the classification of IoT data",
+  "authors": [
+    "Francesco D'Amore",
+    "Luca Mariani",
+    "Carlo Mastroianni",
+    "Francesco Plastina",
+    "Luca Salatino",
+    "Jacopo Settino",
+    "Andrea Vinci"
+  ],
+  "year": "2025",
+  "venue": "Array 29 (2026) 100695 / arXiv:2505.14593v2",
+  "arxiv_id": "2505.14593",
+  "doi": "10.1016/j.array.2026.100695",
+  "cite_key": "ProjQKIoT25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2505.14593v2",
+    "version": "v2",
+    "sha256": "0c1215674e3797c21e482b94e31d40752b065e77d35937a5031607245e04ca05"
+  },
+  "summary": "Formalizes and audits the circuit-depth, Pauli-projection, and quantum/classical scalability analysis of D'Amore et al. (Array 29 (2026) 100695, arXiv:2505.14593v2). Proves at Grade A seventeen of twenty-one claims—achieving pure Grade A on both math and circuit dimensions: two-qubit gate depths O(1) for RotX and 3D (c001–c002), O(n) for 3D-CNOT and Trotterized (c003–c004), and O(n²) for ZZFeatureMap and IQP (c005–c006); exact 18/18/36 Pauli RDM feature counts for m = 1, m = 2, and m = {1, 2} on n = 6 qubits (c007–c009); C_Fmap = O(D · J · S) (c010); J = 1 (QK) vs J = 3 commuting Pauli basis groups recovering all 18/36 PQK observables (c011); classical Gram O(N² · n), SMO QP O(N²), combined SVM/PQK O(N² · n), and QK classical O(N²) bounds (c013–c016); and fixed-parameter PQK quantum O(N) and QK O(N²) bounds (c018, c020). Identifies and formally confirms five defects in Lean with repaired Grade C theorems: printed Eq. (13) omits `-i` and is non-unitary at the paper's own parameters (e001); universal N² necessity in QK fails under pure-state symmetry and unit diagonal (c012, e005; uncached schedule proved); `n ≪ N` (n = o(N)) does not reduce O(N² · n) to O(N²) without bounded n = O(1) (c017, e002; bounded-n repair proved); PQK classical dominance does not follow from upper bounds alone without a quadratic lower bound N² = O(T_c) (c019, e003; lower-bound repair proved); and PQK's overall scalability conclusion requires D · S = O(1) and n = O(1) (c021, e004; r021 repair proved). Empirical COGITO-IoT occupancy classification metrics and shot-noise plots (Table 1, Fig. 8) are outside scope.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§3.2, p. 4 (Eq. (12)); §5.1, p. 8 (left col., para. 2)",
+      "statement": "For the RotX single-qubit rotation feature map (Eq. (12)), the two-qubit-gate circuit depth D is O(1) independent of the number of qubits n.",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§3.2, p. 5 (Fig. 5 without CNOTs); §5.1, p. 8 (left col., para. 2)",
+      "statement": "For the 3D feature map (RX-RY-RZ per qubit without entangling CNOTs, Fig. 5), the two-qubit-gate circuit depth D is O(1) as n → ∞.",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§3.2, p. 5 (Fig. 5 with circular CNOT ring); §5.1, p. 8 (left col., para. 2)",
+      "statement": "For the 3D-CNOT feature map (RX-RY-RZ followed by circularly arranged CNOTs, Fig. 5), the two-qubit-gate circuit depth D is O(n).",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "§3.2, p. 5 (Eq. (13), T = 20, t = n/3); Fig. 6(e), p. 6; §5.1, p. 8",
+      "statement": "For the Trotterized feature map with T = 20 Trotter steps (Eq. (13), Fig. 6(e)), the two-qubit-gate circuit depth D is O(n).",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "§3.2, p. 5 (reps = 2, full entanglement); Fig. 6(c), p. 6; §5.1, p. 8",
+      "statement": "For the ZZFeatureMap with reps = 2 and full entanglement (Fig. 6(c)), the two-qubit-gate circuit depth D is O(n²).",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "§3.2, p. 4; Fig. 6(d), p. 6; §5.1, p. 8",
+      "statement": "For the IQP feature map (Fig. 6(d)), the two-qubit-gate circuit depth D is O(n²).",
+      "aspects": [
+        "circuit",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "§4, p. 6 (right col., bullet 1)",
+      "statement": "For n = 6 qubits and m = 1, measuring the three single-qubit Pauli operators P = {X, Y, Z} on each qubit yields 18 classical projected feature components given by the single-qubit RDM expectation values Tr(O ρ(x)_M).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "§4, pp. 6–7 (bullet 2)",
+      "statement": "For n = 6 qubits and m = 2, measuring P = {X ⊗ X, Y ⊗ Y, Z ⊗ Z} on the 6 adjacent cyclic qubit pairs yields 18 classical projected feature components given by two-qubit RDM expectation values.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "§4, p. 7 (bullet 3); Table 1, p. 7",
+      "statement": "For n = 6 qubits and m = {1, 2}, taking the union of the m = 1 and m = 2 observable sets P = {X, Y, Z, XX, YY, ZZ} yields 36 classical projected feature components.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c010",
+      "locator": "§5.1, p. 8 (left col., para. 2)",
+      "statement": "The feature-map evaluation cost C_Fmap as a function of circuit depth D, number of commuting measurement groups J, and number of shots S satisfies C_Fmap = O(D · J · S).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c011",
+      "locator": "§5.1, p. 8 (left col., para. 2)",
+      "statement": "QK measures only in the computational Z basis (J = 1), whereas PQK measures all qubits along the three Pauli axes X, Y, Z simultaneously (J = 3 commuting groups recovering all 18/36 observables); hence J is constant O(1).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c012",
+      "locator": "§5.1, p. 8 (left col., para. 2 end)",
+      "statement": "The paper asserts that each feature map must be executed N² times in QK (to compute overlaps for each pair of records) and N times in PQK (to project each record into the classical space).",
+      "aspects": [
+        "resource"
+      ]
+    },
+    {
+      "id": "c013",
+      "locator": "§5.1, p. 8 (right col., para. 1)",
+      "statement": "Computing the N × N Gram matrix in the classical component of PQK and classical SVM takes time O(N² · n).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c014",
+      "locator": "§5.1, p. 8 (right col., para. 1)",
+      "statement": "With a precomputed Gram matrix, solving the SVM quadratic program via Sequential Minimal Optimization (SMO) has practical training time complexity O(N²).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c015",
+      "locator": "§5.1, p. 8 (right col., para. 1)",
+      "statement": "Combining classical Gram-matrix construction and QP solving yields total classical time complexity O(N² · n) for SVM and PQK.",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c016",
+      "locator": "§5.1, p. 8 (right col., para. 1)",
+      "statement": "For QK, since the Gram matrix is supplied by the quantum component, the classical time complexity is O(N²).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c017",
+      "locator": "§5.1, p. 8 (right col., para. 1 end)",
+      "statement": "From O(N² · n) for SVM/PQK, O(N²) for QK, and the assumption n ≪ N, the paper asserts that the classical time complexity is O(N²) for all three algorithms.",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c018",
+      "locator": "§5.1, p. 8 (right col., para. 2)",
+      "statement": "For PQK with fixed circuit depth D, measurement-group count J, and shot count S, the quantum computing time scales linearly as O(N).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c019",
+      "locator": "§5.1, p. 8 (right col., para. 2)",
+      "statement": "For PQK, from the linear O(N) quantum upper bound and the O(N² · n) classical upper bound, the paper asserts that the overall computing time is asymptotically dominated by the classical part.",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c020",
+      "locator": "§5.1, p. 8 (right col., para. 2)",
+      "statement": "For QK with fixed D, J, S, both the quantum and classical components scale as O(N²).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c021",
+      "locator": "§5.1, p. 8 (right col., para. 2 end); §6, p. 9",
+      "statement": "Without explicitly fixing D · S = O(1) and n = O(1), the paper concludes that PQK reduces quantum computing time to O(N) and thereby provides an overall-complexity advantage over QK.",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.rotx_two_qubit_depth_const",
+      "claims": [
+        "c001"
+      ],
+      "note": "§5.1 p. 8: RotX two-qubit gate depth is O(1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_two_qubit_depth_const",
+      "claims": [
+        "c002"
+      ],
+      "note": "§5.1 p. 8: 3D (without CNOT) two-qubit gate depth is O(1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_cnot_two_qubit_depth_linear",
+      "claims": [
+        "c003"
+      ],
+      "note": "§5.1 p. 8: 3D-CNOT two-qubit gate depth is O(n)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.trotterized_two_qubit_depth_linear",
+      "claims": [
+        "c004"
+      ],
+      "note": "§5.1 p. 8: Trotterized (T = 20) two-qubit gate depth is O(n)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.zz_feature_map_two_qubit_depth_quadratic",
+      "claims": [
+        "c005"
+      ],
+      "note": "§5.1 p. 8: ZZFeatureMap (reps = 2, full entanglement) two-qubit gate depth is O(n²)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.iqp_two_qubit_depth_quadratic",
+      "claims": [
+        "c006"
+      ],
+      "note": "§5.1 p. 8: IQP two-qubit gate depth is O(n²)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m1_single_qubit_18_observables",
+      "claims": [
+        "c007"
+      ],
+      "note": "§4 p. 6: n = 6, m = 1 single-qubit {X, Y, Z} projection yields 18 RDM expectation features."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m2_adjacent_pair_18_observables",
+      "claims": [
+        "c008"
+      ],
+      "note": "§4 pp. 6–7: n = 6, m = 2 adjacent-pair {XX, YY, ZZ} projection yields 18 RDM expectation features."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m12_union_36_observables",
+      "claims": [
+        "c009"
+      ],
+      "note": "§4 p. 7 & Table 1: n = 6, m = {1, 2} union projection yields 36 features."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.fmap_cost_product_bound",
+      "claims": [
+        "c010"
+      ],
+      "note": "§5.1 p. 8: C_Fmap = O(D · J · S)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_and_pqk_measurement_groups_const",
+      "claims": [
+        "c011"
+      ],
+      "note": "§5.1 p. 8: J = 1 for QK and J = 3 commuting Pauli basis groups for PQK simultaneously recovering all 18/36 observables, so J = O(1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_pqk_uncached_execution_counts",
+      "claims": [
+        "c012"
+      ],
+      "note": "§5.1 p. 8 (restricted): explicit uncached ordered-pair QK schedule executes N² circuits and per-record PQK executes N circuits; universal necessity of N² is refuted by e005."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_gram_cost_pqk_and_svm",
+      "claims": [
+        "c013"
+      ],
+      "note": "§5.1 p. 8: classical Gram-matrix cost O(N² · n) for PQK and SVM."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_smo_qp_cost",
+      "claims": [
+        "c014"
+      ],
+      "note": "§5.1 p. 8: SMO QP training cost O(N²) with precomputed Gram matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.svm_and_pqk_classical_total_cost",
+      "claims": [
+        "c015"
+      ],
+      "note": "§5.1 p. 8: combined classical cost O(N² · n) for SVM and PQK."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_classical_total_cost",
+      "claims": [
+        "c016"
+      ],
+      "note": "§5.1 p. 8: QK classical QP cost O(N²)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_bounded_n_repair",
+      "claims": [
+        "c017"
+      ],
+      "note": "Repaired §5.1 p. 8 simplification: adding bounded feature count n = O(1) reduces O(N² · n) to O(N²); the printed n ≪ N inference is refuted by e002."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_quantum_time_linear_fixed_params",
+      "claims": [
+        "c018"
+      ],
+      "note": "§5.1 p. 8: PQK quantum time O(N) for fixed D, J, S."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_quadratic_lower_bound_repair",
+      "claims": [
+        "c019"
+      ],
+      "note": "Repaired §5.1 p. 8 PQK dominance: adding quadratic classical lower bound N² = O(T_c) yields T_q = o(T_c) and T_q + T_c = Θ(T_c); upper-bound-only inference is refuted by e003."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_quantum_and_classical_quadratic_fixed_params",
+      "claims": [
+        "c020"
+      ],
+      "note": "§5.1 p. 8: QK quantum and classical costs both scale as O(N²) for fixed D, J, S."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_scalability_fixed_params_repair",
+      "claims": [
+        "c021"
+      ],
+      "note": "Repaired §5.1 p. 8 scalability theorem (r021): adding D · S = O(1) and n = O(1) yields PQK quantum O(N), QK quantum O(N²), classical dominance, and pqkOverallTime = O(qkOverallTime); unbounded version refuted by e004."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.E001.eq13_printed_factor_not_unitary",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Proof that literal printed Eq. (13) without `-i` is non-unitary at n = 1, T = 20, t = 1/3, x₁₁ = 1 (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_little_o_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Joint-regime counterexample (n = k, N = k²) refuting O(N² · n) → O(N²) under n = o(N) (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_sqrt_counterexample",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Single-index counterexample (n(N) = ⌊√N⌋) refuting O(N² · n) → O(N²) under n = o(N) (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_upper_bounds_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample (T_q = N, T_c = 0) refuting T_q = o(T_c) from big-O upper bounds alone (e003)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_advantage_unbounded_params_counterexample",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Counterexample refuting unconditional PQK scalability/advantage without bounded D · S and n (e004)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_symmetry_unit_diagonal_counterexample",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Pure-state symmetry + unit-diagonal counterexample (N(N-1)/2 < N², 1 < 4 at N = 2) refuting universal N² necessity in QK (e005)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Non-unitarity of printed Eq. (13) (e001): omitting `-i` in the exponent makes the minimal Trotter bond exponential `exp(-(1/60)(X₁X₂ + Y₁Y₂ + Z₁Z₂))` at n = 1, T = 20, t = 1/3, x₁₁ = 1 strictly non-unitary.",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "basis": {
+        "locator": "§3.2, p. 5 (Eq. (13)) vs Eq. (8), Eq. (12), Fig. 6(e)",
+        "note": "Lean proof backing confirmed erratum e001."
+      },
+      "scope": "Applies directly to the printed formula Eq. (13) at the paper's own parameters."
+    },
+    {
+      "id": "s002",
+      "statement": "Counterexample to the n ≪ N classical-complexity simplification (c017 / e002): for n(k) = k and N(k) = k², n = o(N) yet N² · n = k⁵ ≠ O(k⁴) = O(N²).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "§5.1, p. 8 (right col., para. 1 end)",
+        "note": "Lean refutation backing confirmed erratum e002."
+      },
+      "scope": "Joint-regime counterexample showing n = o(N) does not reduce O(N² · n) to O(N²)."
+    },
+    {
+      "id": "s003",
+      "statement": "Counterexample to PQK classical dominance from upper bounds alone (c019 / e003): T_q(N) = N = O(N) and T_c(N) = 0 = O(N² · n) satisfy both upper bounds while T_q ≠ o(T_c).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "§5.1, p. 8 (right col., para. 2)",
+        "note": "Lean refutation backing confirmed erratum e003."
+      },
+      "scope": "Shows an explicit lower bound on the classical time (e.g. Ω(N²)) is required for asymptotic dominance."
+    },
+    {
+      "id": "s004",
+      "statement": "Counterexample to PQK overall scalability conclusion without bounded D·S and n (c021 / e004): letting n, D, or S grow with N violates the O(N) PQK quantum bound and overall comparison under D = O(n²) alone.",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "§5.1, p. 8 (right col., para. 2 end); §6, p. 9",
+        "note": "Lean refutation backing confirmed erratum e004."
+      },
+      "scope": "Refutes the unconditional two-variable statement; repaired by adding D · S = O(1) and n = O(1)."
+    },
+    {
+      "id": "s005",
+      "statement": "Symmetry and unit-diagonal counterexample to universal N² necessity in QK (c012 / e005): for normalized pure-state quantum kernels K(x, x') = |⟨φ(x)|φ(x')⟩|², symmetry and K(x, x) = 1 determine the full N × N Gram matrix from N(N − 1)/2 < N² off-diagonal overlaps (1 < 4 at N = 2).",
+      "aspects": [
+        "resource"
+      ],
+      "basis": {
+        "locator": "§2.2, p. 3 (Eqs. (6), (8)–(9)); §5.1, p. 8 (left col., para. 2 end)",
+        "note": "Lean proof backing confirmed erratum e005."
+      },
+      "scope": "Shows N² holds for the uncached ordered-pair schedule, not as a universal necessity across all QK implementations."
+    },
+    {
+      "id": "s006",
+      "statement": "Square-root counterexample to the n ≪ N simplification (c017 / e002): for n(N) = ⌊√N⌋ = o(N), T(N) = N² · ⌊√N⌋ satisfies T = O(N² · n) while T ≠ O(N²).",
+      "aspects": [
+        "resource",
+        "asymptotic"
+      ],
+      "basis": {
+        "locator": "§5.1, p. 8 (right col., para. 1 end)",
+        "note": "Single-index N counterexample backing confirmed erratum e002."
+      },
+      "scope": "Direct counterexample indexed by record count N alone."
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [],
+      "classification": "counterexample",
+      "summary": "§3.2, p. 5, Eq. (13): the printed Trotterized feature map writes exp(-(t/T) x_{ij} (X_j X_{j+1} + Y_j Y_{j+1} + Z_j Z_{j+1})) without the imaginary unit `i` in the exponent (unlike Eq. (12) and the unitary CNOT-R_Z-CNOT circuit of Fig. 6(e)). At the paper's own parameters (n = 1, T = 20, t = n/3 = 1/3, x_{11} = 1), the printed exponential factor is strictly non-unitary.",
+      "source": {
+        "locator": "§3.2, p. 5: Eq. (13) vs Eq. (8), Eq. (12), and Fig. 6(e)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.14593v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2505.14593v2 p. 5. eq13_printed_factor_not_unitary proves eq13Factor ∉ Matrix.unitaryGroup (Reg 2) ℂ in Lean via its real diagonal eigenvalue exp(-1/60) < 1."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.E001.eq13_printed_factor_not_unitary",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/FeatureMapDepthsAndEq13Erratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c017"
+      ],
+      "classification": "counterexample",
+      "summary": "§5.1, p. 8 (right col., para. 1 end): deducing classical complexity O(N²) for SVM and PQK from O(N² · n) and 'n ≪ N' is invalid in the two-variable (N, n) regime of §5.1. Both n(k) = k, N(k) = k² and n(N) = ⌊√N⌋ satisfy n = o(N) yet give N² · n ∉ O(N²). The reduction requires a bounded feature count n = O(1).",
+      "source": {
+        "locator": "§5.1, p. 8 (right col., para. 1 end)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.14593v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2505.14593v2 p. 8. Both classical_simplification_little_o_counterexample and classical_simplification_sqrt_counterexample refute the printed deduction in Lean; classical_simplification_bounded_n_repair proves the repaired statement under n = O(1)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_little_o_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_sqrt_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c019"
+      ],
+      "classification": "counterexample",
+      "summary": "§5.1, p. 8 (right col., para. 2): deducing that PQK's overall computing time is asymptotically dominated by its classical component (T_q = o(T_c)) from upper bounds T_q = O(N) and T_c = O(N² · n) alone is invalid (e.g. T_q(N) = N, T_c(N) = 0). Asymptotic dominance requires an explicit lower bound on the classical component such as N² = O(T_c).",
+      "source": {
+        "locator": "§5.1, p. 8 (right col., para. 2)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.14593v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2505.14593v2 p. 8. pqk_classical_dominance_upper_bounds_counterexample refutes the upper-bound-only inference in Lean; pqk_classical_dominance_quadratic_lower_bound_repair proves T_q = o(T_c) and T_q + T_c = Θ(T_c) under N² = O(T_c)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_upper_bounds_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c021"
+      ],
+      "classification": "counterexample",
+      "summary": "§5.1, p. 8 (right col., para. 2 end) & §6, p. 9: concluding that PQK has O(N) quantum time and an overall-complexity advantage over QK fails in the two-variable (N, n, S) model under D = O(n²) alone unless D · S = O(1) and n = O(1) are additionally imposed.",
+      "source": {
+        "locator": "§5.1, p. 8 (right col., para. 2 end); §6, p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.14593v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2505.14593v2 pp. 8–9. pqk_overall_advantage_unbounded_params_counterexample refutes the unbounded statement in Lean; pqk_overall_scalability_fixed_params_repair proves the repaired six-part scalability bound under D · S = O(1) and n = O(1)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_advantage_unbounded_params_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c012"
+      ],
+      "classification": "counterexample",
+      "summary": "§5.1, p. 8 (left col., para. 2 end): asserting that each feature map 'must be executed N² times in QK' holds only for the uncached ordered-pair evaluation schedule, not as a universal necessity across QK implementations. For normalized pure-state kernels K(x, x') = |⟨φ(x)|φ(x')⟩|² (Eqs. (8)–(9)), symmetry K(x, x') = K(x', x) and unit diagonal K(x, x) = 1 determine the full N × N Gram matrix from N(N − 1)/2 < N² off-diagonal overlaps (e.g., 1 < 4 at N = 2).",
+      "source": {
+        "locator": "§2.2, p. 3 (Eqs. (6), (8)–(9)); §5.1, p. 8 (left col., para. 2 end)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.14593v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on fixed arXiv:2505.14593v2 pp. 3 and 8. qk_symmetry_unit_diagonal_counterexample proves the pure-state symmetry/unit-diagonal reduction to N(N-1)/2 < N² overlaps in Lean, while qk_pqk_uncached_execution_counts proves N² and N for the explicit uncached schedules."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_symmetry_unit_diagonal_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ProjQKIoT25/ScalabilityAndComplexityAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Exact projected quantum kernel Pauli RDM observable counts and algebraic definitions for m = 1 (18 obs, c007), m = 2 (18 obs, c008), and m = {1, 2} (36 obs, c009) on n = 6 qubits (§4, pp. 6–7).",
+      "boundary": "All three math claims (c007–c009) are Grade A (full). Confirmed erratum e001 independently documents that printed Eq. (13) on p. 5 omits `-i` in the Trotter exponent and is therefore non-unitary at the paper's own parameters.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m12_union_36_observables",
+          "coverage": "full",
+          "note": "Full proof of 36 combined RDM expectation features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m1_single_qubit_18_observables",
+          "coverage": "full",
+          "note": "Full proof of 18 single-qubit RDM expectation features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m2_adjacent_pair_18_observables",
+          "coverage": "full",
+          "note": "Full proof of 18 adjacent-pair RDM expectation features."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "C",
+      "target": "Two-qubit depth asymptotics O(1)/O(n)/O(n²) across all six encodings (c001–c006) and quantum/classical runtime asymptotics in N, n, D, J, S (c010–c011, c013–c021) (§5.1, p. 8; §6, p. 9).",
+      "boundary": "Thirteen asymptotic claims (c001–c006, c010, c011, c013–c016, c018, c020) are Grade A (full). Three asymptotic claims (c017, c019, c021) are Grade C (restricted) because the printed inferences are refuted by confirmed Lean counterexamples (e002: n = o(N) fails to drop n; e003: big-O upper bounds alone fail to yield T_q = o(T_c); e004: unbounded D·S and n break PQK's O(N) quantum bound) and only the repaired versions with explicit added hypotheses (n = O(1), N² = O(T_c), and D·S = O(1) ∧ n = O(1)) are proved.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_gram_cost_pqk_and_svm",
+          "coverage": "full",
+          "note": "Full O(N² · n) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_bounded_n_repair",
+          "coverage": "restricted",
+          "note": "Repaired reduction under n = O(1); printed n ≪ N deduction refuted by e002."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_smo_qp_cost",
+          "coverage": "full",
+          "note": "Full O(N²) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.fmap_cost_product_bound",
+          "coverage": "full",
+          "note": "Full O(D · J · S) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.iqp_two_qubit_depth_quadratic",
+          "coverage": "full",
+          "note": "Full O(n²) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_quadratic_lower_bound_repair",
+          "coverage": "restricted",
+          "note": "Repaired dominance under explicit N² = O(T_c); upper-bound-only deduction refuted by e003."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_scalability_fixed_params_repair",
+          "coverage": "restricted",
+          "note": "Repaired six-part scalability bound (r021) under D·S = O(1) and n = O(1); unbounded version refuted by e004."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_quantum_time_linear_fixed_params",
+          "coverage": "full",
+          "note": "Full O(N) bound for fixed D, J, S."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_and_pqk_measurement_groups_const",
+          "coverage": "full",
+          "note": "Full O(1) bound on J."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_classical_total_cost",
+          "coverage": "full",
+          "note": "Full O(N²) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_quantum_and_classical_quadratic_fixed_params",
+          "coverage": "full",
+          "note": "Full O(N²) bounds for fixed D, J, S."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.rotx_two_qubit_depth_const",
+          "coverage": "full",
+          "note": "Full O(1) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.svm_and_pqk_classical_total_cost",
+          "coverage": "full",
+          "note": "Full O(N² · n) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_cnot_two_qubit_depth_linear",
+          "coverage": "full",
+          "note": "Full O(n) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_two_qubit_depth_const",
+          "coverage": "full",
+          "note": "Full O(1) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.trotterized_two_qubit_depth_linear",
+          "coverage": "full",
+          "note": "Full O(n) bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.zz_feature_map_two_qubit_depth_quadratic",
+          "coverage": "full",
+          "note": "Full O(n²) bound."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Two-qubit gate depths of the six feature-map circuits (RotX, 3D, 3D-CNOT, Trotterized, ZZFeatureMap, IQP; c001–c006) and local/pair Pauli projection circuits on n = 6 qubits (c007–c009).",
+      "boundary": "All nine circuit claims (c001–c009) are Grade A (full). Printed Eq. (13)'s missing `-i` typo (making the literal Trotter factor non-unitary in contrast to Fig. 6(e)) is recorded as confirmed erratum e001.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.iqp_two_qubit_depth_quadratic",
+          "coverage": "full",
+          "note": "Full proof of IQP circuit depth."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m12_union_36_observables",
+          "coverage": "full",
+          "note": "Full proof of m = {1, 2} combined Pauli projection features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m1_single_qubit_18_observables",
+          "coverage": "full",
+          "note": "Full proof of m = 1 local Pauli projection circuit features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_m2_adjacent_pair_18_observables",
+          "coverage": "full",
+          "note": "Full proof of m = 2 adjacent-pair Pauli projection features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.rotx_two_qubit_depth_const",
+          "coverage": "full",
+          "note": "Full proof of RotX circuit depth."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_cnot_two_qubit_depth_linear",
+          "coverage": "full",
+          "note": "Full proof of 3D-CNOT circular ring depth."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.three_d_two_qubit_depth_const",
+          "coverage": "full",
+          "note": "Full proof of 3D circuit depth."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.trotterized_two_qubit_depth_linear",
+          "coverage": "full",
+          "note": "Full proof of Trotterized circuit depth."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.zz_feature_map_two_qubit_depth_quadratic",
+          "coverage": "full",
+          "note": "Full proof of ZZFeatureMap circuit depth."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "C",
+      "target": "Feature-map evaluation cost C_Fmap (c010), commuting measurement groups J (c011), QK/PQK execution counts (c012), classical Gram/SMO costs (c013–c017), and quantum/overall runtime comparisons (c018–c021).",
+      "boundary": "Eight resource claims (c010, c011, c013–c016, c018, c020) are Grade A (full). Four resource claims (c012, c017, c019, c021) are Grade C (restricted) with confirmed Lean counterexamples (e005, e002, e003, e004) and proved repairs (explicit uncached schedule for c012; n = O(1) for c017; N² = O(T_c) for c019; D·S = O(1) ∧ n = O(1) for c021). Shot-noise variance O(1/√N_shots) cited from [39] and empirical shot curves (Fig. 8) are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_gram_cost_pqk_and_svm",
+          "coverage": "full",
+          "note": "Full proof of O(N² · n) Gram cost."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_simplification_bounded_n_repair",
+          "coverage": "restricted",
+          "note": "Repaired under bounded n = O(1); literal n ≪ N refuted by e002."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.classical_smo_qp_cost",
+          "coverage": "full",
+          "note": "Full proof of O(N²) SMO QP cost."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.fmap_cost_product_bound",
+          "coverage": "full",
+          "note": "Full proof of C_Fmap = O(D · J · S)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_classical_dominance_quadratic_lower_bound_repair",
+          "coverage": "restricted",
+          "note": "Repaired under explicit N² = O(T_c); upper-bound-only deduction refuted by e003."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_overall_scalability_fixed_params_repair",
+          "coverage": "restricted",
+          "note": "Repaired under D·S = O(1) and n = O(1) (r021); unbounded version refuted by e004."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.pqk_quantum_time_linear_fixed_params",
+          "coverage": "full",
+          "note": "Full proof of O(N) PQK quantum time at fixed D, J, S."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_and_pqk_measurement_groups_const",
+          "coverage": "full",
+          "note": "Full proof of J = 1 (QK) and J = 3 commuting Pauli basis groups (PQK)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_classical_total_cost",
+          "coverage": "full",
+          "note": "Full proof of O(N²) QK classical cost."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_pqk_uncached_execution_counts",
+          "coverage": "restricted",
+          "note": "Proves N² and N for the explicit uncached schedules; universal necessity of N² is refuted by e005 (N(N-1)/2 via symmetry + unit diagonal)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.qk_quantum_and_classical_quadratic_fixed_params",
+          "coverage": "full",
+          "note": "Full proof of O(N²) QK quantum and classical time at fixed D, J, S."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.svm_and_pqk_classical_total_cost",
+          "coverage": "full",
+          "note": "Full proof of O(N² · n) total classical cost for SVM and PQK."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7"
+  }
+}

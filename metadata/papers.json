@@ -2458,6 +2458,31 @@
     "title": "Learning Quantum Processes with Quantum Statistical Queries",
     "year": "2025"
   },
+  "ProjQKIoT25": {
+    "arxiv_id": "2505.14593",
+    "authors": [
+      "Francesco D'Amore",
+      "Luca Mariani",
+      "Carlo Mastroianni",
+      "Francesco Plastina",
+      "Luca Salatino",
+      "Jacopo Settino",
+      "Andrea Vinci"
+    ],
+    "cited_by": [],
+    "claims": 21,
+    "doi": "10.1016/j.array.2026.100695",
+    "file": "metadata/papers/ProjQKIoT25.json",
+    "modules": [
+      "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.FeatureMapDepthsAndEq13Erratum",
+      "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.PauliProjectionsAndGroups",
+      "QatlibQuantumMachineLearning.Papers.ProjQKIoT25.ScalabilityAndComplexityAudit"
+    ],
+    "supplemental_results": 6,
+    "theorems": 27,
+    "title": "Assessing projected quantum kernels for the classification of IoT data",
+    "year": "2025"
+  },
   "ProperQPAC24": {
     "arxiv_id": "2403.03295",
     "authors": [

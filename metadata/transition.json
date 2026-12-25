@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "40b3d18010af9bc011fb3fcbd9b40c0ad7202992",
-  "candidate_library_commit": "c669620422c494410561c410cfceafae8666bb07",
+  "base_metadata_commit": "0f0b93c87db37bad73473f2e41e76ea958ca6204",
+  "candidate_library_commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
   "retained_papers": {
     "AltLayProjK23": "f64eb1d1d71c05bfeb12ac67c1076475d3f9835333914706e235da55dfe7d5e8",
     "AltaiskyQNN01": "36fd4f416aae0fd9288adb2df3edc957a52c331da41b2b7e1cf96651388c511a",
@@ -78,6 +78,7 @@
     "PosnerQNN16": "bf4c62ca6b2db3d11a130556a55a18b18c06ff47a7c1fc1804f3608e00d2361d",
     "ProcessShadow23": "4a4e4a891d2144ae4d42c7b4b52bf696c0e73b002a5237d0ca708e3f75793909",
     "ProperQPAC24": "6de625f623460f4608418f64f24176f71b49b16b6adab6245fb64b6320492908",
+    "PulsarQCNN23": "e4d633134b6a16dbe084fbdd84784ded281eda71e4fe43a4e1f3a0f49115bda4",
     "QAEKernel24": "e2d939d4f9a04b1def6552646d9fb9d3fe37ad370ecf6db4ff1dd9505bf2dc8c",
     "QCNNArbDim24": "d6036229d5388d40bfe7ebba37e9fb738000473c1604d67d83eb65391e1bc94d",
     "QDistHard25": "fc3049dd9e7328e3fc3466a521ffe6f0af9807621b35ef019949d6c5856515d4",

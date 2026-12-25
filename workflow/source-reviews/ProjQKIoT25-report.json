@@ -1,0 +1,209 @@
+{
+  "paper_id": "ProjQKIoT25",
+  "source_sha256": "0c1215674e3797c21e482b94e31d40752b065e77d35937a5031607245e04ca05",
+  "library_commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
+  "scope": "paper",
+  "paper_rank": "C",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c008": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c011": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c012": {
+      "rank": "C",
+      "aspects": {
+        "resource": "C"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c013": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c014": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c015": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c016": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c017": {
+      "rank": "C",
+      "aspects": {
+        "resource": "C",
+        "asymptotic": "C"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c018": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c019": {
+      "rank": "C",
+      "aspects": {
+        "resource": "C",
+        "asymptotic": "C"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c020": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c021": {
+      "rank": "C",
+      "aspects": {
+        "resource": "C",
+        "asymptotic": "C"
+      },
+      "errata": [
+        "e004"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013",
+    "c014",
+    "c015",
+    "c016",
+    "c017",
+    "c018",
+    "c019",
+    "c020",
+    "c021"
+  ],
+  "passed": true
+}

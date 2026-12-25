@@ -5684,7 +5684,27 @@
         "Prove simultaneous recovery of all required local marginals from the three compatible basis measurements, including finite-shot error under shared outcomes.",
         "Count N·3·S projected preparations versus direct pairwise overlaps, retaining the circuit-depth convention, qubit-width dependence, symmetry reuse and separate classical pair-processing cost."
       ],
-      "proof_status": "pending"
+      "proof_status": "published",
+      "paper_id": "ProjQKIoT25",
+      "coverage_record": "metadata/papers/ProjQKIoT25.json",
+      "coverage_audit": {
+        "checked_metadata_sha256": "5a31b2d8752b45dbbc074abfd5937ad21e21f6c03dd55b11a8a84e68548a1b58",
+        "metadata_lean_commit": "0e5d465b4c1fe77fac1d841f860a655846e8edd7",
+        "score_review": "workflow/source-reviews/ProjQKIoT25-score.json",
+        "score_report": "workflow/source-reviews/ProjQKIoT25-report.json",
+        "proved": [
+          "c001–c006: two-qubit depths O(1) (RotX, 3D), O(n) (3D-CNOT, Trotterized), O(n²) (ZZFeatureMap, IQP) (FeatureMapDepthsAndEq13Erratum.lean) [Grade A; Eq. (13) missing `-i` erratum e001].",
+          "c007–c009, c011: 18/18/36 Pauli RDM features and J = 1 (QK) vs J = 3 (PQK) commuting basis groups (PauliProjectionsAndGroups.lean) [Grade A].",
+          "c010, c013–c016, c018, c020: C_Fmap = O(D·J·S), classical Gram/SMO costs, and fixed-parameter PQK O(N) / QK O(N²) bounds (ScalabilityAndComplexityAudit.lean) [Grade A]."
+        ],
+        "partial": [
+          "c012 Grade C: uncached ordered-pair QK N² vs PQK N counts proved; universal N² necessity refuted via pure-state symmetry + unit diagonal (e005).",
+          "c017 Grade C: n ≪ N reduction refuted (e002); bounded n = O(1) repair proved.",
+          "c019 Grade C: upper-bound-only dominance refuted (e003); quadratic lower-bound N² = O(T_c) repair proved.",
+          "c021 Grade C: unbounded overall scalability/advantage refuted (e004); fixed-parameter D·S = O(1) ∧ n = O(1) repair r021 proved."
+        ],
+        "open": []
+      }
     },
     {
       "arxiv_id": "2308.04849",
