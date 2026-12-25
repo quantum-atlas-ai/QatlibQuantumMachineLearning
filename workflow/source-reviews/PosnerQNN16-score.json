@@ -1,7 +1,7 @@
 {
   "paper_id": "PosnerQNN16",
   "source_sha256": "3005e62d35bef5447728749c9074762b4da70404fd0fd8edc19b5bc2ccdd4944",
-  "library_commit": "7b898d60561bc886aa57024488f3930fff3c77a5",
+  "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff",
   "dimensions": {
     "math": {
       "target": "Unitarity of two-level bias and controlled-swap gates, exact recursive and closed-form target amplitude, > 1/2 success probability under Eq. (3), and existence of valid angle theta in (0, pi/2) for all n >= 1.",
@@ -56,13 +56,21 @@
       }
     },
     "circuit": {
-      "target": "Two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta), and controlled two-level basis swaps S_{0, f(b)}.",
-      "boundary": "Formalizes the exact matrix unitaries, sequential application, and controlled-swap readout; Quipper Gray-code synthesis into elementary CNOT/Z-rotation gates (Appendix) is not compiled.",
+      "target": "Two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta), controlled two-level basis swaps S_{0, f(b)}, and Quipper elementary gate synthesis into Clifford/R_z and CNOT ladders (Sec. 4.1, Appendix).",
+      "boundary": "Formalizes the exact matrix unitaries, H^{otimes n} superposition preparation, sequential two-level bias circuit and controlled-swap readout, exact Quipper yToZ/myBiasUt Clifford+R_z synthesis, and exact multi-qubit CNOT-ladder conjugation synthesis of arbitrary two-level gates U_{0,k}(G); Haskell/Quipper IO syntax is implementation code.",
       "claims": {
         "c001": {
           "core": true,
           "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_hadamard_and_twolevel_cnot_synthesis": {
+              "coverage": "full",
+              "note": "Exact H^{otimes n} unitary preparation and multi-qubit CNOT-ladder synthesis of U_{0,k}(G)."
+            },
+            "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_yToZ_and_myBiasUt_exact": {
+              "coverage": "full",
+              "note": "Exact Quipper yToZ and myBiasUt elementary Clifford+R_z synthesis of the 2x2 bias gate."
+            },
             "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal": {
               "coverage": "full",
               "note": "Exact two-level gate and swap unitaries."
@@ -71,11 +79,19 @@
         },
         "c002": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob": {
-              "coverage": "restricted",
-              "note": "Exact two-level circuit action; Quipper elementary-gate synthesis in Appendix not formalized."
+              "coverage": "full",
+              "note": "Exact two-level sequential bias circuit action and controlled-swap readout."
+            },
+            "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_hadamard_and_twolevel_cnot_synthesis": {
+              "coverage": "full",
+              "note": "Exact H^{otimes n} unitary preparation and multi-qubit CNOT-ladder synthesis of U_{0,k}(G)."
+            },
+            "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_yToZ_and_myBiasUt_exact": {
+              "coverage": "full",
+              "note": "Exact Quipper yToZ and myBiasUt elementary Clifford+R_z synthesis of the 2x2 bias gate."
             }
           }
         }
@@ -84,6 +100,48 @@
     "resource": {
       "reason": "The paper states no gate-count, depth, or query-complexity theorems (the construction uses 2^n - 1 bias gates and 2^n controlled swaps by definition).",
       "claims": {}
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Sec. 4.1 Theorem 4.1 & Appendix (pp. 5–6, 10–12): two-level bias gates U_{0,k}(theta), controlled swaps S_{0,t}, and Quipper elementary Clifford+R_z / CNOT-ladder synthesis": [
+        "c001"
+      ],
+      "Sec. 4.1 Theorem 4.1, Eq. (3) & Appendix (pp. 5–6, 10–12): H^{otimes n} preparation, recursive and closed-form target amplitude a_0, controlled-swap readout, and > 1/2 success probability": [
+        "c002"
+      ],
+      "Sec. 4.1 Eq. (3) & p. 6: constructive existence of valid angle theta in (0, pi/2) satisfying Eq. (3) for every integer n >= 1 (extending computer check 1 < n <= 26)": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Sec. 4.1 Theorem 4.1 asserts orthogonality/unitarity of two-level bias gates U_{0,k}(theta) and basis swaps S_{0,t}.",
+        "circuit": "Sec. 4.1 and Appendix specify U_{0,k}(theta) and S_{0,t} together with Quipper's yToZ/myBiasUt Clifford+R_z decomposition and multi-qubit CNOT-ladder conjugation synthesis."
+      },
+      "c002": {
+        "math": "Sec. 4.1 Theorem 4.1 & Eq. (3) assert exact recursive and geometric closed-form |0> amplitude a_0 and success probability a_0^2 > 1/2 whenever Eq. (3) holds.",
+        "circuit": "Sec. 4.1 and Appendix specify the two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta) synthesized via CNOT ladders and yToZ/myBiasUt, and controlled two-level basis swaps S_{0,f(b)}."
+      },
+      "c003": {
+        "math": "Sec. 4.1 Eq. (3) asserts existence of theta in (0, pi/2) giving a_0 > 1/sqrt(2) (proved constructively here for every n >= 1 with n = 1 boundary audit).",
+        "asymptotic": "Constructive schedule theta = 3 / (2 sqrt(2^n)) proves strict > 1/2 success probability persists uniformly as n -> infinity for all n >= 3 (and theta = pi/4 for n = 1, 2)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Theorem 4.1 and Appendix Quipper listings against fixed arXiv:1601.07137v2 pp. 5–6, 10–12 and proved exact U_{0,k}/S_{0,t} unitarity, yToZ/myBiasUt Clifford+R_z synthesis, and multi-qubit CNOT-ladder conjugation.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified Eq. (3) amplitude recursion, closed form, H^{otimes n} action, controlled-swap readout, and CNOT-ladder two-level synthesis against fixed arXiv:1601.07137v2 pp. 5–6, 10–12.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified Eq. (3) solvability against fixed arXiv:1601.07137v2 p. 6 and proved constructive existence of valid theta in (0, pi/2) for EVERY n >= 1 plus n = 1 Quipper divisor boundary audit.",
+        "errata": []
+      }
     }
   }
 }

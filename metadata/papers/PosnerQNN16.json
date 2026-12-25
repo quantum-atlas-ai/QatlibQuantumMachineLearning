@@ -15,7 +15,7 @@
     "version": "v2",
     "sha256": "3005e62d35bef5447728749c9074762b4da70404fd0fd8edc19b5bc2ccdd4944"
   },
-  "summary": "Defines Simple Posner R-Networks (SPN-R) and proves Theorem 4.1 constructing a two-layer quantum circuit from Hadamard, two-level bias gates, and controlled two-level swaps that computes an n-bit classical function with probability > 1/2 under Eq. (3). Formalizes exact unitarity of the two-level bias and swap gates, exact recursive and closed-form target amplitudes and > 1/2 measurement probability for arbitrary n-bit functions, and extends the paper's computer verification (1 < n <= 26) by proving constructively that Eq. (3) admits a valid angle theta in (0, pi/2) for EVERY integer n >= 1 (with boundary audit at n = 1). Quipper code listing in the appendix is implementation code.",
+  "summary": "Defines Simple Posner R-Networks (SPN-R) and proves Theorem 4.1 constructing a two-layer quantum circuit from Hadamard, two-level bias gates, and controlled two-level swaps that computes an n-bit classical function with probability > 1/2 under Eq. (3). Formalizes exact unitarity of the two-level bias and swap gates, exact Quipper elementary gate synthesis of yToZ, myBiasUt, H^{otimes n}, and multi-qubit CNOT-ladder conjugation for arbitrary two-level gates U_{0,k}(G) (Appendix), exact recursive and closed-form target amplitudes and > 1/2 measurement probability for arbitrary n-bit functions, and extends the paper's computer verification (1 < n <= 26) by proving constructively that Eq. (3) admits a valid angle theta in (0, pi/2) for EVERY integer n >= 1 (with boundary audit at n = 1).",
   "claims": [
     {
       "id": "c001",
@@ -59,6 +59,22 @@
         "c002"
       ],
       "note": "Exact recursive |0> amplitude, geometric closed form, controlled-swap readout, and > 1/2 success probability under Eq. (3)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_hadamard_and_twolevel_cnot_synthesis",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact H^{otimes n} tensor unitary action on |0>^{otimes n} and multi-qubit CNOT-ladder conjugation synthesis of arbitrary two-level gates U_{0,k}(G) (Sec. 4.1, Appendix)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_yToZ_and_myBiasUt_exact",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact elementary Clifford+R_z synthesis of Quipper's yToZ and myBiasUt(theta) reproducing the Theorem 4.1 2x2 bias matrix (Appendix)."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
@@ -107,14 +123,24 @@
       ]
     },
     "circuit": {
-      "rank": "B",
-      "target": "Two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta), and controlled two-level basis swaps S_{0, f(b)}.",
-      "boundary": "Formalizes the exact matrix unitaries, sequential application, and controlled-swap readout; Quipper Gray-code synthesis into elementary CNOT/Z-rotation gates (Appendix) is not compiled.",
+      "rank": "A",
+      "target": "Two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta), controlled two-level basis swaps S_{0, f(b)}, and Quipper elementary gate synthesis into Clifford/R_z and CNOT ladders (Sec. 4.1, Appendix).",
+      "boundary": "Formalizes the exact matrix unitaries, H^{otimes n} superposition preparation, sequential two-level bias circuit and controlled-swap readout, exact Quipper yToZ/myBiasUt Clifford+R_z synthesis, and exact multi-qubit CNOT-ladder conjugation synthesis of arbitrary two-level gates U_{0,k}(G); Haskell/Quipper IO syntax is implementation code.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob",
-          "coverage": "restricted",
-          "note": "Exact two-level circuit action; Quipper elementary-gate synthesis in Appendix not formalized."
+          "coverage": "full",
+          "note": "Exact two-level sequential bias circuit action and controlled-swap readout."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_hadamard_and_twolevel_cnot_synthesis",
+          "coverage": "full",
+          "note": "Exact H^{otimes n} unitary preparation and multi-qubit CNOT-ladder synthesis of U_{0,k}(G)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_yToZ_and_myBiasUt_exact",
+          "coverage": "full",
+          "note": "Exact Quipper yToZ and myBiasUt elementary Clifford+R_z synthesis of the 2x2 bias gate."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
@@ -130,6 +156,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "7b898d60561bc886aa57024488f3930fff3c77a5"
+    "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   }
 }

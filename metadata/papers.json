@@ -1436,10 +1436,11 @@
     "doi": "10.48550/arXiv.2210.16857",
     "file": "metadata/papers/IQGAN22.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.IQGAN22.IQGANCircuitSemantics",
       "QatlibQuantumMachineLearning.Papers.IQGAN22.IQGANFidelityAndCost"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 5,
     "title": "IQGAN: Robust Quantum Generative Adversarial Network for Image Synthesis On NISQ Devices",
     "year": "2022"
   },
@@ -1814,10 +1815,11 @@
     "doi": "10.48550/arXiv.2306.12876",
     "file": "metadata/papers/MemRestrQRC23.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.ComplexityAndEncoding"
+      "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.ComplexityAndEncoding",
+      "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.QuantumCircuitReservoir"
     ],
     "supplemental_results": 1,
-    "theorems": 8,
+    "theorems": 10,
     "title": "Solving the time-complexity problem and tuning the performance of quantum reservoir computing by artificial memory restriction",
     "year": "2023"
   },
@@ -2317,10 +2319,11 @@
     "doi": "10.48550/arXiv.1601.07137",
     "file": "metadata/papers/PosnerQNN16.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork"
+      "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork",
+      "QatlibQuantumMachineLearning.Papers.PosnerQNN16.QuipperGateSynthesis"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 5,
     "title": "Posner computing: a quantum neural network model",
     "year": "2016"
   },
@@ -2513,10 +2516,11 @@
     "doi": "10.48550/arXiv.2403.17453",
     "file": "metadata/papers/QAEKernel24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.QAEKernel24.QAECircuitSemantics",
       "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 6,
     "title": "Quadratic speed-ups in quantum kernelized binary classification",
     "year": "2024"
   },
@@ -3336,10 +3340,11 @@
     "doi": "10.48550/arXiv.2210.09728",
     "file": "metadata/papers/SQCNN3D22.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.SQCNN3D22.DataReuploadingCircuit",
       "QatlibQuantumMachineLearning.Papers.SQCNN3D22.Scalable3DQCNN"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 4,
     "title": "3D Scalable Quantum Convolutional Neural Networks for Point Cloud Data Processing in Classification Applications",
     "year": "2022"
   },

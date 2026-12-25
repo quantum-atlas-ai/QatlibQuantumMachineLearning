@@ -18,7 +18,7 @@
     "version": "v1",
     "sha256": "616c30cf8c6e3fe7d0436e7a2a518d6eb6ccc6434ecbf9b6f3faf86e63c2d059"
   },
-  "summary": "Proposes the Linear Complexity Quantum Algorithm (LCQA) for quantum reservoir computing by restricting post-measurement reinitialization to a finite window of n recent inputs. Formalizes the exact quadratic vs linear unitary operation counts T_1(M) = M(M + 1)/2 and T_2(M) = n M (and non-padded effective count), strict savings threshold 2 n <= M, exact speedup ratio (M + 1)/(2 n), confirmed off-by-one erratum e001 on p. 2, exact normalization and Pauli Z/X expectations of the input encoding state |Psi_E(u)> (Eq. (4)), exponential truncation error gamma^n D under fading-memory contraction, exact mutual commutation of the two-qubit entangling Pauli generators XX, YY, ZZ in Eq. (8), and time-multiplexed readout node counts. Numerical IPC and Lorenz NRMSE benchmarks are empirical.",
+  "summary": "Proposes the Linear Complexity Quantum Algorithm (LCQA) for quantum reservoir computing by restricting post-measurement reinitialization to a finite window of n recent inputs. Formalizes the exact quadratic vs linear unitary operation counts T_1(M) = M(M + 1)/2 and T_2(M) = n M (and non-padded effective count), strict savings threshold 2 n <= M, exact speedup ratio (M + 1)/(2 n), confirmed off-by-one erratum e001 on p. 2, exact normalization and Pauli Z/X expectations of the input encoding state |Psi_E(u)> (Eq. (4)), exponential truncation error gamma^n D under fading-memory contraction, exact mutual commutation, unitarity, generator derivative, and CNOT/R_z/H/S compilation of the Eq. (8) two-qubit entangling block U_{k,l}(a, b, c), full N-qubit brick-wall reservoir circuit W, V, U = (V W)^{N_W} unitarity and disjoint-pair commutation (Eqs. 8–11), and time-multiplexed readout node counts. Numerical IPC and Lorenz NRMSE benchmarks are empirical.",
   "claims": [
     {
       "id": "c001",
@@ -87,6 +87,20 @@
       "note": "Exponential truncation error bound gamma^n D under gamma-contractive fading-memory channels."
     },
     {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_entanglingU_unitary_generator_and_cnot_compilation",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact unitarity, Pauli-factorization commutation, generator derivative, and CNOT + R_z/H/S gate compilation of U_{k,l}(a, b, c) (Eq. (8))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_to_eq11_nqubit_reservoir_circuit",
+      "claims": [
+        "c003"
+      ],
+      "note": "Full N-qubit brick-wall reservoir sublayers W, V and repeated circuit U = (V W)^{N_W} unitarity and disjoint-bond commutation (Eqs. (8)–(11))."
+    },
+    {
       "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_two_qubit_pauli_generators_commute",
       "claims": [
         "c003"
@@ -138,10 +152,6 @@
         {
           "file": "QatlibQuantumMachineLearning/Papers/MemRestrQRC23/ComplexityAndEncoding.lean",
           "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.erratum_e001_lcqa_per_step_off_by_one"
-        },
-        {
-          "file": "QatlibQuantumMachineLearning/Papers/MemRestrQRC23/ComplexityAndEncoding.lean",
-          "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq2_lcqa_effective_and_padded_bounds"
         }
       ],
       "repair": {
@@ -170,6 +180,16 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq4_encodeKet_norm_and_expectations",
           "coverage": "full",
           "note": "Exact normalization, <Z> = -u, <X> = sqrt(1 - u^2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_entanglingU_unitary_generator_and_cnot_compilation",
+          "coverage": "full",
+          "note": "Exact unitarity, generator derivative, and CNOT/R_z/H/S compilation of U_{k,l}(a, b, c) (Eq. (8))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_to_eq11_nqubit_reservoir_circuit",
+          "coverage": "full",
+          "note": "Full N-qubit brick-wall reservoir sublayers W, V and repeated circuit U = (V W)^{N_W} unitarity and disjoint-bond commutation (Eqs. (8)–(11))."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_two_qubit_pauli_generators_commute",
@@ -211,9 +231,9 @@
       ]
     },
     "circuit": {
-      "rank": "B",
-      "target": "Single-qubit amplitude encoding state Eq. (4) and two-qubit entangling gate generator commutation Eq. (8).",
-      "boundary": "Formalizes the exact encoding state |Psi_E(u)> and 4x4 Pauli generator commutation for U_{k,l}(a, b, c); full 4-qubit Haar-random sublayer circuits (W, V) and Ising Hamiltonian time evolution exp(-i H T) simulations are numerical.",
+      "rank": "A",
+      "target": "Single-qubit amplitude encoding state Eq. (4), two-qubit entangling block U_{k,l}(a, b, c) and CNOT compilation Eq. (8), and N-qubit brick-wall reservoir circuit U = (V W)^{N_W} (Eqs. (8)–(11)).",
+      "boundary": "Formalizes the exact encoding state |Psi_E(u)>, exact unitarity/generator/CNOT+R_z/H/S compilation of U_{k,l}(a, b, c), and exact unitarity and disjoint-bond commutation of the full N-qubit brick-wall reservoir circuit W, V, U = (V W)^{N_W} for arbitrary single-qubit unitaries; numerical Haar-sampling IPC and Lorenz-63 NRMSE benchmarks are outside scope.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq4_encodeKet_norm_and_expectations",
@@ -221,9 +241,19 @@
           "note": "Exact qubit encoding state Eq. (4)."
         },
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_entanglingU_unitary_generator_and_cnot_compilation",
+          "coverage": "full",
+          "note": "Exact unitarity, generator derivative, and CNOT/R_z/H/S compilation of U_{k,l}(a, b, c) (Eq. (8))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_to_eq11_nqubit_reservoir_circuit",
+          "coverage": "full",
+          "note": "Full N-qubit brick-wall reservoir circuit W, V, U = (V W)^{N_W} unitarity and disjoint-bond commutation (Eqs. (8)–(11))."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_two_qubit_pauli_generators_commute",
-          "coverage": "restricted",
-          "note": "Exact two-qubit XX/YY/ZZ generator commutation; full Haar-random 4-qubit circuit simulation is empirical."
+          "coverage": "full",
+          "note": "Exact two-qubit XX/YY/ZZ generator commutation (Eq. (8))."
         }
       ]
     },
@@ -252,6 +282,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "96592caea213bb70d2323730ebe7fa7659145a7b"
+    "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   }
 }

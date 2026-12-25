@@ -18,7 +18,7 @@
     "version": "v2",
     "sha256": "7bc5457a3ab25e31b2035a009224f1179a87992eae18e192a22fd39f41b1e740"
   },
-  "summary": "Proposes IQGAN, a NISQ-oriented quantum GAN with a trainable encoder and a two-qubit-gate-free generator. Formalizes the SWAP-test probability bounds P_0 in [1/2, 1] and fidelity loss L = 2(1 - P_0) (Eq. 1), exact angle-encoding 2k*pi periodicity (Eqs. 2–4) plus reflection degeneracy inside [0, pi], exact reachability of global optimum F = 1 by a 0-2QG product generator on separable angle-encoded targets contrasted with the Bell-state obstruction F <= 1/2 (L >= 1/2) on entangled targets, and Table 3 hardware cost comparisons proving IQGAN's b-independent 2QG count n strictly beats EQ-GAN ((b+1)n) and QuGAN21 (4bn).",
+  "summary": "Proposes IQGAN, a NISQ-oriented quantum GAN with a trainable encoder and a two-qubit-gate-free generator. Formalizes the SWAP-test probability bounds P_0 in [1/2, 1] and fidelity loss L = 2(1 - P_0) (Eq. 1), exact angle-encoding 2k*pi periodicity (Eqs. 2–4) plus reflection degeneracy inside [0, pi], full n-qubit trainable arcsin encoder and 0-2QG product generator circuit semantics, exact (2n+1)-qubit SWAP-test circuit unitarity and ancilla probability P(anc=0) = (1 + |<psi|phi>|^2)/2 via n-gate CSWAP ladder decomposition, exact reachability of global optimum F = 1 by a 0-2QG product generator on separable angle-encoded targets contrasted with the Bell-state obstruction F <= 1/2 (L >= 1/2) on entangled targets, and Table 3 hardware cost comparisons proving IQGAN's b-independent 2QG count n strictly beats EQ-GAN ((b+1)n) and QuGAN21 (4bn).",
   "claims": [
     {
       "id": "c001",
@@ -48,11 +48,27 @@
   ],
   "theorem_bindings": [
     {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit unitarity, angle-encoding state preparation, and product-state expressivity (§§2.2, 3.1–3.2)."
+    },
+    {
       "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
       "claims": [
         "c002"
       ],
       "note": "Exact product-state fidelity 1 reachability vs. Bell-state <= 1/2 fidelity ceiling for 0-2QG generators."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, n-gate CSWAP ladder decomposition, and ancilla measurement probability P(anc=0) = (1 + |<psi|phi>|^2)/2 (Eq. 1, Fig. 4)."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity",
@@ -79,9 +95,19 @@
       "boundary": "Proves all analytical fidelity, periodicity, product-reachability, and Bell-obstruction results; empirical MNIST/CIFAR10 benchmarks and PennyLane/ibmq_quito training experiments (§4) are outside scope.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics",
+          "coverage": "full",
+          "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit semantics."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
           "coverage": "full",
           "note": "Exact separable optimality and Bell-state <= 1/2 obstruction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact",
+          "coverage": "full",
+          "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, CSWAP ladder decomposition, and P(anc=0) = (1 + |<psi|phi>|^2)/2."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity",
@@ -95,14 +121,24 @@
       "reason": "The paper gives exact Table 3 resource expressions in (n, b) without asymptotic convergence or sample-complexity theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Entanglement-free single-qubit product generator ansatz vs. entangled target states (§3.2).",
-      "boundary": "Formalizes the exact expressivity boundary of zero-2QG product generators on separable vs. Bell targets; full arcsin trainable encoder pretraining circuit and CSWAP decomposition are external.",
+      "rank": "A",
+      "target": "Trainable arcsin encoder, entanglement-free 0-2QG product generator ansatz, and (2n+1)-qubit CSWAP-ladder SWAP-test discriminator circuit (§§2.1–2.2, 3.1–3.2).",
+      "boundary": "Formalizes the exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit unitaries, the exact (2n+1)-qubit SWAP-test circuit with n-gate CSWAP ladder producing P(anc=0) = (1 + |<psi|phi>|^2)/2, and the exact separable vs. Bell expressivity boundary; empirical MNIST/CIFAR10 and ibmq_quito training runs are outside scope.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics",
+          "coverage": "full",
+          "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit unitarity and state preparation."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
-          "coverage": "restricted",
-          "note": "Exact product-vs-Bell boundary; trainable encoder pretraining and CSWAP native decomposition external."
+          "coverage": "full",
+          "note": "Exact product-vs-Bell fidelity boundary for 0-2QG generators."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact",
+          "coverage": "full",
+          "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, n-gate CSWAP ladder decomposition, and exact ancilla probability."
         }
       ]
     },
@@ -121,6 +157,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "cfeaef1460f29f3244513335f2455771c77adc8f"
+    "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   }
 }

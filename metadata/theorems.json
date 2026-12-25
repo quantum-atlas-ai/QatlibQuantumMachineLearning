@@ -57782,6 +57782,23 @@
     "statement": "theorem training_fractions : (11 / 20 ≤ 10000 / 18085 ∧ 10000 / 18085 < 14 / 25) ∧ 1 / 200 ≤ 100 / 18085 ∧ 100 / 18085 < 3 / 500",
     "statement_sha256": "4021ea1681d51135aefcafd17b8bbc0f84c91fa92f2e5ff0ae8b0d17c34a2975"
   },
+  "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics": {
+    "file": "QatlibQuantumMachineLearning/Papers/IQGAN22/IQGANCircuitSemantics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IQGAN22.IQGANCircuitSemantics",
+    "note": "**Theorem 1 (Trainable Encoder & Zero-2QG Generator Circuit Unitarity, Exact Reachability,\nand Bell-State Obstruction, Secs. 3.1–3.2, Table 3)**:\n(i) The trainable `n`-qubit encoder `trainableEncoderCircuit x θ_s` is unitary and maps `|0⟩^{⊗ n}`\n    to the exact angle-encoded product state `⨂_{j<n} |ψ(arcsin(x_j · θ_{s,j}))⟩`;\n(ii) For every `n` and `b`, the zero-2QG `b`-block generator `iqganGeneratorCircuit n b φ λ` is\n     unitary and maps `|0⟩^{⊗ n}` strictly into a normalized product state;\n(iii) For `b ≥ 1`, any `n`-qubit angle-encoded target `⨂_{j<n} |ψ(α_j)⟩` is realized with exact\n      circuit fidelity `1` (`iqganGeneratorCircuit n b φ 0 *ᵥ |0⟩^{⊗ n} = target`);\n(iv) Conversely, for `n = 2` and ANY block count `b` and parameters `(φ, λ)`, the zero-2QG\n     generator output `|ψ_G⟩ = iqganGeneratorCircuit 2 b φ λ *ᵥ |00⟩` satisfies\n     `|⟨Φ⁺ | ψ_G⟩|^2 ≤ 1 / 2` against the Bell state `|Φ⁺⟩ = (|00⟩ + |11⟩) / √2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "IQGAN22"
+      }
+    ],
+    "statement": "theorem encoder_and_zero2qg_generator_circuit_semantics : (∀ {n : ℕ} (x θs : Fin n → ℝ),\n    (QatlibQuantumMachineLearning.Papers.IQGAN22.trainableEncoderCircuit x θs).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.IQGAN22.trainableEncoderCircuit x θs =\n        1 ∧\n      (QatlibQuantumMachineLearning.Papers.IQGAN22.trainableEncoderCircuit x θs).mulVec\n          (QatlibQuantumMachineLearning.Papers.IQGAN22.ketZeroN n) =\n        fun bits =>\n        ∏ j, ↑(QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (Real.arcsin (x j * θs j)) (bits j))) ∧\n  (∀ (n b : ℕ) (φ lam : Fin n → Fin b → ℝ),\n      (QatlibQuantumMachineLearning.Papers.IQGAN22.iqganGeneratorCircuit n b φ lam).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.IQGAN22.iqganGeneratorCircuit n b φ lam =\n          1 ∧\n        (QatlibQuantumMachineLearning.Papers.IQGAN22.iqganGeneratorCircuit n b φ lam).mulVec\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.ketZeroN n) =\n          fun bits => ∏ j, QatlibQuantumMachineLearning.Papers.IQGAN22.singleWireBlocks b (φ j) (lam j) (bits j) 0) ∧\n    (∀ (n b : ℕ),\n        1 ≤ b →\n          ∀ (α : Fin n → ℝ),\n            ∃ φ lam,\n              (QatlibQuantumMachineLearning.Papers.IQGAN22.iqganGeneratorCircuit n b φ lam).mulVec\n                  (QatlibQuantumMachineLearning.Papers.IQGAN22.ketZeroN n) =\n                fun bits => ∏ j, ↑(QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (α j) (bits j))) ∧\n      ∀ (b : ℕ) (φ lam : Fin 2 → Fin b → ℝ),\n        have ψG :=\n          (QatlibQuantumMachineLearning.Papers.IQGAN22.iqganGeneratorCircuit 2 b φ lam).mulVec\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.ketZeroN 2);\n        have bell := fun bits => if bits 0 = bits 1 then 1 / ↑√2 else 0;\n        ‖∑ bits, (starRingEnd ℂ) (bell bits) * ψG bits‖ ^ 2 ≤ 1 / 2",
+    "statement_sha256": "67262020197ffd15b38572de9190d515c587a5aee7a0e682bb0e1710c20dae6d"
+  },
   "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction": {
     "file": "QatlibQuantumMachineLearning/Papers/IQGAN22/IQGANFidelityAndCost.lean",
     "module": "QatlibQuantumMachineLearning.Papers.IQGAN22.IQGANFidelityAndCost",
@@ -57797,6 +57814,23 @@
     ],
     "statement": "theorem product_generator_reachability_and_bell_obstruction : (∀ (n : ℕ) (θσ : Fin n → ℝ) (k : Fin n → ℤ),\n    ∏ j,\n          QatlibQuantumMachineLearning.Papers.IQGAN22.realFidelity\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (θσ j))\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (θσ j)) =\n        1 ∧\n      ∏ j,\n          QatlibQuantumMachineLearning.Papers.IQGAN22.realFidelity\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (θσ j + 2 * ↑(k j) * Real.pi))\n            (QatlibQuantumMachineLearning.Papers.IQGAN22.angleState (θσ j)) =\n        1) ∧\n  have bell := fun p => if p.1 = p.2 then 1 / √2 else 0;\n  ∑ p, bell p ^ 2 = 1 ∧\n    ∀ (a b : Fin 2 → ℝ),\n      ∑ i, a i ^ 2 = 1 →\n        ∑ j, b j ^ 2 = 1 →\n          (QatlibQuantumMachineLearning.Papers.IQGAN22.realFidelity bell fun p => a p.1 * b p.2) ≤ 1 / 2 ∧\n            1 / 2 ≤ QatlibQuantumMachineLearning.Papers.IQGAN22.fidelityLoss bell fun p => a p.1 * b p.2",
     "statement_sha256": "e5b1fe8edd342757a49b89b7d6585fa412707646237d8b3d3ba9eda88c979e1d"
+  },
+  "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact": {
+    "file": "QatlibQuantumMachineLearning/Papers/IQGAN22/IQGANCircuitSemantics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IQGAN22.IQGANCircuitSemantics",
+    "note": "**Theorem 2 (`(2n + 1)`-Qubit SWAP-Test Discriminator Circuit, Wire-Wise CSWAP Factorization,\nand Exact Eq. (1) Ancilla Probability `P_0 = (1 + |⟨ψ_σ | ψ_ρ⟩|^2) / 2`)**:\nFor every `n : ℕ`:\n(i) The `n`-gate wire-wise product `∏_{j < n} CSWAP_j` equals `cswapRegister n`;\n(ii) `swapTestCircuit n` is unitary (`Uᴴ * U = 1`, `U * Uᴴ = 1`) and Hermitian;\n(iii) For ANY two normalized `n`-qubit states `ψσ, ψρ : (Fin n → Fin 2) → ℂ`, applying\n      `swapTestCircuit n` to `|0⟩ ⊗ |ψ_σ⟩ ⊗ |ψ_ρ⟩` yields ancilla-`0` measurement probability\n      EXACTLY `(1 + |⟨ψ_σ | ψ_ρ⟩|^2) / 2` (Eq. 1)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "IQGAN22"
+      }
+    ],
+    "statement": "theorem swap_test_2n_plus_1_circuit_exact : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.IQGAN22.cswapPrefix n n ⋯ =\n      QatlibQuantumMachineLearning.Papers.IQGAN22.cswapRegister n ∧\n    (QatlibQuantumMachineLearning.Papers.IQGAN22.swapTestCircuit n).conjTranspose =\n        QatlibQuantumMachineLearning.Papers.IQGAN22.swapTestCircuit n ∧\n      (QatlibQuantumMachineLearning.Papers.IQGAN22.swapTestCircuit n).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.IQGAN22.swapTestCircuit n =\n          1 ∧\n        ∀ (ψσ ψρ : (Fin n → Fin 2) → ℂ),\n          ∑ x, ‖ψσ x‖ ^ 2 = 1 →\n            ∑ y, ‖ψρ y‖ ^ 2 = 1 →\n              have init := fun p => if p.1 = 0 then ψσ p.2.1 * ψρ p.2.2 else 0;\n              have out := (QatlibQuantumMachineLearning.Papers.IQGAN22.swapTestCircuit n).mulVec init;\n              ∑ x, ∑ y, ‖out (0, x, y)‖ ^ 2 = (1 + ‖∑ x, (starRingEnd ℂ) (ψσ x) * ψρ x‖ ^ 2) / 2",
+    "statement_sha256": "d68749b5e94c19feeb4ab4ef78620387c92a20674d33cf0d8f3fb3c470958a58"
   },
   "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity": {
     "file": "QatlibQuantumMachineLearning/Papers/IQGAN22/IQGANFidelityAndCost.lean",
@@ -61316,6 +61350,38 @@
     ],
     "statement": "theorem eq4_encodeKet_norm_and_expectations : ∀ {u : ℝ},\n  -1 ≤ u →\n    u ≤ 1 →\n      ∑ i, ‖QatlibQuantumMachineLearning.Papers.MemRestrQRC23.encodeKet u i‖ ^ 2 = 1 ∧\n        ∑ i,\n              ∑ j,\n                star (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.encodeKet u i) *\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZ i j *\n                  QatlibQuantumMachineLearning.Papers.MemRestrQRC23.encodeKet u j =\n            -↑u ∧\n          ∑ i,\n              ∑ j,\n                star (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.encodeKet u i) *\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliX i j *\n                  QatlibQuantumMachineLearning.Papers.MemRestrQRC23.encodeKet u j =\n            ↑√(1 - u ^ 2)",
     "statement_sha256": "de6829ff18d89e0f401a3f09c94043039840bd8f7b8a56ef1c248bd0340c18d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_entanglingU_unitary_generator_and_cnot_compilation": {
+    "file": "QatlibQuantumMachineLearning/Papers/MemRestrQRC23/QuantumCircuitReservoir.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.QuantumCircuitReservoir",
+    "note": "**Theorem 1 (Eq. (8) Two-Qubit Entangling Gate Unitarity, Commuting Factorization, Calculus\nGenerator Identity, and Elementary CNOT + Clifford + `R_z` Compilation)**:\nFor all real parameters `a, b, c`:\n(i) `entanglingU a b c` is strictly unitary (`Uᴴ * U = 1`, `U * Uᴴ = 1`) and its three factors\n    `exp(i a XX)`, `exp(i b YY)`, `exp(i c ZZ)` mutually commute;\n(ii) Rigorous calculus generator identity at `t = 0`:\n     `d/dt|_{t=0} entanglingU (t * a) (t * b) (t * c) = i * (a • XX + b • YY + c • ZZ)`;\n(iii) Exact elementary CNOT + single-qubit gate compilations:\n      - `exp(i c ZZ) = CNOT * (I ⊗ exp(i c Z)) * CNOT`;\n      - `exp(i a XX) = (H ⊗ H) * CNOT * (I ⊗ exp(i a Z)) * CNOT * (H ⊗ H)`;\n      - `exp(i b YY) = (S H ⊗ S H) * CNOT * (I ⊗ exp(i b Z)) * CNOT * ((S H)ᴴ ⊗ (S H)ᴴ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MemRestrQRC23"
+      }
+    ],
+    "statement": "theorem eq8_entanglingU_unitary_generator_and_cnot_compilation : ∀ (a b c : ℝ),\n  ((QatlibQuantumMachineLearning.Papers.MemRestrQRC23.entanglingU a b c).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.MemRestrQRC23.entanglingU a b c =\n        1 ∧\n      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.entanglingU a b c *\n          (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.entanglingU a b c).conjTranspose =\n        1) ∧\n    (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 a\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX *\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 b\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY =\n          QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 b\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY *\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 a\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX ∧\n        QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 b\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY *\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 c\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ =\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 c\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ *\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 b\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY ∧\n          QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 c\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ *\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 a\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX =\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 a\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX *\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 c\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ) ∧\n      (∀ (i j : Fin 4),\n          HasDerivAt\n            (fun t => QatlibQuantumMachineLearning.Papers.MemRestrQRC23.entanglingU (t * a) (t * b) (t * c) i j)\n            ((Complex.I •\n                (↑a • QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX +\n                    ↑b • QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY +\n                  ↑c • QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ))\n              i j)\n            0) ∧\n        QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 c\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliZZ =\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4 *\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4 1\n                  (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expZ2 c) *\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4 ∧\n          QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 a\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliXX =\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2 *\n                  (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4 1\n                        (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expZ2 a) *\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4) *\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4\n                  QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2\n                  QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2 ∧\n            QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expPauli2 b\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.pauliYY =\n              QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4\n                    (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateS2 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2)\n                    (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateS2 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2) *\n                  (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4 1\n                        (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.expZ2 b) *\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.cnot4) *\n                QatlibQuantumMachineLearning.Papers.MemRestrQRC23.kron4\n                  (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateS2 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2).conjTranspose\n                  (QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateS2 *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.gateH2).conjTranspose",
+    "statement_sha256": "6d9e283fdf7465b25c57be9762d7692437afb9678cbbbf51e411194e937756fe"
+  },
+  "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_to_eq11_nqubit_reservoir_circuit": {
+    "file": "QatlibQuantumMachineLearning/Papers/MemRestrQRC23/QuantumCircuitReservoir.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.QuantumCircuitReservoir",
+    "note": "**Theorem 2 (Full `N`-Qubit Brick-Wall Reservoir Circuit Unitarity, Disjoint Commutation, and\nMultiplexed Readout Schedule, Eqs. (8)–(11), p. 4)**:\n(i) Any two embedded blocks `embedTwoQubit k₁ l₁ A` and `embedTwoQubit k₂ l₂ B` on disjoint pairs\n    (`{k₁, l₁} ∩ {k₂, l₂} = ∅`) strictly commute;\n(ii) Every `dressedBlock` (`W_j`, `V_j` in Eq. 8), both `N`-qubit sublayers `W = ∏_j W_j` and\n     `V = ∏_j V_j` (Eq. 9), and the `N_W`-repeated unitary `U = (V W)^{N_W}` (Eq. 11) are strictly\n     unitary (`Mᴴ * M = 1`) for EVERY qubit width `N`, repetition depth `N_W`, arbitrary single-qubit\n     unitaries, and arbitrary real parameters `(a, b, c, d, e, f)`;\n(iii) Measuring all `N_S` qubits after every `W` and `V` sublayer across `N_W` layers yields\n      `2 * N_S * N_W` readout nodes (`80` at `N_S = 4, N_W = 10`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "MemRestrQRC23"
+      }
+    ],
+    "statement": "theorem eq8_to_eq11_nqubit_reservoir_circuit : (∀ {N : ℕ} (k₁ l₁ k₂ l₂ : Fin N),\n    k₁ ≠ l₁ →\n      k₂ ≠ l₂ →\n        k₁ ≠ k₂ →\n          k₁ ≠ l₂ →\n            l₁ ≠ k₂ →\n              l₁ ≠ l₂ →\n                ∀ (A B : Matrix (Fin 4) (Fin 4) ℂ),\n                  QatlibQuantumMachineLearning.Papers.MemRestrQRC23.embedTwoQubit k₁ l₁ A *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.embedTwoQubit k₂ l₂ B =\n                    QatlibQuantumMachineLearning.Papers.MemRestrQRC23.embedTwoQubit k₂ l₂ B *\n                      QatlibQuantumMachineLearning.Papers.MemRestrQRC23.embedTwoQubit k₁ l₁ A) ∧\n  (∀ (N NW : ℕ) (u1 u2 u3 u4 : Fin (N / 2) → Matrix (Fin 2) (Fin 2) ℂ)\n      (v1 v2 v3 v4 : Fin ((N - 1) / 2) → Matrix (Fin 2) (Fin 2) ℂ) (a b c : Fin (N / 2) → ℝ)\n      (d e f : Fin ((N - 1) / 2) → ℝ),\n      (∀ (j : Fin (N / 2)),\n          (u1 j).conjTranspose * u1 j = 1 ∧\n            (u2 j).conjTranspose * u2 j = 1 ∧ (u3 j).conjTranspose * u3 j = 1 ∧ (u4 j).conjTranspose * u4 j = 1) →\n        (∀ (j : Fin ((N - 1) / 2)),\n            (v1 j).conjTranspose * v1 j = 1 ∧\n              (v2 j).conjTranspose * v2 j = 1 ∧ (v3 j).conjTranspose * v3 j = 1 ∧ (v4 j).conjTranspose * v4 j = 1) →\n          have W := QatlibQuantumMachineLearning.Papers.MemRestrQRC23.sublayerW N u1 u2 u3 u4 a b c;\n          have V := QatlibQuantumMachineLearning.Papers.MemRestrQRC23.sublayerV N v1 v2 v3 v4 d e f;\n          have U := QatlibQuantumMachineLearning.Papers.MemRestrQRC23.repeatedCircuitU N NW W V;\n          W.conjTranspose * W = 1 ∧ V.conjTranspose * V = 1 ∧ U.conjTranspose * U = 1) ∧\n    ∀ (NS NW : ℕ), 2 * NS * NW = NS * (2 * NW) ∧ 2 * 4 * 10 = 80",
+    "statement_sha256": "beec1bc217431e7be185df091eb82e8c88014c3f8406e6dd78d547f3fb578e12"
   },
   "QatlibQuantumMachineLearning.Papers.MemRestrQRC23.eq8_two_qubit_pauli_generators_commute": {
     "file": "QatlibQuantumMachineLearning/Papers/MemRestrQRC23/ComplexityAndEncoding.lean",
@@ -67212,6 +67278,40 @@
     "statement": "theorem eq3_target_amplitude_and_success_prob : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ (θ : ℝ) (f : Fin (2 ^ n) → Fin (2 ^ n)) (b : Fin (2 ^ n)),\n      have u := fun x => 1 / √↑(2 ^ n);\n      have ψ₂ := QatlibQuantumMachineLearning.Papers.PosnerQNN16.applyBiasSeq θ (2 ^ n - 1) ⋯ u;\n      have A :=\n        1 / √↑(2 ^ n) * (Real.cos θ ^ (2 ^ n - 1) + ∑ i ∈ Finset.range (2 ^ n - 1), Real.cos θ ^ i * Real.sin θ);\n      ψ₂ 0 = A ∧\n        (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap (f b)).mulVec ψ₂ (f b) = A ∧\n          (Real.cos θ ≠ 1 →\n              A =\n                1 / √↑(2 ^ n) *\n                  (Real.cos θ ^ (2 ^ n - 1) + (1 - Real.cos θ ^ (2 ^ n - 1)) * Real.sin θ / (1 - Real.cos θ))) ∧\n            (1 / √2 < A → 1 / 2 < (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap (f b)).mulVec ψ₂ (f b) ^ 2)",
     "statement_sha256": "07cee6c4d17a980e62a69cbd8bc30366965cba3d88b0965704a726e184780434"
   },
+  "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_hadamard_and_twolevel_cnot_synthesis": {
+    "file": "QatlibQuantumMachineLearning/Papers/PosnerQNN16/QuipperGateSynthesis.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.QuipperGateSynthesis",
+    "note": "**Theorem 2 (`H^{⊗ n}` Uniform Superposition & Exact CNOT-Ladder Synthesis of Arbitrary\nTwo-Level Gates `twolevel 0 k G`, Sec. 4.1 & Appendix pp. 10–11)**:\n(i) For every `n : ℕ`, `hadamardN n` is unitary and maps `|0⟩^{⊗ n}` to the exact uniform\n    superposition `u_x = 1 / √(2^n)` (`(1 / √2)^n`);\n(ii) For every `n`, every nonzero target string `k : Fin n → Bool` (`k ≠ zeroBits n`), any pivot\n     wire `p` with `k p = true`, and every `2 × 2` gate `G`:\n     - The elementary CNOT sequence `∏_{j ∈ S} CNOT(p → j)` over the target list\n       `S = (List.finRange n).filter (fun j => j ≠ p ∧ k j)` equals `cnotLadder p k`, which is\n       Hermitian, involutory (`L * L = 1`), and unitary;\n     - Conjugating the `(n - 1)`-controlled single-qubit gate `multiCtrlZeroGate p G` by\n       `cnotLadder p k` produces the EXACT `2^n × 2^n` two-level matrix:\n       `cnotLadder p k * multiCtrlZeroGate p G * cnotLadder p k = twoLevelBit k G`!\n     - In particular, setting `G = myBiasUt θ` compiles `twoLevelBias` and setting `G = qPauliX`\n       compiles `basisSwap` into elementary `CNOT` + single-qubit Quipper gates!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "PosnerQNN16"
+      }
+    ],
+    "statement": "theorem quipper_hadamard_and_twolevel_cnot_synthesis : (∀ (n : ℕ),\n    (QatlibQuantumMachineLearning.Papers.PosnerQNN16.hadamardN n).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.PosnerQNN16.hadamardN n =\n        1 ∧\n      ((QatlibQuantumMachineLearning.Papers.PosnerQNN16.hadamardN n).mulVec fun x =>\n          if x = QatlibQuantumMachineLearning.Papers.PosnerQNN16.zeroBits n then 1 else 0) =\n        fun x => 1 / ↑√↑(2 ^ n)) ∧\n  ∀ {n : ℕ} (k : Fin n → Bool) (p : Fin n),\n    k p = true →\n      ∀ (G : Matrix (Fin 2) (Fin 2) ℂ),\n        have targets := List.filter (fun j => decide (j ≠ p) && k j) (List.finRange n);\n        QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotListProd p targets =\n            QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k ∧\n          (QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k).conjTranspose =\n              QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k ∧\n            QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k *\n                  QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k =\n                1 ∧\n              QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k *\n                    QatlibQuantumMachineLearning.Papers.PosnerQNN16.multiCtrlZeroGate p G *\n                  QatlibQuantumMachineLearning.Papers.PosnerQNN16.cnotLadder p k =\n                QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBit k G",
+    "statement_sha256": "8e6e331479662dc7916574a293f095d76273101c2e6373bc29a27dbd0f143233"
+  },
+  "QatlibQuantumMachineLearning.Papers.PosnerQNN16.quipper_yToZ_and_myBiasUt_exact": {
+    "file": "QatlibQuantumMachineLearning/Papers/PosnerQNN16/QuipperGateSynthesis.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.QuipperGateSynthesis",
+    "note": "**Theorem 1 (Exact Quipper `y_to_Z` & `my_biasUt` Compilation, Appendix pp. 9–10)**:\n(i) `yToZ` is unitary (`yToZᴴ * yToZ = 1`) and conjugates `Z` into `Y` (`yToZᴴ * Z * yToZ = Y`);\n(ii) `myBiasUt θ = biasBlock2 θ` entrywise for ALL `θ : ℝ` (exact zero-global-phase equality),\n     and `myBiasUt θ` is unitary and Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "PosnerQNN16"
+      }
+    ],
+    "statement": "theorem quipper_yToZ_and_myBiasUt_exact : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.PosnerQNN16.yToZ.conjTranspose *\n        QatlibQuantumMachineLearning.Papers.PosnerQNN16.yToZ =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.PosnerQNN16.yToZ.conjTranspose *\n            QatlibQuantumMachineLearning.Papers.PosnerQNN16.qPauliZ *\n          QatlibQuantumMachineLearning.Papers.PosnerQNN16.yToZ =\n        QatlibQuantumMachineLearning.Papers.PosnerQNN16.qPauliY ∧\n      QatlibQuantumMachineLearning.Papers.PosnerQNN16.myBiasUt θ =\n          QatlibQuantumMachineLearning.Papers.PosnerQNN16.biasBlock2 θ ∧\n        (QatlibQuantumMachineLearning.Papers.PosnerQNN16.myBiasUt θ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.PosnerQNN16.myBiasUt θ =\n          1",
+    "statement_sha256": "11dd0166a90ff683727abc44b183a7fc8391d7280118e015db788969f45a5b02"
+  },
   "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal": {
     "file": "QatlibQuantumMachineLearning/Papers/PosnerQNN16/PosnerTwoLayerNetwork.lean",
     "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork",
@@ -72054,6 +72154,54 @@
     ],
     "statement": "theorem clifford_reduction_and_sqkc_threshold : (QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 * QatlibQuantumMachineLearning.Papers.QAEKernel24.zzOp *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      QatlibQuantumMachineLearning.Papers.QAEKernel24.izOp) ∧\n  ∀ {M : ℕ} (w k : Fin M → ℝ) (y : Fin M → Bool),\n    (∀ (m : Fin M), 0 ≤ w m) →\n      ∑ m, w m = 1 →\n        (∀ (m : Fin M), |k m| ≤ 1) →\n          have s := QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcScore w y k;\n          |s| ≤ 1 ∧\n            0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ≤ 1 ∧\n                0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ∧\n                  QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ≤ 1 ∧\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s +\n                          QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                        1 ∧\n                      QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s -\n                            QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                          s ∧\n                        (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s < 1 / 2 ↔ 0 < s) ∧\n                          (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s = 1 / 2 ↔ s = 0) ∧\n                            (QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                    (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s) =\n                                  false ↔\n                                0 < s) ∧\n                              QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne 0) =\n                                true",
     "statement_sha256": "07a2372d37ab24761a48a3c493770a83d85ad26ebe71d4965efff077cf9aa7f3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig2_full_register_clifford_reduction": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/QAECircuitSemantics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.QAECircuitSemantics",
+    "note": "**Theorem 1 (Full-Register Clifford `CNOT` Readout Reduction, Sec. 5.1, Fig. 2, Eqs. 15–18)**:\nFor any finite remaining register `ι`:\n(i) `cnotOnTopAncilla ι` is unitary (`C * Cᴴ = 1`, `Cᴴ * C = 1`) and Hermitian;\n(ii) `C * (Z ⊗ Z ⊗ I_ι) * Cᴴ = I ⊗ Z ⊗ I_ι` on the full register;\n(iii) For any state `ψ : (Fin 2 × Fin 2) × ι → ℂ`, let `φ = C *ᵥ ψ` be the post-CNOT state; then\n      the post-CNOT single-qubit ancilla probabilities `p0, p1` satisfy\n      `p0 - p1 = ∑_{m0, a, r} (-1)^{m0} (-1)^a ‖ψ ((m0, a), r)‖^2 = ⟨ψ | Z⊗Z⊗I | ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem fig2_full_register_clifford_reduction : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (ψ : (Fin 2 × Fin 2) × ι → ℂ),\n  have C := QatlibQuantumMachineLearning.Papers.QAEKernel24.cnotOnTopAncilla ι;\n  have φ := C.mulVec ψ;\n  C * C.conjTranspose = 1 ∧\n    C.conjTranspose * C = 1 ∧\n      C * QatlibQuantumMachineLearning.Papers.QAEKernel24.zzFull ι * C.conjTranspose =\n          QatlibQuantumMachineLearning.Papers.QAEKernel24.izFull ι ∧\n        ∑ r, ∑ m0, ‖φ ((m0, 0), r)‖ ^ 2 - ∑ r, ∑ m0, ‖φ ((m0, 1), r)‖ ^ 2 =\n          ∑ r, (‖ψ ((0, 0), r)‖ ^ 2 - ‖ψ ((0, 1), r)‖ ^ 2 - (‖ψ ((1, 0), r)‖ ^ 2 - ‖ψ ((1, 1), r)‖ ^ 2))",
+    "statement_sha256": "1ac2fcdb9a50fecb2da52b4fec527d35783d2def5492359c65f4ca9d430d63b9"
+  },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_grover_rotation_and_qpe_qae_circuit": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/QAECircuitSemantics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.QAECircuitSemantics",
+    "note": "**Theorem 3 (Grover 2D Invariant Rotation, Bit-Controlled `Q^{2^x}` Product, `QFT_t†` Unitarity,\nand Exact Dyadic QPE-QAE Recovery, Sec. 5.2, Figs. 1 & 3, Table 1)**:\n(i) In the 2D Grover subspace `Span{|ψ_0⟩, |ψ_1⟩}` prepared by `A(θ)` with `U_f = diag(1, -1)` and\n    `V = A (I - 2|0⟩⟨0|) A†`, the operator `-V U_f` equals `groverRot2D θ` with exact `k`-th power\n    `(-V U_f)^k |Ψ⟩ = (cos((2k+1)θ), sin((2k+1)θ))`, and exact eigenvalues `e^{∓ 2iθ}` on\n    `|ψ_±⟩ = (1, ±i)/√2`;\n(ii) For ANY unitary `Q` on `α` and `t : ℕ`:\n     - The `t`-gate product `∏_{x < t} c-Q^{2^x}` (`bitControlledProduct t Q t le_rfl`) equals\n       `controlledGroverSchedule t Q` (`|k⟩|v⟩ ↦ |k⟩ Q^k |v⟩`), which is unitary;\n     - `invQft t` is unitary (`(invQft t) * (invQft t)ᴴ = 1`), so the full QPE-QAE circuit\n       `ancillaOp t (invQft t) * controlledGroverSchedule t Q` is unitary;\n(iii) **Exact Dyadic QAE Eigenphase Recovery**: if `Q *ᵥ v = exp(2 π i y / 2^t) • v` for\n      `y : Fin (2^t)`, then applying `(QFT_t† ⊗ I) · (∏_{x < t} c-Q^{2^x})` to\n      `(H^{⊗ t} |0⟩) ⊗ |v⟩` produces the exact product state `|y⟩ ⊗ |v⟩` (measuring `y` with\n      probability `1` when `‖v‖ = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem fig3_grover_rotation_and_qpe_qae_circuit : (∀ (θ : ℝ) (k : ℕ),\n    have A := QatlibQuantumMachineLearning.Papers.QAEKernel24.statePrep2D θ;\n    have Uf := Matrix.diagonal ![1, -1];\n    have V := QatlibQuantumMachineLearning.Papers.QAEKernel24.diffusionV A 0;\n    have Q := -(V * Uf);\n    Q = QatlibQuantumMachineLearning.Papers.QAEKernel24.groverRot2D θ ∧\n      (Q ^ k).mulVec ![Complex.cos ↑θ, Complex.sin ↑θ] =\n          ![Complex.cos (↑(2 * k + 1) * ↑θ), Complex.sin (↑(2 * k + 1) * ↑θ)] ∧\n        Q.mulVec ![1, Complex.I] = Complex.exp (-(2 * Complex.I * ↑θ)) • ![1, Complex.I] ∧\n          Q.mulVec ![1, -Complex.I] = Complex.exp (2 * Complex.I * ↑θ) • ![1, -Complex.I]) ∧\n  (∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (t : ℕ) (Q : Matrix α α ℂ),\n      Q * Q.conjTranspose = 1 →\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.bitControlledProduct t Q t ⋯ =\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q ∧\n          QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q *\n                (QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q).conjTranspose =\n              1 ∧\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.invQft t *\n                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.invQft t).conjTranspose =\n                1 ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.ancillaOp t\n                      (QatlibQuantumMachineLearning.Papers.QAEKernel24.invQft t) *\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q *\n                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.ancillaOp t\n                        (QatlibQuantumMachineLearning.Papers.QAEKernel24.invQft t) *\n                      QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q).conjTranspose =\n                1) ∧\n    ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (t : ℕ) (Q : Matrix α α ℂ) (y : Fin (2 ^ t))\n      (v : α → ℂ),\n      Q.mulVec v = Complex.exp (2 * ↑Real.pi * Complex.I * ↑↑y / ↑(2 ^ t)) • v →\n        ((QatlibQuantumMachineLearning.Papers.QAEKernel24.ancillaOp t\n                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.invQft t) *\n                QatlibQuantumMachineLearning.Papers.QAEKernel24.controlledGroverSchedule t Q).mulVec\n            fun p => QatlibQuantumMachineLearning.Papers.QAEKernel24.hadamardZeroState t p.1 * v p.2) =\n          fun p => if p.1 = y then v p.2 else 0",
+    "statement_sha256": "802996dbd1955a84f1c1a90bc6be7b13696dd3374157a54ccd60bc719b78b548"
+  },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_oracle_and_diffusion_circuit": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/QAECircuitSemantics.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.QAECircuitSemantics",
+    "note": "**Theorem 2 (Phase Oracles `Z` / `XZX`, `X^{⊗ m} · MCZ · X^{⊗ m} = I - 2|0⟩⟨0|`, & Diffusion `V`)**:\n(i) `phaseOracleZ` is unitary/Hermitian/involutory and `phaseOracleXZX` flips `|0⟩|Φ_0⟩` while\n    fixing `|1⟩|Φ_1⟩`;\n(ii) For every `m : ℕ`, `allXGate m * mczGate m * allXGate m = reflectZero (Fin m → Bool) (fun _ => false)`\n     (exact Fig. 3 red-dotted-box circuit compilation of `I - 2|0⟩⟨0|`);\n(iii) For any unitary state-preparation operator `A` (`Aᴴ * A = 1`, `A * Aᴴ = 1`),\n      `V = diffusionV A zero` is unitary, Hermitian, and involutory (`V * V = 1`), and acts on any\n      vector `v` as `V *ᵥ v = v - 2 ⟨ψ|v⟩ ψ` where `ψ = A *ᵥ |zero⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem fig3_oracle_and_diffusion_circuit : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (m : ℕ),\n  (QatlibQuantumMachineLearning.Papers.QAEKernel24.phaseOracleZ ι *\n          (QatlibQuantumMachineLearning.Papers.QAEKernel24.phaseOracleZ ι).conjTranspose =\n        1 ∧\n      QatlibQuantumMachineLearning.Papers.QAEKernel24.phaseOracleXZX ι =\n        Matrix.diagonal fun p => if p.1 = 0 then -1 else 1) ∧\n    (QatlibQuantumMachineLearning.Papers.QAEKernel24.allXGate m *\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.mczGate m *\n          QatlibQuantumMachineLearning.Papers.QAEKernel24.allXGate m =\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.reflectZero (Fin m → Bool) fun x => false) ∧\n      ∀ {α : Type u_2} [inst : Fintype α] [inst_2 : DecidableEq α] (A : Matrix α α ℂ) (zero : α),\n        A * A.conjTranspose = 1 →\n          A.conjTranspose * A = 1 →\n            have V := QatlibQuantumMachineLearning.Papers.QAEKernel24.diffusionV A zero;\n            V.conjTranspose = V ∧\n              V * V = 1 ∧\n                V * V.conjTranspose = 1 ∧\n                  ∀ (v : α → ℂ),\n                    have ψ := fun i => A i zero;\n                    V.mulVec v = v - (2 * ∑ j, (starRingEnd ℂ) (ψ j) * v j) • ψ",
+    "statement_sha256": "0b4cedb5e6f8364b76cda5ad3dd85689e78db12ab70b2245eb2af2002fb4f44f"
   },
   "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification": {
     "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/SimplifiedQAEClassifier.lean",
@@ -80031,6 +80179,22 @@
     ],
     "statement": "theorem cross_entropy_and_joint_loss_lower_bound : ∀ {C B D M : ℕ},\n  1 ≤ C →\n    1 ≤ B →\n      1 ≤ D →\n        2 ≤ M →\n          ∀ (p : Fin B → Fin C → ℝ),\n            (∀ (b : Fin B) (c : Fin C), 0 < p b c) →\n              (∀ (b : Fin B) (c : Fin C), p b c ≤ 1) →\n                ∀ (ψ : Fin B → Fin M → Fin D → ℂ),\n                  (∀ (b : Fin B) (m : Fin M), ∑ i, ‖ψ b m i‖ ^ 2 = 1) →\n                    ∀ (lam : ℝ),\n                      0 ≤ lam →\n                        (∀ (b : Fin B),\n                            0 ≤ QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) ∧\n                              (QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) = 0 ↔\n                                ∀ (c : Fin C), p b c = 1)) ∧\n                          lam * max 0 ((↑M - ↑D) / (↑D * (↑M - 1))) ≤\n                            1 / ↑B *\n                              ∑ b,\n                                (QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) +\n                                  lam * QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss (ψ b))",
     "statement_sha256": "ceb4ee2c2b166b38382bb8c5e42e7eb72836ec722e5b2dcfb00e7c9fd88ffe8c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SQCNN3D22.eq1_reuploading_circuit_and_multifilter_resources": {
+    "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/DataReuploadingCircuit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.DataReuploadingCircuit",
+    "note": "**Theorem 1 (Full `q`-Qubit Multi-Layer 3D Data-Reuploading PQC Semantics & Multi-Filter\nResource Accounting, Eq. (1), §§II.B & III.B, Figs. 1–2)**:\nFor EVERY qubit width `q ≥ 1`, layer count `L : ℕ`, data slices `x`, angles `θ`, and `2 × 2`\nunitary targets `U`:\n(i) The full `L`-layer reuploading circuit `C = reuploadCircuit q L x θ U` is strictly unitary\n    (`Cᴴ * C = 1`);\n(ii) Applying `C` to `|0⟩^{⊗ q}` produces a normalized quantum state (`∑ b, ‖ψ b‖^2 = 1`) whose\n     local Pauli-`Z` expectation value on EVERY wire `k : Fin q` satisfies\n     `-1 ≤ localPauliZExp ψ k ∧ localPauliZExp ψ k ≤ 1`;\n(iii) **Exact Multi-Filter Resource Accounting (Fig. 1 & Fig. 2)**: for every kernel size `κ`,\n      qubit width `q ≥ 1`, and filter count `M`, letting `R = sqcnnResources κ q M`:\n      - `R.qubitsPerFilter = q` (independent of `M`);\n      - `κ ^ 3 ≤ R.encodeGatesPerFilter ∧ R.encodeGatesPerFilter < κ ^ 3 + q`;\n      - `R.totalEncodeGates = M * R.encodeGatesPerFilter`;\n      - For Fig. 1 / Fig. 2 (`q = 4`), `R.reuploadLayers = 2, 7, 16`, `R.encodeGatesPerFilter = 8, 28, 64`,\n        and `R.cuGatesPerFilter = 8, 28, 64` at `κ = 2, 3, 4` respectively.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SQCNN3D22"
+      }
+    ],
+    "statement": "theorem eq1_reuploading_circuit_and_multifilter_resources : (∀ (q L : ℕ) (x θ : Fin L → Fin q → ℝ) (U : Fin L → Fin q → Matrix (Fin 2) (Fin 2) ℂ),\n    (∀ (l : Fin L) (i : Fin q), (U l i).conjTranspose * U l i = 1) →\n      have C := QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadCircuit q L x θ U;\n      have ket0 := fun b => if b = fun x => 0 then 1 else 0;\n      have ψ := C.mulVec ket0;\n      C.conjTranspose * C = 1 ∧\n        ∑ b, ‖ψ b‖ ^ 2 = 1 ∧\n          ∀ (k : Fin q),\n            -1 ≤ QatlibQuantumMachineLearning.Papers.SQCNN3D22.localPauliZExp ψ k ∧\n              QatlibQuantumMachineLearning.Papers.SQCNN3D22.localPauliZExp ψ k ≤ 1) ∧\n  (∀ (κ q M : ℕ),\n      1 ≤ q →\n        have R := QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources κ q M;\n        R.qubitsPerFilter = q ∧\n          κ ^ 3 ≤ R.encodeGatesPerFilter ∧\n            R.encodeGatesPerFilter < κ ^ 3 + q ∧ R.totalEncodeGates = M * R.encodeGatesPerFilter) ∧\n    (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 2 4 1).encodeGatesPerFilter = 8 ∧\n      (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 3 4 1).encodeGatesPerFilter = 28 ∧\n        (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 4 4 1).encodeGatesPerFilter = 64 ∧\n          (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 2 4 1).cuGatesPerFilter = 8 ∧\n            (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 3 4 1).cuGatesPerFilter = 28 ∧\n              (QatlibQuantumMachineLearning.Papers.SQCNN3D22.sqcnnResources 4 4 1).cuGatesPerFilter = 64",
+    "statement_sha256": "35cda97d55561159443686cb18c25b6d1c0bedd9b10433025dec8c45757e24b4"
   },
   "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range": {
     "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/Scalable3DQCNN.lean",

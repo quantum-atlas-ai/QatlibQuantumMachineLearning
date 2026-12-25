@@ -1,7 +1,7 @@
 {
   "paper_id": "QAEKernel24",
   "source_sha256": "ffddf10c576242ac31ad12e08903585405ccae125daab6cacd2293575d092b85",
-  "library_commit": "59b19b5fb891d766a160f64406b6b16562d71f46",
+  "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff",
   "dimensions": {
     "math": {
       "target": "Clifford readout reduction, simplified QKC probabilities & threshold, QAE error-to-margin composition, and Table 1 geometric oracle-call & Chebyshev comparison (Eqs. 13, 15–18, Table 1).",
@@ -66,8 +66,8 @@
       }
     },
     "circuit": {
-      "target": "2-qubit Clifford CNOT readout simplification (Sec. 5.1) and controlled-Q^2^x QPE oracle structure (Sec. 5.2 Table 1).",
-      "boundary": "Formalizes the exact 4x4 Clifford conjugation matrix identity and controlled-Grover call structure; full data-loading state-preparation circuit A and QFT gate compilation are abstracted.",
+      "target": "Full-register Fig. 2 Clifford CNOT readout simplification (Sec. 5.1) and Fig. 3 QPE-QAE Grover/oracle/diffusion/QFT^dag circuit semantics (Sec. 5.2, Figs. 1–3, Table 1).",
+      "boundary": "Formalizes the exact 4x4 and full-register Fig. 2 Clifford conjugation identities, Fig. 3 phase oracle U_f = XZX and diffusion reflection V = A(I - 2|0><0|)A^dag, exact 2D Grover rotation -V U_f, t-gate bit-controlled Grover product prod c-Q^{2^x}, QFT_t^dag unitarity, and exact dyadic QPE-QAE eigenphase recovery for arbitrary coherent state-preparation unitary A; dataset-specific feature-map compilation and noisy IQAE/MLAE simulations are outside scope.",
       "claims": {
         "c001": {
           "core": true,
@@ -76,16 +76,28 @@
             "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold": {
               "coverage": "full",
               "note": "Exact 4x4 matrix proof of CNOT(Z x Z)CNOT^dag = I x Z."
+            },
+            "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig2_full_register_clifford_reduction": {
+              "coverage": "full",
+              "note": "Full-register Fig. 2 Clifford readout reduction and ancilla expectation preservation."
             }
           }
         },
         "c003": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_grover_rotation_and_qpe_qae_circuit": {
+              "coverage": "full",
+              "note": "Exact 2D Grover rotation, t-gate bit-controlled Grover product, QFT_t^dag unitarity, and dyadic QPE-QAE recovery."
+            },
+            "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_oracle_and_diffusion_circuit": {
+              "coverage": "full",
+              "note": "Exact Fig. 3 phase oracle U_f = XZX and diffusion operator V = A(I - 2|0><0|)A^dag unitarity and reflection identities."
+            },
             "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling": {
-              "coverage": "restricted",
-              "note": "Exact controlled-Grover iteration schedule; QFT/state-prep circuit synthesis external."
+              "coverage": "full",
+              "note": "Exact controlled-Grover geometric iteration schedule and Table 1 oracle accounting."
             }
           }
         }
@@ -115,6 +127,51 @@
             }
           }
         }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Secs. 5.1–5.2, Eqs. (15)–(18) & Fig. 2 (pp. 7–9): 2-qubit and full-register Clifford readout reduction CNOT(Z x Z)CNOT^dag = I x Z, ancilla probabilities, and exact classification threshold": [
+        "c001"
+      ],
+      "Sec. 4 Eq. (13) & Sec. 5.2 (pp. 5, 8–9): uniform Brassard QAE error bound pi/N_q + pi^2/N_q^2 and margin-preserving binary classification threshold N_q > 2 pi / Delta": [
+        "c002"
+      ],
+      "Sec. 5.2, Figs. 1 & 3, Table 1 (pp. 8–10): Fig. 3 QPE-QAE oracle/diffusion/Grover/QFT^dag circuit semantics, exact geometric (A, A^dag) oracle counts vs Table 1, and quadratic O(1/Delta) vs O(1/(delta Delta^2)) scaling": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Secs. 5.1–5.2 Eqs. (15)–(18) assert CNOT(Z x Z)CNOT^dag = I x Z, Pr(0) = (1+s)/2, Pr(1) = (1-s)/2, <sigma_z^a> = s, and threshold equivalence Pr(1) < 1/2 <-> s > 0.",
+        "circuit": "Sec. 5.1 Fig. 2 specifies the 2-qubit and full-register Clifford CNOT readout simplification reducing joint Z x Z measurement to single-ancilla Z measurement."
+      },
+      "c002": {
+        "math": "Sec. 4 Eq. (13) & Sec. 5.2 assert Brassard's QAE error <= pi/N_q + pi^2/N_q^2 < Delta for N_q > 2 pi / Delta, N_q >= 2 pi, preserving exact binary classification.",
+        "asymptotic": "Sec. 4–5.2 establishes O(1/Delta) coherent-oracle query scaling in classification margin Delta = |a - 1/2| > 0.",
+        "resource": "Sec. 4 Eq. (13) & Sec. 5.2 specify explicit QAE query budget threshold N_q > 2 pi / Delta, N_q >= 2 pi."
+      },
+      "c003": {
+        "math": "Sec. 5.2 Table 1 asserts geometric Grover sum 2^t - 1, oracle counts 2^{t+1} - 2 / 2^{t+1} - 1 < 2^{t+1}, and Chebyshev Monte Carlo variance bound a(1-a)/N_c <= 1/(4 N_c).",
+        "asymptotic": "Sec. 5.2 Table 1 contrasts O(1/Delta) QAE oracle calls against O(1/(delta Delta^2)) forward Monte Carlo sampling.",
+        "circuit": "Sec. 5.2 Figs. 1 & 3 specify the QPE-QAE circuit: phase oracle U_f = XZX, diffusion operator V = A(I - 2|0><0|)A^dag, 2D Grover rotation -VU_f, t-gate bit-controlled product prod c-Q^{2^x}, and inverse QFT_t^dag.",
+        "resource": "Sec. 5.2 Table 1 specifies exact (A, A^dag) oracle query counts 2^{t+1} - 2 and 2^{t+1} - 1 vs 2^{t+1} upper bound and Monte Carlo sample budget 1/(4 delta Delta^2)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Eqs. (15)–(18) and Fig. 2 against fixed arXiv:2403.17453v1 pp. 7–9 and proved both 4x4 and full-register Clifford reduction preserving ancilla expectations and threshold.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified Eq. (13) and Sec. 5.2 margin analysis against fixed arXiv:2403.17453v1 pp. 5, 8–9 and proved exact worst-case error bound and classification preservation threshold.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified Figs. 1 & 3 and Table 1 against fixed arXiv:2403.17453v1 pp. 8–10 and proved Fig. 3 oracle/diffusion/Grover/bit-controlled product/QFT_t^dag/dyadic eigenphase recovery circuit semantics alongside Table 1 oracle counts and Chebyshev quadratic scaling.",
+        "errata": []
       }
     }
   }

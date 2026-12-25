@@ -16,7 +16,7 @@
     "version": "v1",
     "sha256": "ffddf10c576242ac31ad12e08903585405ccae125daab6cacd2293575d092b85"
   },
-  "summary": "Combines simplified quantum kernelized binary classifiers (SHC/SSC) with quantum amplitude estimation (QAE) to achieve a quadratic query speedup in classification margin. Formalizes the exact 2-qubit Clifford readout reduction CNOT (Z tensor Z) CNOT^dag = I tensor Z, simplified ancilla probabilities Pr(0) = (1+s)/2 and Pr(1) = (1-s)/2 with expectation <sigma_z^a> = s and exact tie-breaking threshold Pr(1) < 1/2 <-> s > 0 (Eqs. 15–18); the Brassard QAE worst-case error bound pi/N_q + pi^2/N_q^2 composed with nonzero margin Delta = |a - 1/2| > 0 ensuring exact classification preservation whenever N_q > 2 pi / Delta and N_q >= 2 pi (Eq. 13); and exact geometric oracle-call accounting for t-qubit QPE-based QAE (2^{t+1} - 2 Grover calls, 2^{t+1} - 1 including initial A, strictly below Table 1's 2^{t+1}) contrasted against Chebyshev Monte Carlo scaling 1/(4 delta Delta^2) while explicitly recording coherent (A, A^dag) access.",
+  "summary": "Combines simplified quantum kernelized binary classifiers (SHC/SSC) with quantum amplitude estimation (QAE) to achieve a quadratic query speedup in classification margin. Formalizes the exact 2-qubit and full-register Fig. 2 Clifford readout reduction CNOT (Z tensor Z) CNOT^dag = I tensor Z, simplified ancilla probabilities Pr(0) = (1+s)/2 and Pr(1) = (1-s)/2 with expectation <sigma_z^a> = s and exact tie-breaking threshold Pr(1) < 1/2 <-> s > 0 (Eqs. 15–18); the Brassard QAE worst-case error bound pi/N_q + pi^2/N_q^2 composed with nonzero margin Delta = |a - 1/2| > 0 ensuring exact classification preservation whenever N_q > 2 pi / Delta and N_q >= 2 pi (Eq. 13); exact Fig. 3 QPE-QAE gate-level circuit semantics (phase oracle U_f = XZX, diffusion operator V = A(I - 2|0><0|)A^dag, 2D Grover rotation -V U_f = R(2 theta), t-gate bit-controlled Grover product prod c-Q^{2^x}, QFT_t^dag unitarity, and exact dyadic eigenphase recovery); and exact geometric oracle-call accounting for t-qubit QPE-based QAE (2^{t+1} - 2 Grover calls, 2^{t+1} - 1 including initial A, strictly below Table 1's 2^{t+1}) contrasted against Chebyshev Monte Carlo scaling 1/(4 delta Delta^2) while explicitly recording coherent (A, A^dag) access.",
   "claims": [
     {
       "id": "c001",
@@ -56,6 +56,27 @@
         "c001"
       ],
       "note": "Exact 2-qubit Clifford identity CNOT(Z x Z)CNOT^dag = I x Z, ancilla probabilities, <sigma_z^a> = s, and threshold/tie-breaking equivalence Eqs. (15)–(18)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig2_full_register_clifford_reduction",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full-register Fig. 2 Clifford readout reduction proving CNOT(Z x Z x I)CNOT^dag = I x Z x I and exact ancilla expectation/probability preservation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_grover_rotation_and_qpe_qae_circuit",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact 2D Grover rotation -V U_f = R(2 theta), t-gate bit-controlled Grover schedule product, QFT_t^dag unitarity, and exact dyadic QPE-QAE eigenphase recovery (Figs. 1 & 3, Table 1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_oracle_and_diffusion_circuit",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact Fig. 3 phase oracle U_f = X Z X, diffusion operator V = A(I - 2|0><0|)A^dag, and multi-controlled phase reflection unitarity/involution semantics."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
@@ -116,9 +137,9 @@
       ]
     },
     "circuit": {
-      "rank": "B",
-      "target": "2-qubit Clifford CNOT readout simplification (Sec. 5.1) and controlled-Q^2^x QPE oracle structure (Sec. 5.2 Table 1).",
-      "boundary": "Formalizes the exact 4x4 Clifford conjugation matrix identity and controlled-Grover call structure; full data-loading state-preparation circuit A and QFT gate compilation are abstracted.",
+      "rank": "A",
+      "target": "Full-register Fig. 2 Clifford CNOT readout simplification (Sec. 5.1) and Fig. 3 QPE-QAE Grover/oracle/diffusion/QFT^dag circuit semantics (Sec. 5.2, Figs. 1–3, Table 1).",
+      "boundary": "Formalizes the exact 4x4 and full-register Fig. 2 Clifford conjugation identities, Fig. 3 phase oracle U_f = XZX and diffusion reflection V = A(I - 2|0><0|)A^dag, exact 2D Grover rotation -V U_f, t-gate bit-controlled Grover product prod c-Q^{2^x}, QFT_t^dag unitarity, and exact dyadic QPE-QAE eigenphase recovery for arbitrary coherent state-preparation unitary A; dataset-specific feature-map compilation and noisy IQAE/MLAE simulations are outside scope.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold",
@@ -126,9 +147,24 @@
           "note": "Exact 4x4 matrix proof of CNOT(Z x Z)CNOT^dag = I x Z."
         },
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig2_full_register_clifford_reduction",
+          "coverage": "full",
+          "note": "Full-register Fig. 2 Clifford readout reduction and ancilla expectation preservation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_grover_rotation_and_qpe_qae_circuit",
+          "coverage": "full",
+          "note": "Exact 2D Grover rotation, t-gate bit-controlled Grover product, QFT_t^dag unitarity, and dyadic QPE-QAE recovery."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.fig3_oracle_and_diffusion_circuit",
+          "coverage": "full",
+          "note": "Exact Fig. 3 phase oracle U_f = XZX and diffusion operator V = A(I - 2|0><0|)A^dag unitarity and reflection identities."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
-          "coverage": "restricted",
-          "note": "Exact controlled-Grover iteration schedule; QFT/state-prep circuit synthesis external."
+          "coverage": "full",
+          "note": "Exact controlled-Grover geometric iteration schedule and Table 1 oracle accounting."
         }
       ]
     },
@@ -152,6 +188,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "59b19b5fb891d766a160f64406b6b16562d71f46"
+    "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   }
 }

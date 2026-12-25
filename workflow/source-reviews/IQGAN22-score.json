@@ -1,7 +1,7 @@
 {
   "paper_id": "IQGAN22",
   "source_sha256": "7bc5457a3ab25e31b2035a009224f1179a87992eae18e192a22fd39f41b1e740",
-  "library_commit": "cfeaef1460f29f3244513335f2455771c77adc8f",
+  "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff",
   "dimensions": {
     "math": {
       "target": "SWAP-test fidelity loss (Eq. 1), angle-encoding periodicity (Eqs. 2–4), and product-state vs. entangled-state fidelity bounds (§§2.2, 3.2).",
@@ -11,6 +11,14 @@
           "core": true,
           "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics": {
+              "coverage": "full",
+              "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit semantics."
+            },
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact": {
+              "coverage": "full",
+              "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, CSWAP ladder decomposition, and P(anc=0) = (1 + |<psi|phi>|^2)/2."
+            },
             "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity": {
               "coverage": "full",
               "note": "Complete proof of Eqs. (1)–(4) and reflection witness."
@@ -21,9 +29,17 @@
           "core": true,
           "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics": {
+              "coverage": "full",
+              "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit semantics."
+            },
             "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction": {
               "coverage": "full",
               "note": "Exact separable optimality and Bell-state <= 1/2 obstruction."
+            },
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact": {
+              "coverage": "full",
+              "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, CSWAP ladder decomposition, and P(anc=0) = (1 + |<psi|phi>|^2)/2."
             }
           }
         }
@@ -34,16 +50,24 @@
       "claims": {}
     },
     "circuit": {
-      "target": "Entanglement-free single-qubit product generator ansatz vs. entangled target states (§3.2).",
-      "boundary": "Formalizes the exact expressivity boundary of zero-2QG product generators on separable vs. Bell targets; full arcsin trainable encoder pretraining circuit and CSWAP decomposition are external.",
+      "target": "Trainable arcsin encoder, entanglement-free 0-2QG product generator ansatz, and (2n+1)-qubit CSWAP-ladder SWAP-test discriminator circuit (§§2.1–2.2, 3.1–3.2).",
+      "boundary": "Formalizes the exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit unitaries, the exact (2n+1)-qubit SWAP-test circuit with n-gate CSWAP ladder producing P(anc=0) = (1 + |<psi|phi>|^2)/2, and the exact separable vs. Bell expressivity boundary; empirical MNIST/CIFAR10 and ibmq_quito training runs are outside scope.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "substantial",
+          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.encoder_and_zero2qg_generator_circuit_semantics": {
+              "coverage": "full",
+              "note": "Exact n-qubit trainable arcsin encoder and 0-2QG product generator circuit unitarity and state preparation."
+            },
             "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction": {
-              "coverage": "restricted",
-              "note": "Exact product-vs-Bell boundary; trainable encoder pretraining and CSWAP native decomposition external."
+              "coverage": "full",
+              "note": "Exact product-vs-Bell fidelity boundary for 0-2QG generators."
+            },
+            "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_2n_plus_1_circuit_exact": {
+              "coverage": "full",
+              "note": "Exact (2n+1)-qubit SWAP-test circuit unitarity, n-gate CSWAP ladder decomposition, and exact ancilla probability."
             }
           }
         }
@@ -63,6 +87,46 @@
             }
           }
         }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Secs. 2.1–2.2, Eqs. (1)–(4) (p. 2): SWAP-test fidelity probability P_0 = (1+F)/2, loss L = 2(1-P_0), and angle-encoding 2k*pi periodicity plus reflection degeneracy": [
+        "c001"
+      ],
+      "Secs. 2.2, 3.1–3.2 & Fig. 4 (pp. 2–3): trainable arcsin encoder, 0-2QG product generator circuit, (2n+1)-qubit CSWAP-ladder SWAP-test circuit, and separable optimality vs Bell-state <= 1/2 obstruction": [
+        "c002"
+      ],
+      "Sec. 3.3, Table 3 (p. 3): hardware qubit, 1QG, 2QG, and parameter count comparison across IQGAN, EQ-GAN, and QuGAN21": [
+        "c003"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Secs. 2.1–2.2 Eqs. (1)–(4) assert P_0 = (1 + F)/2 in [1/2, 1], L = 1 - F = 2(1 - P_0), and angle-encoding fidelity cos^2((theta_rho - theta_sigma)/2) invariant under 2k*pi shifts."
+      },
+      "c002": {
+        "math": "Secs. 2.2 & 3.2 assert that a 0-2QG product generator reaches exact fidelity 1 on separable angle-encoded targets whereas every product state has fidelity <= 1/2 against |Phi^+>.",
+        "circuit": "Secs. 2.1, 3.1–3.2 specify the n-qubit trainable arcsin encoder, the 0-2QG single-qubit product generator circuit, and the (2n+1)-qubit SWAP-test discriminator H_anc * prod_j CSWAP_j * H_anc."
+      },
+      "c003": {
+        "resource": "Sec. 3.3 Table 3 asserts 2n+1 qubits across all three QGANs, b-independent 2QG count n for IQGAN vs (b+1)n (EQ-GAN) and 4bn (QuGAN21), and 2nb parameters vs 5nb (QuGAN21)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Eqs. (1)–(4) against fixed arXiv:2210.16857v2 p. 2 and proved exact SWAP-test probability/loss identities, 2k*pi periodicity, and [0, pi] reflection witness.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified Secs. 2.2 & 3.1–3.2 against fixed arXiv:2210.16857v2 pp. 2–3 and proved exact n-qubit arcsin encoder and 0-2QG generator circuit semantics, (2n+1)-qubit CSWAP-ladder SWAP-test circuit P(anc=0) = (1 + |<psi|phi>|^2)/2, separable optimality, and Bell <= 1/2 obstruction.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified Table 3 against fixed arXiv:2210.16857v2 p. 3 and proved all resource identities and strict 2QG/parameter reductions for all n >= 1, b >= 1.",
+        "errata": []
       }
     }
   }

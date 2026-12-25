@@ -17,7 +17,7 @@
     "version": "v1",
     "sha256": "08c77ffff36551efafd8485a3034dd276028d542cab07fcaaa6d332b899c343f"
   },
-  "summary": "Introduces 3D scalable QCNN (sQCNN-3D) with multi-qubit data reuploading and reverse-fidelity regularization (RF-Train) for point-cloud classification. Formalizes the 3D patch reuploading depth ceil(kappa^3 / q) (Eq. 1, verifying Fig. 1's q = 4, kappa in {2,3,4}), exact unitarity of controlled-U quanvolutional gates and local Pauli-Z observable range [-1, 1], exact RF-Train bounds 0 <= L_RF <= 1 with orthogonal attainment at M <= D and the Welch diversity lower bound (M - D)/(D(M - 1)) <= L_RF proving a strict positive fidelity floor whenever filter count M exceeds Hilbert dimension D = 2^q, and cross-entropy non-negativity with joint batch loss lower bound (Eqs. 3–4).",
+  "summary": "Introduces 3D scalable QCNN (sQCNN-3D) with multi-qubit data reuploading and reverse-fidelity regularization (RF-Train) for point-cloud classification. Formalizes the 3D patch reuploading depth ceil(kappa^3 / q) (Eq. 1, verifying Fig. 1's q = 4, kappa in {2,3,4}), exact unitarity of controlled-U quanvolutional gates and the full q-qubit L-layer data-reuploading PQC with ring entanglers and multi-filter gate accounting (Figs. 1–2), local Pauli-Z observable range [-1, 1], exact RF-Train bounds 0 <= L_RF <= 1 with orthogonal attainment at M <= D and the Welch diversity lower bound (M - D)/(D(M - 1)) <= L_RF proving a strict positive fidelity floor whenever filter count M exceeds Hilbert dimension D = 2^q, and cross-entropy non-negativity with joint batch loss lower bound (Eqs. 3–4).",
   "claims": [
     {
       "id": "c001",
@@ -55,6 +55,13 @@
       "note": "Cross-entropy non-negativity/zero characterization (Eq. 3) and joint batch loss lower bound (Eq. 4)."
     },
     {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.eq1_reuploading_circuit_and_multifilter_resources",
+      "claims": [
+        "c001"
+      ],
+      "note": "Full q-qubit L-layer 3D data-reuploading PQC unitarity, state normalization, wire-wise Pauli-Z range, and exact multi-filter encoding/CU gate resource accounting (Eq. 1, Figs. 1–2)."
+    },
+    {
       "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
       "claims": [
         "c001"
@@ -84,6 +91,11 @@
           "note": "Complete proof of Eqs. (3)–(4) bounds."
         },
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.eq1_reuploading_circuit_and_multifilter_resources",
+          "coverage": "full",
+          "note": "Full q-qubit L-layer reuploading PQC unitarity, normalization, wire-wise Pauli-Z bounds, and exact multi-filter gate accounting."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
           "coverage": "full",
           "note": "Exact step bounds, CU unitarity, and Pauli-Z range."
@@ -100,32 +112,42 @@
       "reason": "The paper presents finite-size filter architecture and empirical benchmarks without asymptotic convergence or sample-complexity theorems."
     },
     "circuit": {
-      "rank": "B",
-      "target": "3D data-reuploading quanvolutional circuit with controlled-U gates and local Pauli-Z measurements (§§II.B, III.B).",
-      "boundary": "Formalizes controlled-U 2-qubit unitarity, local Pauli-Z observable bounds, and reuploading step counts; full multi-layer PQC compilation and classical FCN readout weights are external.",
+      "rank": "A",
+      "target": "3D data-reuploading quanvolutional PQC with multi-layer data encoding, ring controlled-U entanglers, and local Pauli-Z measurements (§§II.B, III.B, Figs. 1–2).",
+      "boundary": "Formalizes full q-qubit L-layer data-reuploading PQC unitarity, ring controlled-U entangler unitarity, state normalization on |0>^{otimes q}, and local Pauli-Z observable bounds on all wires; classical downstream FCN weights and ModelNet/ShapeNet training are outside scope.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.eq1_reuploading_circuit_and_multifilter_resources",
+          "coverage": "full",
+          "note": "Full q-qubit L-layer data-reuploading PQC unitarity, ring CU entanglers, and wire-wise Pauli-Z expectations."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
-          "coverage": "restricted",
-          "note": "Exact CU unitarity and local measurement range; multi-layer PQC native compilation external."
+          "coverage": "full",
+          "note": "Exact 2-qubit controlled-U unitarity and local Pauli-Z measurement range."
         }
       ]
     },
     "resource": {
-      "rank": "B",
-      "target": "Multi-qubit reuploading layer count ceil(kappa^3 / q) as a function of 3D kernel size kappa and qubit budget q (Eq. 1, Fig. 1).",
-      "boundary": "Formalizes exact reuploading step counts for all kappa and q >= 1; full circuit gate depth across FCN/training epochs is external.",
+      "rank": "A",
+      "target": "Multi-qubit reuploading layer count ceil(kappa^3 / q) and multi-filter encoding/CU gate resource accounting as a function of kernel size kappa, qubit budget q, and filter count M (Eq. 1, Figs. 1–2).",
+      "boundary": "Formalizes exact reuploading layer depth ceil(kappa^3 / q), per-filter and M-filter encoding and controlled-U gate counts, qubit width q independent of M, and exact Fig. 1–2 values for q = 4, kappa in {2, 3, 4}; empirical GPU/simulator runtime and epoch counts are outside scope.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.eq1_reuploading_circuit_and_multifilter_resources",
+          "coverage": "full",
+          "note": "Exact per-filter and M-filter encoding/CU gate counts, qubit width q, and Fig. 1–2 gate totals (8, 28, 64 at q = 4)."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
-          "coverage": "restricted",
-          "note": "Exact reuploading step count ceil(kappa^3 / q); total training gate/shot budget external."
+          "coverage": "full",
+          "note": "Exact reuploading step count ceil(kappa^3 / q) for all kappa and q >= 1."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "a7f408e226c431ca49f08004a87bd53433eb6093"
+    "library_commit": "ff516b81e8b611f65266551b0f852f685cdbd1ff"
   }
 }
