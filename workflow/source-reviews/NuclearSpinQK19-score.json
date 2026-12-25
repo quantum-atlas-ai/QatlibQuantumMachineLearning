@@ -1,77 +1,150 @@
 {
-  "paper_id": "NuclearSpinQK19",
-  "source_sha256": "2c29fc117fcaca09dd68731d8eddab5aeb1bddd364665aba2b8f98efc59f0ef4",
-  "library_commit": "9b56a7274f42631fc6ce41e89a13562a9302cf58",
   "dimensions": {
-    "math": {
-      "target": "Hermitian magnetization kernel PSD, cyclic Loschmidt-echo identity, thermal linear-response remainder bound, and phase-rotated shift covariance (Eqs. 5–10).",
-      "boundary": "Proves all exact finite-dimensional algebraic, Gram-PSD, linear-response, and shift-covariance claims in §§II.B–III; physical solid-state NMR decoherence and experimental SVM accuracies on synthetic datasets are outside formal proof scope.",
+    "asymptotic": {
+      "claims": {},
+      "reason": "The paper is an experimental/protocol work without new asymptotic complexity theorems."
+    },
+    "circuit": {
+      "boundary": "Formalizes the exact unitary echo readout circuit Eq. (7), sequential phase-rotation conjugation invariance Eq. (9), concrete n-spin-1/2 magnetization I_z, collective RF phase-rotation group R_z(x), pi-periodic double-quantum Hamiltonian H(x) Eq. (10), and exact 2-spin propagator ODE and analytical Loschmidt-echo kernel exhibiting m = 0, +/-2 coherence orders; physical adamantane NMR spectrometer calibration is experimental.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian": {
+              "coverage": "full",
+              "note": "Concrete n-spin-1/2 traceless magnetization I_z, collective RF rotation group R_z(x), and Eq. (10) double-quantum Hamiltonian H(x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum": {
+              "coverage": "full",
+              "note": "Exact 2-spin double-quantum propagator ODE, analytical echo kernel 2 cos^2(J tau) + 2 sin^2(J tau) cos(2(x_1 - x_2)), and D-dim Fig. 1(b) shift invariance."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magnetization_gram_psd_and_echo_identity": {
+              "coverage": "full",
+              "note": "Exact unitary Loschmidt-echo readout circuit identity Eq. (7)."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian": {
+              "coverage": "full",
+              "note": "Concrete n-spin-1/2 traceless magnetization I_z, collective RF rotation group R_z(x), and Eq. (10) double-quantum Hamiltonian H(x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum": {
+              "coverage": "full",
+              "note": "Exact 2-spin double-quantum propagator ODE, analytical echo kernel 2 cos^2(J tau) + 2 sin^2(J tau) cos(2(x_1 - x_2)), and D-dim Fig. 1(b) shift invariance."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.phase_covariance_and_shift_invariance": {
+              "coverage": "full",
+              "note": "Exact sequential phase-rotation conjugation and D-dim shift invariance (Eqs. (9)–(10))."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Loschmidt-echo time-reversal circuit U(x_j)^dag U(x_i) (Eq. (7)), sequential phase-rotated n-spin double-quantum pulse circuit U(x) = prod_j exp(-i H(x_j) tau) (Eqs. (9)–(10), Fig. 1(b)), and exact 2-spin coherence-order echo circuit (Fig. 1(c)–(d))."
+    },
+    "math": {
+      "boundary": "Proves all exact finite-dimensional algebraic, Gram-PSD, linear-response, shift-covariance, concrete n-spin double-quantum Hamiltonian, and 2-spin analytical echo-kernel claims in §§II.B–III; physical adamantane NMR decoherence and experimental regression plots are empirical.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian": {
+              "coverage": "full",
+              "note": "Concrete n-spin-1/2 traceless Hermitian totalIz, collective phase-rotation group collectiveRz(x), and pi-periodic double-quantum Hamiltonian dqHam(x) (Eq. (10))."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum": {
+              "coverage": "full",
+              "note": "Exact 2-spin double-quantum propagator ODE/unitarity, analytical Fig. 1(b)-(d) kernel 2 cos^2(J tau) + 2 sin^2(J tau) cos(2(x_1 - x_2)), and Eq. (9) D-dim shift invariance."
+            },
             "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magnetization_gram_psd_and_echo_identity": {
               "coverage": "full",
               "note": "Exact Gram PSD, diagonal constancy, Cauchy-Schwarz bound, and echo identity."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.thermal_linear_response_and_remainder_bound": {
               "coverage": "full",
               "note": "Exact thermal linear-response expansion with Hilbert-Schmidt remainder bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian": {
+              "coverage": "full",
+              "note": "Concrete n-spin-1/2 traceless Hermitian totalIz, collective phase-rotation group collectiveRz(x), and pi-periodic double-quantum Hamiltonian dqHam(x) (Eq. (10))."
+            },
+            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum": {
+              "coverage": "full",
+              "note": "Exact 2-spin double-quantum propagator ODE/unitarity, analytical Fig. 1(b)-(d) kernel 2 cos^2(J tau) + 2 sin^2(J tau) cos(2(x_1 - x_2)), and Eq. (9) D-dim shift invariance."
+            },
             "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.phase_covariance_and_shift_invariance": {
               "coverage": "full",
               "note": "Exact 1D difference-kernel evenness and D-dimensional uniform-shift invariance."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "reason": "The paper is an experimental/protocol work without new asymptotic complexity theorems.",
-      "claims": {}
-    },
-    "circuit": {
-      "target": "Loschmidt-echo time-reversal protocol U(x_j)^dag U(x_i) and sequential phase-rotated RF pulse structure Eqs. (7), (9)–(10).",
-      "boundary": "Formalizes the unitary echo conjugation and phase-rotation commutation algebra; physical RF pulse calibration and dipolar-coupling Hamiltonian synthesis are outside scope.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magnetization_gram_psd_and_echo_identity": {
-              "coverage": "restricted",
-              "note": "Exact unitary echo readout identity Eq. (7); physical RF pulse synthesis external."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.phase_covariance_and_shift_invariance": {
-              "coverage": "restricted",
-              "note": "Exact sequential phase-rotation conjugation invariance; pulse hardware calibration external."
-            }
-          }
-        }
-      }
+      },
+      "target": "Hermitian magnetization kernel PSD, cyclic Loschmidt-echo identity, thermal linear-response remainder bound, phase-rotated shift covariance, concrete n-spin double-quantum Hamiltonian pi-periodicity, and 2-spin analytical kernel coherence spectrum (Eqs. (5)–(10))."
     },
     "resource": {
-      "reason": "The paper does not prove standalone gate-count or shot-complexity resource theorems.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper does not prove standalone gate-count or shot-complexity resource theorems."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Eq. (7) and Fig. 1(b) specify forward evolution U(x_i), reverse evolution U(x_j)^dag, and I_z readout on n spin-1/2 nuclei.",
+        "math": "Eqs. (5)–(7) assert real symmetric PSD magnetization kernel k_NMR(x_i, x_j) = Tr(A(x_i) A(x_j)) equal to cyclic Loschmidt-echo trace."
+      },
+      "c002": {
+        "math": "Eq. (8) asserts that thermal state (1/2^n)(I + eps I_z + R) yields readout proportional to k_NMR(x_i, x_j) up to higher-order remainder."
+      },
+      "c003": {
+        "circuit": "Eqs. (9)–(10) and Fig. 1(b) specify sequential phase-rotated double-quantum evolutions U(x) = prod_j exp(-i H(x_j) tau) with H(x) = exp(-i x I_z) H(0) exp(i x I_z).",
+        "math": "Eqs. (9)–(10) assert 1D difference-only even kernel, D-dimensional uniform phase-shift invariance, and multiple-quantum coherence orders."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Eqs. (5)–(7) & (10) against fixed arXiv:1911.12021v1 pp. 2–3; proved Gram PSD, echo identity, concrete n-spin traceless totalIz, and 2-spin echo circuit."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Eq. (8) against fixed arXiv:1911.12021v1 p. 3; proved exact identity cancellation for traceless I_z and Hilbert-Schmidt remainder bound."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Eqs. (9)–(10) and Fig. 1(b)–(d) against fixed arXiv:1911.12021v1 pp. 2–4; proved n-spin collectiveRz group axioms, pi-periodic dqHam, exact 2-spin kernel 2 cos^2(J tau) + 2 sin^2(J tau) cos(2(x_1 - x_2)), and D-dim shift invariance."
+      }
+    },
+    "contributions": {
+      "Section II.B Eq. (8) (p. 3): thermal-state linear-response readout identity for traceless I_z and remainder bound": [
+        "c002"
+      ],
+      "Section II.B Eqs. (5)–(7) & Section III Eq. (10) (pp. 2–3): Hermitian magnetization feature map A(x), Gram PSD, cyclic Loschmidt-echo readout, and concrete n-spin I_z / double-quantum echo circuit": [
+        "c001"
+      ],
+      "Section III Eqs. (9)–(10) & Fig. 1(b)–(d) (pp. 2–4): 1D difference-kernel evenness, D-dimensional uniform phase-shift invariance, pi-periodic n-spin double-quantum Hamiltonian, and 2-spin m = 0, +/-2 coherence spectrum": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+  "paper_id": "NuclearSpinQK19",
+  "source_sha256": "2c29fc117fcaca09dd68731d8eddab5aeb1bddd364665aba2b8f98efc59f0ef4"
 }

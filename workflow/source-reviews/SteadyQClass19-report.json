@@ -1,0 +1,39 @@
+{
+  "paper_id": "SteadyQClass19",
+  "source_sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de",
+  "library_commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

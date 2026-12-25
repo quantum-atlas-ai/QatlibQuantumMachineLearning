@@ -1,123 +1,105 @@
 {
-  "id": "SteadyQClass19",
-  "title": "A steady state quantum classifier",
+  "arxiv_id": "1810.02261",
   "authors": [
     "Deniz Türkpençe",
     "Tahir Çetin Akıncı",
     "Serhat Şeker"
   ],
-  "year": "2019",
-  "venue": "arXiv:1810.02261v2",
-  "arxiv_id": "1810.02261",
-  "doi": "10.48550/arXiv.1810.02261",
   "cite_key": "SteadyQClass19",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1810.02261v2",
-    "version": "v2",
-    "sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de"
-  },
-  "summary": "Constructs an open-system single-qubit steady-state classifier via repeated exchange collisions with N information reservoirs (Eqs. (1)–(6), (10)). Formalizes the exact two-qubit exchange propagator U_{SR} and single-collision CPTP magnetization map, derives the exact multi-reservoir steady-state magnetization z_ss and geometric convergence rate (1 - S)^n, characterizes the exact stationary decision boundaries (proving exact linear separability for two-input coupling and angle spaces, proving angle-space nonconvexity for three equal-coupling inputs despite linearity in Bloch-z features, and proving sign invariance under uniform Eq. (10) preparation errors). Transmon hardware simulations (Figs. 6–7) are physical/empirical.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section 2, Eqs. (1)–(4), pp. 2–3",
-      "statement": "The exchange-collision propagator U_{SR}(tau) = exp(-i H_{SR} tau) for H_{SR} = (h/2)(sigma_z^R + sigma_z^S) + J(sigma_+^R sigma_-^S + sigma_-^R sigma_+^S) is unitary; the resulting single-collision CPTP channel on a diagonal system state of magnetization z and pure reservoir state |psi_theta><psi_theta| preserves unit trace and updates magnetization to z' = cos^2(J tau) z + sin^2(J tau) cos(theta), converging geometrically to z_R = cos(theta) with factor (cos^2(J tau))^n after n collisions.",
       "aspects": [
         "math",
         "circuit"
-      ]
+      ],
+      "id": "c001",
+      "locator": "Section 2, Eqs. (1)–(4), pp. 2–3",
+      "statement": "The exchange-collision propagator U_{SR}(tau) = exp(-i H_{SR} tau) for H_{SR} = (h/2)(sigma_z^R + sigma_z^S) + J(sigma_+^R sigma_-^S + sigma_-^R sigma_+^S) is unitary; the resulting single-collision CPTP channel on a diagonal system state of magnetization z and pure reservoir state |psi_theta><psi_theta| preserves unit trace and updates magnetization to z' = cos^2(J tau) z + sin^2(J tau) cos(theta), converging geometrically to z_R = cos(theta) with factor (cos^2(J tau))^n after n collisions."
     },
     {
-      "id": "c002",
-      "locator": "Section 3.1, Eqs. (5)–(6), pp. 3–4",
-      "statement": "For N reservoirs mixed with convex weights q_i >= 0 (sum q_i = 1), exchange angles gamma_i = J_i tau, and reservoir magnetizations z_i = cos(theta_i), whenever S = sum q_i sin^2(gamma_i) > 0, the mixed collision update z -> (sum q_i cos^2(gamma_i)) z + sum q_i sin^2(gamma_i) z_i is a contraction with factor 1 - S in [0, 1) and unique steady-state magnetization z_ss = (sum q_i sin^2(gamma_i) z_i) / S, reducing to sum q_i z_i for equal couplings.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "id": "c002",
+      "locator": "Section 3.1, Eqs. (5)–(6), pp. 3–4",
+      "statement": "For N reservoirs mixed with convex weights q_i >= 0 (sum q_i = 1), exchange angles gamma_i = J_i tau, and reservoir magnetizations z_i = cos(theta_i), whenever S = sum q_i sin^2(gamma_i) > 0, the mixed collision update z -> (sum q_i cos^2(gamma_i)) z + sum q_i sin^2(gamma_i) z_i is a contraction with factor 1 - S in [0, 1) and unique steady-state magnetization z_ss = (sum q_i sin^2(gamma_i) z_i) / S, reducing to sum q_i z_i for equal couplings."
     },
     {
-      "id": "c003",
-      "locator": "Sections 3.1–3.3, Figs. 3–5 & Eq. (10), pp. 4–9",
-      "statement": "From z_ss >= 0: (i) in two-reservoir coupling space (|up>, |down>, 0 <= gamma_1, gamma_2 <= pi/2), z_ss >= 0 <-> gamma_1 >= gamma_2 (exact linear boundary); (ii) in two-reservoir angle space (theta_1, theta_2 in [0, pi], equal couplings), z_ss = cos((theta_1 + theta_2)/2) cos((theta_1 - theta_2)/2) >= 0 <-> theta_1 + theta_2 <= pi (exact linear boundary); (iii) in three-reservoir angle space (Section 3.2, Fig. 5(f)), z_ss = (cos theta_1 + cos theta_2 + cos theta_3)/3 is linear in Bloch-z features but NOT linearly separable in angle space [0, pi]^3 (u = (0, 3pi/4, 3pi/4) and v = (3pi/4, 0, 3pi/4) both have z_ss < 0 while their midpoint (3pi/8, 3pi/8, 3pi/4) has z_ss > 0); (iv) uniform preparation depolarization (Eq. (10), epsilon < 1) scales z_ss by (1 - epsilon) > 0 without changing its sign.",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c003",
+      "locator": "Sections 3.1–3.3, Figs. 3–5 & Eq. (10), pp. 4–9",
+      "statement": "From z_ss >= 0: (i) in two-reservoir coupling space (|up>, |down>, 0 <= gamma_1, gamma_2 <= pi/2), z_ss >= 0 <-> gamma_1 >= gamma_2 (exact linear boundary); (ii) in two-reservoir angle space (theta_1, theta_2 in [0, pi], equal couplings), z_ss = cos((theta_1 + theta_2)/2) cos((theta_1 - theta_2)/2) >= 0 <-> theta_1 + theta_2 <= pi (exact linear boundary); (iii) in three-reservoir angle space (Section 3.2, Fig. 5(f)), z_ss = (cos theta_1 + cos theta_2 + cos theta_3)/3 is linear in Bloch-z features but NOT linearly separable in angle space [0, pi]^3 (u = (0, 3pi/4, 3pi/4) and v = (3pi/4, 0, 3pi/4) both have z_ss < 0 while their midpoint (3pi/8, 3pi/8, 3pi/4) has z_ss > 0); (iv) uniform preparation depolarization (Eq. (10), epsilon < 1) scales z_ss by (1 - epsilon) > 0 without changing its sign."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
-      "claims": [
-        "c001"
-      ],
-      "note": "Exact unitarity of U_{SR}, exact single-collision magnetization update cos^2(J tau) z + sin^2(J tau) cos(theta), and n-collision geometric homogenization."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
-      "claims": [
-        "c002"
-      ],
-      "note": "Contraction factor 1 - S, unique fixed point z_ss, exact geometric convergence (1 - S)^n, and equal-coupling reduction sum q_i z_i."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact linear boundaries in 2-input coupling and angle spaces, exact 3-input angle-space nonconvexity witness, and Eq. (10) uniform depolarization sign invariance."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [],
   "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Exact exchange-collision channel and magnetization recursion (Eqs. (1)–(4)), multi-reservoir steady-state fixed point and contraction convergence (Eqs. (5)–(6)), exact stationary decision boundaries (2-input coupling/angle linear separability, 3-input angle nonconvexity), and Eq. (10) uniform depolarization invariance.",
-      "boundary": "Formalizes the exact analytical collision channel on diagonal system states, the multi-reservoir steady-state formula, and all stationary readout decision boundaries; numerical trajectories for coherent off-diagonal transients and superconducting CPW device simulations (Sec. 3.3, Figs. 6–7) are empirical.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
-          "coverage": "full",
-          "note": "Exact exchange propagator unitarity, single-collision channel magnetization law, and n-collision homogenization."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
-          "coverage": "full",
-          "note": "Exact contraction factor, unique steady state z_ss, and geometric convergence."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity",
-          "coverage": "full",
-          "note": "Exact 2-input linear decision rules, 3-input nonconvexity witness, and Eq. (10) noise invariance."
-        }
-      ]
-    },
     "asymptotic": {
-      "rank": "A",
-      "target": "Exponential convergence of repeated collision magnetization z_n -> z_ss with contraction factor (1 - S)^n as n -> infinity (Eqs. (3)–(6)).",
       "boundary": "Proves exact geometric decay identity z_n - z_ss = (1 - S)^n (z_0 - z_ss) with 0 <= 1 - S < 1 for all n >= 0.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
           "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
           "note": "Exact geometric contraction rate (1 - S)^n with 0 <= 1 - S < 1."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Exponential convergence of repeated collision magnetization z_n -> z_ss with contraction factor (1 - S)^n as n -> infinity (Eqs. (3)–(6))."
     },
     "circuit": {
-      "rank": "B",
-      "target": "Two-qubit exchange-collision unitary U_{SR}(tau) and partial-trace single-collision channel Tr_R[U_{SR} (rho_S otimes rho_R) U_{SR}^dagger] (Eqs. (1)–(2), (4)).",
-      "boundary": "Formalizes the exact 4x4 exchange unitary and partial-trace CPTP map; dispersive superconducting transmon-CPW circuit derivation (Eqs. (7)–(9), Fig. 6) is analog hardware modeling.",
+      "boundary": "Formalizes the exact Eq. (1) Hamiltonian Schrödinger ODE and group laws, exact 4x4 exchange unitary and partial-trace collision channel, Eq. (8) dispersive coupling, Eq. (9) 3-qubit transmon-CPW effective Hamiltonian with zero Q_2-Q_3 crosstalk, and switched 3-qubit unitary collision circuit recovering collisionChan upon tracing out (Q_2, Q_3).",
       "covered_by": [
         {
+          "coverage": "full",
           "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
-          "coverage": "restricted",
-          "note": "Exact 4x4 exchange unitary and partial-trace collision channel formalized; transmon-CPW dispersive Hamiltonian derivation not formalized."
+          "note": "Exact 4x4 exchange unitary and partial-trace single-collision CPTP channel."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group",
+          "note": "Exact Eq. (1) Hamiltonian Hermiticity, Schrödinger ODE dU/dtau = -i H_{SR} U, and one-parameter group laws."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit",
+          "note": "Exact Eq. (8)–(9) 3-qubit dispersive transmon-CPW circuit model and switched unitary collision reduction."
         }
-      ]
+      ],
+      "rank": "A",
+      "target": "Two-qubit exchange-collision propagator U_{SR}(tau) = exp(-i H_{SR} tau), partial-trace single-collision channel (Eqs. (1)–(4)), and 3-qubit dispersive transmon-CPW effective Hamiltonian and switched collision circuit (Sec. 3.3, Eqs. (8)–(9), Fig. 6)."
+    },
+    "math": {
+      "boundary": "Formalizes the exact exchange Hamiltonian ODE, one-parameter group laws, single-collision channel, 3-qubit dispersive circuit reduction, multi-reservoir steady-state formula, and all stationary readout decision boundaries; Figs. 6–7 numerical sweeps are empirical.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
+          "note": "Exact exchange propagator unitarity, single-collision channel magnetization law, and n-collision homogenization."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group",
+          "note": "Exact Eq. (1) Hamiltonian Hermiticity, Schrödinger ODE certifying U_{SR}(tau) = exp(-i H_{SR} tau), and unitary group laws."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
+          "note": "Exact contraction factor, unique steady state z_ss, and geometric convergence."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit",
+          "note": "Exact Eq. (8) dispersive coupling, Eq. (9) 3-qubit effective Hamiltonian, and switched collision reduction to collisionChan."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity",
+          "note": "Exact 2-input linear decision rules, 3-input nonconvexity witness, and Eq. (10) noise invariance."
+        }
+      ],
+      "rank": "A",
+      "target": "Exact exchange-collision Hamiltonian/propagator ODE and magnetization recursion (Eqs. (1)–(4)), multi-reservoir steady-state fixed point and contraction convergence (Eqs. (5)–(6)), dispersive 3-qubit circuit reduction (Eqs. (8)–(9)), exact stationary decision boundaries, and Eq. (10) uniform depolarization invariance."
     },
     "resource": {
       "rank": "not_applicable",
@@ -125,7 +107,59 @@
     }
   },
   "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "72b37ca46700284d4f1959665a2ac53ed8c1f37d"
-  }
+    "library_commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1810.02261",
+  "errata": [],
+  "id": "SteadyQClass19",
+  "relations": [],
+  "source": {
+    "kind": "paper",
+    "sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de",
+    "url": "https://arxiv.org/pdf/1810.02261v2",
+    "version": "v2"
+  },
+  "summary": "Constructs an open-system single-qubit steady-state classifier via repeated exchange collisions with N information reservoirs (Eqs. (1)–(10)). Formalizes the exact two-qubit exchange Hamiltonian H_{SR} and Schrödinger ODE certification of U_{SR}(tau) = exp(-i H_{SR} tau) with its one-parameter unitary group laws (Eq. (1)), the single-collision CPTP magnetization map (Eqs. (2)–(4)), the multi-reservoir steady-state magnetization z_ss and geometric convergence rate (1 - S)^n (Eqs. (5)–(6)), the 3-qubit dispersive transmon-CPW effective Hamiltonian and switched collision circuit reduction (Sec. 3.3, Eqs. (8)–(9), Fig. 6), and all stationary decision boundaries including 2-input linear separability, 3-input angle-space nonconvexity, and Eq. (10) uniform preparation-error sign invariance.",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
+      "note": "Exact unitarity of U_{SR}, exact single-collision magnetization update cos^2(J tau) z + sin^2(J tau) cos(theta), and n-collision geometric homogenization."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
+      "note": "Contraction factor 1 - S, unique fixed point z_ss, exact geometric convergence (1 - S)^n, and equal-coupling reduction sum q_i z_i."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity",
+      "note": "Exact linear boundaries in 2-input coupling and angle spaces, exact 3-input angle-space nonconvexity witness, and Eq. (10) uniform depolarization sign invariance."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group",
+      "note": "Hermiticity of exchangeHam (Eq. (1)), initial identity U(0) = I_4, entrywise Schrödinger ODE dU/dtau = -i H_{SR} U certifying U_{SR}(tau) = exp(-i H_{SR} tau), and exact unitary group laws."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit",
+      "note": "Exact Eq. (8) dispersive coupling symmetry, Eq. (9) 3-qubit dispersive transmon-CPW Hamiltonian Hermiticity and zero Q_2-Q_3 crosstalk, active-switch reduction to exchangeHam, and exact 3-qubit switched unitary collision channel reproducing collisionChan upon tracing out (Q_2, Q_3)."
+    }
+  ],
+  "title": "A steady state quantum classifier",
+  "venue": "arXiv:1810.02261v2",
+  "year": "2019"
 }

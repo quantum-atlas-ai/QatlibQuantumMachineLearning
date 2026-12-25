@@ -1,0 +1,31 @@
+{
+  "paper_id": "AltaiskyQNN01",
+  "source_sha256": "11487abadd539b228b934df4092fb342216707cc37d5a82c943fdf3086de9113",
+  "library_commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

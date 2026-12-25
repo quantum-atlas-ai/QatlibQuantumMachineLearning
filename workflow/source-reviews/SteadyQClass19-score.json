@@ -1,79 +1,136 @@
 {
-  "paper_id": "SteadyQClass19",
-  "source_sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de",
-  "library_commit": "72b37ca46700284d4f1959665a2ac53ed8c1f37d",
   "dimensions": {
-    "math": {
-      "target": "Exact exchange-collision channel and magnetization recursion (Eqs. (1)–(4)), multi-reservoir steady-state fixed point and contraction convergence (Eqs. (5)–(6)), exact stationary decision boundaries (2-input coupling/angle linear separability, 3-input angle nonconvexity), and Eq. (10) uniform depolarization invariance.",
-      "boundary": "Formalizes the exact analytical collision channel on diagonal system states, the multi-reservoir steady-state formula, and all stationary readout decision boundaries; numerical trajectories for coherent off-diagonal transients and superconducting CPW device simulations (Sec. 3.3, Figs. 6–7) are empirical.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization": {
-              "coverage": "full",
-              "note": "Exact exchange propagator unitarity, single-collision channel magnetization law, and n-collision homogenization."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state": {
-              "coverage": "full",
-              "note": "Exact contraction factor, unique steady state z_ss, and geometric convergence."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity": {
-              "coverage": "full",
-              "note": "Exact 2-input linear decision rules, 3-input nonconvexity witness, and Eq. (10) noise invariance."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "target": "Exponential convergence of repeated collision magnetization z_n -> z_ss with contraction factor (1 - S)^n as n -> infinity (Eqs. (3)–(6)).",
       "boundary": "Proves exact geometric decay identity z_n - z_ss = (1 - S)^n (z_0 - z_ss) with 0 <= 1 - S < 1 for all n >= 0.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state": {
               "coverage": "full",
               "note": "Exact geometric contraction rate (1 - S)^n with 0 <= 1 - S < 1."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Exponential convergence of repeated collision magnetization z_n -> z_ss with contraction factor (1 - S)^n as n -> infinity (Eqs. (3)–(6))."
     },
     "circuit": {
-      "target": "Two-qubit exchange-collision unitary U_{SR}(tau) and partial-trace single-collision channel Tr_R[U_{SR} (rho_S otimes rho_R) U_{SR}^dagger] (Eqs. (1)–(2), (4)).",
-      "boundary": "Formalizes the exact 4x4 exchange unitary and partial-trace CPTP map; dispersive superconducting transmon-CPW circuit derivation (Eqs. (7)–(9), Fig. 6) is analog hardware modeling.",
+      "boundary": "Formalizes the exact Eq. (1) Hamiltonian Schrödinger ODE and group laws, exact 4x4 exchange unitary and partial-trace collision channel, Eq. (8) dispersive coupling, Eq. (9) 3-qubit transmon-CPW effective Hamiltonian with zero Q_2-Q_3 crosstalk, and switched 3-qubit unitary collision circuit recovering collisionChan upon tracing out (Q_2, Q_3).",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization": {
-              "coverage": "restricted",
-              "note": "Exact 4x4 exchange unitary and partial-trace collision channel formalized; transmon-CPW dispersive Hamiltonian derivation not formalized."
+              "coverage": "full",
+              "note": "Exact 4x4 exchange unitary and partial-trace single-collision CPTP channel."
+            },
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group": {
+              "coverage": "full",
+              "note": "Exact Eq. (1) Hamiltonian Hermiticity, Schrödinger ODE dU/dtau = -i H_{SR} U, and one-parameter group laws."
+            },
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit": {
+              "coverage": "full",
+              "note": "Exact Eq. (8)–(9) 3-qubit dispersive transmon-CPW circuit model and switched unitary collision reduction."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Two-qubit exchange-collision propagator U_{SR}(tau) = exp(-i H_{SR} tau), partial-trace single-collision channel (Eqs. (1)–(4)), and 3-qubit dispersive transmon-CPW effective Hamiltonian and switched collision circuit (Sec. 3.3, Eqs. (8)–(9), Fig. 6)."
+    },
+    "math": {
+      "boundary": "Formalizes the exact exchange Hamiltonian ODE, one-parameter group laws, single-collision channel, 3-qubit dispersive circuit reduction, multi-reservoir steady-state formula, and all stationary readout decision boundaries; Figs. 6–7 numerical sweeps are empirical.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization": {
+              "coverage": "full",
+              "note": "Exact exchange propagator unitarity, single-collision channel magnetization law, and n-collision homogenization."
+            },
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group": {
+              "coverage": "full",
+              "note": "Exact Eq. (1) Hamiltonian Hermiticity, Schrödinger ODE certifying U_{SR}(tau) = exp(-i H_{SR} tau), and unitary group laws."
+            },
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit": {
+              "coverage": "full",
+              "note": "Exact Eq. (8) dispersive coupling, Eq. (9) 3-qubit effective Hamiltonian, and switched collision reduction to collisionChan."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state": {
+              "coverage": "full",
+              "note": "Exact contraction factor, unique steady state z_ss, and geometric convergence."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity": {
+              "coverage": "full",
+              "note": "Exact 2-input linear decision rules, 3-input nonconvexity witness, and Eq. (10) noise invariance."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Exact exchange-collision Hamiltonian/propagator ODE and magnetization recursion (Eqs. (1)–(4)), multi-reservoir steady-state fixed point and contraction convergence (Eqs. (5)–(6)), dispersive 3-qubit circuit reduction (Eqs. (8)–(9)), exact stationary decision boundaries, and Eq. (10) uniform depolarization invariance."
     },
     "resource": {
-      "reason": "The paper states no formal gate-count, query-complexity, or sample-complexity theorems (hardware timing estimates in Sec. 3.3 are physical orders of magnitude).",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper states no formal gate-count, query-complexity, or sample-complexity theorems (hardware timing estimates in Sec. 3.3 are physical orders of magnitude)."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Eqs. (1)–(2), (8)–(9), and Fig. 6 specify the exchange collision propagator, partial-trace channel, dispersive coupling J_{1,i}, and 3-qubit switched transmon-CPW circuit reducing to sequential two-qubit exchange collisions.",
+        "math": "Eqs. (1)–(4) assert unitary exchange propagator exp(-i H_{SR} tau) and single-collision magnetization update z' = cos^2(J tau) z + sin^2(J tau) cos(theta)."
+      },
+      "c002": {
+        "asymptotic": "Eqs. (3)–(6) assert geometric convergence z_n - z_ss = (1 - S)^n (z_0 - z_ss) with 0 <= 1 - S < 1.",
+        "math": "Eqs. (5)–(6) assert unique steady-state magnetization z_ss = (sum q_i sin^2(gamma_i) z_i) / S for S > 0."
+      },
+      "c003": {
+        "math": "Secs. 3.1–3.3 & Eq. (10) assert exact 2-input linear separability, 3-input Bloch-z linearity (nonconvex in angles), and sign invariance under uniform preparation depolarization."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Eqs. (1)–(4), (8)–(9) against fixed arXiv:1810.02261v2 pp. 2–3, 7–8; proved Schrödinger ODE for U_{SR}, single-collision magnetization law, and 3-qubit dispersive circuit reduction."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Eqs. (5)–(6) against fixed arXiv:1810.02261v2 pp. 3–4; proved exact contraction factor, unique fixed point, and equal-coupling reduction."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Secs. 3.1–3.3 and Eq. (10) against fixed arXiv:1810.02261v2 pp. 4–9; proved 2-input linear boundaries, 3-input angle nonconvexity witness, and Eq. (10) scaling."
+      }
+    },
+    "contributions": {
+      "Section 2 Eqs. (1)–(4) & Section 3.3 Eqs. (8)–(9) (pp. 2–3, 7–8): exchange Hamiltonian propagator ODE, single-collision CPTP magnetization map, homogenization, and 3-qubit dispersive transmon-CPW switched collision circuit": [
+        "c001"
+      ],
+      "Section 3.1 Eqs. (5)–(6) (pp. 3–4): multi-reservoir convex collision contraction, unique steady state z_ss, and geometric convergence": [
+        "c002"
+      ],
+      "Sections 3.1–3.3 Figs. 3–5 & Eq. (10) (pp. 4–9): 2-input coupling/angle linear boundaries, 3-input angle nonconvexity, and Eq. (10) depolarization sign invariance": [
+        "c003"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "c8f6b3028b9a4e7d6e523dcb32285a9da5cef027",
+  "paper_id": "SteadyQClass19",
+  "source_sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de"
 }

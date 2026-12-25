@@ -38453,6 +38453,38 @@
     "statement": "theorem theorem1_edge_product_lower_bound : ∀ {h nκ : ℕ},\n  1 ≤ h →\n    1 ≤ nκ →\n      ∀ (k : ℕ),\n        have q := 2 ^ h;\n        have d := 2 ^ (2 * h);\n        have EP := QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q k fun x => 1;\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q k\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeMixedPurity q) =\n            1 / d ∧\n          (1 - 1 / d) * (1 / q) ^ k ≤ EP - 1 / d ∧\n            ((2 ^ nκ) ^ 2 - 1) / ((2 ^ nκ) ^ 2 * (d + 1) ^ 2) * (1 / 2 ^ (2 * h * k)) ≤\n              QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity (2 * h) nκ EP",
     "statement_sha256": "c681df215e9dde541b69e4f4a225d9c975d9730f0198bc3d8c7f477f9e2a82c8"
   },
+  "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq4_eq6_optical_perceptron_and_attenuation_certificate": {
+    "file": "QatlibQuantumMachineLearning/Papers/AltaiskyQNN01/OpticalCircuitSynthesis.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.OpticalCircuitSynthesis",
+    "note": "**Attenuation Requirement Witness & `n`-Input Optical Perceptron Realization (Eqs. (4)–(6), p. 3)**:\n(i) For any `n` weight matrices `w : Fin n → Matrix (Fin 2) (Fin 2) ℂ`, every branch admits an\n    exact linear-optical realization `phaseShifter * beamSplitter * phaseShifter * attenuator *\n    phaseShifter * beamSplitter * phaseShifter` whose superposition matches `perceptronOutput w x`;\n(ii) For the Eq. (6) step-1 weight `w₁ = !![1/2, 0; 1/2, 1]` arising from unitary initialization\n     `w₀ = I₂`, any optical SVD factorization `w₁ = U₁ * attenuator s₀ s₁ * U₂` (`s₀, s₁ ≥ 0`)\n     satisfies `s₀² + s₁² = 3/2 ≠ 2` and `s₀² * s₁² = 1/4 ≠ 1`, proving non-unitary amplitude\n     attenuation (`s₀ ≠ 1 ∨ s₁ ≠ 1`) is strictly required.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AltaiskyQNN01"
+      }
+    ],
+    "statement": "theorem eq4_eq6_optical_perceptron_and_attenuation_certificate : ∀ {n : ℕ} (w : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n  (∀ (j : Fin n),\n      ∃ α₁ β₁ θ₁ γ₁ α₂ β₂ θ₂ γ₂ s₀ s₁,\n        0 ≤ s₀ ∧\n          0 ≤ s₁ ∧\n            w j =\n              QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₁ β₁ θ₁ γ₁ *\n                  QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.attenuator s₀ s₁ *\n                QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₂ β₂ θ₂ γ₂) ∧\n    have x := fun x => ![1, 0];\n    have d := ![0, 1];\n    have w₀ := fun x => 1;\n    have w₁ := QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronUpdate (1 / 2) d x w₀ 0;\n    ∀ (α₁ β₁ θ₁ γ₁ α₂ β₂ θ₂ γ₂ s₀ s₁ : ℝ),\n      0 ≤ s₀ →\n        0 ≤ s₁ →\n          w₁ =\n              QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₁ β₁ θ₁ γ₁ *\n                  QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.attenuator s₀ s₁ *\n                QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₂ β₂ θ₂ γ₂ →\n            ¬(s₀ = 1 ∧ s₁ = 1)",
+    "statement_sha256": "eed9288cef4011a2456cd03ba10721cd7f629ffc908b61597fa8e1ee1caee784"
+  },
+  "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq4_optical_circuit_synthesis_and_unitarity": {
+    "file": "QatlibQuantumMachineLearning/Papers/AltaiskyQNN01/OpticalCircuitSynthesis.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.OpticalCircuitSynthesis",
+    "note": "**Optical Gate Primitives, Universal `U(2)` Factorization, & Attenuated Weight Synthesis\n(Eq. (4) & p. 3 of arXiv:quant-ph/0107012v2)**:\n(i) Every `phaseShifter α β`, `beamSplitter θ`, and `opticalUnitary α β θ γ` is unitary;\n(ii) For `s₀, s₁ ≥ 0`, `attenuator s₀ s₁` is unitary if and only if `s₀ = 1 ∧ s₁ = 1`;\n(iii) Every `2 × 2` unitary matrix `U` (`Uᴴ U = 1`) factors constructively into\n      `opticalUnitary α β θ γ = phaseShifter α β * beamSplitter θ * phaseShifter 0 γ`;\n(iv) Every `2 × 2` complex perceptron weight `W` factors constructively into an optical circuit\n     `W = opticalUnitary α₁ β₁ θ₁ γ₁ * attenuator s₀ s₁ * opticalUnitary α₂ β₂ θ₂ γ₂`\n     with `0 ≤ s₀, 0 ≤ s₁`, and `Wᴴ * W = 1 ↔ s₀ = 1 ∧ s₁ = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AltaiskyQNN01"
+      }
+    ],
+    "statement": "theorem eq4_optical_circuit_synthesis_and_unitarity : (∀ (α β θ γ : ℝ),\n    (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.phaseShifter α β).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.phaseShifter α β =\n        1 ∧\n      (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.beamSplitter θ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.beamSplitter θ =\n          1 ∧\n        (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α β θ γ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α β θ γ =\n          1) ∧\n  (∀ (s₀ s₁ : ℝ),\n      0 ≤ s₀ →\n        0 ≤ s₁ →\n          ((QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.attenuator s₀ s₁).conjTranspose *\n                QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.attenuator s₀ s₁ =\n              1 ↔\n            s₀ = 1 ∧ s₁ = 1)) ∧\n    (∀ (U : Matrix (Fin 2) (Fin 2) ℂ),\n        U.conjTranspose * U = 1 →\n          ∃ α β θ γ, U = QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α β θ γ) ∧\n      ∀ (W : Matrix (Fin 2) (Fin 2) ℂ),\n        ∃ α₁ β₁ θ₁ γ₁ α₂ β₂ θ₂ γ₂ s₀ s₁,\n          0 ≤ s₀ ∧\n            0 ≤ s₁ ∧\n              W =\n                  QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₁ β₁ θ₁ γ₁ *\n                      QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.attenuator s₀ s₁ *\n                    QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.opticalUnitary α₂ β₂ θ₂ γ₂ ∧\n                (W.conjTranspose * W = 1 ↔ s₀ = 1 ∧ s₁ = 1)",
+    "statement_sha256": "105bc36043c9dd0ab5b75daa074e3c6b71c464e17d72130f099a17e135520105"
+  },
   "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq7_convergence_and_one_step_exact": {
     "file": "QatlibQuantumMachineLearning/Papers/AltaiskyQNN01/LinearPerceptronConvergence.lean",
     "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
@@ -65339,6 +65371,40 @@
     "statement": "theorem erratum_e001_eq23_pauli_x_factor_two : (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n        QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace =\n    1 ∧\n  √(1 / 2 * (1 - 1 / 2)) = 1 / 2 ∧\n    (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n          QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace ≠\n      √(1 / 2 * (1 - 1 / 2))",
     "statement_sha256": "fe2806b17d5939a0eb1041a13ae21de5ec4c915d442c172987e0bb9e631b2915"
   },
+  "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian": {
+    "file": "QatlibQuantumMachineLearning/Papers/NuclearSpinQK19/DoubleQuantumCircuit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.DoubleQuantumCircuit",
+    "note": "**Theorem 1 (Concrete `n`-Spin Magnetization, Phase-Rotation Group, & Eq. (10) Hamiltonian)**:\nFor any spin count `n`:\n(i) `totalIz n` is Hermitian, and for `n ≥ 1` it is traceless (`Tr(totalIz n) = 0`);\n(ii) `collectiveRz n` satisfies ALL four hypotheses of `phase_covariance_and_shift_invariance`:\n     `Rz 0 = 1`, `Rz(x + y) = Rz(x) * Rz(y)`, `Rz(x)ᴴ = Rz(-x)`, and `Rz(x) * I_z = I_z * Rz(x)`;\n(iii) For any coupling matrix `d`, `dqHam0 n d` and `dqHam n d x` are Hermitian, and `dqHam n d`\n      has exact double-quantum `π`-periodicity: `dqHam n d (x + π) = dqHam n d x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "NuclearSpinQK19"
+      }
+    ],
+    "statement": "theorem eq10_n_spin_magnetization_phase_group_and_dq_hamiltonian : ∀ (n : ℕ) (d : Fin n → Fin n → ℝ),\n  ((QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz n).IsHermitian ∧\n      (1 ≤ n → (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz n).trace = 0)) ∧\n    (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n 0 = 1 ∧\n        (∀ (x y : ℝ),\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n (x + y) =\n              QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n x *\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n y) ∧\n          (∀ (x : ℝ),\n              (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n x).conjTranspose =\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n (-x)) ∧\n            ∀ (x : ℝ),\n              QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n x *\n                  QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz n =\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz n *\n                  QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz n x) ∧\n      (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqHam0 n d).IsHermitian ∧\n        (∀ (x : ℝ), (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqHam n d x).IsHermitian) ∧\n          ∀ (x : ℝ),\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqHam n d (x + Real.pi) =\n              QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqHam n d x",
+    "statement_sha256": "8297a9a2e3780a8e195816f7eb2ce2d4f900898decc901c413ba28be09fb75a8"
+  },
+  "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum": {
+    "file": "QatlibQuantumMachineLearning/Papers/NuclearSpinQK19/DoubleQuantumCircuit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.DoubleQuantumCircuit",
+    "note": "**Theorem 2 (2-Spin Double-Quantum Echo Circuit, Fig. 1(b)–(d), & Eq. (9) Shift Invariance)**:\nFor two spins (`n = 2`, `d_{01} = J`) with `U₂(x) = R_z(x) V₀(J, τ) R_z(x)ᴴ`:\n(i) `dqProp2 J 0 = 1`, `dqProp2 J τ` is unitary (`V₀ᴴ V₀ = 1`), and `dqProp2 J τ` solves the exact\n    entrywise Schrödinger equation `d/dτ V₀(J, τ) = -i H(0) V₀(J, τ)` for `dqHam0 2 (fun _ _ => J)`;\n(ii) **Exact 1D Double-Quantum Kernel & Fig. 1(d) Coherence Spectrum**:\n     `nmrKernel (totalIz 2) (U₂ x₁) (U₂ x₂) = 2 * cos²(J τ) + 2 * sin²(J τ) * cos(2 * (x₁ - x₂))`,\n     exhibiting exact `m = 0` and `m = ±2` multiple-quantum coherence orders and `π`-periodicity;\n(iii) **Exact `D`-Dimensional Eq. (9) Uniform Phase-Shift Invariance**:\n      for any `D`-dimensional sequential circuit `U_seq xs = (xs.map U₂).prod`,\n      `nmrKernel (totalIz 2) (U_seq (xs.map (· + δ))) (U_seq (ys.map (· + δ))) = nmrKernel (totalIz 2) (U_seq xs) (U_seq ys)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "NuclearSpinQK19"
+      }
+    ],
+    "statement": "theorem eq7_eq10_two_spin_dq_circuit_and_coherence_spectrum : ∀ (J τ : ℝ),\n  have H0 := QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqHam0 2 fun x x_1 => J;\n  have U₂ := fun x =>\n    QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz 2 x *\n        QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J τ *\n      (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.collectiveRz 2 x).conjTranspose;\n  (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J 0 = 1 ∧\n      (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J τ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J τ =\n          1 ∧\n        ∀ (a b : Fin (2 ^ 2)),\n          HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J t a b)\n            (-Complex.I * (H0 * QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.dqProp2 J τ) a b) τ) ∧\n    (∀ (x₁ x₂ : ℝ),\n        QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel\n            (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz 2) (U₂ x₁) (U₂ x₂) =\n          2 * Real.cos (J * τ) ^ 2 + 2 * Real.sin (J * τ) ^ 2 * Real.cos (2 * (x₁ - x₂))) ∧\n      ∀ (xs ys : List ℝ) (δ : ℝ),\n        have Useq := fun l => (List.map U₂ l).prod;\n        QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel\n            (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz 2) (Useq (List.map (fun x => x + δ) xs))\n            (Useq (List.map (fun x => x + δ) ys)) =\n          QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel\n            (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.totalIz 2) (Useq xs) (Useq ys)",
+    "statement_sha256": "02451f85d0281d5223104f0a00061c2f011a0744dab061b41e03d427fad3f16f"
+  },
   "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magnetization_gram_psd_and_echo_identity": {
     "file": "QatlibQuantumMachineLearning/Papers/NuclearSpinQK19/NMREchoKernel.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel",
@@ -83733,6 +83799,22 @@
     "statement": "theorem eq1_eq4_exchange_collision_and_homogenization : ∀ (γ φ z θ : ℝ),\n  (QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ φ).conjTranspose *\n        QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ φ =\n      1 ∧\n    ((QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ).trace = 1 ∧\n        (QatlibQuantumMachineLearning.Papers.SteadyQClass19.pauliZ *\n                QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ).trace.re =\n          Real.cos θ) ∧\n      ((QatlibQuantumMachineLearning.Papers.SteadyQClass19.collisionChan γ φ\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.diagState z)\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ)).trace =\n            1 ∧\n          (QatlibQuantumMachineLearning.Papers.SteadyQClass19.pauliZ *\n                  QatlibQuantumMachineLearning.Papers.SteadyQClass19.collisionChan γ φ\n                    (QatlibQuantumMachineLearning.Papers.SteadyQClass19.diagState z)\n                    (QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ)).trace.re =\n            Real.cos γ ^ 2 * z + Real.sin γ ^ 2 * Real.cos θ) ∧\n        ∀ (z_0 z_R : ℝ) (n : ℕ),\n          (fun w => Real.cos γ ^ 2 * w + Real.sin γ ^ 2 * z_R)^[n] z_0 - z_R = (Real.cos γ ^ 2) ^ n * (z_0 - z_R)",
     "statement_sha256": "7f090f0e9748bd5e5a520fd216c435a2ec5ab7e6e49a479066b30e96896374be"
   },
+  "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_exchange_propagator_ode_and_group": {
+    "file": "QatlibQuantumMachineLearning/Papers/SteadyQClass19/HamiltonianAndDispersiveCircuit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.HamiltonianAndDispersiveCircuit",
+    "note": "**Theorem 1 (Exact Schrödinger Flow & One-Parameter Group Law for Eq. (1))**:\nFor all `J, h : ℝ`:\n(i) `exchangeHam J h` is Hermitian (`Hᴴ = H`);\n(ii) `exchangeUnitary 0 0 = 1`;\n(iii) Entrywise Schrödinger ODE: for every `τ : ℝ` and every matrix index `p, q : Fin 2 × Fin 2`,\n      `HasDerivAt (fun t => exchangeUnitary (J * t) (h * t) p q)\n                  ((-Complex.I) * (exchangeHam J h * exchangeUnitary (J * τ) (h * τ)) p q) τ`;\n(iv) Exact group law: `exchangeUnitary (γ₁ + γ₂) (φ₁ + φ₂) = exchangeUnitary γ₁ φ₁ * exchangeUnitary γ₂ φ₂`\n     and `exchangeUnitary (-γ) (-φ) = (exchangeUnitary γ φ)ᴴ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SteadyQClass19"
+      }
+    ],
+    "statement": "theorem eq1_exchange_propagator_ode_and_group : ∀ (J h : ℝ),\n  (QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeHam J h).IsHermitian ∧\n    QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary 0 0 = 1 ∧\n      (∀ (τ : ℝ) (p q : Fin 2 × Fin 2),\n          HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary (J * t) (h * t) p q)\n            (-Complex.I *\n              (QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeHam J h *\n                  QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary (J * τ) (h * τ))\n                p q)\n            τ) ∧\n        (∀ (γ₁ φ₁ γ₂ φ₂ : ℝ),\n            QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary (γ₁ + γ₂) (φ₁ + φ₂) =\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ₁ φ₁ *\n                QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ₂ φ₂) ∧\n          ∀ (γ φ : ℝ),\n            QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary (-γ) (-φ) =\n              (QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ φ).conjTranspose",
+    "statement_sha256": "e6691730f45272f16173da608ef9141fb85630e17d59d4b3f181392eae4b0c88"
+  },
   "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state": {
     "file": "QatlibQuantumMachineLearning/Papers/SteadyQClass19/CollisionSteadyState.lean",
     "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState",
@@ -83748,6 +83830,22 @@
     ],
     "statement": "theorem eq5_eq6_multi_reservoir_steady_state : ∀ {N : ℕ} (q γ z_R : Fin N → ℝ),\n  (∀ (i : Fin N), 0 ≤ q i) →\n    ∑ i, q i = 1 →\n      0 < ∑ i, q i * Real.sin (γ i) ^ 2 →\n        have S := ∑ i, q i * Real.sin (γ i) ^ 2;\n        have α := ∑ i, q i * Real.cos (γ i) ^ 2;\n        (α = 1 - S ∧ 0 ≤ α ∧ α < 1) ∧\n          (∀ (z : ℝ),\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.mixMagStep q γ z_R z = z ↔\n                z = QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R) ∧\n            (∀ (z_0 : ℝ) (n : ℕ),\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.mixMagStep q γ z_R)^[n] z_0 -\n                    QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R =\n                  (1 - S) ^ n * (z_0 - QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R)) ∧\n              ∀ (γ_0 : ℝ),\n                (∀ (i : Fin N), γ i = γ_0) →\n                  QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R = ∑ i, q i * z_R i",
     "statement_sha256": "83b5dff76d93740480ebf8148f53c8e94f5bbafea47481f6f4f619bf2fa10754"
+  },
+  "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq8_eq9_three_qubit_dispersive_circuit": {
+    "file": "QatlibQuantumMachineLearning/Papers/SteadyQClass19/HamiltonianAndDispersiveCircuit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.HamiltonianAndDispersiveCircuit",
+    "note": "**Theorem 2 (Three-Qubit Dispersive Transmon-CPW Circuit Model, Sec. 3.3, Eqs. (8)–(9), Fig. 6)**:\n(i) Eq. (8) symmetry: `dispersiveCoupling g₁ g₂ Δ₁ Δ₂ = dispersiveCoupling g₂ g₁ Δ₂ Δ₁`;\n(ii) Eq. (9) 3-qubit effective Hamiltonian `dispersiveHam3 ω₁ ω₂ ω₃ J₁₂ J₁₃` is Hermitian and\n     has zero direct `Q₂–Q₃` transition matrix elements (`⟨0,0,1|H|0,1,0⟩ = 0`, `⟨1,0,1|H|1,1,0⟩ = 0`);\n(iii) Active-switch reduction: when `J₁₃ = 0` and `ω₁ = ω₂ = h`, `dispersiveHam3 h h ω₃ J₁₂ 0`\n      equals `exchangeHam J₁₂ h ⊗ I_{Q₃} + (ω₃/2) I_{Q₁Q₂} ⊗ σ_z^{Q₃}` entrywise;\n(iv) Switched 3-qubit collision circuit: `switchedUnitaryQ2 γ φ φ₃` is unitary on `ℂ⁸`, and for\n     any system state `ρ_S`, reservoir-2 state `ρ_R₂`, and unit-trace idling reservoir-3 state\n     `ρ_R₃` (`Tr(ρ_R₃) = 1`), tracing out `(Q₂, Q₃)` recovers `collisionChan γ φ ρ_S ρ_R₂`\n     identically (independent of the idling phase `φ₃` and state `ρ_R₃`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SteadyQClass19"
+      }
+    ],
+    "statement": "theorem eq8_eq9_three_qubit_dispersive_circuit : (∀ (g₁ g₂ Δ₁ Δ₂ : ℝ),\n    QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveCoupling g₁ g₂ Δ₁ Δ₂ =\n      QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveCoupling g₂ g₁ Δ₂ Δ₁) ∧\n  (∀ (ω₁ ω₂ ω₃ J₁₂ J₁₃ : ℝ),\n      (QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveHam3 ω₁ ω₂ ω₃ J₁₂ J₁₃).IsHermitian ∧\n        QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveHam3 ω₁ ω₂ ω₃ J₁₂ J₁₃ (0, 0, 1) (0, 1, 0) = 0 ∧\n          QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveHam3 ω₁ ω₂ ω₃ J₁₂ J₁₃ (1, 0, 1) (1, 1, 0) = 0) ∧\n    (∀ (h ω₃ J₁₂ : ℝ) (p q : Fin 2 × Fin 2 × Fin 2),\n        QatlibQuantumMachineLearning.Papers.SteadyQClass19.dispersiveHam3 h h ω₃ J₁₂ 0 p q =\n          QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeHam J₁₂ h (p.1, p.2.1) (q.1, q.2.1) *\n              1 p.2.2 q.2.2 +\n            ↑(ω₃ / 2) *\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.kron3 1 1\n                QatlibQuantumMachineLearning.Papers.SteadyQClass19.pauliZ p q) ∧\n      ∀ (γ φ φ₃ : ℝ) (ρ_S ρ_R₂ ρ_R₃ : Matrix (Fin 2) (Fin 2) ℂ),\n        (QatlibQuantumMachineLearning.Papers.SteadyQClass19.switchedUnitaryQ2 γ φ φ₃).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.switchedUnitaryQ2 γ φ φ₃ =\n            1 ∧\n          (ρ_R₃.trace = 1 →\n            QatlibQuantumMachineLearning.Papers.SteadyQClass19.trRes23\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.switchedUnitaryQ2 γ φ φ₃ *\n                    QatlibQuantumMachineLearning.Papers.SteadyQClass19.kron3 ρ_S ρ_R₂ ρ_R₃ *\n                  (QatlibQuantumMachineLearning.Papers.SteadyQClass19.switchedUnitaryQ2 γ φ φ₃).conjTranspose) =\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.collisionChan γ φ ρ_S ρ_R₂)",
+    "statement_sha256": "484c9ed36568df2c308e8b9b768ba18d6592cf70f5004857409a0c6ee96d1b15"
   },
   "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity": {
     "file": "QatlibQuantumMachineLearning/Papers/SteadyQClass19/CollisionSteadyState.lean",

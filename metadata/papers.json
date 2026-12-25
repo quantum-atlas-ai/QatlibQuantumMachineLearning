@@ -28,10 +28,11 @@
     "doi": "10.48550/arXiv.quant-ph/0107012",
     "file": "metadata/papers/AltaiskyQNN01.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence"
+      "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
+      "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.OpticalCircuitSynthesis"
     ],
     "supplemental_results": 0,
-    "theorems": 4,
+    "theorems": 6,
     "title": "Quantum neural network",
     "year": "2001"
   },
@@ -2119,10 +2120,11 @@
     "doi": "10.48550/arXiv.1911.12021",
     "file": "metadata/papers/NuclearSpinQK19.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.DoubleQuantumCircuit",
       "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 5,
     "title": "Experimental quantum kernel machine learning with nuclear spins in a solid",
     "year": "2019"
   },
@@ -3538,10 +3540,11 @@
     "doi": "10.48550/arXiv.1810.02261",
     "file": "metadata/papers/SteadyQClass19.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState"
+      "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState",
+      "QatlibQuantumMachineLearning.Papers.SteadyQClass19.HamiltonianAndDispersiveCircuit"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 5,
     "title": "A steady state quantum classifier",
     "year": "2019"
   },
