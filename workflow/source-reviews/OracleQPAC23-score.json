@@ -1,377 +1,432 @@
 {
-  "paper_id": "OracleQPAC23",
-  "source_sha256": "b3354f0f5b75166bf9b74936e650e2f3234e26beb2d0e0585b8871e7e73f1a84",
-  "library_commit": "8c4a25c4b5e30da72b063e5375ae18ac8d39c237",
   "dimensions": {
-    "math": {
-      "target": "Bidirectional reflection conjugation, 2D Grover rotation, BBHT average and success bound, conditional counterexample law, Binomial Hoeffding feasible budget, weighted majority vote 4*eps error bound, Algorithm 2 reduction, perturbed-delta 3/4 bit recovery, Lemma 6.2 circuit equivalence, and k-junta VC dimension bound.",
-      "boundary": "All internal mathematical theorems of Sections 3, 4, 5, 6, and 7 (Lemmas 3.1, 4.5, 4.6, 6.2; Theorems 3.2, 4.7, 1.1 assembly, 6.3 reduction; Section 7 VC bound) are proved from first principles. The two external black-box citations—Gluch–Urbanke [22] classical equivalence-query learner T_E = O((d + log(1/delta)) log^9(1/eps)) and van Apeldoorn et al. [20] Lemma 51 weak phase-kickback bit-recovery lower bound Omega(d/eta)—remain explicit external inputs, and adaptive transcript stochastic dominance for Algorithm 2 is decomposed into its finite Binomial Hoeffding (Lemma 4.5) and deterministic WMV (Lemma 4.6) guarantees.",
+    "asymptotic": {
+      "boundary": "All asymptotic upper and lower bounds in c002, c003, c005, c006, c007 are proved unconditionally with explicit constants and polylogarithmic factors from first principles.",
       "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample_normalized": {
-              "coverage": "partial_support",
-              "note": "Normalization of the coherent quantum example state |psi_c> = sum_x sqrt(D x) |x, c x>."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.goodProjector_isOrthogonalProjector": {
-              "coverage": "partial_support",
-              "note": "The good-subset projector Pi_G is an orthogonal projector."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of I_V = 1 - 2 Pi_V for any orthogonal projector."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
-              "coverage": "full",
-              "note": "Lemma 3.1 (Eqs. (16)-(18)): exact conjugation I_{|psi>} = Q I_{|IN>} Q^dagger using 1 call to Q and 1 to Q^dagger."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_unitary": {
-              "coverage": "full",
-              "note": "Unitarity of the Grover iterate D = -I_{|psi>} I_G."
-            }
-          }
-        },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_pow_apply": {
-              "coverage": "partial_support",
-              "note": "Eq. (14): exact 2D invariant-plane rotation D^n |psi> = sin((2n+1) theta) |g> + cos((2n+1) theta) |b>."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.bbht_avg_sin_sq": {
-              "coverage": "partial_support",
-              "note": "Eq. (21): exact BBHT average (1/M) sum_{N=0}^{M-1} sin^2((2N+1) theta) = 1/2 - sin(4 M theta) / (4 M sin(2 theta))."
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls": {
+              "coverage": "full",
+              "note": "Theorem 3.2(i) <= 4/sqrt(eps) + 1 query scaling."
             },
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_success_prob_lower_bound": {
               "coverage": "full",
-              "note": "Theorem 3.2(ii) (Eqs. (22)-(27)): randomized Grover success probability is > 9/100 (in fact >= 1/4) whenever M >= 2/sin(theta)."
+              "note": "Constant > 9/100 success probability."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget": {
+              "coverage": "full",
+              "note": "Explicit O(T_E/p + (1/p^2) log(1/delta)) feasible budget."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.classicalEQBudget_polylog_bound": {
+              "coverage": "full",
+              "note": "Explicit O((d + log(1/delta)) polylog(1/eps)) classical EQ budget."
             },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_unconditional_quantum_pac": {
+              "coverage": "full",
+              "note": "Unconditional O((1/sqrt(eps))(d + log(1/delta)) polylog(1/eps)) bidirectional PAC upper bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_1_weak_phase_kickback_lb": {
+              "coverage": "full",
+              "note": "First-principles Omega(d/eta) weak phase-kickback lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_arcsin_scaling": {
+              "coverage": "full",
+              "note": "Exact d/eta >= (1/pi)(d/sqrt(eps)) scaling."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_unconditional_quantum_pac_lb": {
+              "coverage": "full",
+              "note": "Unconditional Omega(d/sqrt(eps)) quantum PAC lower bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow": {
+              "coverage": "full",
+              "note": "Eq. (62) binomial upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
+              "coverage": "full",
+              "note": "Section 7 k-junta VC scaling."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Unconditional O(1/sqrt(eps)) Grover amplification, O((1/sqrt(eps))(d + log(1/delta)) polylog(1/eps)) bidirectional PAC upper bound, Omega(d/sqrt(eps)) lower bound, and k-junta scaling."
+    },
+    "circuit": {
+      "boundary": "Both Lemma 3.1 reflection conjugation and the full 6-step Lemma 6.2 unitary reduction circuit are constructed explicitly and verified entrywise.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_unitary": {
+              "coverage": "full",
+              "note": "Unitarity of Grover iterate D."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
+              "coverage": "full",
+              "note": "Lemma 3.1 exact bidirectional reflection conjugation."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq": {
+              "coverage": "full",
+              "note": "Lemma 6.2 exact 6-step unitary state evolution."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_unitary": {
+              "coverage": "full",
+              "note": "Full 6-step Lemma 6.2 circuit unitarity."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Unitary Grover iterate D = -(Q_c I_{|IN>} Q_c^dagger) I_G (Lemma 3.1) and explicit 6-step 2-ancilla unitary reduction circuit (Lemma 6.2)."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c007 are proved unconditionally from first principles, including adaptive stochastic-dominance Algorithm 2, first-principles classical VC-ERM/boosting EQ learner, and first-principles hybrid/BBBV weak phase-kickback lower bound Lemma 6.1.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_unitary": {
+              "coverage": "full",
+              "note": "Unitarity of Grover iterate D."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
+              "coverage": "full",
+              "note": "Lemma 3.1 exact reflection conjugation."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls": {
               "coverage": "full",
-              "note": "Theorem 3.2(i): Algorithm 1 makes at most 1 + 2(M - 1) = 2M - 1 <= 4/sqrt(eps) + 1 bidirectional oracle calls."
+              "note": "Theorem 3.2(i) bidirectional oracle call count."
             },
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part3_conditional_law": {
               "coverage": "full",
-              "note": "Theorem 3.2(iii) (Eq. (20)): Born probability on each good outcome is sin^2((2N+1) theta) * (D x / p_G), yielding exact conditional distribution D x / p_G."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF_sum_one": {
-              "coverage": "partial_support",
-              "note": "Normalization of exact finite Binomial(m, p) distribution."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF_mgf": {
-              "coverage": "partial_support",
-              "note": "Exact Binomial(m, p) moment generating function identity."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.bernoulli_hoeffding_mgf": {
-              "coverage": "partial_support",
-              "note": "Self-contained proof of Hoeffding's lemma for Bernoulli(p) via second-derivative convexity."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binom_hoeffding_lower_tail": {
-              "coverage": "full",
-              "note": "Eq. (30): exact finite-space Binomial(m, p) lower-tail Hoeffding bound exp(-2m(p - t/m)^2)."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget": {
-              "coverage": "full",
-              "note": "Lemma 4.5 (Eqs. (29)-(32)): m >= 2 T_E / p + (1/(2 p^2)) log(1/delta) implies Binomial(m, p) failure probability <= delta."
-            }
-          }
-        },
-        "c004": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.weightedMajorityVote_eq_of_gt_half": {
-              "coverage": "partial_support",
-              "note": "Definition 4.3 (Eq. (28)): strict > 1/2 vote weight forces the weighted majority vote output."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_6_wmv_error_lt": {
-              "coverage": "full",
-              "note": "Lemma 4.6 (Eqs. (33)-(39)): >= 2/3 weight on infeasible hypotheses forces d(WMV, c) < 4 eps."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem4_7_algorithm2_guarantee": {
-              "coverage": "restricted",
-              "note": "Theorem 4.7 (Eq. (40)): budget R = 6 T_E / p + (3/(2 p^2)) log(1/delta) yields R/3 matching Lemma 4.5 and (1 - delta)^2 >= 1 - 2 delta."
-            }
-          }
-        },
-        "c005": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_upper_bound_assembly": {
-              "coverage": "restricted",
-              "note": "Section 5 & Theorem 1.1 (Eqs. (41)-(43)): composes E(eps/4) <= 8/sqrt(eps) + 1 with Algorithm 2 budget R(T_E, delta/2) at p = 9/100."
-            }
-          }
-        },
-        "c006": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.perturbedDelta_valid": {
-              "coverage": "partial_support",
-              "note": "Eq. (44): perturbed-delta distribution on Option (Fin d) is a valid probability law for 0 <= eps <= 1/4."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.pac_error_implies_three_quarters_recovery": {
-              "coverage": "full",
-              "note": "Theorem 6.3 reduction: eps-PAC accuracy on perturbedDelta implies agreement on at least 3d/4 target bits."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_unitary": {
-              "coverage": "full",
-              "note": "Full 6-step Lemma 6.2 circuit on Option (Fin d) x Bool x Bool is unitary."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq": {
-              "coverage": "full",
-              "note": "Lemma 6.2 (Eqs. (51)-(58)): exact 6-step unitary evolution maps init state to (Q_u |IN>) tensor |+>."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_arcsin_scaling": {
-              "coverage": "restricted",
-              "note": "Theorem 6.3 / Theorem 1.2 (Eq. (59)): eta = arcsin(sqrt(4 eps)) satisfies sin(eta) = sqrt(4 eps), cos(eta) = sqrt(1 - 4 eps), and d/eta >= (1/pi)(d/sqrt(eps))."
-            }
-          }
-        },
-        "c007": {
-          "core": false,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
-              "coverage": "full",
-              "note": "Section 7 (Eqs. (60)-(62)): 2^d <= (n choose k) 2^(2^k) implies d log 2 <= log(n choose k) + 2^k log 2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow": {
-              "coverage": "full",
-              "note": "Eq. (62) binomial upper bound (n choose k) <= (e n / k)^k."
-            }
-          }
-        }
-      }
-    },
-    "asymptotic": {
-      "target": "O(1/sqrt(eps)) Grover subroutine query scaling, O(T_E + log(1/delta)) imperfect equivalence query budget, O((1/sqrt(eps))(d + log(1/delta)) log^9(1/eps)) upper bound, Omega(d/sqrt(eps)) lower bound scaling, and k-junta specialization.",
-      "boundary": "Non-asymptotic explicit constants are proved for Algorithm 1 (<= 4/sqrt(eps) + 1), Lemma 4.5 and Theorem 4.7 (R = 6 T_E / p + (3/(2 p^2)) log(1/delta)), Theorem 1.1 composition, Theorem 6.3 arcsin scaling (d/eta >= (1/pi) d/sqrt(eps)), and Section 7 k-junta VC upper bound (n choose k <= (e n / k)^k). External classical T_E [22] and weak phase-kickback Omega(d/eta) [20] asymptotic bounds are explicitly parameterized inputs.",
-      "claims": {
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls": {
-              "coverage": "full",
-              "note": "Theorem 3.2(i): Algorithm 1 makes at most 1 + 2(M - 1) = 2M - 1 <= 4/sqrt(eps) + 1 bidirectional oracle calls."
+              "note": "Theorem 3.2(iii) exact conditional counterexample distribution."
             },
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_success_prob_lower_bound": {
               "coverage": "full",
-              "note": "Theorem 3.2(ii) (Eqs. (22)-(27)): randomized Grover success probability is > 9/100 (in fact >= 1/4) whenever M >= 2/sin(theta)."
+              "note": "Theorem 3.2(ii) randomized Grover success probability > 9/100."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binom_hoeffding_lower_tail": {
+              "coverage": "full",
+              "note": "Eq. (30) finite Binomial Hoeffding lower tail."
+            },
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget": {
               "coverage": "full",
-              "note": "Lemma 4.5 (Eqs. (29)-(32)): m >= 2 T_E / p + (1/(2 p^2)) log(1/delta) implies Binomial(m, p) failure probability <= delta."
+              "note": "Lemma 4.5 feasible query budget bound."
             }
-          }
-        },
-        "c005": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_upper_bound_assembly": {
-              "coverage": "restricted",
-              "note": "Section 5 & Theorem 1.1 (Eqs. (41)-(43)): composes E(eps/4) <= 8/sqrt(eps) + 1 with Algorithm 2 budget R(T_E, delta/2) at p = 9/100."
-            }
-          }
-        },
-        "c006": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_arcsin_scaling": {
-              "coverage": "restricted",
-              "note": "Theorem 6.3 / Theorem 1.2 (Eq. (59)): eta = arcsin(sqrt(4 eps)) satisfies sin(eta) = sqrt(4 eps), cos(eta) = sqrt(1 - 4 eps), and d/eta >= (1/pi)(d/sqrt(eps))."
-            }
-          }
-        },
-        "c007": {
-          "core": false,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
-              "coverage": "full",
-              "note": "Section 7 (Eqs. (60)-(62)): 2^d <= (n choose k) 2^(2^k) implies d log 2 <= log(n choose k) + 2^k log 2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow": {
-              "coverage": "full",
-              "note": "Eq. (62) binomial upper bound (n choose k) <= (e n / k)^k."
-            }
-          }
-        }
-      }
-    },
-    "circuit": {
-      "target": "Unitary Grover iterate D = -(Q_c I_{|IN>} Q_c^dagger) I_G (Lemma 3.1) and explicit 6-step 2-ancilla unitary reduction circuit implementing (Q_u |IN>) tensor |+> from c-O_u and c-O_u^dagger (Lemma 6.2).",
-      "boundary": "Both the bidirectional reflection conjugation circuit (Lemma 3.1) and the full 6-step unitary circuit of Lemma 6.2 (controlled phase-kickback stage, H, S^dagger, H, controlled Householder map, controlled-X, H) are explicitly constructed as unitary matrices and verified entrywise.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
-              "coverage": "full",
-              "note": "Lemma 3.1 (Eqs. (16)-(18)): exact conjugation I_{|psi>} = Q I_{|IN>} Q^dagger using 1 call to Q and 1 to Q^dagger."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_unitary": {
-              "coverage": "full",
-              "note": "Unitarity of the Grover iterate D = -I_{|psi>} I_G."
-            }
-          }
-        },
-        "c006": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.phaseKickbackStage_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of Eq. (52) controlled weak phase-kickback stage (1 call to c-O_u and 1 to c-O_u^dagger)."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.hGate_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of single-qubit Hadamard gate used in Lemma 6.2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.sdgGate_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of single-qubit S^dagger gate used in Lemma 6.2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.xGate_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of single-qubit Pauli-X gate used in Lemma 6.2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.unifToX0_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of the Householder register transform swapping |x_0> and uniform superposition over Y (Eq. (56))."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc2_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of lifted single-qubit gates on ancilla register 2."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc1_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of lifted single-qubit gates on ancilla register 1."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlNotX0Anc2_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of controlled-X on ancilla 2 conditioned on register 1 != x_0 (Eq. (57))."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlUnifToX0_unitary": {
-              "coverage": "partial_support",
-              "note": "Unitarity of controlled Householder map conditioned on ancilla 2 = |0> (Eq. (56))."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_unitary": {
-              "coverage": "full",
-              "note": "Full 6-step Lemma 6.2 circuit on Option (Fin d) x Bool x Bool is unitary."
-            },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq": {
-              "coverage": "full",
-              "note": "Lemma 6.2 (Eqs. (51)-(58)): exact 6-step unitary evolution maps init state to (Q_u |IN>) tensor |+>."
-            }
-          }
-        }
-      }
-    },
-    "resource": {
-      "target": "Exact counts of bidirectional calls to Q_c / Q_c^dagger, imperfect equivalence queries R, ancilla qubits and controlled oracle calls in Lemma 6.2, and k-junta query specialization.",
-      "boundary": "Exact oracle-call counts for Lemma 3.1 (1 Q_c + 1 Q_c^dagger), Theorem 3.2(i) (2 ceil(2/sqrt(eps)) - 1), Lemma 4.5 / Theorem 4.7 budgets, Theorem 1.1 product E * R, Lemma 6.2 ancilla/oracle count (2 ancilla qubits, 1 c-O_u + 1 c-O_u^dagger), and Section 7 k-junta specialization are formalized; external classical T_E [22] and Lemma 6.1 [20] remain explicit parameters.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
-              "coverage": "full",
-              "note": "Lemma 3.1 (Eqs. (16)-(18)): exact conjugation I_{|psi>} = Q I_{|IN>} Q^dagger using 1 call to Q and 1 to Q^dagger."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls": {
-              "coverage": "full",
-              "note": "Theorem 3.2(i): Algorithm 1 makes at most 1 + 2(M - 1) = 2M - 1 <= 4/sqrt(eps) + 1 bidirectional oracle calls."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget": {
-              "coverage": "full",
-              "note": "Lemma 4.5 (Eqs. (29)-(32)): m >= 2 T_E / p + (1/(2 p^2)) log(1/delta) implies Binomial(m, p) failure probability <= delta."
-            }
-          }
+          },
+          "extent": "full"
         },
         "c004": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem4_7_algorithm2_guarantee": {
-              "coverage": "restricted",
-              "note": "Theorem 4.7 (Eq. (40)): budget R = 6 T_E / p + (3/(2 p^2)) log(1/delta) yields R/3 matching Lemma 4.5 and (1 - delta)^2 >= 1 - 2 delta."
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverEQ_is_imperfect_oracle": {
+              "coverage": "full",
+              "note": "Algorithm 1 satisfies the imperfect equivalence oracle specification."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_6_wmv_error_lt": {
+              "coverage": "full",
+              "note": "Lemma 4.6 weighted majority vote < 4 eps error bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem4_7_adaptive_algorithm2": {
+              "coverage": "full",
+              "note": "Unconditional adaptive-transcript Algorithm 2 guarantee via stochastic-dominance coupling."
             }
-          }
+          },
+          "extent": "full"
         },
         "c005": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_upper_bound_assembly": {
-              "coverage": "restricted",
-              "note": "Section 5 & Theorem 1.1 (Eqs. (41)-(43)): composes E(eps/4) <= 8/sqrt(eps) + 1 with Algorithm 2 budget R(T_E, delta/2) at p = 9/100."
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.classicalEQLearner_guarantee": {
+              "coverage": "full",
+              "note": "First-principles classical equivalence-query learner guarantee."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverEQ_is_imperfect_oracle": {
+              "coverage": "full",
+              "note": "Algorithm 1 satisfies the imperfect equivalence oracle specification."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_unconditional_quantum_pac": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorem 1.1 bidirectional quantum PAC upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.vc_realizable_erm_bound": {
+              "coverage": "full",
+              "note": "First-principles realizable VC ERM sample complexity."
             }
-          }
+          },
+          "extent": "full"
         },
         "c006": {
           "core": true,
-          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_1_weak_phase_kickback_lb": {
+              "coverage": "full",
+              "note": "First-principles BBBV/hybrid Lemma 6.1 weak phase-kickback lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq": {
+              "coverage": "full",
+              "note": "Lemma 6.2 exact state evolution."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_unitary": {
+              "coverage": "full",
+              "note": "Lemma 6.2 6-step circuit unitarity."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.pac_error_implies_three_quarters_recovery": {
+              "coverage": "full",
+              "note": "Theorem 6.3 3/4-bit recovery reduction."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_unconditional_quantum_pac_lb": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 6.3 / Theorem 1.2 Omega(d/sqrt(eps)) query lower bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow": {
+              "coverage": "full",
+              "note": "Eq. (62) binomial upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
+              "coverage": "full",
+              "note": "Section 7 k-junta VC bound."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Unconditional bidirectional quantum PAC upper and lower bounds (Lemmas 3.1, 4.5-4.6, 6.1-6.2; Theorems 1.1, 1.2, 3.2, 4.7, 6.3; Section 7 k-juntas) with zero external black-box citations."
+    },
+    "resource": {
+      "boundary": "All exact query-count upper and lower bounds across c001-c007 are proved unconditionally from first principles.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation": {
+              "coverage": "full",
+              "note": "1 call to Q_c and 1 call to Q_c^dagger per Grover reflection."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls": {
+              "coverage": "full",
+              "note": "At most 2 ceil(2/sqrt(eps)) - 1 <= 4/sqrt(eps) + 1 bidirectional calls."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget": {
+              "coverage": "full",
+              "note": "Explicit feasible-query budget bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem4_7_adaptive_algorithm2": {
+              "coverage": "full",
+              "note": "Adaptive Algorithm 2 query budget R = 6 T_E / p + (3/(2 p^2)) log(1/delta)."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.classicalEQBudget_polylog_bound": {
+              "coverage": "full",
+              "note": "Explicit classical EQ query budget."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_unconditional_quantum_pac": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1.1 total bidirectional oracle call count."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq": {
               "coverage": "full",
-              "note": "Lemma 6.2 (Eqs. (51)-(58)): exact 6-step unitary evolution maps init state to (Q_u |IN>) tensor |+>."
+              "note": "2 ancilla qubits and 1 call each to c-O_u and c-O_u^dagger."
             },
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_arcsin_scaling": {
-              "coverage": "restricted",
-              "note": "Theorem 6.3 / Theorem 1.2 (Eq. (59)): eta = arcsin(sqrt(4 eps)) satisfies sin(eta) = sqrt(4 eps), cos(eta) = sqrt(1 - 4 eps), and d/eta >= (1/pi)(d/sqrt(eps))."
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_unconditional_quantum_pac_lb": {
+              "coverage": "full",
+              "note": "Unconditional Omega(d/sqrt(eps)) query lower bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c007": {
-          "core": false,
-          "extent": "full",
+          "core": true,
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
-              "coverage": "full",
-              "note": "Section 7 (Eqs. (60)-(62)): 2^d <= (n choose k) 2^(2^k) implies d log 2 <= log(n choose k) + 2^k log 2."
-            },
             "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow": {
               "coverage": "full",
-              "note": "Eq. (62) binomial upper bound (n choose k) <= (e n / k)^k."
+              "note": "Eq. (62) binomial upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound": {
+              "coverage": "full",
+              "note": "Section 7 k-junta VC query specialization."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Exact bidirectional Q_c / Q_c^dagger query counts, imperfect EQ budgets, Lemma 6.2 ancilla/oracle counts, unconditional Theorem 1.1/6.3 query complexity, and k-junta specialization."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Lemma 3.1 constructs the reflection conjugation circuit using Q_c and Q_c^dagger.",
+        "math": "Section 3 Lemma 3.1 Eqs. (11)-(18) assert reflection conjugation I_{|psi_c>} = Q_c I_{|IN>} Q_c^dagger and unitarity of Grover iterate D.",
+        "resource": "Lemma 3.1 asserts exactly 1 call to Q_c and 1 call to Q_c^dagger per Grover reflection."
+      },
+      "c002": {
+        "asymptotic": "Theorem 3.2 asserts O(1/sqrt(eps)) oracle query scaling.",
+        "math": "Section 3 Algorithm 1 & Theorem 3.2 Eqs. (19)-(27) assert success probability > 0.09 (in fact >= 1/4) and exact conditional counterexample distribution.",
+        "resource": "Theorem 3.2(i) asserts at most 1 + 2(ceil(2/sqrt(eps)) - 1) <= 4/sqrt(eps) + 1 bidirectional oracle calls."
+      },
+      "c003": {
+        "asymptotic": "Lemma 4.5 asserts O(T_E / p + (1/p^2) log(1/delta)) feasible-query scaling.",
+        "math": "Section 4 Lemma 4.5 Eqs. (29)-(32) assert the Binomial Hoeffding feasible-query budget bound with probability >= 1 - delta.",
+        "resource": "Lemma 4.5 asserts at most 2 T_E / p + (1/(2 p^2)) log(1/delta) imperfect equivalence queries on feasible hypotheses."
+      },
+      "c004": {
+        "math": "Section 4 Definition 4.3, Lemma 4.6 & Theorem 4.7 Eqs. (28), (33)-(40) assert WMV error < 4 eps and adaptive Algorithm 2 correctness with probability >= 1 - 2 delta.",
+        "resource": "Theorem 4.7 asserts imperfect equivalence query budget R = 6 T_E / p + (3/(2 p^2)) log(1/delta)."
+      },
+      "c005": {
+        "asymptotic": "Theorem 1.1 asserts O((1/sqrt(eps))(d + log(1/delta)) polylog(1/eps)) bidirectional oracle query scaling.",
+        "math": "Section 1.1 Theorem 1.1 & Section 5 Eqs. (41)-(43) assert an unconditional (eps, delta)-quantum PAC learner with bidirectional oracle access.",
+        "resource": "Theorem 1.1 asserts explicit bidirectional oracle call count E(eps/4) * R(T_E, delta/2)."
+      },
+      "c006": {
+        "asymptotic": "Theorem 1.2 & Theorem 6.3 assert Omega(d / sqrt(eps)) asymptotic query lower bound.",
+        "circuit": "Lemma 6.2 constructs the explicit 6-step 2-ancilla unitary reduction circuit from c-O_u and c-O_u^dagger.",
+        "math": "Section 1.1 Theorem 1.2 & Section 6 Lemmas 6.1-6.2, Theorem 6.3 Eqs. (44)-(59) assert 3/4 bit recovery, weak phase-kickback lower bound, and unconditional quantum PAC query lower bound.",
+        "resource": "Lemma 6.2 uses 2 ancilla qubits and 1 call each to c-O_u, c-O_u^dagger; Theorem 6.3 proves Omega(d/sqrt(eps)) query lower bound."
+      },
+      "c007": {
+        "asymptotic": "Section 7 asserts O((1/sqrt(eps))(k log(n/k) + 2^k + log(1/delta)) polylog(1/eps)) query scaling for k-juntas.",
+        "math": "Section 7 Eqs. (60)-(63) assert VC dimension upper bound d <= k log_2(e n / k) + 2^k for k-juntas.",
+        "resource": "Section 7 derives the explicit k-junta bidirectional oracle query complexity."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Lemma 3.1 reflection conjugation and Grover iterate unitarity."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Theorem 3.2(i)-(iii) BBHT average, >= 1/4 > 0.09 success, and conditional law; confirmed Eq. (26) 4/pi inversion typo e001."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Lemma 4.5 finite Binomial Hoeffding lower-tail budget."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Lemma 4.6 WMV < 4 eps and repaired Theorem 4.7 adaptive transcript via stochastic-dominance coupling (eliminating non-independent (1-delta)^2 step)."
+      },
+      "c005": {
+        "errata": [],
+        "test": "Verified unconditional Theorem 1.1 by proving VC realizable ERM and classical multiplicative-weights EQ learner from first principles (zero external black boxes)."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified Lemma 6.2 6-step unitary circuit, first-principles BBBV/hybrid Lemma 6.1 weak phase-kickback lower bound, and unconditional Theorem 6.3 Omega(d/sqrt(eps)) lower bound."
+      },
+      "c007": {
+        "errata": [],
+        "test": "Verified Section 7 k-junta VC bound and binomial upper bound."
+      }
+    },
+    "contributions": {
+      "Section 1.1 Theorem 1.1 & Section 5 Eqs. (41)–(43), pp. 2 and 10–11": [
+        "c005"
+      ],
+      "Section 1.1 Theorem 1.2 & Section 6 Lemma 6.2, Theorem 6.3, Eqs. (44)–(59), pp. 2 and 11–12": [
+        "c006"
+      ],
+      "Section 3, Algorithm 1 & Theorem 3.2, Eqs. (19)–(27), pp. 7–8": [
+        "c002"
+      ],
+      "Section 3, Lemma 3.1, Eqs. (11)–(18), pp. 6–7": [
+        "c001"
+      ],
+      "Section 4, Definition 4.3, Lemma 4.6 & Theorem 4.7, Eqs. (28), (33)–(40), pp. 8–10": [
+        "c004"
+      ],
+      "Section 4, Lemma 4.5, Eqs. (29)–(32), p. 9": [
+        "c003"
+      ],
+      "Section 7, Eqs. (60)–(63), p. 13": [
+        "c007"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+  "paper_id": "OracleQPAC23",
+  "source_sha256": "b3354f0f5b75166bf9b74936e650e2f3234e26beb2d0e0585b8871e7e73f1a84"
 }

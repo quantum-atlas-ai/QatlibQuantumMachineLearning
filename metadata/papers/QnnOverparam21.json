@@ -1,6 +1,5 @@
 {
-  "id": "QnnOverparam21",
-  "title": "Theory of overparametrization in quantum neural networks",
+  "arxiv_id": "2109.11676",
   "authors": [
     "Martin Larocca",
     "Nathan Ju",
@@ -8,18 +7,7 @@
     "Patrick J. Coles",
     "M. Cerezo"
   ],
-  "year": "2021",
-  "venue": "LA-UR-21-29233",
-  "arxiv_id": "2109.11676",
-  "doi": "10.1038/s43588-023-00467-6",
   "cite_key": "QnnOverparam21",
-  "source": {
-    "kind": "paper",
-    "sha256": "4b7f3e251e802101f141a221514aaa81eaf576c2218521e5a7423bbd6293cf2c",
-    "url": "https://arxiv.org/pdf/2109.11676v1",
-    "version": "v1"
-  },
-  "summary": "This paper studies how the number of parameters controls trainability and capacity in quantum neural networks (QNNs) with periodic layered structure. Overparametrization is defined as the regime in which the quantum Fisher information matrices (QFIMs) of all training states simultaneously saturate their achievable ranks at a common point; the authors seek a critical parameter count M_c and bounds on rank, capacity and curvature. Using the dynamical Lie algebra g of the ansatz generators, its symmetry-restricted sector g_S, and a Baker-Campbell-Hausdorff analysis of dressed generators, they prove that each per-state QFIM rank is at most dim(g_S) (Theorem 1), that the two effective quantum dimensions obey D1,D2 <= dim(g_S) with D1 saturating under overparametrization (Theorem 2), that at a global optimum the Hessian rank for linear-observable losses is at most min(dim(g_S), 2dr-r^2-r) (Theorem 3), and that exact and phase-invariant unitary-compilation losses have Hessian rank at most dim(g) (Theorem 4). These bounds imply M_c >= max_mu R_mu and connect the overparametrization onset to capacity saturation and to the removal of spurious local minima; the algebraic treatment is extended to variational quantum algorithms and quantum optimal control. Numerical VQE, unitary-compilation and autoencoding experiments display a phase transition near M ~ dim(g_S). The results are rigorous upper bounds plus illustrative examples, not exact thresholds, general reachability proofs or convergence guarantees.",
   "claims": [
     {
       "aspects": [
@@ -137,131 +125,390 @@
       "statement": "The formula evaluates QFI through the Hessian of state-transfer infidelity with its reference vector frozen, then applies independent-angle or tied-occurrence shifts. The observable Hessian uses four signed evaluations per participating pair of slots. Compilation cost readout uses the Hilbert–Schmidt overlap test."
     }
   ],
-  "theorem_bindings": [
+  "coverage_claims": {
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper proves finite-dimensional Lie-algebraic rank upper bounds only; asymptotic M ~ dim(g_S) phase transitions are numerical observations rather than proved asymptotic theorems."
+    },
+    "circuit": {
+      "boundary": "Constructs and verifies gate-level TFIM HVA (CNOT-Rz-CNOT decomposition) and HEA circuits, exact shift-rule gradient/Hessian circuits, and explicit overlap-test readout circuits with confirmed typo/boundary errata e002/e004.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
+          "note": "Exact 4-shift mixed second partial derivative rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hea_circuit_compilation_and_resources",
+          "note": "Concrete n-qubit L-layer HEA Fig. 7(b) circuit compilation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hilbert_schmidt_test_readout_and_overhead",
+          "note": "Hilbert-Schmidt Test circuit for L2 compilation readout."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.involutive_gate_two_shift",
+          "note": "Exact two-shift rule for independent half-angle slots."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.loschmidt_echo_readout_and_overhead",
+          "note": "Loschmidt-echo compute-uncompute readout circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_eq_two_mul_infidelity_hessian_and_four_shift",
+          "note": "Exact F = 2 nabla^2 L and 4-shift QFIM evaluation rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.rzzGate_eq_cnot_rz_cnot",
+          "note": "Exact CNOT-Rz-CNOT decomposition of ZZ rotation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.shared_angle_parameter_shift",
+          "note": "Exact shared-angle parameter-shift derivative rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.swap_test_readout_and_overhead",
+          "note": "SWAP-test ancilla readout circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfim_hva_compilation_and_resources",
+          "note": "Concrete n-qubit open and closed TFIM HVA gate compilation."
+        }
+      ],
+      "rank": "A",
+      "target": "Concrete n-qubit open/closed TFIM HVA (Fig. 7a), concrete n-qubit L-layer HEA (Fig. 7b), shared-angle & 2-/4-shift differentiation, and Loschmidt-echo / SWAP-test / Hilbert-Schmidt Test overlap circuits (Supplement Sec. VII)."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c011 are proved unconditionally from first principles directly on periodic QNN unitaries and piecewise-constant QOC trajectories, with confirmed display typos e001/e003 documented via disjoint witnesses and repaired.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatzState_hasDerivAt",
+          "note": "Exact periodic QNN state derivative."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatzUnitary_hasDerivAt",
+          "note": "Exact periodic QNN unitary derivative."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem1_qfim_rank_le_dla_dim",
+          "note": "End-to-end Theorem 1 directly on periodic QNN unitaries."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem3_spectral_alignment_hessian",
+          "note": "End-to-end Theorem 3 spectral-alignment Hessian rank bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem4_compilation_hessians",
+          "note": "End-to-end Theorem 4 exact L1 and phase-invariant L2 compilation Hessian rank bounds."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.bch_second_order_expansion",
+          "note": "Second-order BCH expansion."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.braunstein_caves_and_theorem2",
+          "note": "First-principles Braunstein-Caves F_c <= Q and Theorem 2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv",
+          "note": "Constant Born-sum zero-derivative witness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_loss_zero_hessian_positive_qfim_witness",
+          "note": "Zero-Hessian positive-QFIM witness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.definition3_overparam_and_D1_saturation",
+          "note": "Definition 3 overparametrization M_c >= max_mu R_mu and D1 saturation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.dressedGen_mem_dla",
+          "note": "Dressed generators remain in the DLA."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.dynamicalLieAlgebra_skewHermitian_traceless",
+          "note": "DLA skew-Hermitian traceless subalgebra of su(d)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.exp_conj_eq_exp_ad",
+          "note": "Exact adjoint exponential identity Ad_{exp(tA)} = exp(t ad_A)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hilbert_schmidt_test_readout_and_overhead",
+          "note": "Hilbert-Schmidt Test identity computing |Tr(V^dagger U)|^2 / d^2 for L2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.lieSubalgebra_exp_conj_mem",
+          "note": "Adjoint invariance of Lie subalgebras."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.linearObservableLoss_hasDerivAt",
+          "note": "Exact first derivative of linear observable loss."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.linearObservableLoss_hessian_hasDerivAt",
+          "note": "Exact Hessian of linear observable loss."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_eq_four_cov",
+          "note": "Pure-state QFIM = 4 * generator covariance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_symm_and_psd",
+          "note": "QFIM symmetry and positive semidefiniteness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_rank_le_orbit_tangent_dim",
+          "note": "Definition 4 orbit-tangent dimension QFIM rank bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qoc_schrodinger_and_qfim_rank_bound",
+          "note": "Continuous-time piecewise-constant Schrodinger QOC ODE, Duhamel tangent in DLA, and QFIM rank bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.symmetry_compression_preserves_structure",
+          "note": "Symmetry-sector eigenspace compression preserves Lie brackets."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem1_qfim_rank_le_dla_dim",
+          "note": "Algebraic Theorem 1 QFIM factorization rank bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem2_capacity_bounds",
+          "note": "Theorem 2 capacity bounds D1, D2 <= dim g_S."
+        }
+      ],
+      "rank": "A",
+      "target": "Complete Lie-algebraic overparametrization theory (Definitions 1-4, BCH/adjoint closure, Theorems 1-4, constant-loss witness, first-principles Braunstein-Caves, and continuous-time QOC QFIM rank bound)."
+    },
+    "resource": {
+      "boundary": "Proves exact parameter/CZ/depth counts for TFIM HVA and HEA, Majorana DLA dimension upper bounds (with Eq. 19 boundary e004), overlap-test qubit/gate overheads, and O((M^2/eps^2) log(M^2/delta)) finite-shot Hoeffding sample complexity.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
+          "note": "Exact 4-evaluation mixed Hessian shift cost."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hea_circuit_compilation_and_resources",
+          "note": "Exact HEA 2n + L(4n-4) parameters, L(n-1) CZ gates, depth 2 + 6L."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hilbert_schmidt_test_readout_and_overhead",
+          "note": "Hilbert-Schmidt Test qubit and gate overhead."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.loschmidt_echo_readout_and_overhead",
+          "note": "Loschmidt-echo gate and depth overhead."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_hessian_shot_complexity",
+          "note": "Finite-shot Hoeffding sample complexity O((M^2/eps^2) log(M^2/delta)) for M x M QFIM/Hessian."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.swap_test_readout_and_overhead",
+          "note": "SWAP-test ancilla and controlled-SWAP overhead."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfimClosed_parityPlus_dla_finrank_le",
+          "note": "Closed-chain TFIM parity-+1 DLA dimension <= n + floor(n/2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfimOpen_dla_finrank_le_sq",
+          "note": "Open-chain TFIM DLA dimension <= n^2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfim_hva_compilation_and_resources",
+          "note": "Exact TFIM HVA gate and parameter counts."
+        }
+      ],
+      "rank": "A",
+      "target": "Exact TFIM HVA and HEA parameter, gate, and depth counts, Majorana DLA dimension bounds, overlap-test circuit overhead, and finite-shot QFIM/Hessian sample complexity."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+    "status": "reviewed"
+  },
+  "doi": "10.1038/s43588-023-00467-6",
+  "errata": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner_hermitian_real",
+      "assessment": {
+        "basis": "For a 1-qubit Rx(theta)|0> ansatz, the true QFIM is +1 whereas the printed -2 formula gives -1/2; machine-checked by erratum_eq27_eq59_qfim_sign_factor_witness.",
+        "status": "confirmed"
+      },
       "claims": [
         "c003"
       ],
-      "note": "Helper: expectation <psi, H psi> is real for Hermitian H."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_eq_four_cov",
-      "claims": [
-        "c003"
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/TFIMAndHEACompilationAndDLA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq27_eq59_qfim_sign_factor_witness"
+        }
       ],
-      "note": "Section II.B Eq. (6) / Eq. (58): pure-state QFIM equals 4 times generator covariance."
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.11676v1"
+        ],
+        "locator": "Methods Eq. (27), p. 11; Supplement Eq. (59), p. 21"
+      },
+      "summary": "Eqs. (27) and (59) print F = -2 sum_{m != psi} (R_{m,psi} R_{m,psi}^T + I_{m,psi} I_{m,psi}^T) (negative semidefinite) instead of the true positive semidefinite factor +4."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_symm_and_psd",
+      "assessment": {
+        "basis": "For 1-qubit Rx(theta)|0>, L(theta) = 1 - cos^2(theta/2) has L''(0) = 1/2, so true QFIM F = 1 = 2 L''(0) whereas (1/2) L''(0) = 1/4; machine-checked by erratum_eq93_eq100_qfim_infidelity_factor4_witness.",
+        "status": "confirmed"
+      },
       "claims": [
-        "c003"
+        "c014"
       ],
-      "note": "Section II.B: symmetry and positive semidefiniteness of the pure-state QFIM."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.factored_matrix_rank_le",
-      "claims": [
-        "c004",
-        "c005"
+      "classification": "typo",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/TFIMAndHEACompilationAndDLA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq93_eq100_qfim_infidelity_factor4_witness"
+        }
       ],
-      "note": "Algebraic core of Theorem 1 & Definition 3: rank(C G C^T) <= d_g and <= M."
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.11676v1"
+        ],
+        "locator": "Supplement Section VII, Eqs. (93), (98), (100), pp. 28-29"
+      },
+      "summary": "Supplement Eqs. (93), (98), and (100) write F = (1/2) nabla^2 L and a 4-shift prefactor of 1/8, conflating the Fubini-Study metric g = (1/4) F with the QFIM F; the true identities are F = 2 nabla^2 L and prefactor 1/2."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem1_qfim_rank_le_dla_dim",
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq76_eq88_eq91_hessian_signs_witness on explicit 1-qubit global-minimum witnesses (giving -4 vs +4 for Eqs. 76 & 88, and -4 vs 0 for Eq. 91 with H = I). The Hessian rank bounds of Theorems 3 and 4 remain valid.",
+        "status": "confirmed"
+      },
       "claims": [
-        "c004",
-        "c005"
-      ],
-      "note": "Theorem 1 & Proposition 1 Eqs. (9), (25)-(31): QFIM factorization Q = C Q_B C^T yields rank(Q) <= dim g_S and <= M."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv",
-      "claims": [
-        "c007"
-      ],
-      "note": "Section IV Methods constant-loss example: Born probability sum is identically 1 with derivative 0."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.psd_le_rank_le",
-      "claims": [
-        "c008"
-      ],
-      "note": "Theorem 2 helper: PSD Loewner domination 0 <= A <= B implies ker(B) <= ker(A) and rank(A) <= rank(B)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem2_capacity_bounds",
-      "claims": [
-        "c008"
-      ],
-      "note": "Theorem 2 Eqs. (12)-(15), (65)-(72): D1 = rank(Q_bar) <= dim g_S and D2 = rank(F_c) <= dim g_S."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem3_spectral_alignment_hessian_rank",
-      "claims": [
-        "c009"
-      ],
-      "note": "Theorem 3 Eqs. (16)-(17), (73)-(84): spectral-alignment Hessian rank <= min(dim g_S, 2 d r - r^2 - r)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem4_compilation_hessian_rank",
-      "claims": [
+        "c009",
         "c010"
       ],
-      "note": "Theorem 4 Eqs. (85)-(91): exact and phase-invariant compilation Hessian rank <= dim g."
+      "classification": "typo",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/TFIMAndHEACompilationAndDLA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq76_eq88_eq91_hessian_signs_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.11676v1"
+        ],
+        "locator": "Supplement Sections IV-V, Eqs. (76), (88), (91), pp. 23-27"
+      },
+      "summary": "Supplement Eqs. (76), (88), and (91) carry overall minus signs in the optimal-point Hessian expressions of Theorems 3 and 4, and Eq. (91) additionally prints + instead of - in the phase-invariant trace centering term (yielding -4 instead of 0 for a global-phase generator)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
+      "assessment": {
+        "basis": "For odd n = 3, dim g^{closed}_{P=+1}(3) <= 3 + floor(3/2) = 4 < 4.5 = 3n/2; for n = 2, the wrap bond equals the open bond (tfimZZClosedGen 2 = 2 * tfimZZOpenGen 2) so dim g^{open}_{P=+1}(2) <= 3 < 4 = 2^2; machine-checked by erratum_eq19_closed_tfim_odd_n_and_open_n2_witness.",
+        "status": "confirmed"
+      },
       "claims": [
-        "c012",
-        "c013",
-        "c014"
+        "c012"
       ],
-      "note": "Supplement Section VII Eqs. (100)-(103): exact 4-shift mixed second partial derivative rule."
-    },
-    {
-      "claims": [
-        "c013"
+      "classification": "boundary",
+      "id": "e004",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/TFIMAndHEACompilationAndDLA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq19_closed_tfim_odd_n_and_open_n2_witness"
+        }
       ],
-      "fqn": "Qatlib.Papers.RiemCircuit26.ShiftRules.parameter_shift",
-      "note": "独立半角槽的两次移位读出。"
-    },
-    {
-      "claims": [
-        "c013",
-        "c014"
-      ],
-      "fqn": "Qatlib.Papers.RiemCircuit26.ShiftRules.hessian_second_xy_parameterShift",
-      "note": "对应 Eq. (101) 的两个独立半角槽，在零增量基点。"
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2109.11676v1"
+        ],
+        "locator": "Section III.A Eq. (19), p. 6; footnote [106], p. 18"
+      },
+      "summary": "Eq. (19) and footnote [106] state dim g^{closed}_{P=+1} = 3n/2 (non-integer for odd n) and dim g^{open} = n^2 without restricting n >= 3 (open) and even n (closed)."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "id": "QnnOverparam21",
   "relations": [
     {
       "kind": "cites",
-      "target": "NoisePlateau20",
-      "note": "Fixed PDF p. 16, bibliography [45]."
+      "note": "Fixed PDF p. 16, bibliography [45].",
+      "target": "NoisePlateau20"
     },
     {
       "kind": "cites",
-      "target": "BarrenPlateau18",
-      "note": "Fixed PDF p. 15, bibliography [33]."
+      "note": "Fixed PDF p. 15, bibliography [33].",
+      "target": "BarrenPlateau18"
     },
     {
       "kind": "cites",
-      "target": "CostPlateau20",
-      "note": "Fixed PDF p. 15, bibliography [34]."
+      "note": "Fixed PDF p. 15, bibliography [34].",
+      "target": "CostPlateau20"
     },
     {
       "kind": "cites",
-      "target": "QmlDataPower20",
-      "note": "Fixed PDF p. 15, bibliography [22]."
+      "note": "Fixed PDF p. 15, bibliography [22].",
+      "target": "QmlDataPower20"
     },
     {
       "kind": "cites",
-      "target": "PowerQnn20",
-      "note": "Fixed PDF p. 15, bibliography [24]."
+      "note": "Fixed PDF p. 15, bibliography [24].",
+      "target": "PowerQnn20"
     },
     {
       "kind": "cites",
@@ -904,86 +1151,393 @@
       "target": "extf2090784db58"
     }
   ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "Pure-state QFIM covariance identity/PSD, Theorem 1 & Proposition 1 QFIM rank <= dim g_S, constant-loss zero-derivative example, Theorem 2 capacity bounds D1, D2 <= dim g_S via Loewner kernel inclusion, Theorem 3 spectral-alignment Hessian rank bound, and Theorem 4 compilation Hessian rank bound.",
-      "boundary": "Formalizes the exact pure-state QFIM covariance identity, symmetry, and PSD property, exact DLA-basis factorization Q = C Q_B C^T proving Theorem 1 / Proposition 1 rank bounds, the constant Born-sum zero-derivative witness, a self-contained PSD Loewner-order kernel/rank monotonicity theorem proving Theorem 2 (D1, D2 <= dim g_S), and the factored rank bounds of Theorems 3 and 4. BCH series convergence (c002), Lie-group orbit reachability (c006), and QOC trajectory lifting (c011) remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_eq_four_cov",
-          "coverage": "full",
-          "note": "Pure-state QFIM = 4 * covariance."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_symm_and_psd",
-          "coverage": "full",
-          "note": "QFIM symmetry and PSD."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem1_qfim_rank_le_dla_dim",
-          "coverage": "full",
-          "note": "Theorem 1 & Proposition 1 rank bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv",
-          "coverage": "full",
-          "note": "Constant-loss zero-derivative example."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem2_capacity_bounds",
-          "coverage": "full",
-          "note": "Theorem 2 D1, D2 <= dim g_S."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem3_spectral_alignment_hessian_rank",
-          "coverage": "full",
-          "note": "Theorem 3 spectral-alignment Hessian rank."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem4_compilation_hessian_rank",
-          "coverage": "full",
-          "note": "Theorem 4 compilation Hessian rank."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The paper proves finite-dimensional Lie-algebraic rank upper bounds only; asymptotic M ~ dim(g_S) phase transitions are numerical observations rather than proved asymptotic theorems."
-    },
-    "resource": {
-      "rank": "C",
-      "target": "Exact periodic/HEA parameter counts and 4-evaluation mixed Hessian shift formula.",
-      "boundary": "Defines periodicParamCount = KL and heaParamCount = 2n + L(4n-4) and proves the exact 4-shift mixed second partial derivative rule; full gate/shot overhead for Hilbert-Schmidt overlap readout remains outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
-          "coverage": "full",
-          "note": "Exact 4-shift mixed second derivative rule."
-        }
-      ]
-    },
-    "circuit": {
-      "rank": "C",
-      "target": "Unitary invariance of Born sums and exact 4-shift differentiation of independent rotation slots.",
-      "boundary": "Proves constant Born-sum unitarity invariance and the 4-shift mixed partial derivative identity; concrete gate-level TFIM HVA and HEA circuit compilations remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv",
-          "coverage": "full",
-          "note": "Unitary invariance of summed Born probabilities."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
-          "coverage": "full",
-          "note": "Exact 4-shift mixed second derivative rule."
-        }
-      ]
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "4b7f3e251e802101f141a221514aaa81eaf576c2218521e5a7423bbd6293cf2c",
+    "url": "https://arxiv.org/pdf/2109.11676v1",
+    "version": "v1"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "6827de18a8f21f29d3a9bad5b83ee5f5efd1f709",
-    "note": "Independent domain-library formalization against arXiv:2109.11676v1 (sha256 4b7f3e251e802101f141a221514aaa81eaf576c2218521e5a7423bbd6293cf2c), upgrading central Qatlib metadata_only coverage with 11 machine-checked theorems covering the pure-state QFIM covariance identity and PSD property, Theorem 1 & Proposition 1 DLA rank factorization, the constant Born-sum zero-derivative witness, self-contained PSD Loewner kernel/rank monotonicity proving Theorem 2 (D1, D2 <= dim g_S), Theorems 3-4 Hessian rank bounds, and the exact 4-shift mixed second partial derivative rule."
-  }
+  "summary": "Complete first-principles formalization of Larocca et al., Theory of Overparametrization in Quantum Neural Networks (arXiv:2109.11676v1): periodic layered QNNs, skew-Hermitian traceless dynamical Lie algebras g <= su(d) and symmetry-sector compression, second-order BCH expansion and adjoint exponential closure Ad_{exp(tA)} = exp(t ad_A), exact unitary/state/loss calculus derivatives, Theorems 1-4 (QFIM rank <= dim g_S, Definition 3/4 overparametrization & orbit-dimension bounds, first-principles Braunstein-Caves F_c <= Q and capacity bounds D2 <= D1 <= dim g_S, spectral-alignment Hessian rank <= min(dim g_S, 2dr - r^2 - r), exact & phase-invariant unitary compilation Hessians), piecewise-constant Schrodinger QOC QFIM rank bound, concrete n-qubit open/closed TFIM HVA (CNOT-Rz-CNOT decomposition, Majorana DLA dimension bounds, shared-angle parameter shift) and HEA circuit compilations (2n + L(4n-4) parameters, L(n-1) CZ gates, depth 2 + 6L), exact infidelity-Hessian QFIM identity F = 2 nabla^2 L & 4-shift rule, Loschmidt-echo / SWAP-test / Hilbert-Schmidt Test circuits and finite-shot Hoeffding sample complexity, plus four machine-checked errata witnesses (e001-e004).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint witness for confirmed typo erratum e001: Eqs. (27)/(59) print -2 instead of +4 in the pure-state QFIM expansion."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Disjoint witness for confirmed typo erratum e002: Eqs. (93)/(98)/(100) conflate Fubini-Study metric g = F/4 with QFIM F."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "Disjoint witness for confirmed typo erratum e003: Eqs. (76)/(88)/(91) have overall minus signs and Eq. (91) flips the internal centering sign."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s004",
+      "statement": "Disjoint witness for confirmed boundary erratum e004: Eq. (19) closed TFIM 3n/2 is non-integer for odd n=3 (dim <= 4 < 4.5) and open n=2 collapses to dim <= 3 < 4."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner_hermitian_real",
+      "note": "Helper: expectation <psi, H psi> is real for Hermitian H."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_eq_four_cov",
+      "note": "Section II.B Eq. (6) / Eq. (58): pure-state QFIM equals 4 times generator covariance."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_symm_and_psd",
+      "note": "Section II.B: symmetry and positive semidefiniteness of the pure-state QFIM."
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.factored_matrix_rank_le",
+      "note": "Algebraic core of Theorem 1 & Definition 3: rank(C G C^T) <= d_g and <= M."
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem1_qfim_rank_le_dla_dim",
+      "note": "Theorem 1 & Proposition 1 Eqs. (9), (25)-(31): QFIM factorization Q = C Q_B C^T yields rank(Q) <= dim g_S and <= M."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv",
+      "note": "Section IV Methods constant-loss example: Born probability sum is identically 1 with derivative 0."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.psd_le_rank_le",
+      "note": "Theorem 2 helper: PSD Loewner domination 0 <= A <= B implies ker(B) <= ker(A) and rank(A) <= rank(B)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem2_capacity_bounds",
+      "note": "Theorem 2 Eqs. (12)-(15), (65)-(72): D1 = rank(Q_bar) <= dim g_S and D2 = rank(F_c) <= dim g_S."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem3_spectral_alignment_hessian_rank",
+      "note": "Theorem 3 Eqs. (16)-(17), (73)-(84): spectral-alignment Hessian rank <= min(dim g_S, 2 d r - r^2 - r)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem4_compilation_hessian_rank",
+      "note": "Theorem 4 Eqs. (85)-(91): exact and phase-invariant compilation Hessian rank <= dim g."
+    },
+    {
+      "claims": [
+        "c012",
+        "c013",
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv",
+      "note": "Supplement Section VII Eqs. (100)-(103): exact 4-shift mixed second partial derivative rule."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "Qatlib.Papers.RiemCircuit26.ShiftRules.parameter_shift",
+      "note": "独立半角槽的两次移位读出。"
+    },
+    {
+      "claims": [
+        "c013",
+        "c014"
+      ],
+      "fqn": "Qatlib.Papers.RiemCircuit26.ShiftRules.hessian_second_xy_parameterShift",
+      "note": "对应 Eq. (101) 的两个独立半角槽，在零增量基点。"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.dynamicalLieAlgebra_skewHermitian_traceless",
+      "note": "DLA generated by traceless Hermitian operators is a skew-Hermitian traceless Lie subalgebra of su(d)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.symmetry_compression_preserves_structure",
+      "note": "Commuting symmetry projectors preserve invariant eigenspaces and compress DLA brackets faithfully."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.bch_second_order_expansion",
+      "note": "Second-order Baker-Campbell-Hausdorff asymptotic expansion log(e^{tA} e^{tB}) = t(A+B) + (t^2/2)[A,B] + o(t^2)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.exp_conj_eq_exp_ad",
+      "note": "Exact matrix Lie identity exp(tA) B exp(-tA) = exp(t ad_A)(B)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.lieSubalgebra_exp_conj_mem",
+      "note": "Adjoint invariance of finite-dimensional matrix Lie subalgebras under exp(tA) conjugation."
+    },
+    {
+      "claims": [
+        "c002",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.dressedGen_mem_dla",
+      "note": "Every dressed ansatz generator H_tilde_j belongs to the dynamical Lie algebra g."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatzUnitary_hasDerivAt",
+      "note": "Exact matrix derivative d_j U(theta) = -i U(theta) H_tilde_j(theta) for periodic QNN unitaries."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatzState_hasDerivAt",
+      "note": "Exact state-vector derivative d_j (U(theta) psi) = -i U(theta) H_tilde_j(theta) psi."
+    },
+    {
+      "claims": [
+        "c004",
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem1_qfim_rank_le_dla_dim",
+      "note": "End-to-end Theorem 1 & Proposition 1 directly on periodic QNN unitaries: rank(Q(theta)) <= dim g_S and <= M."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.definition3_overparam_and_D1_saturation",
+      "note": "Definition 3 overparametrization implies M_c >= max_mu R_mu and simultaneous saturation of D1."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_rank_le_orbit_tangent_dim",
+      "note": "Definition 4 orbit-dimension bound: rank(Q(psi)) <= dim(g . psi) <= dim g."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_loss_zero_hessian_positive_qfim_witness",
+      "note": "Explicit constant-loss Born-sum example with zero Hessian yet strictly positive QFIM rank."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.braunstein_caves_and_theorem2",
+      "note": "First-principles Braunstein-Caves inequality F_c <= Q and Theorem 2 mean QFIM/CFIM capacity bounds D2 <= D1 <= dim g_S."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.dressedGen_hasDerivAt_of_le",
+      "note": "Exact commutator derivative d_k H_tilde_j = i [H_tilde_k, H_tilde_j] for k <= j."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.linearObservableLoss_hasDerivAt",
+      "note": "Exact first derivative of the linear observable loss L(theta) = Tr(O U rho U^dagger)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.linearObservableLoss_hessian_hasDerivAt",
+      "note": "Exact second partial derivatives (Hessian) of the linear observable loss."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem3_spectral_alignment_hessian",
+      "note": "End-to-end Theorem 3 on periodic QNNs: at spectral alignment, Hessian rank <= min(dim g_S, 2dr - r^2 - r)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.ansatz_theorem4_compilation_hessians",
+      "note": "End-to-end Theorem 4 on periodic QNNs: exact L1 and phase-invariant L2 compilation Hessians have rank <= dim g."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qoc_schrodinger_and_qfim_rank_bound",
+      "note": "Continuous-time piecewise-constant Schrodinger QOC ODE, Duhamel tangent inclusion in DLA, and QOC QFIM rank bound."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.exp_neg_half_I_of_sq_one",
+      "note": "Exact Euler identity exp(-i (theta/2) P) = cos(theta/2) I - i sin(theta/2) P for involutive generators P^2 = I."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.rzzGate_eq_cnot_rz_cnot",
+      "note": "Exact 2-qubit gate decomposition exp(-i (theta/2) Z otimes Z) = CNOT (I otimes Rz(theta)) CNOT."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfim_hva_compilation_and_resources",
+      "note": "Concrete n-qubit open and closed TFIM HVA gate compilation, pairwise commutativity, and exact gate/parameter counts."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfimOpen_dla_finrank_le_sq",
+      "note": "Majorana/Jordan-Wigner DLA dimension upper bound dim g^{open}(n) <= n^2 for open-chain TFIM."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.tfimClosed_parityPlus_dla_finrank_le",
+      "note": "Parity-sector DLA dimension upper bound dim g^{closed}_{P=+1}(n) <= n + floor(n/2) for closed-chain TFIM."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.shared_angle_parameter_shift",
+      "note": "Exact shared-angle parameter-shift derivative rule summing two-shift estimates over all tied occurrences."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hea_circuit_compilation_and_resources",
+      "note": "Concrete n-qubit L-layer HEA circuit (Fig. 7b): unitarity, 2n + L(4n-4) parameters, L(n-1) CZ gates, depth 2 + 6L (n >= 3)."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.involutive_gate_two_shift",
+      "note": "Exact two-shift first derivative rule for independent involutive half-angle rotation slots."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_eq_two_mul_infidelity_hessian_and_four_shift",
+      "note": "Exact QFIM-infidelity Hessian identity F = 2 nabla^2 L and exact 4-shift rule with prefactor 1/2."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.loschmidt_echo_readout_and_overhead",
+      "note": "Loschmidt-echo compute-uncompute circuit for state-overlap readout and gate overhead accounting."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.swap_test_readout_and_overhead",
+      "note": "SWAP-test ancilla circuit for state-overlap readout and qubit/gate overhead accounting."
+    },
+    {
+      "claims": [
+        "c010",
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.hilbert_schmidt_test_readout_and_overhead",
+      "note": "Hilbert-Schmidt Test circuit computing |Tr(V^dagger U)|^2 / d^2 for L2 compilation readout and resource overhead."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.qfim_hessian_shot_complexity",
+      "note": "Finite-shot Hoeffding sample complexity O((M^2 / eps^2) log(M^2 / delta)) for estimating the M x M QFIM/Hessian matrix."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq27_eq59_qfim_sign_factor_witness",
+      "note": "Disjoint witness for confirmed typo erratum e001: Eqs. (27)/(59) print -2 instead of +4 in the pure-state QFIM expansion.",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq93_eq100_qfim_infidelity_factor4_witness",
+      "note": "Disjoint witness for confirmed typo erratum e002: Eqs. (93)/(98)/(100) conflate Fubini-Study metric g = F/4 with QFIM F.",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq76_eq88_eq91_hessian_signs_witness",
+      "note": "Disjoint witness for confirmed typo erratum e003: Eqs. (76)/(88)/(91) have overall minus signs and Eq. (91) flips the internal centering sign.",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.erratum_eq19_closed_tfim_odd_n_and_open_n2_witness",
+      "note": "Disjoint witness for confirmed boundary erratum e004: Eq. (19) closed TFIM 3n/2 is non-integer for odd n=3 (dim <= 4 < 4.5) and open n=2 collapses to dim <= 3 < 4.",
+      "supplemental": "s004"
+    }
+  ],
+  "title": "Theory of overparametrization in quantum neural networks",
+  "venue": "LA-UR-21-29233",
+  "year": "2021"
 }

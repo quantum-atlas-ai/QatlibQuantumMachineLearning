@@ -1,0 +1,85 @@
+{
+  "paper_id": "OracleQPAC23",
+  "source_sha256": "b3354f0f5b75166bf9b74936e650e2f3234e26beb2d0e0585b8871e7e73f1a84",
+  "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007"
+  ],
+  "passed": true
+}

@@ -1,0 +1,47 @@
+{
+  "paper_id": "NoisyQKernel24",
+  "source_sha256": "62fc71bfc58a0ed507fd2167a8e6e16849e329eee977a765995c83086deab789",
+  "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e001",
+        "e003"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e002",
+        "e003",
+        "e004"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003"
+  ],
+  "passed": true
+}

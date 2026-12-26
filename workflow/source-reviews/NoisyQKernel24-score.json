@@ -1,89 +1,186 @@
 {
-  "paper_id": "NoisyQKernel24",
-  "source_sha256": "62fc71bfc58a0ed507fd2167a8e6e16849e329eee977a765995c83086deab789",
-  "library_commit": "4aad82d6e779289cbf3c512962b3ea6eb7fd611c",
   "dimensions": {
-    "math": {
-      "target": "Depolarized kernel perturbation, resolvent identity, Neumann-domain & Lemma E.1 audits, and Sherman-Morrison constant worst-case hypothesis (Thms III.1, III.5, Def. III.3, Cor. III.4, App. E).",
-      "boundary": "Proves all exact matrix, resolvent, perturbation-domain, diagonal-audit, shot-threshold, and Sherman-Morrison identities; Matrix-Hoeffding concentration inequality itself and Rademacher generalization steps external.",
-      "claims": {
-        "c001": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit": {
-              "coverage": "full",
-              "note": "Exact deviation, resolvent, monotonicity on [0,1), and e001 witness."
-            }
-          }
-        },
-        "c002": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets": {
-              "coverage": "restricted",
-              "note": "Exact Lemma E.1 matrix-square audit and shot-budget thresholds; Matrix-Hoeffding tail theorem external."
-            }
-          }
-        },
-        "c003": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.sherman_morrison_worst_hypothesis_and_balanced_labels": {
-              "coverage": "full",
-              "note": "Exact Sherman-Morrison inverse, constant h_bar, bound, and balanced-label vanishing."
-            }
-          }
-        }
-      }
-    },
     "asymptotic": {
-      "target": "Scaling of noisy kernel concentration in (1 - p) and Omega(n^2 / (lambda^2 eps^2)) finite-shot complexity (Thms III.1 & III.5).",
-      "boundary": "Formalizes the exact non-asymptotic threshold inequalities establishing linear-in-(1-p) deviation and quadratic-in-n shot budgets; full Matrix-Hoeffding tail derivation external.",
+      "boundary": "Proves explicit non-asymptotic concentration and shot-scaling bounds end-to-end on the joint sample-and-shot distribution.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit": {
               "coverage": "full",
               "note": "Exact (1-p)(1+1/D) scaling and Neumann factor monotonicity."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "End-to-end Theorem III.1 & III.5 scaling."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_and_finite_shot_kernel_concentration": {
+              "coverage": "full",
+              "note": "Unconditional Frobenius and sharper Matrix-Hoeffding finite-shot concentration."
+            },
             "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets": {
               "coverage": "full",
               "note": "Exact n^2/(2 lambda^2 eps^2) log(4n^2/delta) and 4n/lambda^2 log(n/delta_0) thresholds."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "End-to-end Theorem III.1 & III.5 scaling."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Linear-in-(1-p) noisy kernel concentration, O(1/sqrt(n)) generalization scaling, and O(n^2/(lambda^2 eps^2) log(4n^2/delta)) & sharper Matrix-Hoeffding finite-shot complexity (Thms III.1 & III.5)."
     },
     "circuit": {
-      "reason": "The paper analyzes abstract global depolarization channels on density operators rather than specific gate-level circuit compilations.",
-      "claims": {}
+      "claims": {},
+      "reason": "The paper analyzes abstract global depolarization channels on density operators rather than specific gate-level circuit compilations."
+    },
+    "math": {
+      "boundary": "All mathematical theorems of Sections II-III and Appendices B, C, E are proved unconditionally from first principles (including Mackey-Tropp Matrix-Hoeffding via Lieb concavity and McDiarmid/Rademacher generalization), with confirmed errata e001-e004 documented via strictly disjoint witnesses and repaired in Lean.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.appendixB_quadratic_bound_and_erratum_e003": {
+              "coverage": "full",
+              "note": "Appendix B/C resolvent spectral norm and quadratic perturbation bounds."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit": {
+              "coverage": "full",
+              "note": "Depolarized kernel deviation, resolvent identity, and Neumann-domain monotonicity on [0,1)."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.mcdiarmid_hoeffding_and_rademacher_generalization": {
+              "coverage": "full",
+              "note": "First-principles McDiarmid/Hoeffding and Rademacher generalization bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorem III.1, Corollary III.4, and Theorem III.5."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_and_finite_shot_kernel_concentration": {
+              "coverage": "full",
+              "note": "Unconditional Lemma E.1 invertibility and finite-shot kernel concentration."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets": {
+              "coverage": "full",
+              "note": "Exact Lemma E.1 off-diagonal identity, Bernoulli variance, and shot thresholds."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.matrix_hoeffding_mackey_and_tropp": {
+              "coverage": "full",
+              "note": "First-principles Mackey-Tropp Matrix-Hoeffding concentration inequality."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorem III.1, Corollary III.4, and Theorem III.5."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.sherman_morrison_worst_hypothesis_and_balanced_labels": {
+              "coverage": "full",
+              "note": "Exact Sherman-Morrison inverse, constant h_bar, bound, and balanced-label vanishing."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorem III.1, Corollary III.4, and Theorem III.5."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Unconditional Theorems III.1, Corollary III.4, Theorem III.5, Matrix-Hoeffding concentration (Lemma E.1), McDiarmid/Rademacher generalization, Appendix B quadratic bounds, and Sherman-Morrison constant worst-case hypothesis."
     },
     "resource": {
-      "target": "Measurement shot budgets m for matrix invertibility and eps-accurate noisy kernel prediction (Thm III.5 & Lemma E.1).",
-      "boundary": "Proves both explicit shot-budget threshold inequalities and Bernoulli variance bound 1/(4m); experimental shot budgets on IBM devices outside scope.",
+      "boundary": "Proves exact invertibility and estimation shot budgets on the actual finite-shot Bernoulli measurement distribution (both Frobenius and sharper Matrix-Hoeffding regimes); IBM hardware experiments are outside scope.",
       "claims": {
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_and_finite_shot_kernel_concentration": {
+              "coverage": "full",
+              "note": "Unconditional finite-shot invertibility and concentration probability bounds."
+            },
             "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets": {
               "coverage": "full",
               "note": "Exact finite-shot variance and invertibility/estimation shot-budget thresholds."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.theorem_III_1_cor_III_4_and_thm_III_5_end_to_end": {
+              "coverage": "full",
+              "note": "End-to-end Theorem III.5 finite-shot sample-and-measurement bound."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
+      },
+      "target": "Measurement shot budgets m for empirical kernel matrix invertibility and eps-accurate noisy kernel prediction (Thm III.5 & Lemma E.1)."
     }
-  }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "asymptotic": "Theorem III.1 asserts linear-in-(1-p) deviation scaling and O(1/sqrt(n)) generalization scaling.",
+        "math": "Sections II-III & Theorem III.1 Eqs. (20)-(22) assert depolarized kernel deviation, resolvent bound, Rademacher generalization, and concentration of h_tilde toward h_bar."
+      },
+      "c002": {
+        "asymptotic": "Theorem III.5 asserts O(n^2/(lambda^2 eps^2) log(4n^2/delta)) and sharper Matrix-Hoeffding O((n/(lambda^2 eps^2)) log(4n/delta)) finite-shot scaling.",
+        "math": "Section III Theorem III.5 & Appendix E Lemma E.1 assert finite-shot Matrix-Hoeffding invertibility and concentration of the finite-shot noisy kernel predictor toward h_bar.",
+        "resource": "Theorem III.5 & Lemma E.1 assert explicit shot budgets m for invertibility and eps-accurate kernel estimation."
+      },
+      "c003": {
+        "math": "Section III Definition III.3 & Corollary III.4 assert the exact Sherman-Morrison inverse of (1/D)J + lambda I, constant predictor h_bar, and vanishing prediction for balanced labels."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [
+          "e001",
+          "e003"
+        ],
+        "test": "Verified Theorem III.1 end-to-end via McDiarmid/Rademacher and App. B/C bounds; confirmed Neumann domain omission e001 (z < 1) and App. B Eq. (B23) dropped ceiling e003 (+ 8/sqrt(n))."
+      },
+      "c002": {
+        "errata": [
+          "e002",
+          "e003",
+          "e004"
+        ],
+        "test": "Verified Mackey-Tropp Matrix-Hoeffding, Lemma E.1 finite-shot invertibility/concentration, and Theorem III.5 end-to-end; confirmed Eq. (E4) diagonal slip e002, Eq. (B23) ceiling e003, and App. E non-PSD K_hat RKHS gap e004."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Sherman-Morrison inverse, constant worst-case hypothesis h_bar, and balanced-label Corollary III.4 end-to-end."
+      }
+    },
+    "contributions": {
+      "Section III Definition III.3 & Corollary III.4 (pp. 5–6)": [
+        "c003"
+      ],
+      "Section III Theorem III.5 & Appendix E Lemma E.1 Eq. (E4) (pp. 6–7, 15–16)": [
+        "c002"
+      ],
+      "Sections II–III, Theorem III.1, Eqs. (20)–(22) (pp. 3–6)": [
+        "c001"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+  "paper_id": "NoisyQKernel24",
+  "source_sha256": "62fc71bfc58a0ed507fd2167a8e6e16849e329eee977a765995c83086deab789"
 }

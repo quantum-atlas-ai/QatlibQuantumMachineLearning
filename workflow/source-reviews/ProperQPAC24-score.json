@@ -1,63 +1,132 @@
 {
-  "paper_id": "ProperQPAC24",
-  "source_sha256": "1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57",
-  "library_commit": "5c29f768c82d51f6aaebd5ce7121fdde64f44d54",
   "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves explicit full-range (d >= 1) proper lower bound Omega((d log(1/eps) + log(1/delta))/eps), O((d + log(1/delta))/eps) improper upper bound, formal filter-theoretic divergence of their Omega(log(1/eps)) ratio as eps -> 0+, and both unpadded Algorithm 1 regimes.",
+      "claims": {
+        "c009": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_log_rate": {
+              "coverage": "full",
+              "note": "Uniform leading (d/eps) log(1/eps) coefficient."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43": {
+              "coverage": "full",
+              "note": "Corollary 4.3 explicit leading rate."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound_full": {
+              "coverage": "full",
+              "note": "Full-range simultaneous two-term proper quantum PAC asymptotic lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_asymptotic_separation_ratio": {
+              "coverage": "full",
+              "note": "Explicit Omega(log(1/eps)) proper-to-improper separation ratio."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_asymptotic_separation_tendsto": {
+              "coverage": "full",
+              "note": "Formal Tendsto atTop divergence of the separation ratio as eps -> 0+."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le": {
+              "coverage": "full",
+              "note": "Improper quantum PAC O((d + log(1/delta))/eps) upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_asymptotic_separation_ratio": {
+              "coverage": "full",
+              "note": "Explicit Omega(log(1/eps)) proper-to-improper separation ratio."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_asymptotic_separation_tendsto": {
+              "coverage": "full",
+              "note": "Formal Tendsto atTop divergence of the separation ratio as eps -> 0+."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_classical_failure_le": {
+              "coverage": "full",
+              "note": "Classical k ln k + k ln(1/delta) sample rate."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_exact_samples_failure_le": {
+              "coverage": "full",
+              "note": "Quantum k ln m + k ln(e/delta) sample rate under repaired condition."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_original_regime_failure_le": {
+              "coverage": "full",
+              "note": "Quantum k ln m + k(1+ln(1/delta))/(1-3m/n) sample rate under original regime."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Asymptotic proper and improper quantum PAC rates, Omega(log(1/eps)) separation divergence, and two-regime unpadded coupon-collector scaling."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The work specifies sample and measurement access. It gives no separate gate-synthesis, gate-count, or circuit-depth theorem."
+    },
     "math": {
-      "target": "Coupon collection, its Fourier comparison and classical reduction, the VC class and the two learners.",
-      "boundary": "All padded quantum-example lower/upper bounds (c001–c012) and the unpadded Section 3 Algorithm 1 two-regime analysis (c013) are realized end-to-end on actual quantum states and measurements. Confirmed erratum e003 refutes the printed small-delta edge case of Theorem 1.2 directly on algorithm1Dist, with both exact repairs proved; the simultaneous two-term proper lower bound c011 holds in the explicit range d>=5, epsilon<=1/484, delta<=1/16.",
+      "boundary": "All 13 claims c001-c013 are proved end-to-end on finite quantum states and POVMs across the full dimension range d >= 1, including formal errata e001-e005 and their exact repairs.",
       "claims": {
         "c001": {
           "core": true,
-          "extent": "full",
           "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.coupon_distinct_tail_below": {
+              "coverage": "full",
+              "note": "Strict logarithmic threshold for uniform iid words."
+            },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB1_mgf_bound": {
               "coverage": "full",
               "note": "Lemma B.1 telescoping geometric MGF bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c002": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB2_hypergeometric_hoeffding_bound": {
-              "coverage": "partial_support",
-              "note": "Scalar Hoeffding exponent calculation."
-            },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_lt_of_samples_lt": {
               "coverage": "full",
               "note": "Actual classical finite-law lower bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c003": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction": {
-              "coverage": "partial_support",
-              "note": "Lemma 4.2 proper PAC to QPCC reduction."
-            },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_properPAC_quantum_reduction": {
               "coverage": "full",
-              "note": "Lemma 4.2 in the finite POVM model: the compressed learner solves the padded coupon\nproblem on every hidden set and padding function with the same sample count."
+              "note": "Lemma 4.2 finite-POVM PAC-to-QPCC reduction."
             }
-          }
+          },
+          "extent": "full"
         },
         "c004": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success": {
               "coverage": "full",
-              "note": "Original t-copy samples, one shared unknown function, and arbitrary finite size-k-output POVM for the pointwise task."
+              "note": "Original t-copy pointwise QPCC lower bound for arbitrary finite POVMs."
             }
-          }
+          },
+          "extent": "full"
         },
         "c005": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply": {
               "coverage": "full",
@@ -67,11 +136,11 @@
               "coverage": "full",
               "note": "Concrete t-copy Fourier amplitudes."
             }
-          }
+          },
+          "extent": "full"
         },
         "c006": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks": {
               "coverage": "full",
@@ -81,225 +150,347 @@
               "coverage": "full",
               "note": "Sum of squared block norms."
             }
-          }
+          },
+          "extent": "full"
         },
         "c007": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance_source_bound": {
               "coverage": "full",
               "note": "Trace-distance bound with the source k^t numerator."
             }
-          }
+          },
+          "extent": "full"
         },
         "c008": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_outcome_prob_eq_classical_draw": {
               "coverage": "full",
               "note": "Stochastic classical simulation of the comparison ensemble."
             }
-          }
+          },
+          "extent": "full"
         },
         "c009": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega": {
-              "coverage": "partial_support",
-              "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
-            },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43": {
               "coverage": "full",
-              "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+              "note": "Corollary 4.3 with explicit leading term and fixed padding target."
             }
-          }
+          },
+          "extent": "full"
         },
         "c010": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_corollary43_vcDim": {
               "coverage": "full",
-              "note": "The rounded Corollary 4.3 concept class has the prescribed VC dimension."
+              "note": "Rounded Corollary 4.3 concept class VC dimension."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_fullRange_vcDim": {
+              "coverage": "full",
+              "note": "Full-range VC dimension = d for all d >= 1."
             }
-          }
+          },
+          "extent": "full"
         },
         "c011": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound": {
-              "coverage": "restricted",
-              "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_lower_bound_full": {
+              "coverage": "full",
+              "note": "Full-range confidence lower bound Omega(log(1/delta)/eps) for all d >= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound_full": {
+              "coverage": "full",
+              "note": "Full-range simultaneous two-term proper quantum PAC lower bound for all d >= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_vc_lower_bound": {
+              "coverage": "full",
+              "note": "Explicit Omega(d/eps) proper lower bound closing small d in {1..4}."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_proper_vs_improper_separation": {
+              "coverage": "full",
+              "note": "Theorem 1.3 end-to-end proper-vs-improper separation on the same VC-dim-d class."
             }
-          }
+          },
+          "extent": "full"
         },
         "c012": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le": {
               "coverage": "full",
-              "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+              "note": "Computational-basis memorizing improper quantum PAC learner."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_proper_vs_improper_separation": {
+              "coverage": "full",
+              "note": "Theorem 1.3 end-to-end proper-vs-improper separation on the same VC-dim-d class."
             }
-          }
+          },
+          "extent": "full"
         },
         "c013": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb_expected_symDiff": {
               "coverage": "full",
-              "note": "Exact 1-step expectation of K(S, G') under the Algorithm 1 projective measurement kernel."
+              "note": "Exact 1-step expectation under Algorithm 1 projective measurement kernel."
             },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_classical_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 1 computational-basis measurement failure probability <= delta for l >= k ln k + k ln(1/delta)."
+              "note": "End-to-end Regime 1 classical branch failure probability <= delta."
             },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_exact_samples_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 2a failure probability <= delta on algorithm1Dist for exact printed l >= k ln m + k ln(e/delta) under repaired condition 3m ln(e m / delta) <= n (erratum e003)."
+              "note": "End-to-end Regime 2a failure <= delta under repaired condition 3m ln(e m/delta) <= n."
             },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_original_regime_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 2b failure probability <= delta on algorithm1Dist under original printed regime 3m ln(e m) <= n (3m < n) with l >= k ln m + k(1 + ln(1/delta))/(1 - 3m/n)."
+              "note": "End-to-end Regime 2b failure <= delta under original regime 3m ln(e m) <= n."
             }
-          }
+          },
+          "extent": "full"
         }
-      }
-    },
-    "asymptotic": {
-      "target": "Leading proper and improper sample rates and the two-regime unpadded coupon-collector bound.",
-      "boundary": "For d>=5, epsilon<=1/484 and delta<=1/16 the simultaneous proper lower bound has explicit coefficient 1/32 (c011). The improper upper bound holds for epsilon*t >= d ln 2 - ln delta (c012). For Section 3 Theorem 1.2 (c013), exact classical k ln k + k ln(1/delta) and quantum k ln m + k ln(e/delta) (under 3m ln(e m / delta) <= n) and k ln m + k(1+ln(1/delta))/(1-3m/n) (under 3m ln(e m) <= n, 3m < n) rates are proved end-to-end.",
-      "claims": {
-        "c009": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega": {
-              "coverage": "partial_support",
-              "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
-            },
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43": {
-              "coverage": "full",
-              "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
-            }
-          }
-        },
-        "c011": {
-          "core": true,
-          "extent": "substantial",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound": {
-              "coverage": "restricted",
-              "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
-            }
-          }
-        },
-        "c012": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le": {
-              "coverage": "full",
-              "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
-            }
-          }
-        },
-        "c013": {
-          "core": true,
-          "extent": "full",
-          "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_classical_failure_le": {
-              "coverage": "full",
-              "note": "End-to-end Regime 1 computational-basis measurement failure probability <= delta for l >= k ln k + k ln(1/delta)."
-            },
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_exact_samples_failure_le": {
-              "coverage": "full",
-              "note": "End-to-end Regime 2a failure probability <= delta on algorithm1Dist for exact printed l >= k ln m + k ln(e/delta) under repaired condition 3m ln(e m / delta) <= n (erratum e003)."
-            },
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_original_regime_failure_le": {
-              "coverage": "full",
-              "note": "End-to-end Regime 2b failure probability <= delta on algorithm1Dist under original printed regime 3m ln(e m) <= n (3m < n) with l >= k ln m + k(1 + ln(1/delta))/(1 - 3m/n)."
-            }
-          }
-        }
-      }
+      },
+      "target": "Complete padded QPCC lower bound, Fourier comparison, classical simulation, full-range VC dimension d >= 1, simultaneous two-term proper quantum PAC lower bound, improper upper bound, proper-vs-improper separation, and Section 3 Algorithm 1 unpadded coupon collector."
     },
     "resource": {
-      "target": "Number of quantum examples used by each of the proper, improper and unpadded learning procedures.",
-      "boundary": "The QPCC reduction preserves exact quantum sample count t, the improper learner measures t copies in the computational basis, and Section 3 Algorithm 1 consumes exactly l fresh copies of |psi_S> in both classical and projective-measurement branches (with erratum e003 documented and repaired). The simultaneous proper lower bound c011 uses the explicit regime d>=5, epsilon<=1/484, delta<=1/16.",
+      "boundary": "Exact quantum example counts t and l are proved across all d >= 1 for QPCC, proper and improper PAC learners, and both regimes of Algorithm 1.",
       "claims": {
         "c004": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success": {
               "coverage": "full",
-              "note": "Original t-copy samples, one shared unknown function, and arbitrary finite size-k-output POVM for the pointwise task."
+              "note": "Exact t-copy QPCC quantum sample lower bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c009": {
           "core": true,
-          "extent": "full",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega": {
-              "coverage": "partial_support",
-              "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
-            },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43": {
               "coverage": "full",
-              "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+              "note": "Corollary 4.3 explicit quantum example count lower bound."
             }
-          }
+          },
+          "extent": "full"
         },
         "c011": {
           "core": true,
-          "extent": "substantial",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound": {
-              "coverage": "restricted",
-              "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound_full": {
+              "coverage": "full",
+              "note": "Full-range two-term proper quantum example count lower bound for all d >= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_proper_vs_improper_separation": {
+              "coverage": "full",
+              "note": "Exact proper vs improper quantum sample count separation on the same class."
             }
-          }
+          },
+          "extent": "full"
         },
         "c012": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le": {
               "coverage": "full",
-              "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+              "note": "Exact improper quantum example copy upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem13_proper_vs_improper_separation": {
+              "coverage": "full",
+              "note": "Exact proper vs improper quantum sample count separation on the same class."
             }
-          }
+          },
+          "extent": "full"
         },
         "c013": {
           "core": true,
-          "extent": "full",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_classical_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 1 computational-basis measurement failure probability <= delta for l >= k ln k + k ln(1/delta)."
+              "note": "Exact fresh-copy budget in Algorithm 1 classical branch."
             },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_exact_samples_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 2a failure probability <= delta on algorithm1Dist for exact printed l >= k ln m + k ln(e/delta) under repaired condition 3m ln(e m / delta) <= n (erratum e003)."
+              "note": "Exact fresh-copy budget in Algorithm 1 quantum Regime 2a."
             },
             "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_original_regime_failure_le": {
               "coverage": "full",
-              "note": "End-to-end Regime 2b failure probability <= delta on algorithm1Dist under original printed regime 3m ln(e m) <= n (3m < n) with l >= k ln m + k(1 + ln(1/delta))/(1 - 3m/n)."
+              "note": "Exact fresh-copy budget in Algorithm 1 quantum Regime 2b."
             }
-          }
+          },
+          "extent": "full"
         }
+      },
+      "target": "Exact quantum example copy counts for QPCC, full-range proper and improper quantum PAC learners, and Algorithm 1."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Lemma B.1 (pp. 21-22) asserts the geometric MGF tail bound for observing k-l distinct coupons below the logarithmic threshold."
+      },
+      "c002": {
+        "math": "Lemmas B.2-B.3 (pp. 22-23) assert uniform-posterior hypergeometric guessing <= 1/2 and classical failure > delta below threshold."
+      },
+      "c003": {
+        "math": "Lemma 4.2 (pp. 16-17) asserts reduction from proper (eps,delta)-PAC learning on the padded graph law to QPCC with <= floor(eps k) mismatches."
+      },
+      "c004": {
+        "math": "Theorem 1.4 (pp. 4, 16) asserts the QPCC lower bound for pointwise hidden-set and padding-function success.",
+        "resource": "Theorem 1.4 (pp. 4, 16) asserts minimum quantum sample count t >= t0 under p >= k^t0 / delta^2."
+      },
+      "c005": {
+        "math": "Section 4.1 Eqs. (4.1)-(4.2) assert exact entries of the padding-averaged ensemble and its Fourier transform."
+      },
+      "c006": {
+        "math": "Section 4.1 Eqs. (4.3)-(4.6) assert modular-signature character orthogonality, block decomposition, and squared-norm sum p^t k^t."
+      },
+      "c007": {
+        "math": "Section 4.2 Eqs. (4.7)-(4.8) & App. A assert trace distance <= sqrt(k^t / p) between rotated and signature-only comparison ensembles."
+      },
+      "c008": {
+        "math": "Section 4.2 Lemma 4.1 (p. 16) asserts exact classical simulation of any POVM on the signature-only comparison ensemble."
+      },
+      "c009": {
+        "asymptotic": "Corollary 4.3 & Theorem 1.3 assert Omega((d/eps) log(1/eps)) asymptotic leading rate.",
+        "math": "Corollary 4.3 & Theorem 1.3 (pp. 4, 17) assert the leading proper PAC lower bound (d/(5 eps)) ln(1/(22 eps)).",
+        "resource": "Corollary 4.3 & Theorem 1.3 assert minimum quantum example count t >= (d/(5 eps)) ln(1/(22 eps))."
+      },
+      "c010": {
+        "math": "Section 4.3 (pp. 16-17) asserts VC dimension equals d for the padded size-k concept family on n = k + d coupons."
+      },
+      "c011": {
+        "asymptotic": "Theorem 1.3 asserts asymptotic Omega((d log(1/eps) + log(1/delta))/eps) proper rate and diverging Omega(log(1/eps)) separation ratio over improper learning.",
+        "math": "Definition 2.1 & Theorem 1.3 (pp. 4, 16-17) assert the full two-term proper quantum PAC lower bound Omega((d log(1/eps) + log(1/delta))/eps) across all VC dimensions d >= 1.",
+        "resource": "Theorem 1.3 asserts quantum sample lower bound Omega((d log(1/eps) + log(1/delta))/eps) for proper POVM learners."
+      },
+      "c012": {
+        "asymptotic": "Theorem 1.3 asserts O((d + log(1/delta))/eps) improper asymptotic rate and strict log(1/eps) separation below proper learning.",
+        "math": "Theorem 1.3 (p. 4) & Section 4.3 assert an improper quantum learner achieving accuracy eps, failure <= delta on the padded concept class.",
+        "resource": "Theorem 1.3 asserts O((d + log(1/delta))/eps) independent quantum example copies suffice for improper learning."
+      },
+      "c013": {
+        "asymptotic": "Theorem 1.2 asserts classical k ln k + k ln(1/delta) and quantum k ln m + k ln(e/delta) sample-complexity regimes.",
+        "math": "Theorem 1.2 & Section 3 (pp. 3, 8-12) assert correctness of the two-regime Algorithm 1 unpadded quantum coupon collector.",
+        "resource": "Theorem 1.2 asserts exact fresh-copy quantum sample counts in both classical and projective-measurement regimes."
       }
     },
-    "circuit": {
-      "claims": {},
-      "reason": "The work specifies sample and measurement access. It gives no separate gate-synthesis, gate-count, or circuit-depth theorem."
-    }
-  }
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Lemma B.1 MGF and uniform-word distinct-coupon tails."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Lemmas B.2-B.3 hypergeometric completion and stochastic learner failure bounds."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified Lemma 4.2 finite-POVM PAC-to-QPCC reduction."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Theorem 1.4 pointwise QPCC sample lower bound on arbitrary finite POVMs."
+      },
+      "c005": {
+        "errata": [],
+        "test": "Verified Section 4.1 Eqs. (4.1)-(4.2) Fourier ensemble entries."
+      },
+      "c006": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified Eqs. (4.3)-(4.6) orthogonal signature blocks; confirmed Eq. (4.5) typo e001."
+      },
+      "c007": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified trace distance <= sqrt(k^t/p); confirmed App. A empty-zero-sector boundary e002."
+      },
+      "c008": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified Lemma 4.1 exact classical simulation; confirmed App. A boundary e002."
+      },
+      "c009": {
+        "errata": [],
+        "test": "Verified Corollary 4.3 explicit leading bound and log rate."
+      },
+      "c010": {
+        "errata": [],
+        "test": "Verified exact VC dimension d for all d >= 1 on the padded concept class."
+      },
+      "c011": {
+        "errata": [
+          "e004",
+          "e005"
+        ],
+        "test": "Verified full-range d >= 1 two-term proper lower bound and diverging Omega(log(1/eps)) separation ratio; confirmed Theorem 1.3 eps-near-1 boundary e004 and Corollary 4.3 eps upper-bound omission e005."
+      },
+      "c012": {
+        "errata": [],
+        "test": "Verified computational-basis improper quantum PAC upper bound and Theorem 1.3 separation."
+      },
+      "c013": {
+        "errata": [
+          "e003"
+        ],
+        "test": "Verified Algorithm 1 Markov chain end-to-end; confirmed small-delta boundary e003 and proved both exact repairs."
+      }
+    },
+    "contributions": {
+      "Corollary 4.3 and Theorem 1.3, PDF pp. 4 and 17": [
+        "c009"
+      ],
+      "Definition 2.1 and Theorem 1.3, proper lower bound, PDF pp. 4 and 16–17": [
+        "c011"
+      ],
+      "Lemma 4.2, PDF pp. 16–17": [
+        "c003"
+      ],
+      "Lemma B.1, PDF pp. 21–22": [
+        "c001"
+      ],
+      "Lemmas B.2–B.3, PDF pp. 22–23": [
+        "c002"
+      ],
+      "Section 4.1, Eqs. (4.1)–(4.2), PDF pp. 13–14": [
+        "c005"
+      ],
+      "Section 4.1, Eqs. (4.3)–(4.6), PDF pp. 14–15": [
+        "c006"
+      ],
+      "Section 4.2, Eqs. (4.7)–(4.8), and Appendix A, PDF pp. 15–16 and 19–20": [
+        "c007"
+      ],
+      "Section 4.2, Lemma 4.1, PDF p. 16": [
+        "c008"
+      ],
+      "Section 4.3, concept family, PDF pp. 16–17": [
+        "c010"
+      ],
+      "Theorem 1.2, Section 3.1 algorithm and Section 3.2 correctness, PDF pp. 3 and 8–12": [
+        "c013"
+      ],
+      "Theorem 1.3, improper upper bound, PDF p. 4 and Section 4.3": [
+        "c012"
+      ],
+      "Theorem 1.4, PDF pp. 4 and 16": [
+        "c004"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+  "paper_id": "ProperQPAC24",
+  "source_sha256": "1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57"
 }

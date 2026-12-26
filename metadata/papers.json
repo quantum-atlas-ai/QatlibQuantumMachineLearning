@@ -795,11 +795,12 @@
     "modules": [
       "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
       "QatlibQuantumMachineLearning.Papers.DataReupload19.CoordinatewiseAndMultiQubit",
+      "QatlibQuantumMachineLearning.Papers.DataReupload19.QuantitativeDepthAndMultiQubitCircuit",
       "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
       "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox"
     ],
     "supplemental_results": 0,
-    "theorems": 76,
+    "theorems": 88,
     "title": "Data re-uploading for a universal quantum classifier",
     "year": "2020"
   },
@@ -2107,10 +2108,11 @@
     "doi": "10.48550/arXiv.2401.17526",
     "file": "metadata/papers/NoisyQKernel24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.MatrixHoeffdingAndRademacher",
       "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 4,
+    "theorems": 12,
     "title": "Power Characterization of Noisy Quantum Kernels",
     "year": "2024"
   },
@@ -2216,12 +2218,13 @@
     "doi": "10.48550/arXiv.2309.10887",
     "file": "metadata/papers/OracleQPAC23.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ClassicalEQAndPhaseKickbackLB",
       "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
       "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
       "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit"
     ],
     "supplemental_results": 0,
-    "theorems": 36,
+    "theorems": 55,
     "title": "Provable Advantage in Quantum PAC Learning",
     "year": "2023"
   },
@@ -2503,6 +2506,7 @@
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ClassicalCouponCompletion",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ClassicalCouponLearner",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ClassicalCouponPotential",
+      "QatlibQuantumMachineLearning.Papers.ProperQPAC24.FullRangeAndVCDimClosure",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ImproperPAC",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasisReadout",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
@@ -2518,8 +2522,8 @@
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.RestrictedCouponUniverse",
       "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm"
     ],
-    "supplemental_results": 28,
-    "theorems": 134,
+    "supplemental_results": 30,
+    "theorems": 146,
     "title": "Proper versus Improper Quantum PAC Learning",
     "year": "2024"
   },
@@ -3168,10 +3172,11 @@
     "doi": "10.1038/s43588-023-00467-6",
     "file": "metadata/papers/QnnOverparam21.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds"
+      "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+      "QatlibQuantumMachineLearning.Papers.QnnOverparam21.TFIMAndHEACompilationAndDLA"
     ],
-    "supplemental_results": 0,
-    "theorems": 13,
+    "supplemental_results": 4,
+    "theorems": 49,
     "title": "Theory of overparametrization in quantum neural networks",
     "year": "2021"
   },

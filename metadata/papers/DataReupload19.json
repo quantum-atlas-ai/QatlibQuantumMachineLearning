@@ -1,811 +1,970 @@
 {
-  "id": "DataReupload19",
-  "cite_key": "DataReupload19",
-  "title": "Data re-uploading for a universal quantum classifier",
+  "arxiv_id": "1907.02085",
   "authors": [
     "Adrián Pérez-Salinas",
     "Alba Cervera-Lierta",
     "Elies Gil-Fuster",
     "José I. Latorre"
   ],
-  "year": "2020",
-  "arxiv_id": "1907.02085",
-  "doi": "10.48550/arXiv.1907.02085",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/1907.02085v3",
-    "version": "v3",
-    "sha256": "858ccd7600f1dca271cf7cab4167fc9eb9c245a3b40326ea7be4185a671fcc1f"
-  },
+  "cite_key": "DataReupload19",
   "claims": [
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c001",
       "locator": "Section 2.1, Bloch-sphere limitation without re-uploading",
-      "statement": "A single-qubit unitary gate without data re-uploading preserves pure-state inner products and maps orthonormal antipodal pairs on the Bloch sphere to orthonormal pairs whose fidelities with any fixed label state sum to 1, making it impossible for any U in U(2) and threshold tau to separate {|0>, |1>} from {|+>, |->}.",
-      "aspects": [
-        "math"
-      ]
+      "statement": "A single-qubit unitary gate without data re-uploading preserves pure-state inner products and maps orthonormal antipodal pairs on the Bloch sphere to orthonormal pairs whose fidelities with any fixed label state sum to 1, making it impossible for any U in U(2) and threshold tau to separate {|0>, |1>} from {|+>, |->}."
     },
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c002",
       "locator": "Section 2.3, Fig. 3 and Eqs. (7)-(9)",
-      "statement": "On a single qubit, pure-state fidelity satisfies F(psi, phi) = (1 + r(psi) . r(phi)) / 2; maximally orthogonal 4-class tetrahedral label states achieve uniform pairwise fidelity 1/3 and 6-class octahedral label states are normalized; unweighted and weighted fidelity cost functionals chi^2_f (Eq. 7) and chi^2_wf (Eq. 9) are nonnegative and vanish iff every target fidelity constraint holds exactly.",
-      "aspects": [
-        "math"
-      ]
+      "statement": "On a single qubit, pure-state fidelity satisfies F(psi, phi) = (1 + r(psi) . r(phi)) / 2; maximally orthogonal 4-class tetrahedral label states achieve uniform pairwise fidelity 1/3 and 6-class octahedral label states are normalized; unweighted and weighted fidelity cost functionals chi^2_f (Eq. 7) and chi^2_wf (Eq. 9) are nonnegative and vanish iff every target fidelity constraint holds exactly."
     },
     {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
       "id": "c003",
       "locator": "Section 3.2, Eqs. (12)-(16) and Appendix A Eq. (29)",
-      "statement": "The SU(2) Euler parameterization U(phi1, phi2, phi3) of Eq. (29) factors as rotZPlus(phi3) * rotY(phi1) * rotZPlus(phi2), belongs to SU(2), and the half-angle exponential product su2EulerExp satisfies the exact single-axis Pauli expansion of Eqs. (13)-(16), whereas the unhalved Eq. (12) exponent has trace -2 vs 0 at (pi, 0, 0).",
+      "statement": "The SU(2) Euler parameterization U(phi1, phi2, phi3) of Eq. (29) factors as rotZPlus(phi3) * rotY(phi1) * rotZPlus(phi2), belongs to SU(2), and the half-angle exponential product su2EulerExp satisfies the exact single-axis Pauli expansion of Eqs. (13)-(16), whereas the unhalved Eq. (12) exponent has trace -2 vs 0 at (pi, 0, 0)."
+    },
+    {
       "aspects": [
         "math",
         "circuit"
-      ]
-    },
-    {
+      ],
       "id": "c004",
       "locator": "Appendix A, Eqs. (24)-(32)",
-      "statement": "Every N-layer single-qubit data-reuploading circuit isolates layer k as L * U_k * R with unitary L, R; the matrix entries of U(phi1, phi2, phi3) satisfy d_{phi_i} U(phi) = (1/2) U(phi + pi e_i) for all three Euler angles (Eq. 32); output fidelity obeys the exact backpropagation derivative (Eq. 31) and exact parameter-shift rule (1/2)(F(phi + (pi/2) e_i) - F(phi - (pi/2) e_i)), yielding Eq. (28) for affine bias and weight gradients.",
-      "aspects": [
-        "math",
-        "circuit"
-      ]
+      "statement": "Every N-layer single-qubit data-reuploading circuit isolates layer k as L * U_k * R with unitary L, R; the matrix entries of U(phi1, phi2, phi3) satisfy d_{phi_i} U(phi) = (1/2) U(phi + pi e_i) for all three Euler angles (Eq. 32); output fidelity obeys the exact backpropagation derivative (Eq. 31) and exact parameter-shift rule (1/2)(F(phi + (pi/2) e_i) - F(phi - (pi/2) e_i)), yielding Eq. (28) for affine bias and weight gradients."
     },
     {
-      "id": "c005",
-      "locator": "Section 3.1, Eqs. (10)-(11)",
-      "statement": "Real multivariate cosine sums form a point-separating subalgebra of C([0,1]^m, R) and are uniformly dense in C([0,1]^m, R) by Stone-Weierstrass (Hornik trigonometric universal approximation).",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c005",
+      "locator": "Section 3.1, Eqs. (10)-(11)",
+      "statement": "Real multivariate cosine sums form a point-separating subalgebra of C([0,1]^m, R) and are uniformly dense in C([0,1]^m, R) by Stone-Weierstrass (Hornik trigonometric universal approximation)."
     },
     {
-      "id": "c006",
-      "locator": "Section 3.2, Eqs. (17)-(23) (rigorous single-qubit UAT)",
-      "statement": "Using exact paired cosine blocks pairedCosBlock(phi, t) with uniform Frobenius error <= 2 t^2 to R_x(t cos phi), r-step single-qubit affine su2Euler data-reuploading circuits uniformly approximate R_x(p(x)) at rate O(1/r); consequently unweighted fidelity F(U(x)|0>, |0>) uniformly approximates every continuous f : [0,1]^m -> [0,1], and weighted fidelity alpha F(U(x)|0>, |0>) + beta uniformly approximates every continuous f : [0,1]^m -> R.",
       "aspects": [
         "math",
         "asymptotic",
         "resource",
         "circuit"
-      ]
+      ],
+      "id": "c006",
+      "locator": "Section 3.2, Eqs. (17)-(23) (rigorous single-qubit UAT)",
+      "statement": "Using exact paired cosine blocks pairedCosBlock(phi, t) with uniform Frobenius error <= 2 t^2 to R_x(t cos phi), r-step single-qubit affine su2Euler data-reuploading circuits uniformly approximate R_x(p(x)) at rate O(1/r); consequently unweighted fidelity F(U(x)|0>, |0>) uniformly approximates every continuous f : [0,1]^m -> [0,1], and weighted fidelity alpha F(U(x)|0>, |0>) + beta uniformly approximates every continuous f : [0,1]^m -> R."
     },
     {
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ],
       "id": "c007",
       "locator": "Section 2.2 Eqs. (5)-(6) & Section 3.2 (coordinatewise upload compilation)",
-      "statement": "Every affine Z-rotation layer compiles into m+1 ordered strictly coordinatewise Eq. (5)-(6) su2Euler gates (zero-padded on unused Euler slots), and every r-step Trotter re-uploading circuit compiles into r * |terms| * (3m+5) strictly coordinatewise gates with exact matrix equality; consequently, strictly coordinatewise circuits uniformly approximate every continuous f : [0,1]^m -> [0,1] via unweighted fidelity F(U(x)|0>,|0>) and every continuous f : [0,1]^m -> R via affine-shifted readout alpha F + beta (with additive shift beta necessary since alpha F >= 0 for alpha >= 0).",
+      "statement": "Every affine Z-rotation layer compiles into m+1 ordered strictly coordinatewise Eq. (5)-(6) su2Euler gates (zero-padded on unused Euler slots), and every r-step Trotter re-uploading circuit compiles into r * |terms| * (3m+5) strictly coordinatewise gates with exact matrix equality; consequently, strictly coordinatewise circuits uniformly approximate every continuous f : [0,1]^m -> [0,1] via unweighted fidelity F(U(x)|0>,|0>) and every continuous f : [0,1]^m -> R via affine-shifted readout alpha F + beta (with additive shift beta necessary since alpha F >= 0 for alpha >= 0)."
+    },
+    {
       "aspects": [
         "math",
         "circuit",
         "resource"
-      ]
-    },
-    {
+      ],
       "id": "c008",
       "locator": "Sections 4-5, Eqs. (22)-(23), Figs. 4-5 (multi-qubit entangling classifiers & counting)",
-      "statement": "Two-qubit CZ and four-qubit alternating even/odd parallel CZ layers (Figs. 4b, 5b) are unitary involutions; N-layer two-qubit classifiers omitting CZ on the final layer are unitary, preserve pure single-qubit fidelity under product-state decoupling (Eq. 22), and yield nonnegative multi-qubit weighted fidelity cost chi^2_wf vanishing iff all class targets hold (Eq. 23); Q-qubit N-layer d-dimensional parameter counts equal Q(3+d)N (matching the 2-qubit 4-layer d=2 40-parameter benchmark), non-entangling depth is N, and omitting final-layer CZ gives exact entangling depth 2N - 1 (vs. the 2N remark in §4.2) with N - 1 (2-qubit) and 2(N - 1) (4-qubit) CZ gates.",
-      "aspects": [
-        "math",
-        "circuit",
-        "resource"
-      ]
+      "statement": "Two-qubit CZ and four-qubit alternating even/odd parallel CZ layers (Figs. 4b, 5b) are unitary involutions; N-layer two-qubit classifiers omitting CZ on the final layer are unitary, preserve pure single-qubit fidelity under product-state decoupling (Eq. 22), and yield nonnegative multi-qubit weighted fidelity cost chi^2_wf vanishing iff all class targets hold (Eq. 23); Q-qubit N-layer d-dimensional parameter counts equal Q(3+d)N (matching the 2-qubit 4-layer d=2 40-parameter benchmark), non-entangling depth is N, and omitting final-layer CZ gives exact entangling depth 2N - 1 (vs. the 2N remark in §4.2) with N - 1 (2-qubit) and 2(N - 1) (4-qubit) CZ gates."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_eq_prod",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact factorization of Eq. (29) into rotZPlus(phi3) * rotY(phi1) * rotZPlus(phi2)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_mem_unitaryGroup",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unitarity of su2Euler in U(2)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_det_eq_one",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unit determinant of su2Euler (membership in SU(2))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp_pauli_expansion",
-      "claims": [
-        "c003"
-      ],
-      "note": "Exact scalar and Pauli coefficients of Eqs. (13)-(16) for half-angle su2EulerExp."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.eq12_unhalved_discrepancy",
-      "claims": [
-        "c003"
-      ],
-      "note": "Explicit erratum witness showing the unhalved Eq. (12) exponential disagrees in trace with Eqs. (14)-(16) at (pi, 0, 0)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_bloch_dot",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Exact Bloch-sphere fidelity identity F(psi, phi) = (1 + r(psi) . r(phi)) / 2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector_norm_sq",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Unit Bloch-vector norm for normalized pure states."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_add_orth_eq_one",
-      "claims": [
-        "c001"
-      ],
-      "note": "Fidelities to any orthonormal pair sum to 1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_no_antipodal_xor",
-      "claims": [
-        "c001"
-      ],
-      "note": "General antipodal XOR no-go theorem for single-qubit unitaries without re-uploading."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_cannot_separate_bloch_xor",
-      "claims": [
-        "c001"
-      ],
-      "note": "Concrete single-upload impossibility for separating {|0>, |1>} from {|+>, |->}."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_norm",
-      "claims": [
-        "c002"
-      ],
-      "note": "Normalization of the 4-class tetrahedral label states (Fig. 3)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_fidelity_ne",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact pairwise fidelity 1/3 for distinct tetrahedral label states (Fig. 3)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.octaLabelState_norm",
-      "claims": [
-        "c002"
-      ],
-      "note": "Normalization of the 6-class octahedral label states (Fig. 3)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_nonneg",
-      "claims": [
-        "c002"
-      ],
-      "note": "Nonnegativity of unweighted fidelity cost chi^2_f (Eq. 7)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_eq_zero_iff",
-      "claims": [
-        "c002"
-      ],
-      "note": "Zero-cost characterization for Eq. (7)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_nonneg",
-      "claims": [
-        "c002"
-      ],
-      "note": "Nonnegativity of weighted multi-class fidelity cost chi^2_wf (Eq. 9)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_eq_zero_iff",
-      "claims": [
-        "c002"
-      ],
-      "note": "Zero-cost characterization for Eq. (9)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_mem_unitaryGroup",
-      "claims": [
-        "c004"
-      ],
-      "note": "Unitarity of arbitrary N-layer single-qubit data-reuploading circuits."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_split",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact L * U_k * R layer isolation for backpropagation (Appendix A)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi1",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (32) matrix-entry derivative in phi1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi2",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (32) matrix-entry derivative in phi2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi3",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (32) matrix-entry derivative in phi3."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi1",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact harmonic shift decomposition of su2Euler in phi1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi2",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact harmonic shift decomposition of su2Euler in phi2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi3",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact harmonic shift decomposition of su2Euler in phi3."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi1",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi2",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi3",
-      "claims": [
-        "c004"
-      ],
-      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi3."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_fidelity_parameter_shift",
-      "claims": [
-        "c004"
-      ],
-      "note": "Full N-layer circuit exact parameter-shift rule for every layer k and Euler angle c."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.affine_fidelity_loss_hasDerivAt_weight",
-      "claims": [
-        "c004"
-      ],
-      "note": "Appendix A Eq. (28) affine weight gradient rule for single-sample fidelity loss."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_eq_su2Euler",
-      "claims": [
-        "c006"
-      ],
-      "note": "Exact realization of rotZ as an su2Euler gate."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_eq_su2Euler",
-      "claims": [
-        "c006"
-      ],
-      "note": "Exact realization of rotX as an su2Euler gate."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pairedCosBlock_sub_rotX",
-      "claims": [
-        "c006"
-      ],
-      "note": "Uniform O(t^2) Frobenius error bound 2 t^2 for pairedCosBlock vs R_x(t cos phi)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_trotterReuploadCircuit_sub_rotX",
-      "claims": [
-        "c006"
-      ],
-      "note": "Uniform O(1/r) Frobenius convergence of r-step affine su2Euler circuits to R_x(p(x))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hornik_cosine_uat",
-      "claims": [
-        "c005"
-      ],
-      "note": "Section 3.1 Hornik-style cosine polynomial universal approximation on [0,1]^m via Stone-Weierstrass."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
-      "claims": [
-        "c006"
-      ],
-      "note": "Rigorous Section 3.2 unweighted single-qubit data-reuploading UAT for continuous f : [0,1]^m -> [0,1]."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mem_unitaryGroup",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unitarity of elementary X-rotation rotX."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotY_mem_unitaryGroup",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unitarity of elementary Y-rotation rotY."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mem_unitaryGroup",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unitarity of elementary Z-rotation rotZ."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus_mem_unitaryGroup",
-      "claims": [
-        "c003"
-      ],
-      "note": "Unitarity of positive-exponent Z-rotation rotZPlus."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mul",
-      "claims": [
-        "c006"
-      ],
-      "note": "Group composition law rotX(a) * rotX(b) = rotX(a + b)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mul",
-      "claims": [
-        "c006"
-      ],
-      "note": "Group composition law rotZ(a) * rotZ(b) = rotZ(a + b)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_zero",
-      "claims": [
-        "c006"
-      ],
-      "note": "Identity angle law rotX(0) = 1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_zero",
-      "claims": [
-        "c006"
-      ],
-      "note": "Identity angle law rotZ(0) = 1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_nonneg",
-      "claims": [
-        "c002"
-      ],
-      "note": "Nonnegativity of pure-state fidelity."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.one_sub_pureFidelity_eq_bloch_dist_sq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Exact relation 1 - F(psi, phi) = ||r(psi) - r(phi)||^2 / 4."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_le_one",
-      "claims": [
-        "c002"
-      ],
-      "note": "Upper bound F(psi, phi) <= 1 for normalized pure states."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_one_iff_bloch_eq",
-      "claims": [
-        "c002"
-      ],
-      "note": "Unit fidelity iff equal Bloch vectors."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_zero_iff_bloch_neg",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Orthogonality iff antipodal Bloch vectors."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.unitary_dotProduct",
-      "claims": [
-        "c001"
-      ],
-      "note": "Unitary invariance of single-qubit inner products."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_unitary",
-      "claims": [
-        "c001"
-      ],
-      "note": "Unitary invariance of pure-state fidelity."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_norm",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Normalization of |0>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket1_norm",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Normalization of |1>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_ket1_orth",
-      "claims": [
-        "c001"
-      ],
-      "note": "Orthogonality of |0> and |1>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_norm",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Normalization of |+>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus_norm",
-      "claims": [
-        "c001",
-        "c002"
-      ],
-      "note": "Normalization of |->."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_ketMinus_orth",
-      "claims": [
-        "c001"
-      ],
-      "note": "Orthogonality of |+> and |->."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlusI_norm",
-      "claims": [
-        "c002"
-      ],
-      "note": "Normalization of |+i>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinusI_norm",
-      "claims": [
-        "c002"
-      ],
-      "note": "Normalization of |-i>."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_one_sub_cos_le_sq",
-      "claims": [
-        "c006"
-      ],
-      "note": "Elementary bound |1 - cos u| <= u^2 used in paired cosine block analysis."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_sin_sub_self_le_sq",
-      "claims": [
-        "c006"
-      ],
-      "note": "Elementary bound |sin u - u| <= u^2 used in paired cosine block analysis."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_nonneg",
-      "claims": [
-        "c006"
-      ],
-      "note": "Nonnegativity of 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.norm_entry_le_frobNorm",
-      "claims": [
-        "c006"
-      ],
-      "note": "Entrywise domination by Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_le_two_mul_of_entry_le",
-      "claims": [
-        "c006"
-      ],
-      "note": "Frobenius norm upper bound from uniform entrywise bound."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_add_le",
-      "claims": [
-        "c006"
-      ],
-      "note": "Triangle inequality for 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_left",
-      "claims": [
-        "c006"
-      ],
-      "note": "Left unitary invariance of 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_conjTranspose",
-      "claims": [
-        "c006"
-      ],
-      "note": "Conjugate-transpose invariance of 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_right",
-      "claims": [
-        "c006"
-      ],
-      "note": "Right unitary invariance of 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_sub_mul_le",
-      "claims": [
-        "c006"
-      ],
-      "note": "Unitary product stability for 2x2 Frobenius norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pow_sub_pow_le",
-      "claims": [
-        "c006"
-      ],
-      "note": "Unitary power telescoping ||A^r - B^r||_F <= r ||A - B||_F."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_pureFidelity_ket0_sub_le",
-      "claims": [
-        "c006"
-      ],
-      "note": "2-Lipschitz stability of |0>-fidelity under unitary Frobenius perturbations."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pairedCosBlock_mem_unitaryGroup",
-      "claims": [
-        "c006"
-      ],
-      "note": "Unitarity of pairedCosBlock in U(2)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit_mem_unitaryGroup",
-      "claims": [
-        "c006"
-      ],
-      "note": "Unitarity of arbitrary affine single-qubit data-reuploading circuits."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_real",
-      "claims": [
-        "c006"
-      ],
-      "note": "Rigorous Section 3.2 weighted single-qubit data-reuploading UAT for continuous f : [0,1]^m -> R."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
-      "claims": [
-        "c007"
-      ],
-      "note": "Exact m+1 and r*|terms|*(3m+5) gate compilation to strictly coordinatewise Eq. (5)-(6) gates, exact matrix equality, strict-architecture UAT for [0,1] and R targets, and shift necessity for negative targets."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
-      "claims": [
-        "c008"
-      ],
-      "note": "Unitarity of CZ / 4-qubit alternating CZ layouts and N-layer 2-qubit classifiers (no final-layer CZ), Eq. (22) reduced-state fidelity & decoupling, Eq. (23) multi-qubit weighted cost, and §4.2/§5 parameter, depth (2N-1 vs 2N), and CZ counts."
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves formal Asymptotics.IsBigO O(1/r) Trotter convergence, constructive multivariate Fejer-Lipschitz O((L/eps)^(m+2)) depth/gate asymptotics for both affine and strictly coordinatewise circuits, and an exact Fourier-spectrum Omega(K) depth lower bound.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fourier_spectrum_depth_lower_bound",
+          "note": "Exact Fourier-spectrum Omega(K) depth lower bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pairedCosBlock_sub_rotX",
+          "note": "Exact O(t^2) single-block Frobenius error bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_resource_asymptotics_eps",
+          "note": "Explicit epsilon-asymptotic affine and coordinatewise depth/gate bounds for L-Lipschitz targets."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.trotterReupload_asymptotic_O_inv_r",
+          "note": "Formal Asymptotics.IsBigO O(1/r) uniform Trotter convergence."
+        }
+      ],
+      "rank": "A",
+      "target": "Quantitative O(1/r) Trotter convergence rate, explicit eps- and dimension-dependent UAT gate/depth asymptotics, and Fourier-spectrum Omega(K) depth lower bounds (Section 3.2)."
+    },
+    "circuit": {
+      "boundary": "Constructs and verifies single-qubit Euler, affine, and strictly coordinatewise circuits plus arbitrary Q-qubit N-layer CZ-entangling circuits (including exact Q=2 and Q=4 alternating-CZ reductions, layer splitting, and multi-qubit parameter-shift rules).",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
+          "note": "Strictly coordinatewise Eq. (5)-(6) compiled circuit achieving exact matrix equality and UAT."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.czLayer_unitary_and_involution",
+          "note": "General Q-qubit parallel CZ layer unitarity and involution."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_parameter_shift",
+          "note": "Exact multi-qubit parameter-shift circuit gradient rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_reduction_Q2_Q4",
+          "note": "Exact reduction of general Q-qubit classifier to Q=2 and Q=4 alternating-CZ layouts (Figs. 4-5)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_unitary_and_split",
+          "note": "Arbitrary Q-qubit N-layer entangling classifier unitarity and single-qubit gate isolation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_single_qubit_reupload_uat_unit_interval",
+          "note": "Constructive quantitative single-qubit re-uploading circuit UAT."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_split",
+          "note": "Exact L * U_k * R layer isolation for arbitrary N-layer circuits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
+          "note": "Concrete affine su2Euler circuit UAT."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_eq_prod",
+          "note": "Exact Euler gate decomposition of Eq. (29)."
+        }
+      ],
+      "rank": "A",
+      "target": "Explicit single-qubit strictly coordinatewise SU(2) Euler circuits (Eqs. 5-6, 29), N-layer parameter-shift circuits, and general Q-qubit CZ-entangling classifiers (Figs. 4-5)."
+    },
+    "math": {
+      "boundary": "All analytical claims across Sections 2-5 and Appendix A are proved unconditionally, including quantitative Fejer-Lipschitz UAT, Fourier-spectrum depth lower bounds, and arbitrary Q-qubit entangling classifiers with Eq. (22)-(23) readout/cost and parameter-shift gradients. Empirical benchmark accuracies in Section 6 are outside mathematical scope.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.affine_fidelity_loss_hasDerivAt_weight",
+          "note": "Exact Eq. (28) affine weight gradient rule."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
+          "note": "Exact coordinatewise Eq. (5)-(6) compilation and strict-architecture UAT."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.eq12_unhalved_discrepancy",
+          "note": "Machine-checked erratum e001 witness for Eq. (12)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fejer_multivariate_lipschitz_approx",
+          "note": "Constructive multivariate Fejer-Lipschitz uniform approximation on [0,1]^m."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fourier_spectrum_depth_lower_bound",
+          "note": "Fourier-spectrum Omega(K) layer-depth lower bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hornik_cosine_uat",
+          "note": "Stone-Weierstrass cosine polynomial universal approximation on [0,1]^m."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_parameter_shift",
+          "note": "Exact multi-qubit parameter-shift gradient rule for arbitrary Q-qubit N-layer classifiers."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubit_reducedFidelity_decoupling_and_cost",
+          "note": "General Q-qubit Eq. (22) reduced-state fidelity decoupling and Eq. (23) weighted cost."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
+          "note": "Multi-qubit CZ unitarity, reduced-state fidelity Eq. (22), cost Eq. (23), and Sec. 5 counting."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_bloch_dot",
+          "note": "Exact Bloch-sphere fidelity identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_single_qubit_reupload_uat_real",
+          "note": "Quantitative weighted single-qubit re-uploading UAT with explicit depth/gate bounds."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_single_qubit_reupload_uat_unit_interval",
+          "note": "Quantitative unweighted single-qubit re-uploading UAT with explicit depth/gate bounds."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_fidelity_parameter_shift",
+          "note": "Exact N-layer fidelity derivative & parameter-shift rule (Eqs. 31-32)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_real",
+          "note": "Weighted single-qubit UAT for continuous R-valued targets."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
+          "note": "Unweighted single-qubit UAT for continuous [0,1]-valued targets."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_cannot_separate_bloch_xor",
+          "note": "Single-upload antipodal XOR impossibility on the Bloch sphere."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_no_antipodal_xor",
+          "note": "General antipodal XOR no-go for arbitrary U in U(2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp_pauli_expansion",
+          "note": "Exact Pauli expansion matching Eqs. (13)-(16)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_fidelity_ne",
+          "note": "Uniform 1/3 pairwise fidelity for tetrahedral label states."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_eq_zero_iff",
+          "note": "Exact zero-cost characterization of Eq. (9)."
+        }
+      ],
+      "rank": "A",
+      "target": "Single-qubit Bloch geometry, exact N-layer analytical gradients & parameter-shift rules, quantitative affine & coordinatewise UAT on [0,1]^m, and general Q-qubit entangling classifier readout, decoupling, cost, and gradient characterizations (Sections 2-5, Appendix A)."
+    },
+    "resource": {
+      "boundary": "Proves explicit non-asymptotic and asymptotic gate/depth bounds for L-Lipschitz UAT, exact m+1 and r*|terms|*(3m+5) coordinatewise gate counts, exact Q(3+d)N parameters, depth N vs 2N-1, and CZ counts for general Q-qubit classifiers.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
+          "note": "Exact m+1 and r*|terms|*(3m+5) strictly coordinatewise gate counts."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fourier_spectrum_depth_lower_bound",
+          "note": "Fourier-spectrum Omega(K) layer-count lower bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubit_resource_counts",
+          "note": "General Q-qubit N-layer parameter, depth, and CZ gate resource counts."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
+          "note": "Exact Q=2 and Q=4 parameter, depth (2N-1), and CZ gate counts."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_resource_asymptotics_eps",
+          "note": "Quantitative affine and coordinatewise gate/depth resource bounds in (m, L, eps)."
+        }
+      ],
+      "rank": "A",
+      "target": "Quantitative UAT gate/depth resource scaling in (m, L, eps), exact coordinatewise compiled gate counts, and arbitrary Q-qubit parameter, depth, and CZ gate counts (Sections 2.2, 3.2, 4.2, 5)."
     }
-  ],
-  "supplemental_results": [],
+  },
+  "coverage_review": {
+    "library_commit": "78cc86a818cd36b96fc3a4f710921935c27a2072",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.1907.02085",
   "errata": [
     {
-      "id": "e001",
+      "assessment": {
+        "basis": "At (phi1, phi2, phi3) = (pi, 0, 0), the unhalved exponential exp(i pi sigma_y) = -I has trace -2, whereas Eqs. (14)-(16) give trace 2 cos(pi/2) = 0, machine-checked by eq12_unhalved_discrepancy.",
+        "status": "confirmed"
+      },
       "claims": [
         "c003"
       ],
       "classification": "typo",
-      "summary": "Eq. (12) prints exp(i phi2 sigma_z) exp(i phi1 sigma_y) exp(i phi3 sigma_z) without the factor 1/2 in the exponents, whereas Eqs. (14)-(16) and Eq. (29) evaluate the half-angle product exp(i (phi2/2) sigma_z) exp(i (phi1/2) sigma_y) exp(i (phi3/2) sigma_z).",
-      "source": {
-        "locator": "Section 3.2, Eq. (12) vs Eqs. (14)-(16) and Appendix A Eq. (29)",
-        "evidence_urls": [
-          "https://arxiv.org/pdf/1907.02085v3"
-        ]
-      },
-      "assessment": {
-        "status": "confirmed",
-        "basis": "At (phi1, phi2, phi3) = (pi, 0, 0), the unhalved exponential exp(i pi sigma_y) = -I has trace -2, whereas Eqs. (14)-(16) give trace 2 cos(pi/2) = 0, machine-checked by eq12_unhalved_discrepancy."
-      },
+      "id": "e001",
       "repair": {
         "status": "unrepaired"
-      }
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1907.02085v3"
+        ],
+        "locator": "Section 3.2, Eq. (12) vs Eqs. (14)-(16) and Appendix A Eq. (29)"
+      },
+      "summary": "Eq. (12) prints exp(i phi2 sigma_z) exp(i phi1 sigma_y) exp(i phi3 sigma_z) without the factor 1/2 in the exponents, whereas Eqs. (14)-(16) and Eq. (29) evaluate the half-angle product exp(i (phi2/2) sigma_z) exp(i (phi1/2) sigma_y) exp(i (phi3/2) sigma_z)."
     }
   ],
+  "id": "DataReupload19",
   "relations": [],
-  "coverage_claims": {
-    "math": {
-      "rank": "A",
-      "target": "Single-qubit Bloch geometry, exact analytical gradients & parameter-shift rules, strict coordinatewise UAT on [0,1]^m, and multi-qubit entangling classifier readout & cost characterizations (Sections 2-5, Appendix A).",
-      "boundary": "Proves all analytical claims across Sections 2-5 and Appendix A including Bloch XOR no-go, tetrahedral/octahedral labels, Eq. (12) erratum e001, exact N-layer parameter-shift/backprop rules, Hornik cosine density, affine & strictly coordinatewise UAT with readout-shift characterization, reduced-state fidelity Eq. (22), multi-qubit weighted cost Eq. (23), and §4.2/§5 resource counts. Empirical benchmark accuracies in Section 6 remain outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.affine_fidelity_loss_hasDerivAt_weight",
-          "coverage": "full",
-          "note": "Exact Eq. (28) affine weight gradient rule."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
-          "coverage": "full",
-          "note": "Exact coordinatewise Eq. (5)-(6) compilation and strict-architecture UAT."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.eq12_unhalved_discrepancy",
-          "coverage": "full",
-          "note": "Machine-checked erratum e001 witness for Eq. (12)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hornik_cosine_uat",
-          "coverage": "full",
-          "note": "Stone-Weierstrass cosine polynomial universal approximation on [0,1]^m."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
-          "coverage": "full",
-          "note": "Multi-qubit CZ unitarity, reduced-state fidelity Eq. (22), cost Eq. (23), and §5 counting."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_fidelity_parameter_shift",
-          "coverage": "full",
-          "note": "Exact N-layer fidelity derivative & parameter-shift rule (Eqs. 31-32)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_real",
-          "coverage": "full",
-          "note": "Weighted single-qubit UAT for continuous R-valued targets."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
-          "coverage": "full",
-          "note": "Unweighted single-qubit UAT for continuous [0,1]-valued targets."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_cannot_separate_bloch_xor",
-          "coverage": "full",
-          "note": "Single-upload antipodal XOR impossibility on the Bloch sphere."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_no_antipodal_xor",
-          "coverage": "full",
-          "note": "General antipodal XOR no-go for arbitrary U in U(2)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp_pauli_expansion",
-          "coverage": "full",
-          "note": "Exact Pauli expansion matching Eqs. (13)-(16)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_fidelity_ne",
-          "coverage": "full",
-          "note": "Uniform 1/3 pairwise fidelity for tetrahedral label states."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_eq_zero_iff",
-          "coverage": "full",
-          "note": "Exact zero-cost characterization of Eq. (9)."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "C",
-      "target": "Quantitative convergence rate O(1/r) of Trotter single-qubit data-reuploading approximations in repetition count r.",
-      "boundary": "Proves explicit O(1/r) uniform Frobenius convergence (2 * sum c_j^2 / r) to arbitrary finite cosine polynomials; quantitative modulus-of-continuity depth lower bounds in epsilon and dimension m remain open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pairedCosBlock_sub_rotX",
-          "coverage": "full",
-          "note": "Exact O(t^2) single-block Frobenius error bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_trotterReuploadCircuit_sub_rotX",
-          "coverage": "restricted",
-          "note": "Exact O(1/r) uniform Trotter error bound; quantitative epsilon-m depth scaling open."
-        }
-      ]
-    },
-    "circuit": {
-      "rank": "B",
-      "target": "Explicit single-qubit strictly coordinatewise SU(2) Euler circuits (Eqs. 5-6, 29) and multi-qubit CZ entangling classifiers (Figs. 4-5).",
-      "boundary": "Constructs concrete affine and strictly coordinatewise single-qubit circuits with exact matrix equivalence, plus concrete 2-qubit and 4-qubit alternating CZ layouts omitting final-layer CZ; hardware noise models are outside scope.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
-          "coverage": "full",
-          "note": "Strictly coordinatewise Eq. (5)-(6) compiled circuit achieving exact matrix equality and UAT."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
-          "coverage": "restricted",
-          "note": "Concrete 2-qubit classifier with optional CZ and 4-qubit alternating CZ unitaries; full 4-qubit state-vector rollout external."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_split",
-          "coverage": "full",
-          "note": "Exact L * U_k * R layer isolation for arbitrary N-layer circuits."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
-          "coverage": "full",
-          "note": "Concrete affine su2Euler circuit UAT."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_eq_prod",
-          "coverage": "full",
-          "note": "Exact Euler gate decomposition of Eq. (29)."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "B",
-      "target": "Exact coordinatewise compiled gate counts, 2-shift gradient evaluations, and §4.2/§5 multi-qubit parameter, depth, and CZ gate counts.",
-      "boundary": "Exact compiled gate count r*|terms|*(3m+5), 2-shift exact gradient cost, Q(3+d)N parameter scaling, exact depth N (non-entangling) vs 2N-1 (entangling without final CZ), and CZ counts N-1 / 2(N-1); finite-shot budgets remain external.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
-          "coverage": "full",
-          "note": "Exact m+1 and r*|terms|*(3m+5) strictly coordinatewise gate counts."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_trotterReuploadCircuit_sub_rotX",
-          "coverage": "restricted",
-          "note": "Explicit 5*r*|terms| affine layers."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
-          "coverage": "full",
-          "note": "Exact §4.2/§5 Q(3+d)N parameter counts, 2N-1 entangling depth, and CZ counts."
-        }
-      ]
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "858ccd7600f1dca271cf7cab4167fc9eb9c245a3b40326ea7be4185a671fcc1f",
+    "url": "https://arxiv.org/pdf/1907.02085v3",
+    "version": "v3"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "0be4aab39b99e944a3cf0f9b3c4c68d811c571e8",
-    "note": "Full B31 supplement review against arXiv:1907.02085v3 (sha256 858ccd7600f1dca271cf7cab4167fc9eb9c245a3b40326ea7be4185a671fcc1f). Closes both remaining open obligations by compiling affine UAT circuits into strictly coordinatewise Eq. (5)-(6) gates with exact matrix equality, gate counts, and readout-shift characterization, and by formalizing Section 4-5 multi-qubit CZ layouts (Figs. 4-5, no final-layer CZ), Eq. (22) reduced-state fidelity & decoupling, Eq. (23) multi-qubit weighted cost, exact Q(3+d)N parameter & 2N-1 depth accounting, and term-level consumer applications."
-  }
+  "summary": "Establishes single-qubit and multi-qubit data re-uploading quantum classifiers (arXiv:1907.02085v3): proves the single-upload antipodal XOR impossibility on the Bloch sphere, tetrahedral/octahedral label geometry, exact SU(2) Euler Pauli expansion with Eq. (12) erratum e001, exact N-layer backpropagation and parameter-shift rules, Stone-Weierstrass cosine UAT, quantitative multivariate Fejer-Lipschitz O(1/r) and O((L/eps)^(m+2)) depth/gate asymptotics with Fourier-spectrum Omega(K) depth lower bounds, strictly coordinatewise Eq. (5)-(6) compilation, and arbitrary Q-qubit CZ-entangling classifier unitarity, layer splitting, Q=2/Q=4 specializations, Eq. (22) reduced-state fidelity decoupling, Eq. (23) weighted cost, multi-qubit parameter-shift rule, and exact Sec. 4.2/5 resource counts.",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_eq_prod",
+      "note": "Exact factorization of Eq. (29) into rotZPlus(phi3) * rotY(phi1) * rotZPlus(phi2)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_mem_unitaryGroup",
+      "note": "Unitarity of su2Euler in U(2)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_det_eq_one",
+      "note": "Unit determinant of su2Euler (membership in SU(2))."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp_pauli_expansion",
+      "note": "Exact scalar and Pauli coefficients of Eqs. (13)-(16) for half-angle su2EulerExp."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.eq12_unhalved_discrepancy",
+      "note": "Explicit erratum witness showing the unhalved Eq. (12) exponential disagrees in trace with Eqs. (14)-(16) at (pi, 0, 0)."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_bloch_dot",
+      "note": "Exact Bloch-sphere fidelity identity F(psi, phi) = (1 + r(psi) . r(phi)) / 2."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector_norm_sq",
+      "note": "Unit Bloch-vector norm for normalized pure states."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_add_orth_eq_one",
+      "note": "Fidelities to any orthonormal pair sum to 1."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_no_antipodal_xor",
+      "note": "General antipodal XOR no-go theorem for single-qubit unitaries without re-uploading."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_cannot_separate_bloch_xor",
+      "note": "Concrete single-upload impossibility for separating {|0>, |1>} from {|+>, |->}."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_norm",
+      "note": "Normalization of the 4-class tetrahedral label states (Fig. 3)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_fidelity_ne",
+      "note": "Exact pairwise fidelity 1/3 for distinct tetrahedral label states (Fig. 3)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.octaLabelState_norm",
+      "note": "Normalization of the 6-class octahedral label states (Fig. 3)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_nonneg",
+      "note": "Nonnegativity of unweighted fidelity cost chi^2_f (Eq. 7)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_eq_zero_iff",
+      "note": "Zero-cost characterization for Eq. (7)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_nonneg",
+      "note": "Nonnegativity of weighted multi-class fidelity cost chi^2_wf (Eq. 9)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_eq_zero_iff",
+      "note": "Zero-cost characterization for Eq. (9)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_mem_unitaryGroup",
+      "note": "Unitarity of arbitrary N-layer single-qubit data-reuploading circuits."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_split",
+      "note": "Exact L * U_k * R layer isolation for backpropagation (Appendix A)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi1",
+      "note": "Exact Eq. (32) matrix-entry derivative in phi1."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi2",
+      "note": "Exact Eq. (32) matrix-entry derivative in phi2."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi3",
+      "note": "Exact Eq. (32) matrix-entry derivative in phi3."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi1",
+      "note": "Exact harmonic shift decomposition of su2Euler in phi1."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi2",
+      "note": "Exact harmonic shift decomposition of su2Euler in phi2."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi3",
+      "note": "Exact harmonic shift decomposition of su2Euler in phi3."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi1",
+      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi1."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi2",
+      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi2."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi3",
+      "note": "Exact Eq. (31) fidelity derivative and parameter-shift rule for phi3."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_fidelity_parameter_shift",
+      "note": "Full N-layer circuit exact parameter-shift rule for every layer k and Euler angle c."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.affine_fidelity_loss_hasDerivAt_weight",
+      "note": "Appendix A Eq. (28) affine weight gradient rule for single-sample fidelity loss."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_eq_su2Euler",
+      "note": "Exact realization of rotZ as an su2Euler gate."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_eq_su2Euler",
+      "note": "Exact realization of rotX as an su2Euler gate."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pairedCosBlock_sub_rotX",
+      "note": "Uniform O(t^2) Frobenius error bound 2 t^2 for pairedCosBlock vs R_x(t cos phi)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_trotterReuploadCircuit_sub_rotX",
+      "note": "Uniform O(1/r) Frobenius convergence of r-step affine su2Euler circuits to R_x(p(x))."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.hornik_cosine_uat",
+      "note": "Section 3.1 Hornik-style cosine polynomial universal approximation on [0,1]^m via Stone-Weierstrass."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval",
+      "note": "Rigorous Section 3.2 unweighted single-qubit data-reuploading UAT for continuous f : [0,1]^m -> [0,1]."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mem_unitaryGroup",
+      "note": "Unitarity of elementary X-rotation rotX."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotY_mem_unitaryGroup",
+      "note": "Unitarity of elementary Y-rotation rotY."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mem_unitaryGroup",
+      "note": "Unitarity of elementary Z-rotation rotZ."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus_mem_unitaryGroup",
+      "note": "Unitarity of positive-exponent Z-rotation rotZPlus."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mul",
+      "note": "Group composition law rotX(a) * rotX(b) = rotX(a + b)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mul",
+      "note": "Group composition law rotZ(a) * rotZ(b) = rotZ(a + b)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_zero",
+      "note": "Identity angle law rotX(0) = 1."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_zero",
+      "note": "Identity angle law rotZ(0) = 1."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_nonneg",
+      "note": "Nonnegativity of pure-state fidelity."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.one_sub_pureFidelity_eq_bloch_dist_sq",
+      "note": "Exact relation 1 - F(psi, phi) = ||r(psi) - r(phi)||^2 / 4."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_le_one",
+      "note": "Upper bound F(psi, phi) <= 1 for normalized pure states."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_one_iff_bloch_eq",
+      "note": "Unit fidelity iff equal Bloch vectors."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_zero_iff_bloch_neg",
+      "note": "Orthogonality iff antipodal Bloch vectors."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.unitary_dotProduct",
+      "note": "Unitary invariance of single-qubit inner products."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_unitary",
+      "note": "Unitary invariance of pure-state fidelity."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_norm",
+      "note": "Normalization of |0>."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket1_norm",
+      "note": "Normalization of |1>."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_ket1_orth",
+      "note": "Orthogonality of |0> and |1>."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_norm",
+      "note": "Normalization of |+>."
+    },
+    {
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus_norm",
+      "note": "Normalization of |->."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_ketMinus_orth",
+      "note": "Orthogonality of |+> and |->."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlusI_norm",
+      "note": "Normalization of |+i>."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinusI_norm",
+      "note": "Normalization of |-i>."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_one_sub_cos_le_sq",
+      "note": "Elementary bound |1 - cos u| <= u^2 used in paired cosine block analysis."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_sin_sub_self_le_sq",
+      "note": "Elementary bound |sin u - u| <= u^2 used in paired cosine block analysis."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_nonneg",
+      "note": "Nonnegativity of 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.norm_entry_le_frobNorm",
+      "note": "Entrywise domination by Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_le_two_mul_of_entry_le",
+      "note": "Frobenius norm upper bound from uniform entrywise bound."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_add_le",
+      "note": "Triangle inequality for 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_left",
+      "note": "Left unitary invariance of 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_conjTranspose",
+      "note": "Conjugate-transpose invariance of 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_right",
+      "note": "Right unitary invariance of 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_sub_mul_le",
+      "note": "Unitary product stability for 2x2 Frobenius norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pow_sub_pow_le",
+      "note": "Unitary power telescoping ||A^r - B^r||_F <= r ||A - B||_F."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_pureFidelity_ket0_sub_le",
+      "note": "2-Lipschitz stability of |0>-fidelity under unitary Frobenius perturbations."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.pairedCosBlock_mem_unitaryGroup",
+      "note": "Unitarity of pairedCosBlock in U(2)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit_mem_unitaryGroup",
+      "note": "Unitarity of arbitrary affine single-qubit data-reuploading circuits."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_real",
+      "note": "Rigorous Section 3.2 weighted single-qubit data-reuploading UAT for continuous f : [0,1]^m -> R."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.coordinatewise_compilation_and_uat",
+      "note": "Exact m+1 and r*|terms|*(3m+5) gate compilation to strictly coordinatewise Eq. (5)-(6) gates, exact matrix equality, strict-architecture UAT for [0,1] and R targets, and shift necessity for negative targets."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multi_qubit_entangling_readout_and_counting",
+      "note": "Unitarity of CZ / 4-qubit alternating CZ layouts and N-layer 2-qubit classifiers (no final-layer CZ), Eq. (22) reduced-state fidelity & decoupling, Eq. (23) multi-qubit weighted cost, and §4.2/§5 parameter, depth (2N-1 vs 2N), and CZ counts."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.trotterReupload_asymptotic_O_inv_r",
+      "note": "Filter-theoretic O(1/r) asymptotic convergence (Asymptotics.IsBigO) of r-step affine Trotter re-uploading circuits."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fejer_multivariate_lipschitz_approx",
+      "note": "Constructive multivariate Fejer-cosine approximation achieving uniform error <= eps on [0,1]^m for L-Lipschitz targets with explicit polynomial degree and L1 norm."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_single_qubit_reupload_uat_real",
+      "note": "Quantitative weighted single-qubit data-reuploading UAT with explicit depth and gate bounds in (m, L, eps)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_single_qubit_reupload_uat_unit_interval",
+      "note": "Quantitative unweighted single-qubit data-reuploading UAT for [0,1]-valued L-Lipschitz targets with explicit gate/depth bounds."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.quantitative_resource_asymptotics_eps",
+      "note": "Explicit epsilon-asymptotic upper bounds for affine and coordinatewise compiled gate counts of L-Lipschitz data-reuploading approximations."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.fourier_spectrum_depth_lower_bound",
+      "note": "Exact Fourier-spectrum frequency cap proving Omega(K) layer-depth lower bound for representing degree-K trigonometric harmonics."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.czLayer_unitary_and_involution",
+      "note": "Unitarity and involution property of arbitrary Q-qubit disjoint-edge parallel CZ entangling layers."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_unitary_and_split",
+      "note": "Unitarity and exact L * U_{q,k} * R single-qubit gate isolation for arbitrary Q-qubit N-layer entangling classifiers (omitting final-layer CZ)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_reduction_Q2_Q4",
+      "note": "Exact matrix reduction of the general Q-qubit entangling architecture to the concrete Q=2 and Q=4 alternating-CZ benchmarks of Figs. 4-5."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubit_reducedFidelity_decoupling_and_cost",
+      "note": "Eq. (22) reduced-state fidelity on arbitrary Q qubits, product-state decoupling, and Eq. (23) multi-qubit weighted fidelity cost characterization."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubitClassifier_parameter_shift",
+      "note": "Exact multi-qubit parameter-shift gradient rule for every qubit q, layer k, and Euler angle of an arbitrary Q-qubit N-layer entangling classifier."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.DataReupload19.multiQubit_resource_counts",
+      "note": "Exact Q-qubit N-layer parameter count Q(3+d)N (with Sec. 5 vs Eq. 6 accounting), non-entangling depth N, entangling depth 2N-1, and CZ gate counts."
+    }
+  ],
+  "title": "Data re-uploading for a universal quantum classifier",
+  "year": "2020"
 }
