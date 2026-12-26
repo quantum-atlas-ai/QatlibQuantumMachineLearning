@@ -1773,10 +1773,11 @@
     "doi": "10.1038/s41467-024-49909-3",
     "file": "metadata/papers/LieBarren23.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.LieBarren23.CompactGroupHaarAndTheorem2",
       "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance"
     ],
-    "supplemental_results": 0,
-    "theorems": 8,
+    "supplemental_results": 5,
+    "theorems": 164,
     "title": "A Lie Algebraic Theory of Barren Plateaus for Deep Parameterized Quantum Circuits",
     "year": "2023"
   },
@@ -1815,11 +1816,12 @@
     "file": "metadata/papers/LocalScram22.json",
     "modules": [
       "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+      "QatlibQuantumMachineLearning.Papers.LocalScram22.FullMPSTensorContraction",
       "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
       "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds"
     ],
-    "supplemental_results": 20,
-    "theorems": 37,
+    "supplemental_results": 23,
+    "theorems": 117,
     "title": "Barren plateaus from learning scramblers with local cost functions",
     "year": "2023"
   },
@@ -2043,10 +2045,11 @@
     "file": "metadata/papers/NoisePlateau20.json",
     "modules": [
       "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
-      "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction"
+      "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+      "QatlibQuantumMachineLearning.Papers.NoisePlateau20.QuantumSDPIAndCompilerDepths"
     ],
-    "supplemental_results": 0,
-    "theorems": 24,
+    "supplemental_results": 5,
+    "theorems": 189,
     "title": "Noise-Induced Barren Plateaus in Variational Quantum Algorithms",
     "year": "2020"
   },
@@ -2407,10 +2410,11 @@
     "doi": "10.1038/s43588-021-00084-1",
     "file": "metadata/papers/PowerQnn20.json",
     "modules": [
-      "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension"
+      "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+      "QatlibQuantumMachineLearning.Papers.PowerQnn20.FisherCoveringAndCircuitCompilation"
     ],
-    "supplemental_results": 0,
-    "theorems": 10,
+    "supplemental_results": 6,
+    "theorems": 106,
     "title": "The power of quantum neural networks",
     "year": "2020"
   },
@@ -3583,10 +3587,11 @@
     "doi": "10.48550/arXiv.2403.04844",
     "file": "metadata/papers/SmallInitBP24.json",
     "modules": [
+      "QatlibQuantumMachineLearning.Papers.SmallInitBP24.FloquetMagnusAndHEACircuit",
       "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient"
     ],
-    "supplemental_results": 0,
-    "theorems": 15,
+    "supplemental_results": 1,
+    "theorems": 172,
     "title": "Hardware-efficient ansatz without barren plateaus in any depth",
     "year": "2024"
   },

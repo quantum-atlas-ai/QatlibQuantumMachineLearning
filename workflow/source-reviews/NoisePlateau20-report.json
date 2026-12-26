@@ -1,0 +1,200 @@
+{
+  "paper_id": "NoisePlateau20",
+  "source_sha256": "32c9cf4a09b8a6cc619861d42740feb63a624948359f4edcee2601e704521a4c",
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c008": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c010": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c011": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c012": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c013": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c014": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c015": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c016": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c017": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c018": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c019": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c020": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c021": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013",
+    "c014",
+    "c015",
+    "c016",
+    "c017",
+    "c018",
+    "c019",
+    "c020",
+    "c021"
+  ],
+  "passed": true
+}

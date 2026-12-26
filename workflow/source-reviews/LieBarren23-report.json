@@ -1,0 +1,62 @@
+{
+  "paper_id": "LieBarren23",
+  "source_sha256": "9101bdfd00b50dcfab08595ae753480085f84f91ab2c030cdabda62b19ca348c",
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e001",
+        "e002",
+        "e003",
+        "e005"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005"
+  ],
+  "passed": true
+}

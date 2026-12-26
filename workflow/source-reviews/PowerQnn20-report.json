@@ -1,0 +1,189 @@
+{
+  "paper_id": "PowerQnn20",
+  "source_sha256": "003fc50efe4094ca4a44ed1ab0443c011eafcb2b0d1b6cea8a02a8a818377f72",
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "resource": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c003": {
+      "rank": "A",
+      "aspects": {
+        "circuit": "A",
+        "resource": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c004": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c005": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c006": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c007": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e002"
+      ]
+    },
+    "c008": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e005"
+      ]
+    },
+    "c009": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e006"
+      ]
+    },
+    "c010": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c011": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e006"
+      ]
+    },
+    "c012": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c013": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": [
+        "e004"
+      ]
+    },
+    "c014": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e003"
+      ]
+    },
+    "c015": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c016": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e006"
+      ]
+    },
+    "c017": {
+      "rank": "A",
+      "aspects": {
+        "math": "A",
+        "asymptotic": "A"
+      },
+      "errata": []
+    },
+    "c018": {
+      "rank": "A",
+      "aspects": {
+        "resource": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005",
+    "c006",
+    "c007",
+    "c008",
+    "c009",
+    "c010",
+    "c011",
+    "c012",
+    "c013",
+    "c014",
+    "c015",
+    "c016",
+    "c017",
+    "c018"
+  ],
+  "passed": true
+}

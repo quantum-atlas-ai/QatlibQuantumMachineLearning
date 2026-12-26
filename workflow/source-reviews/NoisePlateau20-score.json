@@ -1,0 +1,671 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves explicit exponential-in-depth and uniform O(2^(-alpha n)) suppression unconditionally across all asymptotic claims c010-c014, c017-c020.",
+      "claims": {
+        "c010": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional exponential-in-L cost concentration."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional exponential-in-L gradient suppression."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_sdpi_of_minProb": {
+              "coverage": "full",
+              "note": "Exponential-in-L decay under positive Pauli weights."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_noisyCircuit_exponential_suppression_unconditional": {
+              "coverage": "full",
+              "note": "Uniform O(2^(-alpha n)) suppression at L = Omega(n)."
+            }
+          },
+          "extent": "full"
+        },
+        "c017": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary2_qaoa_circuit_unconditional": {
+              "coverage": "full",
+              "note": "QAOA depth p(k_P + k_M) exponential suppression."
+            }
+          },
+          "extent": "full"
+        },
+        "c018": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.qaoa_compiled_linear_depth_exponential_suppression": {
+              "coverage": "full",
+              "note": "Compiled linear-depth QAOA exponential gradient suppression."
+            }
+          },
+          "extent": "full"
+        },
+        "c019": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ucc_compiled_depth_families_exponential_suppression": {
+              "coverage": "full",
+              "note": "UCC Omega(n^2 M_e), Omega(n^3), and Omega(n) depth-family exponential suppression."
+            }
+          },
+          "extent": "full"
+        },
+        "c020": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.heaRyCnotCircuit_unconditional_exponential_suppression": {
+              "coverage": "full",
+              "note": "Linear-depth RY/CNOT HEA exponential suppression."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark3_hva_circuit_unconditional": {
+              "coverage": "full",
+              "note": "Linear-depth multi-group HVA exponential suppression."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Exponential-in-depth and exponential-in-n gradient suppression across Lemma 1, Theorem 1, Supp. Note 2(a), Corollary 1, Remark 1, QAOA Corollary 2 & 1-D SWAP compiler depths, UCC Corollary 3 & depth families, and HVA/HEA Remark 3."
+    },
+    "circuit": {
+      "boundary": "Constructs concrete n-qubit interleaved noisy circuits, Kraus-CPTP Pauli channels, CNOT-RZ-CNOT identities, 6-layer Ring-of-Disagrees QAOA, 4-qubit UCC Fig. 6(c), and RY/brickwall-CNOT HEA Fig. 6(b) compilations.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel": {
+              "coverage": "full",
+              "note": "Concrete Kraus-CPTP local Pauli noise layer."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.finalState_eq_noise_preFinalState": {
+              "coverage": "full",
+              "note": "Concrete L-layer interleaved noisy circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnot_rz_cnot_eq_zzRot": {
+              "coverage": "full",
+              "note": "Gate-level CNOT-RZ-CNOT compilation of ZZ rotations."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.evalAnsatzLayer_split": {
+              "coverage": "full",
+              "note": "Concrete ansatz-layer slot factorization."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Concrete interleaved noisy circuit model (Figs. 2, 7), local Pauli Kraus channels, rotation slots, and gate-level CNOT/RZ/RY compilations (Fig. 6a Ring-of-Disagrees, Fig. 6b HEA, Fig. 6c UCC)."
+    },
+    "math": {
+      "boundary": "All 21 mathematical claims c001-c021 are proved unconditionally from first principles directly on concrete interleaved noisy circuits with true calculus derivatives (discharging all prior interface hypotheses); five confirmed typos (e001-e005) are recorded via strictly disjoint counterexample witnesses and repaired.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel": {
+              "coverage": "full",
+              "note": "Kraus-CPTP equivalence with tensor Pauli channel."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.finalState_eq_noise_preFinalState": {
+              "coverage": "full",
+              "note": "Concrete interleaved noisy circuit evolution."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.matrix_eq_sum_pauliCoefficient": {
+              "coverage": "full",
+              "note": "Exact n-qubit Pauli expansion."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_schatten_trace_holder": {
+              "coverage": "full",
+              "note": "Unconditional Schatten (r,s) trace Holder."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_trace_opNorm_holder": {
+              "coverage": "full",
+              "note": "Unconditional (1, infty) trace-opNorm Holder."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma2_quantum_pinsker": {
+              "coverage": "full",
+              "note": "Unconditional Quantum Pinsker inequality."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_jointlyConvex_psd": {
+              "coverage": "full",
+              "note": "Lieb joint convexity of Umegaki relative entropy."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_strong_subadditivity": {
+              "coverage": "full",
+              "note": "Strong subadditivity of von Neumann entropy."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.purity_eq_pauli_sum": {
+              "coverage": "full",
+              "note": "Exact purity Pauli expansion."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum": {
+              "coverage": "full",
+              "note": "Supp. Lemma 3 HS-Pauli Parseval identity."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_pow_weight": {
+              "coverage": "full",
+              "note": "Weight-wise contraction |q_w| <= q^(wt(w))."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord": {
+              "coverage": "full",
+              "note": "Diagonal tensor Pauli channel action."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.quantum_shearer_depolarizing_sdpi": {
+              "coverage": "full",
+              "note": "Unconditional Quantum Shearer depolarizing SDPI on arbitrary entangled states."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_le_n": {
+              "coverage": "full",
+              "note": "Initial relative entropy <= n."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_product_depolarizing_sq_contraction": {
+              "coverage": "full",
+              "note": "Exact (1-p)^2 contraction on product states."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_inverse_depolarizing_transfer_le_one": {
+              "coverage": "full",
+              "note": "Inverse depolarizing 2->2 transfer norm <= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_pauli_le_depolarizing_sandwichedD2": {
+              "coverage": "full",
+              "note": "Pauli-to-depolarizing sandwiched D_2 dominance."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_product_sandwichedD2_contraction": {
+              "coverage": "full",
+              "note": "Exact q^(2c) sandwiched D_2 contraction."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_of_D2_contraction": {
+              "coverage": "full",
+              "note": "Exact q^(cL) trace-norm decay from D_2 contraction."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional multi-layer trace-norm decay via Quantum Shearer."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_noisyCircuit_updateParam": {
+              "coverage": "full",
+              "note": "True calculus HasDerivAt branch decomposition on NoisyCircuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator": {
+              "coverage": "full",
+              "note": "Supp. Lemma 8 quarter-rotation shift commutator."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_exact_D2": {
+              "coverage": "full",
+              "note": "Exact q^(cL+1) Lemma 1 on NoisyCircuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Lemma 1 noisy cost concentration."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_exact_D2": {
+              "coverage": "full",
+              "note": "Exact q^(cL+1) Theorem 1 on NoisyCircuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 true-deriv gradient bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_sdpi_of_minProb": {
+              "coverage": "full",
+              "note": "Unconditional positive-weight local Pauli SDPI."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauli_mixture_depolarizing_factorization": {
+              "coverage": "full",
+              "note": "Residual depolarizing mixture factorization."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_noisyCircuit_exponential_suppression_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Corollary 1 exponential suppression on NoisyCircuit."
+            }
+          },
+          "extent": "full"
+        },
+        "c014": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_noisyCircuit_affine_tied_deriv_bound": {
+              "coverage": "full",
+              "note": "Unconditional Remark 1 shared/affine-tied calculus derivative bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c015": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark2_extendedNoisyCircuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Remark 2 for global diagonal Pauli + coherent noise."
+            }
+          },
+          "extent": "full"
+        },
+        "c016": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_noisyCircuit_readout_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 1 readout attenuation q_M^(w_min)."
+            }
+          },
+          "extent": "full"
+        },
+        "c017": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary2_qaoa_circuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Corollary 2 on concrete QAOA circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ringOfDisagrees_sixLayer_unitary_eq": {
+              "coverage": "full",
+              "note": "Exact 6-layer Ring-of-Disagrees unitary equivalence."
+            }
+          },
+          "extent": "full"
+        },
+        "c018": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_edge_count_div_half": {
+              "coverage": "full",
+              "note": "Dense 2-body depth lower bound 2|E| <= D n."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_vertex_degree": {
+              "coverage": "full",
+              "note": "1-D LNN vertex-degree depth lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.oddEvenBrickwallSchedule_realizes_all_pairs": {
+              "coverage": "full",
+              "note": "Depth-n odd-even brickwall SWAP network completeness."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.kBodySchedule_depth_ge_clauses": {
+              "coverage": "full",
+              "note": "Dense k-body depth lower bound k M <= D n."
+            }
+          },
+          "extent": "full"
+        },
+        "c019": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary3_ucc_circuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Corollary 3 on concrete UCC circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.fig6c_ucc_fourQubit_circuit_unitary_eq": {
+              "coverage": "full",
+              "note": "Exact 4-qubit Fig. 6(c) UCC unitary equivalence."
+            }
+          },
+          "extent": "full"
+        },
+        "c020": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.heaRyCnotCircuit_unconditional_exponential_suppression": {
+              "coverage": "full",
+              "note": "Concrete Fig. 6(b) RY/CNOT HEA circuit suppression."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark3_hva_circuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Remark 3 multi-group HVA bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c021": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_noisyCircuit_training_sum_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Remark 4 training-dataset sum gradient bound."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Complete first-principles formalization of Wang et al. (2021): Supplementary Lemmas 1-8 (matrix Schatten trace Holder, Quantum Pinsker via Lieb convexity & SSA, Pauli orthogonality & contraction, Quantum Shearer SDPI & sandwiched D_2 contraction, quarter-rotation calculus derivative), Lemma 1, Theorem 1, Supp. Note 2(a), Corollary 1, Remarks 1-4, Proposition 1, Corollaries 2-3, and 1-D SWAP/k-body compiler depth bounds."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper bounds noisy cost deviations, parameter gradients, and circuit depths without deriving shot or query complexity bounds."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Sec. II.A Figs. 2, 7 construct L unitary layers with exp(-i theta H) and fixed W slots interleaved with L+1 local Pauli noise layers.",
+        "math": "Sec. II.A & Supp. Note 1 Eqs. (1)-(8), (39)-(46) define interleaved noisy circuits, Pauli expansion, and centered observable evaluation."
+      },
+      "c002": {
+        "math": "Supp. Lemma 1 Eq. (47) asserts the Schatten (r, s) and (1, infty) matrix trace Holder inequality."
+      },
+      "c003": {
+        "math": "Supp. Lemma 2 Eq. (48) asserts Quantum Pinsker's inequality D_2(rho || sigma) >= ||rho - sigma||_1^2 / (2 ln 2)."
+      },
+      "c004": {
+        "math": "Supp. Lemma 3 Eqs. (49)-(53) assert unitary invariance of identity coefficient and Schatten norms plus the HS-Pauli Parseval identity."
+      },
+      "c005": {
+        "math": "Supp. Lemma 4 Eqs. (54)-(55) assert diagonal tensor Pauli channel action and contraction |q_w| <= q^(wt(w)) <= q."
+      },
+      "c006": {
+        "math": "Supp. Lemma 5 Eqs. (56)-(57) assert depolarizing relative entropy contraction toward I/2^n and initial bound D_2 <= n."
+      },
+      "c007": {
+        "math": "Supp. Lemma 6 Eqs. (58)-(66) assert sandwiched D_2 contraction by q^(2c) and inverse depolarizing 2->2 Pauli transfer norm <= 1."
+      },
+      "c008": {
+        "math": "Supp. Lemma 7 Eqs. (67)-(71) assert multi-layer noisy circuit trace-norm decay toward I/2^n."
+      },
+      "c009": {
+        "math": "Supp. Lemma 8 Eq. (72) asserts the quarter-rotation shift commutator identity exp(-i pi P/4) A exp(i pi P/4) - exp(i pi P/4) A exp(-i pi P/4) = -i[P, A]."
+      },
+      "c010": {
+        "asymptotic": "Lemma 1 establishes exponential-in-depth L concentration of the noisy cost landscape.",
+        "math": "Lemma 1 Eqs. (9)-(10), (102)-(107) bound noisy cost deviation from Tr(O)/2^n."
+      },
+      "c011": {
+        "asymptotic": "Theorem 1 establishes exponential-in-depth L suppression of every independent slot gradient.",
+        "math": "Theorem 1 Eqs. (11)-(12), (73)-(97) bound noisy partial derivatives for independent rotation slots."
+      },
+      "c012": {
+        "asymptotic": "Supp. Note 2(a) gives the alternate exponential decay scaling q q_hat^L.",
+        "math": "Supp. Note 2(a) Eqs. (98)-(101) factor out depolarizing weight p = 4 min p_i and apply SDPI + DPI."
+      },
+      "c013": {
+        "asymptotic": "Corollary 1 proves uniform O(2^(-alpha n)) suppression for alpha > 0.",
+        "math": "Corollary 1 Eqs. (13)-(14) deduces uniform exponential gradient suppression at linear depth L = Omega(n)."
+      },
+      "c014": {
+        "math": "Remark 1 Eqs. (15)-(16), (108)-(112) extend Theorem 1 to g shared or affine-tied parameters via chain rule."
+      },
+      "c015": {
+        "math": "Remark 2 Eqs. (113)-(117) extend NIBPs to global diagonal Pauli channels and coherent unitary errors."
+      },
+      "c016": {
+        "math": "Proposition 1 Eqs. (17)-(18), (34)-(38), (130)-(150) establish symmetric bit-flip readout attenuation q_M^(w_min)."
+      },
+      "c017": {
+        "asymptotic": "Corollary 2 establishes exponential gradient suppression when p(k_P + k_M) = Omega(n).",
+        "math": "Corollary 2 Fig. 6(a) Eqs. (5), (19)-(20), (23), (118)-(120) instantiate NIBPs on p-round QAOA with depth L = p(k_P + k_M) and Ring-of-Disagrees k_P = 6."
+      },
+      "c018": {
+        "asymptotic": "Pages 5, 7, 9 deduce exponential gradient suppression for linear-depth compiled QAOA.",
+        "math": "Pages 5, 7, 9 prove 1-D LNN SWAP-network and k-body compiler depth bounds (Omega(n) for dense 2-body / SWAP networks and Omega(n^(k-1)) for dense k-SAT)."
+      },
+      "c019": {
+        "asymptotic": "Corollary 3 establishes exponential gradient suppression across 1-D compiled depth families Omega(n^2 M_e), Omega(n^3), and Omega(n).",
+        "math": "Corollary 3 Fig. 6(c) Eqs. (6), (21), (24), (121)-(124) instantiate NIBPs on Pauli-compiled UCC ansatzes including the 4-qubit Fig. 6(c) compilation."
+      },
+      "c020": {
+        "asymptotic": "Remark 3 establishes exponential gradient suppression for linear-depth HVA and RY/CNOT HEA circuits.",
+        "math": "Remark 3 & Fig. 6(b) extend NIBPs to multi-group HVA and RY/CNOT hardware-efficient architectures."
+      },
+      "c021": {
+        "math": "Remark 4 Eqs. (125)-(129) sum individual gradient bounds over finite QML training datasets."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified concrete interleaved NoisyCircuit, LocalPauliNoiseSpec Kraus-to-CPTP channels, and Pauli basis reconstruction."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified unconditional Schatten (r,s) and (1,infty) matrix trace Holder via SVD."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified unconditional von Neumann entropy, Lieb joint convexity, partial-trace DPI, SSA, and Quantum Pinsker."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Pauli orthogonality, unitary invariance, purity, and HS Parseval identity."
+      },
+      "c005": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified diagonal tensor Pauli channel contraction |q_w| <= q^(wt(w)); confirmed Methods p. 10 q^2 typo e001."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified Quantum Shearer depolarizing SDPI on arbitrary entangled states and exact (1-p)^2 contraction on qubit/product states."
+      },
+      "c007": {
+        "errata": [],
+        "test": "Verified sandwiched D_2 dominance, inverse depolarizing transfer norm <= 1, and exact q^(2c) contraction on qubit/product states."
+      },
+      "c008": {
+        "errata": [],
+        "test": "Verified unconditional multi-layer noisy circuit entropy and trace-norm decay (both Quantum Shearer and exact D_2 / HS regimes)."
+      },
+      "c009": {
+        "errata": [],
+        "test": "Verified quarter-rotation shift commutator identity and true calculus HasDerivAt branch decomposition."
+      },
+      "c010": {
+        "errata": [],
+        "test": "Verified unconditional Lemma 1 noisy cost concentration directly on NoisyCircuit."
+      },
+      "c011": {
+        "errata": [
+          "e003"
+        ],
+        "test": "Verified unconditional Theorem 1 true-deriv gradient bound directly on NoisyCircuit; confirmed Methods Eq. (33) ||eta_lm||_infty typo e003."
+      },
+      "c012": {
+        "errata": [],
+        "test": "Verified depolarizing mixture factorization and unconditional local Pauli SDPI for positive Pauli weights."
+      },
+      "c013": {
+        "errata": [],
+        "test": "Verified unconditional Corollary 1 exponential gradient suppression O(2^(-alpha n)) directly on NoisyCircuit."
+      },
+      "c014": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified true calculus chain-rule Remark 1 for shared/affine-tied parameters; confirmed Main Eq. (16) ||eta_lm||_infty typo e002."
+      },
+      "c015": {
+        "errata": [],
+        "test": "Verified ExtendedNoisyCircuit with global diagonal Pauli noise and coherent unitaries unconditionally."
+      },
+      "c016": {
+        "errata": [
+          "e005"
+        ],
+        "test": "Verified unconditional Proposition 1 readout attenuation q_M^(w_min); confirmed Supp. Note 8 Eq. (142) min vs max typo e005."
+      },
+      "c017": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Verified concrete QAOA Corollary 2 and exact 6-layer Ring-of-Disagrees unitary equivalence; confirmed Cor. 2 Eqs. (19)-(20) / Supp. Eqs. (119)-(120) P/M swap typo e004."
+      },
+      "c018": {
+        "errata": [],
+        "test": "Verified 1-D LNN vertex-degree and dense-edge depth lower bounds, odd-even brickwall SWAP completeness, k-body depth lower bound, and compiled QAOA exponential suppression."
+      },
+      "c019": {
+        "errata": [],
+        "test": "Verified concrete UCC Corollary 3, exact 4-qubit Fig. 6(c) unitary equivalence, and all three 1-D depth families."
+      },
+      "c020": {
+        "errata": [],
+        "test": "Verified concrete RY/brickwall-CNOT HEA Fig. 6(b) and multi-group HVA Remark 3 unconditional exponential suppression."
+      },
+      "c021": {
+        "errata": [],
+        "test": "Verified unconditional Remark 4 training-dataset sum gradient bound directly on NoisyCircuit."
+      }
+    },
+    "contributions": {
+      "Corollary 1, PDF p. 4, Eqs. (13)–(14)": [
+        "c013"
+      ],
+      "Corollary 2, PDF p. 5 and Supplementary Note 6 p. 24, Figs. 6(a), Eqs. (5), (19)–(20), (23), (118)–(120)": [
+        "c017"
+      ],
+      "Corollary 3, PDF pp. 5–6; Methods p. 10; Supplementary Note 6 p. 24, Fig. 6(c), Eqs. (6), (21), (24), (121)–(124)": [
+        "c019"
+      ],
+      "Lemma 1, PDF p. 3 and Supplementary Note 3, p. 22, Eqs. (9)–(10), (102)–(107)": [
+        "c010"
+      ],
+      "Proposition 1, PDF p. 5; Methods p. 11 and Supplementary Note 8 pp. 25–27, Eqs. (17)–(18), (34)–(38), (130)–(150)": [
+        "c016"
+      ],
+      "QAOA depth consequences, PDF pp. 5, 7, 9": [
+        "c018"
+      ],
+      "Remark 1, PDF p. 4 and Supplementary Note 4 p. 23, Eqs. (15)–(16), (108)–(112)": [
+        "c014"
+      ],
+      "Remark 2, PDF p. 4 and Supplementary Note 5 pp. 23–24, Eqs. (113)–(117)": [
+        "c015"
+      ],
+      "Remark 3 and hardware-efficient program, PDF pp. 6, 9–10, Fig. 6(b)": [
+        "c020"
+      ],
+      "Remark 4, PDF p. 6 and Supplementary Note 7 p. 25, Eqs. (125)–(129)": [
+        "c021"
+      ],
+      "Supplementary Lemma 1, PDF p. 17, Eq. (47)": [
+        "c002"
+      ],
+      "Supplementary Lemma 2, PDF p. 17, Eq. (48)": [
+        "c003"
+      ],
+      "Supplementary Lemma 3, PDF pp. 17–18, Eqs. (49)–(53)": [
+        "c004"
+      ],
+      "Supplementary Lemma 4, PDF p. 18, Eqs. (54)–(55)": [
+        "c005"
+      ],
+      "Supplementary Lemma 5, PDF p. 18, Eqs. (56)–(57)": [
+        "c006"
+      ],
+      "Supplementary Lemma 6, PDF pp. 18–19, Eqs. (58)–(66)": [
+        "c007"
+      ],
+      "Supplementary Lemma 7, PDF pp. 19–20, Eqs. (67)–(71)": [
+        "c008"
+      ],
+      "Supplementary Lemma 8, PDF p. 20, Eq. (72)": [
+        "c009"
+      ],
+      "Supplementary Note 2(a), PDF pp. 21–22, Eqs. (98)–(101)": [
+        "c012"
+      ],
+      "Theorem 1, PDF p. 4; Methods pp. 10–11; Supplementary Note 2 pp. 20–21, Eqs. (11)–(12), (73)–(97)": [
+        "c011"
+      ],
+      "§II.A, PDF pp. 2–3 and Supplementary Note 1, pp. 16–17, Figs. 2, 7; Eqs. (1)–(8), (39)–(46)": [
+        "c001"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "paper_id": "NoisePlateau20",
+  "source_sha256": "32c9cf4a09b8a6cc619861d42740feb63a624948359f4edcee2601e704521a4c"
+}

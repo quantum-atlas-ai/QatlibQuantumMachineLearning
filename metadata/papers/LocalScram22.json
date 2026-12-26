@@ -1,529 +1,1277 @@
 {
-  "id": "LocalScram22",
-  "cite_key": "LocalScram22",
-  "title": "Barren plateaus from learning scramblers with local cost functions",
+  "arxiv_id": "2205.06679",
   "authors": [
     "Roy J. Garcia",
     "Chen Zhao",
     "Kaifeng Bu",
     "Arthur Jaffe"
   ],
-  "year": "2023",
-  "arxiv_id": "2205.06679",
-  "doi": "10.1007/JHEP01(2023)090",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/abs/2205.06679v3",
-    "version": "v3",
-    "sha256": "0c74cc3f63f9036f7804ac6fc2e2c19eee8aeb7eb48404068ae571b2c3708469"
-  },
+  "cite_key": "LocalScram22",
   "claims": [
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c001",
       "locator": "Lemma 1, Appendix A Eqs. (A.4)-(A.9)",
-      "statement": "For a unitarily embedded MPS site unitary U = U_- U_+, if either U_- or U_+ forms a unitary 1-design, then the expected gradient of the local cost function vanishes identically.",
-      "aspects": [
-        "math"
-      ]
+      "statement": "For a unitarily embedded MPS site unitary U = U_- U_+, if either U_- or U_+ forms a unitary 1-design, then the expected gradient of the local cost function vanishes identically."
     },
     {
+      "aspects": [
+        "math"
+      ],
       "id": "c002",
       "locator": "Theorem 1, Eq. (2.5), Appendix B Eqs. (B.16)-(B.37)",
-      "statement": "For a unitarily embedded MPS with bond dimension D >= 1 and physical dimension d >= 2, the on-site both-2-design gradient variance of a traceless local observable O is sandwiched between explicit n-independent positive multiples of the traceless Hilbert-Schmidt norm squared Delta(O) = Tr(O^2) - (Tr O)^2 / d.",
-      "aspects": [
-        "math"
-      ]
+      "statement": "For a unitarily embedded MPS with bond dimension D >= 1 and physical dimension d >= 2, the on-site both-2-design gradient variance of a traceless local observable O is sandwiched between explicit n-independent positive multiples of the traceless Hilbert-Schmidt norm squared Delta(O) = Tr(O^2) - (Tr O)^2 / d."
     },
     {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
       "id": "c003",
       "locator": "Corollaries 1 and 2, Section 2.1",
-      "statement": "For traceless local observables on unitarily embedded MPS, exponential decay of Delta(O) implies exponential barren-plateau decay of gradient variance, whereas inverse-polynomial lower bounds on Delta(O) imply inverse-polynomial lower bounds on gradient variance.",
+      "statement": "For traceless local observables on unitarily embedded MPS, exponential decay of Delta(O) implies exponential barren-plateau decay of gradient variance, whereas inverse-polynomial lower bounds on Delta(O) imply inverse-polynomial lower bounds on gradient variance."
+    },
+    {
       "aspects": [
         "math",
         "asymptotic"
-      ]
-    },
-    {
+      ],
       "id": "c004",
       "locator": "Lemma 2, Theorem 2, Eqs. (2.7), (2.10)-(2.11), Appendix C Eqs. (C.1)-(C.2)",
-      "statement": "The local linear cross-entropy benchmarking (XEB) cost reduces to the traceless single-qubit observable O_chi(V) with Delta(O_chi(V)) = 4 sum_x p(V, x)^2 - 2, whose average over an n-qubit unitary 2-design or normalized Haar random unitary V equals 2 / (2^n + 1), yielding an exponential O(2^(-n)) upper bound on the MPS gradient variance.",
-      "aspects": [
-        "math",
-        "asymptotic"
-      ]
+      "statement": "The local linear cross-entropy benchmarking (XEB) cost reduces to the traceless single-qubit observable O_chi(V) with Delta(O_chi(V)) = 4 sum_x p(V, x)^2 - 2, whose average over an n-qubit unitary 2-design or normalized Haar random unitary V equals 2 / (2^n + 1), yielding an exponential O(2^(-n)) upper bound on the MPS gradient variance."
     },
     {
-      "id": "c005",
-      "locator": "Proposition 1, Section 2.3 Eq. (2.12), Appendix E Eqs. (E.1)-(E.3)",
-      "statement": "For a variational quantum circuit whose final local block W on subsystem S_O = A x R forms a unitary 2-design, the local cost gradient has zero mean and exact variance Delta(O) * (d_{S_O} / (d_A (d_{S_O}^2 - 1))) * Tr_{S_O}(Q_{S_O}^2).",
       "aspects": [
         "math"
-      ]
+      ],
+      "id": "c005",
+      "locator": "Proposition 1, Section 2.3 Eq. (2.12), Appendix E Eqs. (E.1)-(E.3)",
+      "statement": "For a variational quantum circuit whose final local block W on subsystem S_O = A x R forms a unitary 2-design, the local cost gradient has zero mean and exact variance Delta(O) * (d_{S_O} / (d_A (d_{S_O}^2 - 1))) * Tr_{S_O}(Q_{S_O}^2)."
     },
     {
-      "id": "c006",
-      "locator": "Theorem 2 and Proposition 1, Section 2.3 Eq. (2.4)",
-      "statement": "Combining Proposition 1 with the n-qubit Haar average of Delta(O_chi(V)), the Haar-averaged gradient variance of a local-2-design variational circuit learning a random scrambler with linear XEB equals (2 / (2^n + 1)) * F <= 2 F / 2^n, yielding Chebyshev gradient concentration.",
       "aspects": [
         "math",
         "asymptotic"
-      ]
+      ],
+      "id": "c006",
+      "locator": "Theorem 2 and Proposition 1, Section 2.3 Eq. (2.4)",
+      "statement": "Combining Proposition 1 with the n-qubit Haar average of Delta(O_chi(V)), the Haar-averaged gradient variance of a local-2-design variational circuit learning a random scrambler with linear XEB equals (2 / (2^n + 1)) * F <= 2 F / 2^n, yielding Chebyshev gradient concentration."
+    }
+  ],
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves formal Asymptotics.IsBigO, Omega(1/poly(n)), and Filter.Tendsto scaling directly on the full n-site periodic MPS and local-2-design circuits.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary1_isBigO_exp",
+          "note": "Formal Asymptotics.IsBigO exponential decay (Corollary 1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary2_omega_inv_poly",
+          "note": "Formal inverse-polynomial lower bound (Corollary 2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_onsite_both_tendsto",
+          "note": "Exact large-n limit of the full-MPS variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_isBigO",
+          "note": "Formal Asymptotics.IsBigO O(2^(-n)) full-MPS linear-XEB variance decay."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
+          "note": "Exact 2/(2^n + 1) scaling."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
+          "note": "Exact (2/(2^n + 1)) F scaling."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le",
+          "note": "Explicit <= 2 F / 2^n bound."
+        }
+      ],
+      "rank": "A",
+      "target": "Exponential barren-plateau decay O(2^(-n)) and exponential/inverse-polynomial dichotomy scaling directly on the full n-site periodic MPS and local-2-design circuits (Corollaries 1-2, Theorem 2, Proposition 1)."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper analyzes general unitary 2-design blocks and unitarily embedded MPS architectures without synthesizing concrete gate sequences."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c006 are proved unconditionally from first principles directly on the full n-site periodic MPS tensor network and local-2-design variational circuits, discharging the prior closed-form Eq. (B.35) modeling boundary; confirmed errata e001-e003 are recorded via strictly disjoint witnesses.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero",
+          "note": "Proposition 1 zero mean."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq",
+          "note": "Proposition 1 exact variance factorization Var_W[d_k C_c] = Delta(O) * F."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollaries_dichotomy",
+          "note": "Unconditional full-MPS Corollaries 1-2 exponential/inverse-polynomial dichotomy."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_haar_variance_onsite_both",
+          "note": "Exact on-site Haar-averaged MPS variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_left",
+          "note": "Full n-site periodic MPS left 1-design Lemma 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_right",
+          "note": "Full n-site periodic MPS right 1-design Lemma 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_offsite_both_upper",
+          "note": "Unconditional Theorem 1 off-site both-2-design upper bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_Uplus_sandwich",
+          "note": "Unconditional Theorem 1 on-site U_+ 2-design sandwich."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_both_sandwich",
+          "note": "Unconditional Theorem 1 sandwich on the full n-site periodic MPS."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_chebyshev",
+          "note": "Unconditional full-MPS Theorem 2 Chebyshev concentration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_haar_bound",
+          "note": "Unconditional full-MPS Theorem 2 linear-XEB Haar upper bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_onsite_both",
+          "note": "Exact on-site both-2-design variance from multi-site MPS integration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound",
+          "note": "Chebyshev gradient concentration bound Eq. (2.4)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
+          "note": "Exact n-qubit Haar average 2/(2^n + 1)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
+          "note": "Exact (2/(2^n + 1)) F Haar-averaged local-circuit linear-XEB variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left",
+          "note": "Single-site left 1-design Lemma 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.tracelessHSNormSq_linearXEBObservable",
+          "note": "Exact Eq. (C.1) linear-XEB identity."
+        }
+      ],
+      "rank": "A",
+      "target": "Complete unconditional proof of Garcia et al. (2023): full n-site periodic unitarily embedded MPS tensor contraction, Lemma 1, all Appendix B variance cases and Theorem 1, Corollaries 1-2, linear-XEB Lemma 2 & Theorem 2 on both full MPS and local-2-design circuits, Proposition 1, and Chebyshev concentration."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper derives gradient mean, variance, and Chebyshev concentration bounds without shot or sample complexity bounds."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+    "status": "reviewed"
+  },
+  "doi": "10.1007/JHEP01(2023)090",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq_B33_missing_square_on_q showing 1/q != 1/q^2 for all D >= 1, d >= 2.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/FullMPSTensorContraction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_eq_B33_missing_square_on_q"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2205.06679v3"
+        ],
+        "locator": "Appendix B, Eq. (B.33), PDF p. 25"
+      },
+      "summary": "Appendix B Eq. (B.33) omits the square on the Weingarten denominator q = D^2 d^2 - 1 (printing 1/q instead of 1/q^2, while Eq. B.35 restores q^2)."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_theorem1_nontraceless_identity_counterexample and erratum_theorem1_nontraceless_ratio_blowup; for traceless local observables (as already recorded in claim c002), full_mps_theorem1_onsite_both_sandwich holds unconditionally.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/FullMPSTensorContraction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_theorem1_nontraceless_identity_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/FullMPSTensorContraction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_theorem1_nontraceless_ratio_blowup"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2205.06679v3"
+        ],
+        "locator": "Section 2.1, Theorem 1 Eq. (2.5), PDF p. 6"
+      },
+      "summary": "Printed Theorem 1 Eq. (2.5) writes the variance sandwich in terms of Delta(O) = Tr(O^2) - (Tr O)^2/d without explicitly stating Tr(O) = 0, although the Appendix B derivation requires a traceless local observable (and for O = I or large trace shifts, Delta(O) = 0 or the printed bound fails)."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq_B23_boundary_delta_eq_n_sub_one; the exact boundary formula at Delta = n - 1 is proved unconditionally in full_mps_variance_offsite_Uplus_boundary.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/FullMPSTensorContraction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_eq_B23_boundary_delta_eq_n_sub_one"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/abs/2205.06679v3"
+        ],
+        "locator": "Appendix B, Eq. (B.23), PDF p. 22"
+      },
+      "summary": "Appendix B Eq. (B.23) writes the off-site transfer-matrix power exponent as n - 2 - Delta for all off-site separations Delta, which becomes -1 at the boundary separation Delta = n - 1 where the transfer chain has zero intermediate steps."
+    }
+  ],
+  "id": "LocalScram22",
+  "relations": [
+    {
+      "kind": "extends",
+      "locator": "Section 1 and Section 2.2",
+      "note": "Extends barren-plateau no-go results for learning random scramblers from global cost functions (Holmes et al., 2009.14808) to local cost functions and linear XEB on variational circuits and unitarily embedded MPS.",
+      "target": "ScramblerGrad"
+    }
+  ],
+  "source": {
+    "kind": "paper",
+    "sha256": "0c74cc3f63f9036f7804ac6fc2e2c19eee8aeb7eb48404068ae571b2c3708469",
+    "url": "https://arxiv.org/abs/2205.06679v3",
+    "version": "v3"
+  },
+  "summary": "Complete first-principles formalization of Garcia, Zhao, Bu, and Jaffe, Barren plateaus from learning scramblers with local cost functions (JHEP 01 (2023) 090; arXiv:2205.06679v3): full concrete n-site periodic-boundary unitarily embedded MPS tensor contraction, actual calculus derivatives, exact 2x2 Weingarten transfer-matrix contraction and L-step power, unconditional Lemma 1 (c001), all six Appendix B variance cases plus the boundary Delta = n - 1 case derived directly from multi-site independent unitary 2-design/Haar integration yielding unconditional Theorem 1 (c002), formal Asymptotics.IsBigO / Tendsto Corollaries 1-2 (c003), unconditional MPS Theorem 2 linear-XEB Haar bound and Chebyshev concentration (c004), and Proposition 1 + local-circuit linear-XEB barren plateau (c005-c006), together with three confirmed source errata (e001-e003) witnessed by four strictly disjoint theorems.",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Each subsystem computational-basis projector |x><x| otimes I_E is Hermitian."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Each subsystem computational-basis projector is idempotent."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "The subsystem computational-basis projectors sum to the identity on A x E."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s004",
+      "statement": "Each subsystem computational-basis projector has trace |E|."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s005",
+      "statement": "Born marginal probabilities p(V, x) on subsystem A sum to 1 for any unit vector."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s006",
+      "statement": "The local linear XEB cost equals the local expectation value of O_chi(V) (Eqs. 2.7 and 2.10)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s007",
+      "statement": "The linear XEB observable O_chi(V) is Hermitian."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s008",
+      "statement": "The single-qubit linear XEB observable O_chi(V) is traceless (Eq. 2.11)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s009",
+      "statement": "The squared operator norm of O_chi(V) is at most Delta(O_chi(V)) (Appendix C)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s010",
+      "statement": "Every 2x2 Hermitian matrix satisfies (Tr O)^2 <= 2 Tr(O^2) (Appendix D)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s011",
+      "statement": "The circuit commutator tangent Q is traceless."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s012",
+      "statement": "The reduced circuit tangent Q_{S_O} = Tr_E(Q) is traceless."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s013",
+      "statement": "The circuit commutator tangent Q is Hermitian whenever rho_0 and G are Hermitian."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s014",
+      "statement": "The reduced circuit tangent Q_{S_O} is Hermitian whenever rho_0 and G are Hermitian."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s015",
+      "statement": "The architecture variance factor F is nonnegative whenever rho_0 and G are Hermitian and d_{S_O} >= 2."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s016",
+      "statement": "The actual calculus derivative of localCircuitCost equals Re Tr_{S_O}(W Q_{S_O} W^dagger (O otimes I_R)) (Eq. E.2)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s017",
+      "statement": "The actual calculus derivative of a single-site MPS cost equals Re Tr(U_- (-i [G, U_+ rho U_+^dagger]) U_-^dagger E) (Eq. A.4)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s018",
+      "statement": "For any Hermitian generator G, C_4(G) = 2 |M| Delta(G) (Eq. B.17)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s019",
+      "statement": "For D >= 1 and d >= 2, the Weingarten denominator q = (Dd)^2 - 1 is strictly positive."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s020",
+      "statement": "For D >= 1 and d >= 2, 0 <= eta < 1 and 1 - eta = (d - 1)(D^2 d + 1) / q."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s021",
+      "statement": "Disjoint witness for confirmed typo erratum e001: Eq. (B.33) omits the square on q = D^2 d^2 - 1."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s022",
+      "statement": "Disjoint witnesses for confirmed boundary erratum e002: printed Theorem 1 Eq. (2.5) omits the tracelessness condition Tr(O) = 0."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s023",
+      "statement": "Disjoint witness for confirmed boundary erratum e003: Eq. (B.23) exponent n - 2 - Delta becomes -1 at the boundary Delta = n - 1."
     }
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left",
       "note": "Lemma 1 (left 1-design): actual calculus derivative of the single-site MPS cost has zero expectation when the suffix unitary U_- matches the first Haar moment."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_right",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_right",
       "note": "Lemma 1 (right 1-design): actual calculus derivative of the single-site MPS cost has zero expectation when the prefix unitary U_+ matches the first Haar moment."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_asymptotic_factor_eq",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_asymptotic_factor_eq",
       "note": "Exact Weingarten transfer-matrix algebraic simplification -1/d + D xi / (1 - eta) = q / (d (D^2 d + 1)) from Eqs. (B.21), (B.27), (B.36)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_finite_factor_eq",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_finite_factor_eq",
       "note": "Exact finite-L MPS transfer coefficient decomposition into the asymptotic constant plus the nonnegative eta^L remainder."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem1_traceless_sandwich",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem1_traceless_sandwich",
       "note": "Theorem 1 finite-n lower and upper sandwich bounds on the exact closed-form on-site both-2-design MPS variance mpsOnSiteBothDesignVar for traceless local observables."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_corollaries_dichotomy",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_corollaries_dichotomy",
       "note": "Corollaries 1 and 2: exponential upper-bound transfer and inverse-polynomial lower-bound transfer from Delta(O) to mpsOnSiteBothDesignVar."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.tracelessHSNormSq_linearXEBObservable",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.tracelessHSNormSq_linearXEBObservable",
       "note": "Exact identity Delta(O_chi(V)) = 4 sum_x p(V, x)^2 - 2 (Eq. C.1) for the linear XEB local observable."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.design_avg_tracelessHSNormSq_linearXEB",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.design_avg_tracelessHSNormSq_linearXEB",
       "note": "Exact unitary 2-design average of Delta(O_chi(V)) equals 2 (|A| - 1) / (|A| |E| + 1)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB",
       "note": "Exact continuous normalized Haar average of Delta(O_chi(V)) for arbitrary subsystem dimensions."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
       "note": "Eq. (C.2): for n >= 1 qubits, the normalized Haar average of Delta(O_chi(V)) equals 2 / (2^n + 1)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem2_linear_xeb_haar_bound",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem2_linear_xeb_haar_bound",
       "note": "Lemma 2 + Theorem 2 (MPS instance): Haar average of the on-site MPS linear-XEB variance is bounded above by (2 / (2^n + 1)) * (C_4 (D^2 - 1/2) / (4 D^2 - 1)^2)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero",
       "claims": [
         "c005"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero",
       "note": "Proposition 1 (mean, Eq. E.3): actual derivative of localCircuitCost has zero expectation when the local block W on S_O = A x R matches the first Haar moment."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_second_moment_eq",
       "claims": [
         "c005"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_second_moment_eq",
       "note": "Proposition 1 (second moment): exact factorization of the squared derivative expectation over a unitary 2-design block W into Delta(O) times circuitVarianceFactor."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq",
       "claims": [
         "c005"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq",
       "note": "Proposition 1 (Eq. 2.12): exact centered variance factorization Var_W[d_k C_c] = Delta(O) * circuitVarianceFactor."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
       "claims": [
         "c006"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
       "note": "Theorem 2 + Proposition 1: Haar average over n-qubit random scramblers V of the local-circuit linear-XEB gradient variance equals (2 / (2^n + 1)) * circuitVarianceFactor."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound",
       "claims": [
         "c006"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound",
       "note": "Chebyshev gradient concentration inequality (Eq. 2.4) bounding tail probability by second moment divided by delta^2."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le",
       "claims": [
         "c006"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le",
       "note": "Explicit exponential upper bound (2 / (2^n + 1)) * F <= 2 F / 2^n for nonnegative architecture factor F."
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector_isHermitian",
-      "claims": [],
-      "supplemental": "s001",
-      "note": "Each subsystem computational-basis projector |x><x| otimes I_E is Hermitian."
+      "note": "Each subsystem computational-basis projector |x><x| otimes I_E is Hermitian.",
+      "supplemental": "s001"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector_mul_self",
-      "claims": [],
-      "supplemental": "s002",
-      "note": "Each subsystem projector is idempotent."
+      "note": "Each subsystem projector is idempotent.",
+      "supplemental": "s002"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_subsystemProjector",
-      "claims": [],
-      "supplemental": "s003",
-      "note": "Subsystem projectors resolve the identity on A x E."
+      "note": "Subsystem projectors resolve the identity on A x E.",
+      "supplemental": "s003"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_subsystemProjector",
-      "claims": [],
-      "supplemental": "s004",
-      "note": "Each subsystem projector has trace equal to the environment dimension |E|."
+      "note": "Each subsystem projector has trace equal to the environment dimension |E|.",
+      "supplemental": "s004"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_subsystemBornProb_eq_one",
-      "claims": [],
-      "supplemental": "s005",
-      "note": "Born marginal probabilities p(V, x) on subsystem A sum to 1 for any unit state vector."
+      "note": "Born marginal probabilities p(V, x) on subsystem A sum to 1 for any unit state vector.",
+      "supplemental": "s005"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBCost_eq_local_expectation",
-      "claims": [],
-      "supplemental": "s006",
-      "note": "The local linear XEB cost equals the local expectation value of O_chi(V) (Eqs. 2.7 and 2.10)."
+      "note": "The local linear XEB cost equals the local expectation value of O_chi(V) (Eqs. 2.7 and 2.10).",
+      "supplemental": "s006"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable_isHermitian",
-      "claims": [],
-      "supplemental": "s007",
-      "note": "The linear XEB observable O_chi(V) is Hermitian."
+      "note": "The linear XEB observable O_chi(V) is Hermitian.",
+      "supplemental": "s007"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable_trace_eq_zero",
-      "claims": [],
-      "supplemental": "s008",
-      "note": "The single-qubit linear XEB observable O_chi(V) is traceless (Eq. 2.11)."
+      "note": "The single-qubit linear XEB observable O_chi(V) is traceless (Eq. 2.11).",
+      "supplemental": "s008"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.opNorm_sq_linearXEBObservable_le",
-      "claims": [],
-      "supplemental": "s009",
-      "note": "Appendix C: squared operator norm of O_chi(V) is bounded above by Delta(O_chi(V))."
+      "note": "Appendix C: squared operator norm of O_chi(V) is bounded above by Delta(O_chi(V)).",
+      "supplemental": "s009"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_sq_le_two_trace_mul_self_fin2",
-      "claims": [],
-      "supplemental": "s010",
-      "note": "Appendix D: Cauchy-Schwarz trace inequality (Tr O)^2 <= 2 Tr(O^2) for 2x2 Hermitian matrices."
+      "note": "Appendix D: Cauchy-Schwarz trace inequality (Tr O)^2 <= 2 Tr(O^2) for 2x2 Hermitian matrices.",
+      "supplemental": "s010"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent_trace",
-      "claims": [],
-      "supplemental": "s011",
-      "note": "The circuit commutator tangent Q is traceless."
+      "note": "The circuit commutator tangent Q is traceless.",
+      "supplemental": "s011"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent_trace",
-      "claims": [],
-      "supplemental": "s012",
-      "note": "The reduced circuit tangent Q_{S_O} = Tr_E(Q) is traceless."
+      "note": "The reduced circuit tangent Q_{S_O} = Tr_E(Q) is traceless.",
+      "supplemental": "s012"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent_isHermitian",
-      "claims": [],
-      "supplemental": "s013",
-      "note": "The circuit commutator tangent Q is Hermitian when rho_0 and G are Hermitian."
+      "note": "The circuit commutator tangent Q is Hermitian when rho_0 and G are Hermitian.",
+      "supplemental": "s013"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent_isHermitian",
-      "claims": [],
-      "supplemental": "s014",
-      "note": "The reduced circuit tangent Q_{S_O} is Hermitian when rho_0 and G are Hermitian."
+      "note": "The reduced circuit tangent Q_{S_O} is Hermitian when rho_0 and G are Hermitian.",
+      "supplemental": "s014"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor_nonneg",
-      "claims": [],
-      "supplemental": "s015",
-      "note": "The architecture variance factor F is nonnegative for Hermitian rho_0 and G with d_{S_O} >= 2."
+      "note": "The architecture variance factor F is nonnegative for Hermitian rho_0 and G with d_{S_O} >= 2.",
+      "supplemental": "s015"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.local_circuit_cost_deriv_eq",
-      "claims": [],
-      "supplemental": "s016",
-      "note": "Eq. (E.2): actual calculus derivative of localCircuitCost equals Re Tr_{S_O}(W Q_{S_O} W^dagger (O otimes I_R))."
+      "note": "Eq. (E.2): actual calculus derivative of localCircuitCost equals Re Tr_{S_O}(W Q_{S_O} W^dagger (O otimes I_R)).",
+      "supplemental": "s016"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_site_cost_deriv_eq",
-      "claims": [],
-      "supplemental": "s017",
-      "note": "Eq. (A.4): actual calculus derivative of the single-site MPS cost with respect to the intermediate generator."
+      "note": "Eq. (A.4): actual calculus derivative of the single-site MPS cost with respect to the intermediate generator.",
+      "supplemental": "s017"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsGeneratorC4_eq_two_dim_mul_traceless",
-      "claims": [],
-      "supplemental": "s018",
-      "note": "Eq. (B.17): generator factor identity C_4(G) = 2 |M| Delta(G)."
+      "note": "Eq. (B.17): generator factor identity C_4(G) = 2 |M| Delta(G).",
+      "supplemental": "s018"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ_pos",
-      "claims": [],
-      "supplemental": "s019",
-      "note": "Positivity of Weingarten denominator q = (Dd)^2 - 1 for D >= 1 and d >= 2."
+      "note": "Positivity of Weingarten denominator q = (Dd)^2 - 1 for D >= 1 and d >= 2.",
+      "supplemental": "s019"
     },
     {
+      "claims": [],
       "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta_bounds",
+      "note": "Contraction bounds 0 <= eta < 1 and exact identity 1 - eta = (d - 1)(D^2 d + 1) / q for D >= 1 and d >= 2.",
+      "supplemental": "s020"
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.cyclicDist_eq_zero_iff",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (cyclicDist_eq_zero_iff)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.cyclicDist_lt",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (cyclicDist_lt)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.cyclicShift_cyclicDist",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (cyclicShift_cyclicDist)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.cyclicShift_zero",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (cyclicShift_zero)."
+    },
+    {
       "claims": [],
-      "supplemental": "s020",
-      "note": "Contraction bounds 0 <= eta < 1 and exact identity 1 - eta = (d - 1)(D^2 d + 1) / q for D >= 1 and d >= 2."
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_eq_B23_boundary_delta_eq_n_sub_one",
+      "note": "Disjoint witness for confirmed boundary erratum e003 (Eq. B.23 exponent n - 2 - Delta = -1 at Delta = n - 1).",
+      "supplemental": "s023"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_eq_B33_missing_square_on_q",
+      "note": "Disjoint witness for confirmed typo erratum e001 (Eq. B.33 missing square on q = D^2 d^2 - 1).",
+      "supplemental": "s021"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_theorem1_nontraceless_identity_counterexample",
+      "note": "Disjoint witness for confirmed boundary erratum e002 (printed Eq. 2.5 omits Tr(O) = 0; identity witness).",
+      "supplemental": "s022"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.erratum_theorem1_nontraceless_ratio_blowup",
+      "note": "Disjoint witness for confirmed boundary erratum e002 (printed Eq. 2.5 non-traceless ratio blowup).",
+      "supplemental": "s022"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollaries_dichotomy",
+      "note": "Unconditional full-MPS Corollaries 1-2 asymptotic dichotomy (full_mps_corollaries_dichotomy)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary1_isBigO_exp",
+      "note": "Unconditional full-MPS Corollaries 1-2 asymptotic dichotomy (full_mps_corollary1_isBigO_exp)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary2_omega_inv_poly",
+      "note": "Unconditional full-MPS Corollaries 1-2 asymptotic dichotomy (full_mps_corollary2_omega_inv_poly)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_haar_variance_onsite_both",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_haar_variance_onsite_both)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_left",
+      "note": "Full n-site periodic MPS Lemma 1 mean vanishing (full_mps_lemma1_mean_zero_left)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_right",
+      "note": "Full n-site periodic MPS Lemma 1 mean vanishing (full_mps_lemma1_mean_zero_right)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_onsite_both_tendsto",
+      "note": "Unconditional full-MPS Corollaries 1-2 asymptotic dichotomy (full_mps_onsite_both_tendsto)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_offsite_Uminus_upper",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_offsite_Uminus_upper)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_offsite_Uplus_upper",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_offsite_Uplus_upper)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_offsite_both_upper",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_offsite_both_upper)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_Uminus_upper",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_onsite_Uminus_upper)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_Uplus_sandwich",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_onsite_Uplus_sandwich)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_both_sandwich",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_theorem1_onsite_both_sandwich)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_chebyshev",
+      "note": "Unconditional full-MPS Theorem 2 linear-XEB Haar bound & Chebyshev (full_mps_theorem2_linear_xeb_chebyshev)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_haar_bound",
+      "note": "Unconditional full-MPS Theorem 2 linear-XEB Haar bound & Chebyshev (full_mps_theorem2_linear_xeb_haar_bound)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_isBigO",
+      "note": "Unconditional full-MPS Theorem 2 linear-XEB Haar bound & Chebyshev (full_mps_theorem2_linear_xeb_isBigO)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_offsite_Uminus",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_offsite_Uminus)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_offsite_Uplus",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_offsite_Uplus)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_offsite_Uplus_boundary",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_offsite_Uplus_boundary)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_offsite_both",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_offsite_both)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_onsite_Uminus",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_onsite_Uminus)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_onsite_Uplus",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_onsite_Uplus)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_onsite_both",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (full_mps_variance_onsite_both)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_derivLeftKernel_twoDesign_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_derivLeftKernel_twoDesign_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_derivTwoCopy_Uminus_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_derivTwoCopy_Uminus_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_derivTwoCopy_Uplus_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_derivTwoCopy_Uplus_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_derivTwoCopy_both_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_derivTwoCopy_both_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_matrixChain_pi",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_matrixChain_pi)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_mpsDerivTransfer_left_zero",
+      "note": "Full n-site periodic MPS Lemma 1 mean vanishing (integral_mpsDerivTransfer_left_zero)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_mpsDerivTransfer_right_zero",
+      "note": "Full n-site periodic MPS Lemma 1 mean vanishing (integral_mpsDerivTransfer_right_zero)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_mpsTransferTwoCopy_eq_lift2x2",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_mpsTransferTwoCopy_eq_lift2x2)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.integral_trace_matrixChain_mps",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (integral_trace_matrixChain_mps)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.lift2x2_mul",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (lift2x2_mul)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.localObsAtSite_isHermitian",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (localObsAtSite_isHermitian)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_add",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_add)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_cast",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_cast)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_const",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_const)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_finsetSum",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_finsetSum)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_kronecker",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_kronecker)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_lift2x2",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_lift2x2)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_map_star",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_map_star)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_smul",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_smul)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.matrixChain_snoc",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (matrixChain_snoc)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsC1Integrand_bounds",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsC1Integrand_bounds)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsC1_twoDesign_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsC1_twoDesign_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsC2_C3_integrand_bounds",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsC2_C3_integrand_bounds)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsC5Integrand_bounds",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsC5Integrand_bounds)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsC6Integrand_bounds",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsC6Integrand_bounds)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsExpSlice_at_self",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsExpSlice_at_self)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsExpSlice_hasDerivAt",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsExpSlice_hasDerivAt)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_complex_eq_ofReal",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_complex_eq_ofReal)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_complex_eq_trace_transferChain",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_complex_eq_trace_transferChain)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_deriv_complex_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_deriv_complex_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_deriv_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_deriv_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_deriv_sq_complex_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_deriv_sq_complex_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsLocalCost_eq_trace_transferChain",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsLocalCost_eq_trace_transferChain)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsRho_isHermitian",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsRho_isHermitian)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsRho_mul_self",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsRho_mul_self)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsSigma_isHermitian",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (mpsSigma_isHermitian)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.partialTraceLeft_isHermitian",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (partialTraceLeft_isHermitian)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_basisVec_mul",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (sum_basisVec_mul)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_derivLeftKernel_mul_basisVec",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (sum_derivLeftKernel_mul_basisVec)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_derivRightKernel_obs_mul_basisVec",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (sum_derivRightKernel_obs_mul_basisVec)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_derivRightKernel_one_mul_basisVec",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (sum_derivRightKernel_one_mul_basisVec)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_lift2x2",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (trace_lift2x2)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_matrixChain_cyclicShift",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (trace_matrixChain_cyclicShift)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_mpsRho",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (trace_mpsRho)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_partialTraceLeft",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (trace_partialTraceLeft)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_partialTraceLeft_mul",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (trace_partialTraceLeft_mul)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.transfer2x2_obs_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (transfer2x2_obs_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.transfer2x2_one_eq",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (transfer2x2_one_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.transfer2x2_one_pow",
+      "note": "Full n-site periodic MPS tensor contraction & Appendix B exact variance (transfer2x2_one_pow)."
     }
   ],
-  "supplemental_results": [
-    {
-      "id": "s001",
-      "statement": "Each subsystem computational-basis projector |x><x| otimes I_E is Hermitian.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s002",
-      "statement": "Each subsystem computational-basis projector is idempotent.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s003",
-      "statement": "The subsystem computational-basis projectors sum to the identity on A x E.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s004",
-      "statement": "Each subsystem computational-basis projector has trace |E|.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s005",
-      "statement": "Born marginal probabilities p(V, x) on subsystem A sum to 1 for any unit vector.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s006",
-      "statement": "The local linear XEB cost equals the local expectation value of O_chi(V) (Eqs. 2.7 and 2.10).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s007",
-      "statement": "The linear XEB observable O_chi(V) is Hermitian.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s008",
-      "statement": "The single-qubit linear XEB observable O_chi(V) is traceless (Eq. 2.11).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s009",
-      "statement": "The squared operator norm of O_chi(V) is at most Delta(O_chi(V)) (Appendix C).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s010",
-      "statement": "Every 2x2 Hermitian matrix satisfies (Tr O)^2 <= 2 Tr(O^2) (Appendix D).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s011",
-      "statement": "The circuit commutator tangent Q is traceless.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s012",
-      "statement": "The reduced circuit tangent Q_{S_O} = Tr_E(Q) is traceless.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s013",
-      "statement": "The circuit commutator tangent Q is Hermitian whenever rho_0 and G are Hermitian.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s014",
-      "statement": "The reduced circuit tangent Q_{S_O} is Hermitian whenever rho_0 and G are Hermitian.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s015",
-      "statement": "The architecture variance factor F is nonnegative whenever rho_0 and G are Hermitian and d_{S_O} >= 2.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s016",
-      "statement": "The actual calculus derivative of localCircuitCost equals Re Tr_{S_O}(W Q_{S_O} W^dagger (O otimes I_R)) (Eq. E.2).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s017",
-      "statement": "The actual calculus derivative of a single-site MPS cost equals Re Tr(U_- (-i [G, U_+ rho U_+^dagger]) U_-^dagger E) (Eq. A.4).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s018",
-      "statement": "For any Hermitian generator G, C_4(G) = 2 |M| Delta(G) (Eq. B.17).",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s019",
-      "statement": "For D >= 1 and d >= 2, the Weingarten denominator q = (Dd)^2 - 1 is strictly positive.",
-      "aspects": ["math"]
-    },
-    {
-      "id": "s020",
-      "statement": "For D >= 1 and d >= 2, 0 <= eta < 1 and 1 - eta = (d - 1)(D^2 d + 1) / q.",
-      "aspects": ["math"]
-    }
-  ],
-  "errata": [],
-  "relations": [
-    {
-      "target": "ScramblerGrad",
-      "kind": "extends",
-      "locator": "Section 1 and Section 2.2",
-      "note": "Extends barren-plateau no-go results for learning random scramblers from global cost functions (Holmes et al., 2009.14808) to local cost functions and linear XEB on variational circuits and unitarily embedded MPS."
-    }
-  ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B-",
-      "target": "Barren plateaus for learning Haar-random scramblers with local cost functions on variational circuits and unitarily embedded MPS.",
-      "boundary": "Proposition 1 (actual calculus derivative, zero mean, exact variance factorization Var_W[d_k C_c] = Delta(O) * F under a local 2-design block W on S_O = A x R), Lemma 1 (left and right 1-design single-site MPS mean vanishing), the exact linear XEB observable reduction Delta(O_chi(V)) = 4 sum_x p(V, x)^2 - 2, its exact 2-design and continuous normalized Haar average 2 / (2^n + 1) on n qubits, the combined local-circuit linear-XEB barren-plateau theorem, and Chebyshev concentration are proved end-to-end from actual calculus derivatives and continuous Haar integration. For MPS Theorem 1, Corollaries 1-2, and the MPS instance of Theorem 2, the exact Weingarten transfer-matrix algebraic simplifications (Eqs. B.16-B.37), finite-n lower/upper sandwich bounds, dichotomy, and Haar linear-XEB upper bound are proved starting from the paper's exact closed-form on-site both-2-design variance formula mpsOnSiteBothDesignVar (Eq. B.35), rather than constructing the full n-site diagrammatic tensor-network contraction over all six site-position cases (Eqs. B.1-B.34).",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left",
-          "coverage": "full",
-          "note": "Left 1-design vanishing mean gradient for single-site MPS actual derivative (Lemma 1, Eq. A.7)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_right",
-          "coverage": "full",
-          "note": "Right 1-design vanishing mean gradient for single-site MPS actual derivative (Lemma 1, Eq. A.8)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem1_traceless_sandwich",
-          "coverage": "restricted",
-          "note": "Exact finite-n lower and upper sandwich bounds on mpsOnSiteBothDesignVar (Eq. B.35) for traceless observables."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_corollaries_dichotomy",
-          "coverage": "restricted",
-          "note": "Exponential decay and inverse-polynomial lower-bound transfer for mpsOnSiteBothDesignVar (Corollaries 1-2)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
-          "coverage": "full",
-          "note": "Exact n-qubit normalized Haar average E_V[Delta(O_chi(V))] = 2 / (2^n + 1) (Theorem 2, Eq. C.2)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem2_linear_xeb_haar_bound",
-          "coverage": "restricted",
-          "note": "MPS linear XEB Haar-averaged gradient variance upper bound (Lemma 2 + Theorem 2)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero",
-          "coverage": "full",
-          "note": "Proposition 1 mean vanishing for actual local-circuit derivative under a local 1-design block W."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq",
-          "coverage": "full",
-          "note": "Proposition 1 exact variance factorization Var_W[d_k C_c] = Delta(O) * F under a local 2-design block W."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
-          "coverage": "full",
-          "note": "Theorem 2 + Proposition 1 exact (2 / (2^n + 1)) * F Haar-averaged variance for local-circuit linear XEB."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound",
-          "coverage": "full",
-          "note": "Chebyshev gradient concentration bound (Eq. 2.4)."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "B-",
-      "target": "Exponential barren-plateau decay and dichotomy scaling in qubit count n for local cost functions.",
-      "boundary": "Exact 2 / (2^n + 1) <= 2 / 2^n scaling of E_V[Delta(O_chi(V))], the resulting O(F * 2^(-n)) local-circuit linear-XEB variance bound, Chebyshev concentration, and the MPS exponential/inverse-polynomial dichotomy (Corollaries 1-2) and linear-XEB upper bound are proved explicitly; the MPS scaling bounds start from the closed-form on-site both-2-design variance expression mpsOnSiteBothDesignVar (Eq. B.35).",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_corollaries_dichotomy",
-          "coverage": "restricted",
-          "note": "Corollaries 1-2 exponential upper-bound and inverse-polynomial lower-bound transfer for mpsOnSiteBothDesignVar."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits",
-          "coverage": "full",
-          "note": "Exact 2 / (2^n + 1) Haar average of Delta(O_chi(V)) for n >= 1 qubits."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem2_linear_xeb_haar_bound",
-          "coverage": "restricted",
-          "note": "Exponentially decaying upper bound on Haar-averaged MPS linear-XEB gradient variance."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau",
-          "coverage": "full",
-          "note": "Exact (2 / (2^n + 1)) * F Haar-averaged variance for local-circuit linear XEB."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le",
-          "coverage": "full",
-          "note": "Explicit exponential upper bound 2 F / 2^n for nonnegative architecture factor F."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "The formalized results establish gradient mean, variance, and Chebyshev concentration scaling rather than explicit shot, sample, or query complexity bounds."
-    },
-    "circuit": {
-      "rank": "not_applicable",
-      "reason": "The formalized claims analyze general unitary 2-design circuit blocks and unitarily embedded MPS architectures without synthesizing a concrete gate sequence."
-    }
-  },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "a374ba85ce71f2393d793920faf40c47ec77530e",
-    "note": "Independent review against arXiv:2205.06679v3 (sha256 0c74cc3f63f9036f7804ac6fc2e2c19eee8aeb7eb48404068ae571b2c3708469). Lemma 1 (both left and right 1-design zero-mean), Proposition 1 (actual calculus derivative, zero mean, exact variance factorization Var_W[d_k C_c] = Delta(O) * F), exact linear-XEB reduction Delta(O_chi(V)) = 4 sum_x p(V, x)^2 - 2 and its n-qubit Haar average 2 / (2^n + 1), joint local-circuit linear-XEB barren plateau, and Chebyshev concentration are proved end-to-end. MPS Theorem 1, Corollaries 1-2, and MPS Theorem 2 prove the exact transfer-matrix simplifications (Eqs. B.16-B.37) and finite-n sandwich bounds starting from the closed-form on-site both-2-design formula mpsOnSiteBothDesignVar (Eq. B.35), with that modeling boundary recorded explicitly."
-  }
+  "title": "Barren plateaus from learning scramblers with local cost functions",
+  "year": "2023"
 }

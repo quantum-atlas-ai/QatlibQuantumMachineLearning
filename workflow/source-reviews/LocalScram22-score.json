@@ -1,0 +1,253 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves formal Asymptotics.IsBigO, Omega(1/poly(n)), and Filter.Tendsto scaling directly on the full n-site periodic MPS and local-2-design circuits.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary1_isBigO_exp": {
+              "coverage": "full",
+              "note": "Formal Asymptotics.IsBigO exponential decay (Corollary 1)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollary2_omega_inv_poly": {
+              "coverage": "full",
+              "note": "Formal inverse-polynomial lower bound (Corollary 2)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_onsite_both_tendsto": {
+              "coverage": "full",
+              "note": "Exact large-n limit of the full-MPS variance."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_isBigO": {
+              "coverage": "full",
+              "note": "Formal Asymptotics.IsBigO O(2^(-n)) full-MPS linear-XEB variance decay."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits": {
+              "coverage": "full",
+              "note": "Exact 2/(2^n + 1) scaling."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau": {
+              "coverage": "full",
+              "note": "Exact (2/(2^n + 1)) F scaling."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le": {
+              "coverage": "full",
+              "note": "Explicit <= 2 F / 2^n bound."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Exponential barren-plateau decay O(2^(-n)) and exponential/inverse-polynomial dichotomy scaling directly on the full n-site periodic MPS and local-2-design circuits (Corollaries 1-2, Theorem 2, Proposition 1)."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper analyzes general unitary 2-design blocks and unitarily embedded MPS architectures without synthesizing concrete gate sequences."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c006 are proved unconditionally from first principles directly on the full n-site periodic MPS tensor network and local-2-design variational circuits, discharging the prior closed-form Eq. (B.35) modeling boundary; confirmed errata e001-e003 are recorded via strictly disjoint witnesses.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_left": {
+              "coverage": "full",
+              "note": "Full n-site periodic MPS left 1-design Lemma 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_lemma1_mean_zero_right": {
+              "coverage": "full",
+              "note": "Full n-site periodic MPS right 1-design Lemma 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left": {
+              "coverage": "full",
+              "note": "Single-site left 1-design Lemma 1."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_haar_variance_onsite_both": {
+              "coverage": "full",
+              "note": "Exact on-site Haar-averaged MPS variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_offsite_both_upper": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 off-site both-2-design upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_Uplus_sandwich": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 on-site U_+ 2-design sandwich."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem1_onsite_both_sandwich": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 sandwich on the full n-site periodic MPS."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_variance_onsite_both": {
+              "coverage": "full",
+              "note": "Exact on-site both-2-design variance from multi-site MPS integration."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_corollaries_dichotomy": {
+              "coverage": "full",
+              "note": "Unconditional full-MPS Corollaries 1-2 exponential/inverse-polynomial dichotomy."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_chebyshev": {
+              "coverage": "full",
+              "note": "Unconditional full-MPS Theorem 2 Chebyshev concentration."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.full_mps_theorem2_linear_xeb_haar_bound": {
+              "coverage": "full",
+              "note": "Unconditional full-MPS Theorem 2 linear-XEB Haar upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits": {
+              "coverage": "full",
+              "note": "Exact n-qubit Haar average 2/(2^n + 1)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.tracelessHSNormSq_linearXEBObservable": {
+              "coverage": "full",
+              "note": "Exact Eq. (C.1) linear-XEB identity."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero": {
+              "coverage": "full",
+              "note": "Proposition 1 zero mean."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq": {
+              "coverage": "full",
+              "note": "Proposition 1 exact variance factorization Var_W[d_k C_c] = Delta(O) * F."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound": {
+              "coverage": "full",
+              "note": "Chebyshev gradient concentration bound Eq. (2.4)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau": {
+              "coverage": "full",
+              "note": "Exact (2/(2^n + 1)) F Haar-averaged local-circuit linear-XEB variance."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Complete unconditional proof of Garcia et al. (2023): full n-site periodic unitarily embedded MPS tensor contraction, Lemma 1, all Appendix B variance cases and Theorem 1, Corollaries 1-2, linear-XEB Lemma 2 & Theorem 2 on both full MPS and local-2-design circuits, Proposition 1, and Chebyshev concentration."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper derives gradient mean, variance, and Chebyshev concentration bounds without shot or sample complexity bounds."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Lemma 1 & App. A Eqs. (A.4)-(A.9) assert vanishing expected gradient of the unitarily embedded MPS local cost when U_- or U_+ forms a 1-design."
+      },
+      "c002": {
+        "math": "Theorem 1 Eq. (2.5) & App. B Eqs. (B.16)-(B.37) assert n-independent sandwich bounds on the full n-site periodic MPS gradient variance in terms of Delta(O)."
+      },
+      "c003": {
+        "asymptotic": "Corollaries 1-2 assert O(exp) decay and Omega(1/poly(n)) lower-bound scaling in system size n.",
+        "math": "Corollaries 1-2 Sec. 2.1 transfer exponential decay / inverse-polynomial lower bounds of Delta(O) to the full MPS gradient variance."
+      },
+      "c004": {
+        "asymptotic": "Theorem 2 asserts O(2^(-n)) asymptotic decay and Chebyshev concentration of the MPS linear-XEB gradient.",
+        "math": "Lemma 2, Theorem 2 & App. C reduce linear XEB to O_chi(V) with Delta(O_chi(V)) = 4 sum p^2 - 2, Haar average 2/(2^n + 1), and exponential MPS gradient variance bound."
+      },
+      "c005": {
+        "math": "Proposition 1 Eq. (2.12) & App. E assert zero mean and exact local-2-design variance factorization Var_W[d_k C_c] = Delta(O) * F."
+      },
+      "c006": {
+        "asymptotic": "Theorem 2 & Proposition 1 assert O(2^(-n)) Haar-averaged circuit gradient variance decay.",
+        "math": "Theorem 2 & Proposition 1 Eq. (2.4) combine Haar average 2/(2^n + 1) with Proposition 1 to yield Chebyshev concentration."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified Lemma 1 both on single-site MPS and directly on the full concrete n-site periodic-boundary MPS tensor contraction."
+      },
+      "c002": {
+        "errata": [
+          "e001",
+          "e002",
+          "e003"
+        ],
+        "test": "Verified all six Appendix B variance cases + boundary Delta = n - 1 directly from multi-site independent 2-design/Haar integration; confirmed Eq. (B.33) missing square on q (e001), printed Eq. (2.5) omitted Tr(O) = 0 (e002), and Eq. (B.23) boundary Delta = n - 1 (e003)."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified full-MPS Corollaries 1-2 dichotomy, Asymptotics.IsBigO exponential decay, Omega(1/poly) lower bound, and Filter.Tendsto convergence."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified linear-XEB reduction, n-qubit Haar average 2/(2^n + 1), and unconditional full-MPS Theorem 2 Haar bound, IsBigO O(2^(-n)), and Chebyshev concentration."
+      },
+      "c005": {
+        "errata": [],
+        "test": "Verified Proposition 1 exact calculus derivative, zero mean, and exact variance factorization."
+      },
+      "c006": {
+        "errata": [],
+        "test": "Verified combined local-circuit linear-XEB Haar variance (2/(2^n + 1)) F <= 2 F / 2^n and Chebyshev concentration."
+      }
+    },
+    "contributions": {
+      "Corollaries 1 and 2, Section 2.1": [
+        "c003"
+      ],
+      "Lemma 1, Appendix A Eqs. (A.4)-(A.9)": [
+        "c001"
+      ],
+      "Lemma 2, Theorem 2, Eqs. (2.7), (2.10)-(2.11), Appendix C Eqs. (C.1)-(C.2)": [
+        "c004"
+      ],
+      "Proposition 1, Section 2.3 Eq. (2.12), Appendix E Eqs. (E.1)-(E.3)": [
+        "c005"
+      ],
+      "Theorem 1, Eq. (2.5), Appendix B Eqs. (B.16)-(B.37)": [
+        "c002"
+      ],
+      "Theorem 2 and Proposition 1, Section 2.3 Eq. (2.4)": [
+        "c006"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "paper_id": "LocalScram22",
+  "source_sha256": "0c74cc3f63f9036f7804ac6fc2e2c19eee8aeb7eb48404068ae571b2c3708469"
+}

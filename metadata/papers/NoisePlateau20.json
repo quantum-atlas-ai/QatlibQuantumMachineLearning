@@ -1,7 +1,5 @@
 {
-  "id": "NoisePlateau20",
-  "cite_key": "NoisePlateau20",
-  "title": "Noise-Induced Barren Plateaus in Variational Quantum Algorithms",
+  "arxiv_id": "2007.14384",
   "authors": [
     "Samson Wang",
     "Enrico Fontana",
@@ -11,15 +9,7 @@
     "Lukasz Cincio",
     "Patrick J. Coles"
   ],
-  "year": "2020",
-  "arxiv_id": "2007.14384",
-  "doi": "10.1038/s41467-021-27045-6",
-  "source": {
-    "kind": "paper",
-    "sha256": "32c9cf4a09b8a6cc619861d42740feb63a624948359f4edcee2601e704521a4c",
-    "url": "https://arxiv.org/pdf/2007.14384v6",
-    "version": "v6"
-  },
+  "cite_key": "NoisePlateau20",
   "claims": [
     {
       "aspects": [
@@ -199,193 +189,466 @@
       "statement": "For a finite training sum of common-word observable expectations for possibly different inputs ρ_i and O_i, sum their individual absolute gradient bounds, replacing N_O||ω||∞ by Σ_i N_Oi||ω_i||∞."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliBool_mul",
-      "claims": [
-        "c001",
-        "c004"
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves explicit exponential-in-depth and uniform O(2^(-alpha n)) suppression unconditionally across all asymptotic claims c010-c014, c017-c020.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_noisyCircuit_exponential_suppression_unconditional",
+          "note": "Uniform O(2^(-alpha n)) suppression at L = Omega(n)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary2_qaoa_circuit_unconditional",
+          "note": "QAOA depth p(k_P + k_M) exponential suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.heaRyCnotCircuit_unconditional_exponential_suppression",
+          "note": "Linear-depth RY/CNOT HEA exponential suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_unconditional",
+          "note": "Unconditional exponential-in-L cost concentration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_sdpi_of_minProb",
+          "note": "Exponential-in-L decay under positive Pauli weights."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.qaoa_compiled_linear_depth_exponential_suppression",
+          "note": "Compiled linear-depth QAOA exponential gradient suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark3_hva_circuit_unconditional",
+          "note": "Linear-depth multi-group HVA exponential suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_unconditional",
+          "note": "Unconditional exponential-in-L gradient suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ucc_compiled_depth_families_exponential_suppression",
+          "note": "UCC Omega(n^2 M_e), Omega(n^3), and Omega(n) depth-family exponential suppression."
+        }
       ],
-      "note": "Single-qubit Pauli trace orthogonality Tr(sigma_a sigma_b) = 2 delta_{ab}."
+      "rank": "A",
+      "target": "Exponential-in-depth and exponential-in-n gradient suppression across Lemma 1, Theorem 1, Supp. Note 2(a), Corollary 1, Remark 1, QAOA Corollary 2 & 1-D SWAP compiler depths, UCC Corollary 3 & depth families, and HVA/HEA Remark 3."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliWord_mul",
-      "claims": [
-        "c001",
-        "c004"
+    "circuit": {
+      "boundary": "Constructs concrete n-qubit interleaved noisy circuits, Kraus-CPTP Pauli channels, CNOT-RZ-CNOT identities, 6-layer Ring-of-Disagrees QAOA, 4-qubit UCC Fig. 6(c), and RY/brickwall-CNOT HEA Fig. 6(b) compilations.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel",
+          "note": "Concrete Kraus-CPTP local Pauli noise layer."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.finalState_eq_noise_preFinalState",
+          "note": "Concrete L-layer interleaved noisy circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnot_rz_cnot_eq_zzRot",
+          "note": "Gate-level CNOT-RZ-CNOT compilation of ZZ rotations."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.evalAnsatzLayer_split",
+          "note": "Concrete ansatz-layer slot factorization."
+        }
       ],
-      "note": "n-qubit Pauli word trace orthogonality Tr(P_u P_w) = 2^n delta_{uw}."
+      "rank": "A",
+      "target": "Concrete interleaved noisy circuit model (Figs. 2, 7), local Pauli Kraus channels, rotation slots, and gate-level CNOT/RZ/RY compilations (Fig. 6a Ring-of-Disagrees, Fig. 6b HEA, Fig. 6c UCC)."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWord_zero",
-      "claims": [
-        "c001"
+    "math": {
+      "boundary": "All 21 mathematical claims c001-c021 are proved unconditionally from first principles directly on concrete interleaved noisy circuits with true calculus derivatives (discharging all prior interface hypotheses); five confirmed typos (e001-e005) are recorded via strictly disjoint counterexample witnesses and repaired.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_edge_count_div_half",
+          "note": "Dense 2-body depth lower bound 2|E| <= D n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_vertex_degree",
+          "note": "1-D LNN vertex-degree depth lower bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.oddEvenBrickwallSchedule_realizes_all_pairs",
+          "note": "Depth-n odd-even brickwall SWAP network completeness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel",
+          "note": "Kraus-CPTP equivalence with tensor Pauli channel."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.finalState_eq_noise_preFinalState",
+          "note": "Concrete interleaved noisy circuit evolution."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_pow_weight",
+          "note": "Weight-wise contraction |q_w| <= q^(wt(w))."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_noisyCircuit_exponential_suppression_unconditional",
+          "note": "Unconditional Corollary 1 exponential suppression on NoisyCircuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary2_qaoa_circuit_unconditional",
+          "note": "Unconditional Corollary 2 on concrete QAOA circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary3_ucc_circuit_unconditional",
+          "note": "Unconditional Corollary 3 on concrete UCC circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.fig6c_ucc_fourQubit_circuit_unitary_eq",
+          "note": "Exact 4-qubit Fig. 6(c) UCC unitary equivalence."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_noisyCircuit_updateParam",
+          "note": "True calculus HasDerivAt branch decomposition on NoisyCircuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.heaRyCnotCircuit_unconditional_exponential_suppression",
+          "note": "Concrete Fig. 6(b) RY/CNOT HEA circuit suppression."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.kBodySchedule_depth_ge_clauses",
+          "note": "Dense k-body depth lower bound k M <= D n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_exact_D2",
+          "note": "Exact q^(cL+1) Lemma 1 on NoisyCircuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_unconditional",
+          "note": "Unconditional Lemma 1 noisy cost concentration."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_sdpi_of_minProb",
+          "note": "Unconditional positive-weight local Pauli SDPI."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.matrix_eq_sum_pauliCoefficient",
+          "note": "Exact n-qubit Pauli expansion."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_of_D2_contraction",
+          "note": "Exact q^(cL) trace-norm decay from D_2 contraction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_unconditional",
+          "note": "Unconditional multi-layer trace-norm decay via Quantum Shearer."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauli_mixture_depolarizing_factorization",
+          "note": "Residual depolarizing mixture factorization."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_noisyCircuit_readout_unconditional",
+          "note": "Unconditional Proposition 1 readout attenuation q_M^(w_min)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.purity_eq_pauli_sum",
+          "note": "Exact purity Pauli expansion."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.quantum_shearer_depolarizing_sdpi",
+          "note": "Unconditional Quantum Shearer depolarizing SDPI on arbitrary entangled states."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_le_n",
+          "note": "Initial relative entropy <= n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_noisyCircuit_affine_tied_deriv_bound",
+          "note": "Unconditional Remark 1 shared/affine-tied calculus derivative bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark2_extendedNoisyCircuit_unconditional",
+          "note": "Unconditional Remark 2 for global diagonal Pauli + coherent noise."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark3_hva_circuit_unconditional",
+          "note": "Unconditional Remark 3 multi-group HVA bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_noisyCircuit_training_sum_unconditional",
+          "note": "Unconditional Remark 4 training-dataset sum gradient bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ringOfDisagrees_sixLayer_unitary_eq",
+          "note": "Exact 6-layer Ring-of-Disagrees unitary equivalence."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_schatten_trace_holder",
+          "note": "Unconditional Schatten (r,s) trace Holder."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_trace_opNorm_holder",
+          "note": "Unconditional (1, infty) trace-opNorm Holder."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma2_quantum_pinsker",
+          "note": "Unconditional Quantum Pinsker inequality."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum",
+          "note": "Supp. Lemma 3 HS-Pauli Parseval identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord",
+          "note": "Diagonal tensor Pauli channel action."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_product_depolarizing_sq_contraction",
+          "note": "Exact (1-p)^2 contraction on product states."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_inverse_depolarizing_transfer_le_one",
+          "note": "Inverse depolarizing 2->2 transfer norm <= 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_pauli_le_depolarizing_sandwichedD2",
+          "note": "Pauli-to-depolarizing sandwiched D_2 dominance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_product_sandwichedD2_contraction",
+          "note": "Exact q^(2c) sandwiched D_2 contraction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator",
+          "note": "Supp. Lemma 8 quarter-rotation shift commutator."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_exact_D2",
+          "note": "Exact q^(cL+1) Theorem 1 on NoisyCircuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_unconditional",
+          "note": "Unconditional Theorem 1 true-deriv gradient bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_jointlyConvex_psd",
+          "note": "Lieb joint convexity of Umegaki relative entropy."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_strong_subadditivity",
+          "note": "Strong subadditivity of von Neumann entropy."
+        }
       ],
-      "note": "All-identity Pauli word equals the register identity matrix."
+      "rank": "A",
+      "target": "Complete first-principles formalization of Wang et al. (2021): Supplementary Lemmas 1-8 (matrix Schatten trace Holder, Quantum Pinsker via Lieb convexity & SSA, Pauli orthogonality & contraction, Quantum Shearer SDPI & sandwiched D_2 contraction, quarter-rotation calculus derivative), Lemma 1, Theorem 1, Supp. Note 2(a), Corollary 1, Remarks 1-4, Proposition 1, Corollaries 2-3, and 1-D SWAP/k-body compiler depth bounds."
     },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper bounds noisy cost deviations, parameter gradients, and circuit depths without deriving shot or query complexity bounds."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+    "status": "reviewed"
+  },
+  "doi": "10.1038/s41467-021-27045-6",
+  "errata": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_zero",
-      "claims": [
-        "c001"
-      ],
-      "note": "Identity Pauli coefficient equals Tr(A) / 2^n."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_pauliWord_le_one",
-      "claims": [
-        "c004"
-      ],
-      "note": "Every n-qubit Pauli word has L2 operator norm at most 1."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_identity_coeff",
-      "claims": [
-        "c004"
-      ],
-      "note": "Supplementary Lemma 3(a): unitary conjugation preserves the identity Pauli coefficient."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_hsNormSq",
-      "claims": [
-        "c004"
-      ],
-      "note": "Supplementary Lemma 3(b): unitary conjugation preserves squared Hilbert-Schmidt norm."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum",
-      "claims": [
-        "c004"
-      ],
-      "note": "Supplementary Lemma 3(c) Eq. (53): ||A||_HS^2 = 2^n sum_w a_w^2 via Concepts.PauliOverlap.Parseval."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord",
+      "assessment": {
+        "basis": "Machine-checked by erratum_methods_p10_pauli_contraction_q_sq on 1-qubit Pauli X for all 0 < q < 1.",
+        "status": "confirmed"
+      },
       "claims": [
         "c005"
       ],
-      "note": "Supplementary Lemma 4(a) Eq. (54): tensor local Pauli channel acts diagonally on every Pauli word."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_selfAdjoint",
-      "claims": [
-        "c005",
-        "c010"
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/QuantumSDPIAndCompilerDepths.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_methods_p10_pauli_contraction_q_sq"
+        }
       ],
-      "note": "Self-adjointness of the tensor local Pauli channel Tr(O N(A)) = Tr(N(O) A)."
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2007.14384v6"
+        ],
+        "locator": "Methods Sec. IV.B, PDF p. 10 (between Eqs. 25-26)"
+      },
+      "summary": "Methods Section IV.B (PDF p. 10, between Eqs. 25 and 26) asserts |lambda_tilde_i| <= q^2 |lambda_i| for all non-identity Pauli strings (x(i)+y(i)+z(i) >= 1), which is false for every weight-1 Pauli string where |q_X| = q > q^2 for 0 < q < 1 (Supplementary Lemma 4 Eq. 55 gives the correct bound q)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_pow_weight",
-      "claims": [
-        "c005"
-      ],
-      "note": "Supplementary Lemma 4(b) Eq. (55): |q_w| <= q^(wt(w))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_of_ne_zero",
-      "claims": [
-        "c005"
-      ],
-      "note": "Uniform contraction |q_w| <= q for every non-identity Pauli word w != 0."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_traceless_hsNormSq_le",
-      "claims": [
-        "c007"
-      ],
-      "note": "Supplementary Lemma 6 Pauli 2->2 contraction: ||N(A_tl)||_HS^2 <= q^2 ||A_tl||_HS^2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator",
-      "claims": [
-        "c009"
-      ],
-      "note": "Supplementary Lemma 8 Eq. (72): exp(-i pi P/4) A exp(i pi P/4) - exp(i pi P/4) A exp(-i pi P/4) = -i [P, A]."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_depolarizing_entropy_decay",
-      "claims": [
-        "c006"
-      ],
-      "note": "Supplementary Lemma 5 Eqs. (56)-(57): k-layer depolarizing relative entropy decay (1 - p)^(2k) n."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma7_trace_norm_decay",
-      "claims": [
-        "c007",
-        "c008"
-      ],
-      "note": "Supplementary Lemma 7 Eqs. (67)-(71): trace-norm decay ||rho_l - I/2^n||_1 <= sqrt(2 ln 2 n) q^(c l)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_tensorPauliChannel_pauliObservable_le",
-      "claims": [
-        "c010"
-      ],
-      "note": "Operator-norm bound ||N(O_tl)||_op <= q N_O ||omega||_inf for traceless Pauli observables."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisy_cost_concentration",
-      "claims": [
-        "c010"
-      ],
-      "note": "Lemma 1 Eqs. (9)-(10): |C~ - Tr(O)/2^n| <= sqrt(2 ln 2) N_O ||omega||_inf sqrt(n) q^(c L + 1)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisy_gradient_bound",
-      "claims": [
-        "c011"
-      ],
-      "note": "Theorem 1 Eqs. (11)-(12): |d_{lm} C~| <= sqrt(8 ln 2) N_O ||omega||_inf ||eta||_1 sqrt(n) q^(c L + 1)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauli_mixture_depolarizing_factorization",
-      "claims": [
-        "c012"
-      ],
-      "note": "Supplementary Note 2(a) Eqs. (98)-(101): residual Pauli mixture factorization with dep = 4 min_i p_i."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_exponential_gradient_suppression",
-      "claims": [
-        "c013"
-      ],
-      "note": "Corollary 1 Eqs. (13)-(14): exponential-in-n gradient suppression O(2^(-alpha n)) at linear depth L >= gamma n."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_shared_parameter_gradient_bound",
+      "assessment": {
+        "basis": "Concrete 2-qubit L = 1 witness (rho_0 = |00><00|, O = X_0, H = Y_0 + Y_0 Z_1, q = 19/20) has |dC~/dtheta| = 14079/4000 = 3.51975 > sqrt(16 ln 2) (19/20)^(c+1); machine-checked by erratum_eq16_remark1_missing_generator_support_factor. With ||eta||_1, Remark 1 holds unconditionally (remark1_noisyCircuit_affine_tied_deriv_bound).",
+        "status": "confirmed"
+      },
       "claims": [
         "c014"
       ],
-      "note": "Remark 1 Eqs. (15)-(16): shared / affine-tied parameter gradient bound across g slots."
+      "classification": "typo",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/QuantumSDPIAndCompilerDepths.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq16_remark1_missing_generator_support_factor"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2007.14384v6"
+        ],
+        "locator": "Main text Remark 1, Eq. (16), PDF p. 4"
+      },
+      "summary": "Main text Remark 1 Eq. (16) prints ||eta_lm||_infty in place of ||eta_lm||_1 (dropping the generator Pauli-support factor present in Theorem 1 Eq. 12 and Supplementary Note 4 Eq. 112), refuted by an explicit 2-qubit L = 1 circuit."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_readout_noise_attenuation",
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq33_methods_eta_inf_bound; Theorem 1 with ||eta_lm||_1 holds unconditionally (theorem1_noisyCircuit_deriv_unconditional).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c011"
+      ],
+      "classification": "typo",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/QuantumSDPIAndCompilerDepths.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq33_methods_eta_inf_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2007.14384v6"
+        ],
+        "locator": "Methods Sec. IV.B, Eq. (33), PDF p. 11"
+      },
+      "summary": "Methods Section IV.B Eq. (33) prints ||eta_lm||_infty instead of ||eta_lm||_1 (contradicting Theorem 1 Eq. 12 and Supplementary Note 2 Eq. 97), refuted by the same concrete 2-qubit L = 1 circuit."
+    },
+    {
+      "assessment": {
+        "basis": "Concrete 1-qubit p = 1 QAOA witness (H_P = Z, H_M = 10 X, rho_0 = (I+Y)/2, q = 9/10) gives d_beta C~(0,0) = 729/50 = 14.58 > sqrt(8 ln 2) (9/10)^(2c+1) (Eq. 19 RHS); machine-checked by erratum_eq19_eq20_qaoa_beta_gamma_swapped. Properly matched Corollary 2 holds unconditionally (corollary2_qaoa_circuit_unconditional).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c017"
+      ],
+      "classification": "typo",
+      "id": "e004",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/QuantumSDPIAndCompilerDepths.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq19_eq20_qaoa_beta_gamma_swapped"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2007.14384v6"
+        ],
+        "locator": "Main text Corollary 2 Eqs. (19)-(20), PDF p. 5; Supp. Note 6 Eqs. (119)-(120), PDF p. 24"
+      },
+      "summary": "Corollary 2 Eqs. (19)-(20) and Supplementary Note 6 Eqs. (119)-(120) swap the problem/mixer factors (g_{l,P}, ||eta_P||_1 vs g_{l,M}, ||eta_M||_1) between d_{beta_l} C~ (mixer angle) and d_{gamma_l} C~ (problem angle), and Eq. (20) additionally repeats eta_P."
+    },
+    {
+      "assessment": {
+        "basis": "Concrete 2-qubit witness O_tl = X_0 + X_0 X_1 with q = q_M = 1/2 gives ||N(N_M(O_tl))||_op >= 5/16 > 1/4 = 2 q min(q_M^1, q_M^2); machine-checked by erratum_eq142_readout_min_vs_max_weight. Proposition 1 with q_M^(w_min) holds unconditionally (proposition1_noisyCircuit_readout_unconditional).",
+        "status": "confirmed"
+      },
       "claims": [
         "c016"
       ],
-      "note": "Proposition 1 Eqs. (17)-(18): symmetric bit-flip readout attenuation factor q_M^(w_min)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_training_sum_gradient_bound",
-      "claims": [
-        "c017",
-        "c021"
+      "classification": "typo",
+      "id": "e005",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/QuantumSDPIAndCompilerDepths.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq142_readout_min_vs_max_weight"
+        }
       ],
-      "note": "Corollary 2 & Remark 4 Eqs. (19)-(20), (125)-(129): QAOA depth L = p(k_P + k_M) and dataset-summed training bound."
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2007.14384v6"
+        ],
+        "locator": "Supplementary Note 8, Eq. (142), PDF p. 26"
+      },
+      "summary": "Supplementary Note 8 Eq. (142) writes min_i(q_M^{w(i)}) immediately above = q_M^w (where w = min_i w(i)); for 0 <= q_M <= 1, q_M^w is the maximum max_i(q_M^{w(i)}), not the minimum."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "id": "NoisePlateau20",
   "relations": [
     {
       "kind": "cites",
-      "target": "CostPlateau20",
-      "note": "Fixed PDF p. 13, bibliography [34]."
+      "note": "Fixed PDF p. 13, bibliography [34].",
+      "target": "CostPlateau20"
     },
     {
       "kind": "cites",
-      "target": "BarrenPlateau18",
-      "note": "Fixed PDF p. 13, bibliography [31]."
+      "note": "Fixed PDF p. 13, bibliography [31].",
+      "target": "BarrenPlateau18"
     },
     {
       "kind": "cites",
@@ -913,91 +1176,1375 @@
       "target": "ext80def61f7916"
     }
   ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B-",
-      "target": "Pauli transfer contraction, Supplementary Lemma 8 shift commutator, trace-norm decay, Lemma 1 cost concentration, Theorem 1 NIBP bound, Corollary 1, Remark 1, Proposition 1, and Remark 4.",
-      "boundary": "Formalizes n-qubit Pauli orthogonality and operator-norm bounds, Supplementary Lemma 3 (unitary invariance and Parseval HS identity via Concepts.PauliOverlap), Supplementary Lemma 4 (diagonal tensor local Pauli channel action, self-adjointness, weight-wise contraction |q_w| <= q^(wt(w)) <= q, and traceless 2->2 HS contraction), Supplementary Lemma 8 exact Hermitian involution shift commutator identity (-i[P, A]), Supplementary Lemmas 5 & 7 multi-layer entropy and trace-norm decay, Lemma 1 cost concentration, Theorem 1 noise-induced barren plateau gradient bound, Supplementary Note 2(a) depolarizing mixture factorization, Corollary 1 exponential suppression, Remark 1 shared/affine parameter ties, Proposition 1 symmetric readout attenuation q_M^(w_min), and Corollary 2 / Remark 4 training-sum bounds. The tensor strong data-processing inequality for quantum sandwiched D_2 relative entropy and matrix trace Holder are taken as explicit interface hypotheses in suppLemma7_trace_norm_decay and lemma1_noisy_cost_concentration.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum",
-          "coverage": "full",
-          "note": "Supplementary Lemma 3 HS-Pauli identity."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord",
-          "coverage": "full",
-          "note": "Supplementary Lemma 4 diagonal tensor Pauli channel action."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_traceless_hsNormSq_le",
-          "coverage": "full",
-          "note": "Exact 2->2 traceless Pauli HS contraction."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator",
-          "coverage": "full",
-          "note": "Supplementary Lemma 8 exact shift commutator identity."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisy_cost_concentration",
-          "coverage": "restricted",
-          "note": "Lemma 1 cost concentration from trace Holder and entropy decay hypotheses."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisy_gradient_bound",
-          "coverage": "full",
-          "note": "Theorem 1 NIBP gradient bound from shifted branch concentration."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_readout_noise_attenuation",
-          "coverage": "full",
-          "note": "Proposition 1 symmetric bit-flip readout attenuation q_M^(w_min)."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "B-",
-      "target": "Exponential-in-n gradient suppression O(2^(-alpha n)) at linear depth L = Omega(n) and readout locality attenuation q_M^(w_min).",
-      "boundary": "Proves explicit exponential suppression (C q) 2^(-alpha n) with alpha = c gamma (-log_2 q) - beta > 0 at linear depth L >= gamma n (Corollary 1) and explicit weight-dependent readout attenuation q_M^(w_min) (Proposition 1). Concrete 1-D SWAP compiler depth lower bounds for QAOA/UCC are outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_exponential_gradient_suppression",
-          "coverage": "full",
-          "note": "Exact Corollary 1 exponential suppression at linear depth."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_readout_noise_attenuation",
-          "coverage": "full",
-          "note": "Proposition 1 locality attenuation q_M^(w_min)."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "The formalized claims bound noisy cost deviations and parameter gradients without deriving shot-complexity or optimizer query lower bounds."
-    },
-    "circuit": {
-      "rank": "C",
-      "target": "Tensor local Pauli noise channels, quarter-turn Pauli shift gates, and readout bit-flip composition on n-qubit registers.",
-      "boundary": "Formalizes concrete n-qubit Pauli channels and quarter-turn shift operators on Matrix (Reg n) (Reg n) C and QAOA round-depth bookkeeping L = p(k_P + k_M); gate-level hardware compilations of QAOA/UCC/HVA remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord",
-          "coverage": "full",
-          "note": "Concrete n-qubit tensor Pauli noise channel."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator",
-          "coverage": "full",
-          "note": "Exact quarter-turn Pauli shift operator."
-        }
-      ]
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "32c9cf4a09b8a6cc619861d42740feb63a624948359f4edcee2601e704521a4c",
+    "url": "https://arxiv.org/pdf/2007.14384v6",
+    "version": "v6"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "ddd79ec3a010703487fa948ad3794cea9b5c6937",
-    "note": "Independent domain-library formalization against arXiv:2007.14384v6 (sha256 32c9cf4a09b8a6cc619861d42740feb63a624948359f4edcee2601e704521a4c), upgrading central Qatlib metadata_only coverage with 24 machine-checked theorems covering Pauli orthogonality, Supplementary Lemmas 3, 4, 5, 6 (2->2 HS contraction), 7, and 8, Lemma 1 cost concentration, Theorem 1 NIBP gradient bound, Supplementary Note 2(a) depolarizing factorization, Corollary 1 exponential suppression, Remark 1 tied parameters, Proposition 1 readout attenuation, and Corollary 2 / Remark 4 training sums."
-  }
+  "summary": "Complete first-principles formalization of Wang et al., Noise-Induced Barren Plateaus in Variational Quantum Algorithms (Nature Communications 12, 6961 (2021); arXiv:2007.14384v6): concrete interleaved noisy circuits with local Pauli Kraus channels and rotation slots (c001), unconditional Schatten (r,s) and (1,infty) matrix trace Holder (Supp. Lemma 1, c002), unconditional von Neumann entropy, Umegaki relative entropy, Lieb joint convexity, partial-trace DPI, strong subadditivity, and Quantum Pinsker (Supp. Lemma 2, c003), Pauli orthogonality & channel eigenvalues (Supp. Lemmas 3-4, c004-c005), Quantum Shearer depolarizing SDPI & exact qubit/product (1-p)^2 and sandwiched D_2 q^(2c) contractions (Supp. Lemmas 5-7 & Supp. Note 2a, c006-c008, c012), exact calculus derivative Pauli quarter-rotation branches (Supp. Lemma 8, c009), unconditional Lemma 1, Theorem 1, Corollary 1, Remark 1 (shared/affine ties), Remark 2 (global Pauli + coherent noise), Proposition 1 (readout attenuation q_M^(w_min)), and Remark 4 (training sums) directly on concrete noisy circuits (c010-c011, c013-c016, c021), plus concrete QAOA Fig. 6(a) 6-layer Ring-of-Disagrees compilation, 1-D LNN SWAP-network & k-body compiler depth lower bounds and odd-even brickwall completeness, concrete UCC Fig. 6(c) 4-qubit compilation & depth families, and concrete Fig. 6(b) RY/CNOT HEA & multi-group HVA circuits (c017-c020), together with five strictly disjoint confirmed typo errata (e001-e005).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint witness for confirmed typo erratum e001: Methods p. 10 prints q^2 instead of q for weight-1 Pauli contraction."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Disjoint witness for confirmed typo erratum e002: Main text Remark 1 Eq. (16) prints ||eta_lm||_infty instead of ||eta_lm||_1."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "Disjoint witness for confirmed typo erratum e003: Methods Eq. (33) prints ||eta_lm||_infty instead of ||eta_lm||_1."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s004",
+      "statement": "Disjoint witness for confirmed typo erratum e004: Corollary 2 Eqs. (19)-(20) and Supp. Note 6 Eqs. (119)-(120) swap problem/mixer factors between beta_l and gamma_l."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s005",
+      "statement": "Disjoint witness for confirmed typo erratum e005: Supp. Note 8 Eq. (142) prints min_i(q_M^{w(i)}) instead of max_i(q_M^{w(i)}) = q_M^{min w(i)}."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliBool_mul",
+      "note": "Single-qubit Pauli trace orthogonality Tr(sigma_a sigma_b) = 2 delta_{ab}."
+    },
+    {
+      "claims": [
+        "c001",
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliWord_mul",
+      "note": "n-qubit Pauli word trace orthogonality Tr(P_u P_w) = 2^n delta_{uw}."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWord_zero",
+      "note": "All-identity Pauli word equals the register identity matrix."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_zero",
+      "note": "Identity Pauli coefficient equals Tr(A) / 2^n."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_pauliWord_le_one",
+      "note": "Every n-qubit Pauli word has L2 operator norm at most 1."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_identity_coeff",
+      "note": "Supplementary Lemma 3(a): unitary conjugation preserves the identity Pauli coefficient."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_hsNormSq",
+      "note": "Supplementary Lemma 3(b): unitary conjugation preserves squared Hilbert-Schmidt norm."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum",
+      "note": "Supplementary Lemma 3(c) Eq. (53): ||A||_HS^2 = 2^n sum_w a_w^2 via Concepts.PauliOverlap.Parseval."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord",
+      "note": "Supplementary Lemma 4(a) Eq. (54): tensor local Pauli channel acts diagonally on every Pauli word."
+    },
+    {
+      "claims": [
+        "c005",
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_selfAdjoint",
+      "note": "Self-adjointness of the tensor local Pauli channel Tr(O N(A)) = Tr(N(O) A)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_pow_weight",
+      "note": "Supplementary Lemma 4(b) Eq. (55): |q_w| <= q^(wt(w))."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_of_ne_zero",
+      "note": "Uniform contraction |q_w| <= q for every non-identity Pauli word w != 0."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_traceless_hsNormSq_le",
+      "note": "Supplementary Lemma 6 Pauli 2->2 contraction: ||N(A_tl)||_HS^2 <= q^2 ||A_tl||_HS^2."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator",
+      "note": "Supplementary Lemma 8 Eq. (72): exp(-i pi P/4) A exp(i pi P/4) - exp(i pi P/4) A exp(-i pi P/4) = -i [P, A]."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_depolarizing_entropy_decay",
+      "note": "Supplementary Lemma 5 Eqs. (56)-(57): k-layer depolarizing relative entropy decay (1 - p)^(2k) n."
+    },
+    {
+      "claims": [
+        "c007",
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma7_trace_norm_decay",
+      "note": "Supplementary Lemma 7 Eqs. (67)-(71): trace-norm decay ||rho_l - I/2^n||_1 <= sqrt(2 ln 2 n) q^(c l)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_tensorPauliChannel_pauliObservable_le",
+      "note": "Operator-norm bound ||N(O_tl)||_op <= q N_O ||omega||_inf for traceless Pauli observables."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisy_cost_concentration",
+      "note": "Lemma 1 Eqs. (9)-(10): |C~ - Tr(O)/2^n| <= sqrt(2 ln 2) N_O ||omega||_inf sqrt(n) q^(c L + 1)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisy_gradient_bound",
+      "note": "Theorem 1 Eqs. (11)-(12): |d_{lm} C~| <= sqrt(8 ln 2) N_O ||omega||_inf ||eta||_1 sqrt(n) q^(c L + 1)."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauli_mixture_depolarizing_factorization",
+      "note": "Supplementary Note 2(a) Eqs. (98)-(101): residual Pauli mixture factorization with dep = 4 min_i p_i."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_exponential_gradient_suppression",
+      "note": "Corollary 1 Eqs. (13)-(14): exponential-in-n gradient suppression O(2^(-alpha n)) at linear depth L >= gamma n."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_shared_parameter_gradient_bound",
+      "note": "Remark 1 Eqs. (15)-(16): shared / affine-tied parameter gradient bound across g slots."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_readout_noise_attenuation",
+      "note": "Proposition 1 Eqs. (17)-(18): symmetric bit-flip readout attenuation factor q_M^(w_min)."
+    },
+    {
+      "claims": [
+        "c017",
+        "c021"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_training_sum_gradient_bound",
+      "note": "Corollary 2 & Remark 4 Eqs. (19)-(20), (125)-(129): QAOA depth L = p(k_P + k_M) and dataset-summed training bound."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.applyNoiseStep_m",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.applyNoiseStep_m)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.finalFrom_m",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.finalFrom_m)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.finalFrom_stateAfter_uConj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.finalFrom_stateAfter_uConj)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.finalFrom_updateParam_of_gt",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.finalFrom_updateParam_of_gt)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.finalState_eq_noise_preFinalState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.finalState_eq_noise_preFinalState)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ExtendedNoisyCircuit.stateAfter_updateParam_of_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ExtendedNoisyCircuit.stateAfter_updateParam_of_le)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.abs_eig_le_one",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.abs_eig_le_one)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.applyMatrix_selfAdjoint",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.applyMatrix_selfAdjoint)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.eig_zero",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.eig_zero)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.kraus_eq_applyMatrix",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.kraus_eq_applyMatrix)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.nonneg",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.nonneg)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.pauliCoefficient_applyMatrix",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.pauliCoefficient_applyMatrix)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.relEnt₂_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.relEnt₂_le)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.sandwichedD2_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.sandwichedD2_le)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.sum_one",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.sum_one)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.toCPTPMap_M_eq_sum_uConj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.toCPTPMap_M_eq_sum_uConj)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.toCPTPMap_apply_m",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.toCPTPMap_apply_m)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GlobalPauliNoiseSpec.toCPTPMap_uniform",
+      "note": "NoisePlateau20 Wave 8 complete formalization (GlobalPauliNoiseSpec.toCPTPMap_uniform)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.KBodySchedule.card_eq",
+      "note": "NoisePlateau20 Wave 8 complete formalization (KBodySchedule.card_eq)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.KBodySchedule.pairwise_disjoint",
+      "note": "NoisePlateau20 Wave 8 complete formalization (KBodySchedule.pairwise_disjoint)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.disjoint_pairs",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.disjoint_pairs)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.in_bounds",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.in_bounds)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.layerSwapMap_involutive",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.layerSwapMap_involutive)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_edge_count_div_half",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.lnn1d_depth_ge_edge_count_div_half)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.lnn1d_depth_ge_vertex_degree",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.lnn1d_depth_ge_vertex_degree)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LNN1DSchedule.oddEvenBrickwallSchedule_realizes_all_pairs",
+      "note": "NoisePlateau20 Wave 8 complete formalization (LNN1DSchedule.oddEvenBrickwallSchedule_realizes_all_pairs)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.depolarizing_qX",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.depolarizing_qX)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.depolarizing_qY",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.depolarizing_qY)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.depolarizing_qZ",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.depolarizing_qZ)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.kraus_eq_tensorPauliChannel)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.nonneg",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.nonneg)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.sum_one",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.sum_one)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.sum_wordProb",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.sum_wordProb)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.toCPTPMap_M_eq_sum_uConj",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.toCPTPMap_M_eq_sum_uConj)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.toCPTPMap_apply_m",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.toCPTPMap_apply_m)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.toCPTPMap_uniform",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.toCPTPMap_uniform)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.LocalPauliNoiseSpec.wordProb_nonneg",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (LocalPauliNoiseSpec.wordProb_nonneg)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.finalState_eq_noise_preFinalState",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.finalState_eq_noise_preFinalState)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.hsNormSq_preFinalFrom_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (NoisyCircuit.hsNormSq_preFinalFrom_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.preFinalFrom_m",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.preFinalFrom_m)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.preFinalFrom_stateAfter_uConj",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.preFinalFrom_stateAfter_uConj)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.preFinalFrom_updateParam_of_gt",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.preFinalFrom_updateParam_of_gt)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.relEnt₂_preFinalFrom_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (NoisyCircuit.relEnt₂_preFinalFrom_le)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.sandwichedD2_preFinalFrom_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (NoisyCircuit.sandwichedD2_preFinalFrom_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.stateAfter_updateParam_of_le",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.stateAfter_updateParam_of_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.NoisyCircuit.updateParam_self",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (NoisyCircuit.updateParam_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.RotationSlot.generator_isHermitian",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (RotationSlot.generator_isHermitian)."
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.UCCSlotSpec.abs_coeff_le_one",
+      "note": "NoisePlateau20 Wave 8 complete formalization (UCCSlotSpec.abs_coeff_le_one)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotFlip_involutive",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotFlip_involutive)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotMat_comm_of_disjoint",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotMat_comm_of_disjoint)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotMat_comm_zString_of_targ_zero",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotMat_comm_zString_of_targ_zero)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotMat_conj_zString",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotMat_conj_zString)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotMat_isHermitian",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotMat_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnotMat_mul_self",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnotMat_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.cnot_rz_cnot_eq_zzRot",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (cnot_rz_cnot_eq_zzRot)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.commute_pauliWord_of_diagZ",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (commute_pauliWord_of_diagZ)."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_noisyCircuit_exponential_suppression_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (corollary1_noisyCircuit_exponential_suppression_unconditional)."
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary2_qaoa_circuit_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (corollary2_qaoa_circuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary3_ucc_circuit_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (corollary3_ucc_circuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.depolarizing_eq_sum_depolarizeCompl",
+      "note": "NoisePlateau20 Wave 8 complete formalization (depolarizing_eq_sum_depolarizeCompl)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.eq_of_pauliCoefficient_eq",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (eq_of_pauliCoefficient_eq)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq142_readout_min_vs_max_weight",
+      "note": "Disjoint witness for confirmed typo erratum e005 (Supp Note 8 Eq. 142 prints min_i(q_M^(w(i))) instead of max_i(q_M^(w(i)))).",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq16_remark1_missing_generator_support_factor",
+      "note": "Disjoint witness for confirmed typo erratum e002 (Main Eq. 16 Remark 1 prints ||eta_lm||_infty instead of ||eta_lm||_1).",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq19_eq20_qaoa_beta_gamma_swapped",
+      "note": "Disjoint witness for confirmed typo erratum e004 (Cor. 2 Eqs. 19-20 & Supp Note 6 Eqs. 119-120 swap P/M factors between beta_l and gamma_l).",
+      "supplemental": "s004"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_eq33_methods_eta_inf_bound",
+      "note": "Disjoint witness for confirmed typo erratum e003 (Methods Eq. 33 prints ||eta_lm||_infty instead of ||eta_lm||_1).",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.erratum_methods_p10_pauli_contraction_q_sq",
+      "note": "Disjoint witness for confirmed typo erratum e001 (Methods p. 10 prints |lambda_tilde_i| <= q^2 |lambda_i| instead of q).",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.evalAnsatzLayer_split",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (evalAnsatzLayer_split)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.expRot_mem_unitaryGroup",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (expRot_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.expRot_of_sq_one",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (expRot_of_sq_one)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.expRot_real_smul",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (expRot_real_smul)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.extendedNoisyCircuit_relEnt₂_decay_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (extendedNoisyCircuit_relEnt₂_decay_unconditional)."
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.fig6c_ucc_fourQubit_circuit_unitary_eq",
+      "note": "NoisePlateau20 Wave 8 complete formalization (fig6c_ucc_fourQubit_circuit_unitary_eq)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_evalAnsatzLayer_affine",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_evalAnsatzLayer_affine)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_expRot_conj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_expRot_conj)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_linearMap_matrix",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_linearMap_matrix)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_noisyCircuit_affine_tied",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_noisyCircuit_affine_tied)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_noisyCircuit_updateParam",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_noisyCircuit_updateParam)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_noisyCost_pauli_branches",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_noisyCost_pauli_branches)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.hasDerivAt_re_trace_mul",
+      "note": "NoisePlateau20 Wave 8 complete formalization (hasDerivAt_re_trace_mul)."
+    },
+    {
+      "claims": [
+        "c020"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.heaRyCnotCircuit_unconditional_exponential_suppression",
+      "note": "NoisePlateau20 Wave 8 complete formalization (heaRyCnotCircuit_unconditional_exponential_suppression)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.isHermitian_pauliObservable",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (isHermitian_pauliObservable)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.kBodySchedule_depth_ge_clauses",
+      "note": "NoisePlateau20 Wave 8 complete formalization (kBodySchedule_depth_ge_clauses)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_exact_D2",
+      "note": "NoisePlateau20 Wave 8 complete formalization (lemma1_noisyCircuit_exact_D2)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_of_traceNorm",
+      "note": "NoisePlateau20 Wave 8 complete formalization (lemma1_noisyCircuit_of_traceNorm)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisyCircuit_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (lemma1_noisyCircuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_apply_productMState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (localPauli_apply_productMState)."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.localPauli_sdpi_of_minProb",
+      "note": "NoisePlateau20 Wave 8 complete formalization (localPauli_sdpi_of_minProb)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.logb_two_one_add_le_rpow_c",
+      "note": "NoisePlateau20 Wave 8 complete formalization (logb_two_one_add_le_rpow_c)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.logb_two_one_add_mul_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (logb_two_one_add_mul_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.matrix_eq_sum_pauliCoefficient",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (matrix_eq_sum_pauliCoefficient)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.neg_vNEntropy_continuous",
+      "note": "NoisePlateau20 Wave 8 complete formalization (neg_vNEntropy_continuous)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.neg_vNEntropy_convex_psd",
+      "note": "NoisePlateau20 Wave 8 complete formalization (neg_vNEntropy_convex_psd)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_cost_sub_center",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_cost_sub_center)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_relEnt₂_preFinal_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_relEnt₂_preFinal_unconditional)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_relEnt₂_stateAfter_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_relEnt₂_stateAfter_unconditional)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_hs_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_traceNorm_preFinal_hs_unconditional)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_of_D2_contraction",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_traceNorm_preFinal_of_D2_contraction)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.noisyCircuit_traceNorm_preFinal_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (noisyCircuit_traceNorm_preFinal_unconditional)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.observable_centered_trace",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (observable_centered_trace)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_conj_unitary_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (opNorm_conj_unitary_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_unitary_le_one",
+      "note": "NoisePlateau20 Wave 8 complete formalization (opNorm_unitary_le_one)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_depolarizeCompl",
+      "note": "NoisePlateau20 Wave 8 complete formalization (pauliCoefficient_depolarizeCompl)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_pauliObservable",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (pauliCoefficient_pauliObservable)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_productMState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (pauliCoefficient_productMState)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_tensorPauliChannel",
+      "note": "NoisePlateau20 Wave 8 complete formalization (pauliCoefficient_tensorPauliChannel)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliQuarterRot_eq_expRot",
+      "note": "NoisePlateau20 Wave 8 complete formalization (pauliQuarterRot_eq_expRot)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWord_of_diagZ",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (pauliWord_of_diagZ)."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_noisyCircuit_readout_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (proposition1_noisyCircuit_readout_unconditional)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.purity_bounds",
+      "note": "NoisePlateau20 Wave 8 complete formalization (purity_bounds)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.purity_eq_pauli_sum",
+      "note": "NoisePlateau20 Wave 8 complete formalization (purity_eq_pauli_sum)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.purity_productMState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (purity_productMState)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.qaoa_compiled_linear_depth_exponential_suppression",
+      "note": "NoisePlateau20 Wave 8 complete formalization (qaoa_compiled_linear_depth_exponential_suppression)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.quantum_shearer_depolarizing_sdpi",
+      "note": "NoisePlateau20 Wave 8 complete formalization (quantum_shearer_depolarizing_sdpi)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_convex_finset",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_convex_finset)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_extendedNoiseStep_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_extendedNoiseStep_le)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_le_n",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_le_n)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_le_sandwichedD2",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_le_sandwichedD2)."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_localPauli_le",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_localPauli_le)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_nonneg",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_nonneg)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_productMState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_productMState)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.relEnt₂_uConj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (relEnt₂_uConj)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_noisyCircuit_affine_tied_deriv_bound",
+      "note": "NoisePlateau20 Wave 8 complete formalization (remark1_noisyCircuit_affine_tied_deriv_bound)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark2_extendedNoisyCircuit_corollary1_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (remark2_extendedNoisyCircuit_corollary1_unconditional)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark2_extendedNoisyCircuit_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (remark2_extendedNoisyCircuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c020"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark3_hva_circuit_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (remark3_hva_circuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c021"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_noisyCircuit_training_sum_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (remark4_noisyCircuit_training_sum_unconditional)."
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ringOfDisagrees_sixLayer_unitary_eq",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ringOfDisagrees_sixLayer_unitary_eq)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.sandwichedD2_bounds",
+      "note": "NoisePlateau20 Wave 8 complete formalization (sandwichedD2_bounds)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.sandwichedD2_productMState",
+      "note": "NoisePlateau20 Wave 8 complete formalization (sandwichedD2_productMState)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.sandwichedD2_uConj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (sandwichedD2_uConj)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_schatten_trace_holder",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma1_schatten_trace_holder)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma1_trace_opNorm_holder",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma1_trace_opNorm_holder)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma2_quantum_pinsker",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma2_quantum_pinsker)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma2_quantum_pinsker_uniform",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma2_quantum_pinsker_uniform)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_product_depolarizing_sq_contraction",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma5_product_depolarizing_sq_contraction)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_qubit_depolarizing_sq_contraction",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma5_qubit_depolarizing_sq_contraction)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_inverse_depolarizing_transfer_le_one",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma6_inverse_depolarizing_transfer_le_one)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_pauli_le_depolarizing_sandwichedD2",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma6_pauli_le_depolarizing_sandwichedD2)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_product_sandwichedD2_contraction",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma6_product_sandwichedD2_contraction)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma6_qubit_sandwichedD2_contraction",
+      "note": "NoisePlateau20 Wave 8 complete formalization (suppLemma6_qubit_sandwichedD2_contraction)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tendsto_umegakiRelEnt_add_eps",
+      "note": "NoisePlateau20 Wave 8 complete formalization (tendsto_umegakiRelEnt_add_eps)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_exact_D2",
+      "note": "NoisePlateau20 Wave 8 complete formalization (theorem1_noisyCircuit_deriv_exact_D2)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_hs_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (theorem1_noisyCircuit_deriv_hs_unconditional)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisyCircuit_deriv_unconditional",
+      "note": "NoisePlateau20 Wave 8 complete formalization (theorem1_noisyCircuit_deriv_unconditional)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.traceNorm_le_sqrt_dim_mul_hsNormSq",
+      "note": "NoisePlateau20 Wave 8 complete formalization (traceNorm_le_sqrt_dim_mul_hsNormSq)."
+    },
+    {
+      "claims": [
+        "c019"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.ucc_compiled_depth_families_exponential_suppression",
+      "note": "NoisePlateau20 Wave 8 complete formalization (ucc_compiled_depth_families_exponential_suppression)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_conj_unitary",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_conj_unitary)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_depolarizeCompl",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_depolarizeCompl)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_jointlyConvex_finset",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_jointlyConvex_finset)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_jointlyConvex_pd",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_jointlyConvex_pd)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_jointlyConvex_psd",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_jointlyConvex_psd)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_traceRight_le_pd",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_traceRight_le_pd)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.umegakiRelEnt_uniform",
+      "note": "NoisePlateau20 Wave 8 complete formalization (umegakiRelEnt_uniform)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.unitary_conj_expRot_of_sq_one",
+      "note": "Interleaved noisy circuit, local Pauli Kraus channel, and gate-level compilation helper (unitary_conj_expRot_of_sq_one)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_eq_neg_sum_eig_log",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_eq_neg_sum_eig_log)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_eq_trace_cfc",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_eq_trace_cfc)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_marginal_ge_prefix_sum",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_marginal_ge_prefix_sum)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_marginal_submodular",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_marginal_submodular)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_nonneg",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_nonneg)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_prod",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_prod)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_relabel",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_relabel)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_strong_subadditivity",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_strong_subadditivity)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_uConj",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_uConj)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_uniform",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_uniform)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.vNEntropy_unit_zero",
+      "note": "NoisePlateau20 Wave 8 complete formalization (vNEntropy_unit_zero)."
+    }
+  ],
+  "title": "Noise-Induced Barren Plateaus in Variational Quantum Algorithms",
+  "year": "2020"
 }

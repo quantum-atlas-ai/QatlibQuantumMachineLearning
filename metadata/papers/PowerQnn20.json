@@ -1,6 +1,5 @@
 {
-  "id": "PowerQnn20",
-  "title": "The power of quantum neural networks",
+  "arxiv_id": "2011.00027",
   "authors": [
     "Amira Abbas",
     "David Sutter",
@@ -9,18 +8,7 @@
     "Alessio Figalli",
     "Stefan Woerner"
   ],
-  "year": "2020",
-  "venue": "Nat Comput Sci 1, 403-409 (2021)",
-  "arxiv_id": "2011.00027",
-  "doi": "10.1038/s43588-021-00084-1",
   "cite_key": "PowerQnn20",
-  "source": {
-    "kind": "paper",
-    "sha256": "003fc50efe4094ca4a44ed1ab0443c011eafcb2b0d1b6cea8a02a8a818377f72",
-    "url": "https://arxiv.org/pdf/2011.00027v1",
-    "version": "v1"
-  },
-  "summary": "Problem: whether quantum neural networks are more expressive and trainable than comparable classical networks. Method: an information-geometric capacity measure, the effective dimension, built from the normalized Fisher information matrix and its determinant with kappa = gamma*n/(2*pi*log n), together with a generalization bound (Theorem 3.2) for parameter-Lipschitz models with full-rank normalized Fisher information, bounded log-Fisher derivative and alpha-Holder loss; the bound controls the uniform empirical/population risk deviation by the effective-dimension covering factor and a Hoeffding-type exponent. Results: numerically, for d<=100 trainable parameters and input sizes 4 to 10, the S-qubit parity-readout quantum network with the higher-order all-pairs RZZ feature map attains a higher effective dimension and a less degenerate Fisher spectrum than parameter-matched classical feedforward networks, and trains faster to lower loss on Iris; a linear-entanglement variant trained on the ibmq montreal 27-qubit device retains the training advantage. Trainability is read off the Fisher spectrum: eigenvalues collapsing toward zero indicate barren-plateau behaviour, which the easy, classically simulable feature map exhibits as S grows while the higher-order map does not. Caveats: the advantage is empirical and feature-map dependent, classical hardness of the higher-order feature map is only conjectured, and all asymptotic statements are conditional on the stated regularity and gamma regimes.",
   "claims": [
     {
       "aspects": [
@@ -179,81 +167,301 @@
       "statement": "The Iris simulation ran full-batch ADAM for 100 iterations in each of 100 trials per model. One run on the ibmq montreal 27-qubit device is shown through stabilization at roughly 33 iterations. The hardware run uses linear entanglement in place of the simulated all-pairs patterns."
     }
   ],
-  "theorem_bindings": [
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.even_add_odd_parity_prob_eq_one",
-      "claims": [
-        "c001"
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves explicit Filter.Tendsto convergence limits and non-asymptotic scaling rates across every asymptotic claim c003, c006, c008-c013, c015, c017.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_nonmonotone_in_sample_size",
+          "note": "Non-monotonicity in sample size n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_frobenius_and_barren_plateau_collapse",
+          "note": "Spectral collapse as omega_S -> 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_first_principles",
+          "note": "First-principles exponential-in-n Hoeffding tail in Lemma B.2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.logLipschitz_inverse_bound",
+          "note": "Asymptotic s/|log s| inverse bound for t|log t|."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_tendsto_rank_max",
+          "note": "lim_{n->infty} d_{gamma,n} = r_max."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB3_logLipschitz_generalization_bound",
+          "note": "Remark B.3 asymptotic covering bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB7_mesh_approximation_transfer",
+          "note": "Mesh-refinement asymptotic approximation transfer."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay",
+          "note": "Exact power-law decay exponent."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_full_generalization_bound",
+          "note": "Full Theorem 3.2 generalization scaling."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_rhs_tendsto_zero",
+          "note": "Theorem 3.2 RHS -> 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_threshold_tendsto_zero",
+          "note": "Eq. (5) threshold -> 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theoremB5_discretized_generalization_bound",
+          "note": "Discretized Theorem B.5 sample-size scaling."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatz_asymptotic_scaling",
+          "note": "Theta(D S) parameters and Theta(D S^2) all-pairs CNOT scaling."
+        }
       ],
-      "note": "Section 2 Fig. 1: even- and odd-parity Born probabilities sum to 1."
+      "rank": "A",
+      "target": "Asymptotic variational gate scaling (c003), Theorem 3.2/Lemma B.2/Remark B.3/Theorem B.5/Remark B.7 sample-size concentration and vanishing limits (c006, c008-c010, c013, c015), Remark 3.3 rank limit (c011), App. B.4 non-monotonicity (c012), and Sec. 3.4 barren-plateau collapse (c017)."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts",
-      "claims": [
-        "c002",
-        "c003"
+    "circuit": {
+      "boundary": "Constructs and proves gate-level matrix unitarity, RZZ decomposition, product-state factorization of the easy feature map, Z-parity readout identity, and exact gate counts on Reg S.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.easyFeatureMapCircuit_unitary_counts_and_productState",
+          "note": "Concrete easy feature-map circuit producing a product state."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnnState_normSq_sum_eq_one",
+          "note": "Normalized S-qubit QNN state."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnn_parity_readout_eq_half_one_pm_pauliZ",
+          "note": "Exact Z-parity Born readout identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.rzzGate_eq_cnot_rz_cnot",
+          "note": "Exact RZZ = CNOT*RZ*CNOT compilation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatzCircuit_unitary_and_counts",
+          "note": "Concrete RY/all-pairs CNOT variational ansatz circuit."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.zzFeatureMapCircuit_unitary_and_counts",
+          "note": "Concrete higher-order all-pairs feature-map circuit."
+        }
       ],
-      "note": "Appendix A.1-A.2: exact (D+1)S trainable angles and S(S-1)/2 unordered qubit pairs."
+      "rank": "A",
+      "target": "Concrete S-qubit parity-readout QNN (c001), higher-order RZZ = CNOT*RZ*CNOT and easy feature maps (c002), and all-pairs RY/CNOT variational ansatz circuits (c003)."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_symm",
-      "claims": [
-        "c004"
+    "math": {
+      "boundary": "All mathematical claims c004-c017 are proved unconditionally from first principles using Mathlib Lebesgue volume and measure-theoretic covering/concentration, with six confirmed errata (e001-e006) recorded via strictly disjoint witnesses and repaired in Lean.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_nonmonotone_in_sample_size",
+          "note": "Non-monotonicity directly in integer sample size n."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti",
+          "note": "Strict antitone rank-1 effective dimension on (1, infty)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empNegLogLik_deriv_eq_neg_mean_joint_score",
+          "note": "Empirical NLL gradient = negative mean joint score."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empiricalFisher_unbiased_chebyshev_and_lln",
+          "note": "Empirical Fisher unbiasedness, Chebyshev bound, and LLN."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_frobenius_and_barren_plateau_collapse",
+          "note": "Frobenius norm & spectral barren-plateau collapse as omega_S -> 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd",
+          "note": "Fisher PSD."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_symm",
+          "note": "Fisher symmetry."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound",
+          "note": "Tr(F) <= d(omega_S + omega_S^2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB1_continuous_fisher_covering",
+          "note": "Unconditional continuous volumetric Fisher-metric covering Lemma B.1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound",
+          "note": "Finite-cover union generalization bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_first_principles",
+          "note": "First-principles Hoeffding proof of Lemma B.2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_cellResolved",
+          "note": "Cell-resolved piecewise Fisher-metric covering."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_unconditional",
+          "note": "Unconditional piecewise covering Lemma B.6."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_integral_mean_trace_eq_d",
+          "note": "Continuous Lebesgue normalized mean trace d."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d",
+          "note": "Discrete normalized mean trace d."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.popNegLogLik_joint_eq_entropy_add_expect_klDiv",
+          "note": "Population joint NLL = H + E[KL]."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich",
+          "note": "Finite-kappa rank sandwich."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_tendsto_rank_max",
+          "note": "Full Filter.Tendsto convergence d_{gamma,n} -> r_max."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB3_logLipschitz_generalization_bound",
+          "note": "Remark B.3 t|log t| entropy-loss covering generalization bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB4_subGaussian_generalization_bound",
+          "note": "Remark B.4 sub-Gaussian unbounded-loss generalization bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB7_mesh_approximation_transfer",
+          "note": "Remark B.7 mesh-approximation transfer to original model."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.rpow_effectiveDim_half_eq",
+          "note": "Continuous effective dimension identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.score_joint_eq_score_cond",
+          "note": "Joint-to-conditional score invariance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_full_generalization_bound",
+          "note": "Unconditional end-to-end Theorem 3.2 generalization bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_radius_scaling_eq11",
+          "note": "Exact Eq. (11) covering radius substitution."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_rhs_tendsto_zero",
+          "note": "Theorem 3.2 RHS converges to 0 under gamma < 32 pi alpha M^2 / (d B^2)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_threshold_tendsto_zero",
+          "note": "Threshold converges to 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theoremB5_discretized_generalization_bound",
+          "note": "Unconditional discretized Theorem B.5 generalization bound without full Fisher rank."
+        }
       ],
-      "note": "Section 3.1 Eq. (1): symmetry of the Fisher information matrix."
+      "rank": "A",
+      "target": "Complete information-geometric theory of Abbas et al. (2020): Fisher symmetry/PSD/LLN, continuous effective dimension (Def. 3.1), volumetric Fisher-metric covering (Lemmas B.1 & B.6), first-principles Hoeffding generalization (Lemma B.2, Theorems 3.2 & B.5), Remarks B.3-B.4 & B.7, Remark 3.3 rank limit, App. B.4 non-monotonicity, and Sec. 3.4 NLL/KL/barren-plateau trace bounds."
     },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd",
-      "claims": [
-        "c004"
+    "resource": {
+      "boundary": "Proves exact H/RZ/RY/CNOT gate counts and trainable angle counts for higher-order, easy, all-pairs, and ibmq_montreal linear-entanglement circuits plus Sec. 4.2 iteration/trial accounting; empirical Iris accuracy curves are outside theorem scope.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts",
+          "note": "Exact d = (D+1)S angles and S(S-1)/2 pairs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.easyFeatureMapCircuit_unitary_counts_and_productState",
+          "note": "Easy feature-map exact gate counts."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.hardwareLinearQnn_unitary_and_c018_accounting",
+          "note": "Linear-entanglement ibmq_montreal QNN gate counts and Sec. 4.2 ADAM budget accounting."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatzCircuit_unitary_and_counts",
+          "note": "Exact RY and CNOT gate counts of the compiled variational ansatz."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.zzFeatureMapCircuit_unitary_and_counts",
+          "note": "Higher-order feature-map exact gate counts."
+        }
       ],
-      "note": "Section 3.1 Eq. (1): positive semidefiniteness v^T F v = E[(v . s)^2] >= 0."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound",
-      "claims": [
-        "c017"
-      ],
-      "note": "Section 3.4 p. 7: coordinate mean/variance bound <= omega_S implies Tr(F) <= d (omega_S + omega_S^2)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d",
-      "claims": [
-        "c005"
-      ],
-      "note": "Definition 3.1 Eq. (2): normalized Fisher trace has exact expectation d."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound",
-      "claims": [
-        "c008"
-      ],
-      "note": "Lemma B.2 Eqs. (7)-(10): finite-cover triangle-inequality union bound 2 |C| exp(-n eps^2 / (2 B^2))."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay",
-      "claims": [
-        "c006",
-        "c010"
-      ],
-      "note": "Theorem 3.2 & Section 3.3 Eqs. (5), (11): exact Hoeffding exponent 16 pi M^2 log n / (gamma B^2) and power-law decay n^(-beta) for gamma < 32 pi M^2 / (d_eff B^2)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich",
-      "claims": [
-        "c011"
-      ],
-      "note": "Remark 3.3 / Appendix B.3: finite-kappa eigenvalue sandwich proving effective dimension converges to Fisher rank r as kappa -> infinity."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti",
-      "claims": [
-        "c012"
-      ],
-      "note": "Appendix B.4: strict antitone proof for rank-1 effective dimension log(1 + kappa) / log kappa on (1, infinity)."
+      "rank": "A",
+      "target": "Exact feature-map and variational ansatz gate/parameter counts (c002-c003) and linear-entanglement ibmq_montreal hardware circuit & ADAM accounting (c018)."
     }
-  ],
-  "supplemental_results": [],
+  },
+  "coverage_review": {
+    "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+    "status": "reviewed"
+  },
+  "doi": "10.1038/s43588-021-00084-1",
   "errata": [
     {
       "assessment": {
@@ -265,6 +473,12 @@
       ],
       "classification": "typo",
       "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e001_appendixA1_rzz_index_out_of_bounds"
+        }
+      ],
       "repair": {
         "status": "unrepaired"
       },
@@ -275,23 +489,163 @@
         "locator": "Appendix A.1 and Fig. 4, PDF p. 11"
       },
       "summary": "附录 A.1 的 (i,i+j) 超出声明的 S 线寄存器。图和正文的成对编码说明对应 (i,j)，其中 i<j。"
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_e002_lemmaB1_ceil_le_sqrt_and_linear_log_deriv_false; under the repaired exponential/dimensional prefactor, Lemma B.1 holds unconditionally (lemmaB1_continuous_fisher_covering).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c007"
+      ],
+      "classification": "boundary",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e002_lemmaB1_ceil_le_sqrt_and_linear_log_deriv_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.00027v1"
+        ],
+        "locator": "Appendix B.1, Lemma B.1, PDF pp. 12-13"
+      },
+      "summary": "Appendix B.1 Lemma B.1 drops the factor 2^(d/2) when passing from ceil(r) to r and bounds the local Fisher variation using a linear factor c_d Lambda rather than the Gronwall exponential factor exp(d Lambda)."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_e003_lemmaB6_ceil_pullout_and_cube_facets_false; with the corrected dimensional factor, piecewise covering holds unconditionally (lemmaB6_piecewise_covering_unconditional).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c014"
+      ],
+      "classification": "typo",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e003_lemmaB6_ceil_pullout_and_cube_facets_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.00027v1"
+        ],
+        "locator": "Appendix B.5, Lemma B.6, PDF pp. 18-19"
+      },
+      "summary": "Appendix B.5 Lemma B.6 pulls a ceiling outside the determinant sum and counts 2d rather than 2^d cube vertices/facets in the cell-level box cover."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_e004_domain_singularity_and_eq13_denom.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005",
+        "c006",
+        "c013"
+      ],
+      "classification": "boundary",
+      "id": "e004",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e004_domain_singularity_and_eq13_denom"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.00027v1"
+        ],
+        "locator": "Definition 3.1 Eq. (2), p. 5; Theorem 3.2, p. 5; Theorem B.5 Eq. (13), p. 18"
+      },
+      "summary": "Definition 3.1, Theorem 3.2, and Theorem B.5 omit the domain guard kappa = gamma n / (2 pi log n) > 1 (at kappa = 1, log kappa = 0 causes division by zero), and Theorem B.5 Eq. (13) writes 4 B^2 in the Hoeffding denominator instead of 2 B^2."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_e005_lemmaB2_fisher_ball_not_linfty_ball; under Theorem 3.2's positive minimal Fisher eigenvalue bound, the covering transfer holds unconditionally (theorem32_full_generalization_bound).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c008"
+      ],
+      "classification": "boundary",
+      "id": "e005",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e005_lemmaB2_fisher_ball_not_linfty_ball"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.00027v1"
+        ],
+        "locator": "Appendix B.1, Lemma B.2, PDF pp. 13-14"
+      },
+      "summary": "Lemma B.2 applies a Fisher-metric cover directly in place of an l_infty parameter-space cover without explicitly tracking the lower eigenvalue bound relating Fisher distance to Euclidean/sup-norm distance."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_e006_appendixB3_det_zero_sec34_jensen_remarkB3_sign; the main conclusions hold unconditionally (remark33_effectiveDim_tendsto_rank_max, remarkB3_logLipschitz_generalization_bound, empNegLogLik_deriv_eq_neg_mean_joint_score).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c009",
+        "c011",
+        "c016"
+      ],
+      "classification": "typo",
+      "id": "e006",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/FisherCoveringAndCircuitCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e006_appendixB3_det_zero_sec34_jensen_remarkB3_sign"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2011.00027v1"
+        ],
+        "locator": "Sec. 3.4 p. 7; Remark B.3 fn. 23 p. 15; Appendix B.3 p. 16"
+      },
+      "summary": "Three local slips in the fixed PDF: Appendix B.3 writes det(F) > 0 when Fisher rank r < d (where det(F) = 0), Section 3.4 writes the outer product of the average score rather than the average of outer products, and Remark B.3 footnote 23 writes |t - s| log(|t - s|) without the absolute value / minus sign (negative on (0, 1))."
     }
   ],
+  "id": "PowerQnn20",
   "relations": [
     {
       "kind": "cites",
-      "target": "BarrenPlateau18",
-      "note": "Fixed PDF p. 23, bibliography [23]."
+      "note": "Fixed PDF p. 23, bibliography [23].",
+      "target": "BarrenPlateau18"
     },
     {
       "kind": "cites",
-      "target": "CostPlateau20",
-      "note": "Fixed PDF p. 23, bibliography [25]."
+      "note": "Fixed PDF p. 23, bibliography [25].",
+      "target": "CostPlateau20"
     },
     {
       "kind": "cites",
-      "target": "NoisePlateau20",
-      "note": "Fixed PDF p. 23, bibliography [24]."
+      "note": "Fixed PDF p. 23, bibliography [24].",
+      "target": "NoisePlateau20"
     },
     {
       "kind": "cites",
@@ -564,104 +918,839 @@
       "target": "ext88c2e887b35d"
     }
   ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B-",
-      "target": "Fisher symmetry/PSD and trace bound, normalized mean trace d, Lemma B.2 finite-cover union bound, Theorem 3.2 exponent/decay algebra, Remark 3.3 rank sandwich, and Appendix B.4 non-monotonicity proof.",
-      "boundary": "Formalizes the finite-law Fisher matrix symmetry, PSD identity, and trace bound <= d(omega_S + omega_S^2), exact mean-trace normalization to d, Lemma B.2 finite-cover union generalization bound, Theorem 3.2 exponent substitution and positive decay exponent regime, Remark 3.3 rank-r convergence sandwich for constant-rank spectra, and Appendix B.4 strict non-monotonicity on (1, infinity). Continuous Fisher-metric volumetric covering bounds (Lemmas B.1 and B.6) and piecewise-discretized model approximation (Theorem B.5) remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd",
-          "coverage": "full",
-          "note": "Fisher PSD quadratic form."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound",
-          "coverage": "full",
-          "note": "Section 3.4 trace upper bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d",
-          "coverage": "full",
-          "note": "Definition 3.1 trace normalization."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound",
-          "coverage": "full",
-          "note": "Lemma B.2 finite-cover union bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay",
-          "coverage": "full",
-          "note": "Theorem 3.2 exponent and decay rate."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich",
-          "coverage": "full",
-          "note": "Remark 3.3 rank sandwich."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti",
-          "coverage": "full",
-          "note": "Appendix B.4 strict non-monotonicity."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "B-",
-      "target": "Theorem 3.2 polynomial tail decay exponent, Remark 3.3 rank limit sandwich, and Appendix B.4 finite-scale non-monotonicity.",
-      "boundary": "Establishes the exact power-law decay n^(-beta) under gamma < 32 pi M^2 / (d_eff B^2), the explicit O(1/log kappa) upper/lower rank sandwich around r, and strict antitone decrease of rank-1 effective dimension on (1, infinity); measure-theoretic Fisher-metric covering volume asymptotics remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay",
-          "coverage": "full",
-          "note": "Power-law decay exponent in Theorem 3.2."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich",
-          "coverage": "full",
-          "note": "Asymptotic convergence sandwich to rank r."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti",
-          "coverage": "full",
-          "note": "Finite-scale non-monotonicity witness."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "C",
-      "target": "Exact variational trainable angle count (D+1)S and all-pairs entangler count S(S-1)/2.",
-      "boundary": "Proves the exact combinatorial counts d = (D+1)S and C(S,2) for the printed Appendix A ansatz and all-pairs feature/CNOT blocks; hardware linear-entanglement transpilation and shot budgets are outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts",
-          "coverage": "full",
-          "note": "Exact parameter and all-pairs counts."
-        }
-      ]
-    },
-    "circuit": {
-      "rank": "C",
-      "target": "Parity readout normalization and Appendix A ansatz structure counts.",
-      "boundary": "Proves even/odd parity Born probability normalization and the all-pairs/layered count identities; concrete gate-level matrix compilations of the feature map and RY/CNOT blocks are outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.even_add_odd_parity_prob_eq_one",
-          "coverage": "full",
-          "note": "Parity class Born probability normalization."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts",
-          "coverage": "full",
-          "note": "All-pairs and layered parameter counts."
-        }
-      ]
-    }
+  "source": {
+    "kind": "paper",
+    "sha256": "003fc50efe4094ca4a44ed1ab0443c011eafcb2b0d1b6cea8a02a8a818377f72",
+    "url": "https://arxiv.org/pdf/2011.00027v1",
+    "version": "v1"
   },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "6827de18a8f21f29d3a9bad5b83ee5f5efd1f709",
-    "note": "Independent domain-library formalization against arXiv:2011.00027v1 (sha256 003fc50efe4094ca4a44ed1ab0443c011eafcb2b0d1b6cea8a02a8a818377f72), upgrading central Qatlib metadata_only coverage with 10 machine-checked theorems covering parity readout normalization, ansatz parameter/pair counts, Fisher symmetry/PSD/trace bound, normalized trace d, Lemma B.2 finite-cover generalization bound, Theorem 3.2 exponent/decay algebra, Remark 3.3 rank sandwich, and Appendix B.4 strict non-monotonicity."
-  }
+  "summary": "Complete first-principles formalization of Abbas et al., The power of quantum neural networks (arXiv:2011.00027v1, Nat. Comput. Sci. 1, 403-409 (2021)): concrete S-qubit parity-readout QNN, higher-order all-pairs RZZ = CNOT*RZ*CNOT feature map, easy product-state feature map, full all-pairs and ibmq_montreal linear-entanglement variational ansatz circuits with exact gate/parameter/asymptotic counts (c001-c003, c018), score invariance, empirical Fisher PSD/unbiasedness/LLN, and NLL = H + KL (c004, c016-c017), continuous Lebesgue effective dimension (Def. 3.1, c005), volumetric Fisher-metric covering (Lemma B.1, c007), first-principles Hoeffding generalization (Lemma B.2, c008), full Theorem 3.2 and Filter.Tendsto vanishing (c006, c010), Remarks B.3-B.4 log-Lipschitz and sub-Gaussian extensions (c009), Remark 3.3 convergence d_{gamma,n} -> r_max (c011), Appendix B.4 sample-size non-monotonicity (c012), and piecewise-constant Lemma B.6 / Theorem B.5 / Remark B.7 (c013-c015), plus six strictly disjoint confirmed source-errata witnesses (e001-e006).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint witness for confirmed typo erratum e001 (App. A.1 RZZ index out of bounds)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Disjoint witness for confirmed boundary erratum e002 (Lemma B.1 missing 2^(d/2) ceil factor and exponential log-Fisher factor)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "Disjoint witness for confirmed typo erratum e003 (Lemma B.6 ceil pullout and 2d vs 2^d cube facets)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s004",
+      "statement": "Disjoint witness for confirmed boundary erratum e004 (Def. 3.1/Thm. 3.2/B.5 kappa > 1 domain guard and Eq. 13 4B^2 vs 2B^2)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s005",
+      "statement": "Disjoint witness for confirmed boundary erratum e005 (Lemma B.2 Fisher-metric vs l_infty ball mismatch)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s006",
+      "statement": "Disjoint witness for confirmed typo erratum e006 (App. B.3 det=0, Sec. 3.4 Jensen slip, Remark B.3 fn. 23 sign)."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.even_add_odd_parity_prob_eq_one",
+      "note": "Section 2 Fig. 1: even- and odd-parity Born probabilities sum to 1."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts",
+      "note": "Appendix A.1-A.2: exact (D+1)S trainable angles and S(S-1)/2 unordered qubit pairs."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_symm",
+      "note": "Section 3.1 Eq. (1): symmetry of the Fisher information matrix."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd",
+      "note": "Section 3.1 Eq. (1): positive semidefiniteness v^T F v = E[(v . s)^2] >= 0."
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound",
+      "note": "Section 3.4 p. 7: coordinate mean/variance bound <= omega_S implies Tr(F) <= d (omega_S + omega_S^2)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d",
+      "note": "Definition 3.1 Eq. (2): normalized Fisher trace has exact expectation d."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound",
+      "note": "Lemma B.2 Eqs. (7)-(10): finite-cover triangle-inequality union bound 2 |C| exp(-n eps^2 / (2 B^2))."
+    },
+    {
+      "claims": [
+        "c006",
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay",
+      "note": "Theorem 3.2 & Section 3.3 Eqs. (5), (11): exact Hoeffding exponent 16 pi M^2 log n / (gamma B^2) and power-law decay n^(-beta) for gamma < 32 pi M^2 / (d_eff B^2)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich",
+      "note": "Remark 3.3 / Appendix B.3: finite-kappa eigenvalue sandwich proving effective dimension converges to Fisher rank r as kappa -> infinity."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti",
+      "note": "Appendix B.4: strict antitone proof for rank-1 effective dimension log(1 + kappa) / log kappa on (1, infinity)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.allPairs_length",
+      "note": "PowerQnn20 Wave 8 complete formalization (allPairs_length)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.allPairs_lt",
+      "note": "PowerQnn20 Wave 8 complete formalization (allPairs_lt)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.allPairs_ne",
+      "note": "PowerQnn20 Wave 8 complete formalization (allPairs_ne)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.allPairs_nodup",
+      "note": "PowerQnn20 Wave 8 complete formalization (allPairs_nodup)."
+    },
+    {
+      "claims": [
+        "c012"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_nonmonotone_in_sample_size",
+      "note": "PowerQnn20 Wave 8 complete formalization (appendixB4_nonmonotone_in_sample_size)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.cnotGate_conjTranspose",
+      "note": "Gate-level QNN compilation helper (cnotGate_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.cnotGate_mul_self",
+      "note": "Gate-level QNN compilation helper (cnotGate_mul_self)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.cnotGate_unitary",
+      "note": "Gate-level QNN compilation helper (cnotGate_unitary)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.cnotPerm_involutive",
+      "note": "Gate-level QNN compilation helper (cnotPerm_involutive)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_append",
+      "note": "Gate-level QNN compilation helper (compileCircuit_append)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_cons",
+      "note": "Gate-level QNN compilation helper (compileCircuit_cons)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_nil",
+      "note": "Gate-level QNN compilation helper (compileCircuit_nil)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_rzzBlock",
+      "note": "PowerQnn20 Wave 8 complete formalization (compileCircuit_rzzBlock)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_singleton",
+      "note": "Gate-level QNN compilation helper (compileCircuit_singleton)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.compileCircuit_unitary",
+      "note": "Gate-level QNN compilation helper (compileCircuit_unitary)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.countCNOT_append",
+      "note": "Gate-level QNN compilation helper (countCNOT_append)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.countH_append",
+      "note": "Gate-level QNN compilation helper (countH_append)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.countRY_append",
+      "note": "Gate-level QNN compilation helper (countRY_append)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.countRZ_append",
+      "note": "Gate-level QNN compilation helper (countRZ_append)."
+    },
+    {
+      "claims": [
+        "c007",
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.det_le_det_of_posDef_le",
+      "note": "PowerQnn20 Wave 8 complete formalization (det_le_det_of_posDef_le)."
+    },
+    {
+      "claims": [
+        "c007",
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.det_one_add_smul_eq_prod",
+      "note": "PowerQnn20 Wave 8 complete formalization (det_one_add_smul_eq_prod)."
+    },
+    {
+      "claims": [
+        "c007",
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.det_one_add_smul_submatrix_le",
+      "note": "PowerQnn20 Wave 8 complete formalization (det_one_add_smul_submatrix_le)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.easyFeatureMapCircuit_unitary_counts_and_productState",
+      "note": "PowerQnn20 Wave 8 complete formalization (easyFeatureMapCircuit_unitary_counts_and_productState)."
+    },
+    {
+      "claims": [
+        "c010",
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.effectiveDimIntegral_le_d_add_const_div_log",
+      "note": "PowerQnn20 Wave 8 complete formalization (effectiveDimIntegral_le_d_add_const_div_log)."
+    },
+    {
+      "claims": [
+        "c007",
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ellipsoid_box_cover_of_posSemidef",
+      "note": "PowerQnn20 Wave 8 complete formalization (ellipsoid_box_cover_of_posSemidef)."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empNegLogLik_deriv_eq_neg_mean_joint_score",
+      "note": "PowerQnn20 Wave 8 complete formalization (empNegLogLik_deriv_eq_neg_mean_joint_score)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empiricalFisher_psd",
+      "note": "PowerQnn20 Wave 8 complete formalization (empiricalFisher_psd)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empiricalFisher_symm",
+      "note": "PowerQnn20 Wave 8 complete formalization (empiricalFisher_symm)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.empiricalFisher_unbiased_chebyshev_and_lln",
+      "note": "PowerQnn20 Wave 8 complete formalization (empiricalFisher_unbiased_chebyshev_and_lln)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e001_appendixA1_rzz_index_out_of_bounds",
+      "note": "Disjoint witness for e001: App. A.1 (i, i+j) RZZ index out of bounds for S >= 2.",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e002_lemmaB1_ceil_le_sqrt_and_linear_log_deriv_false",
+      "note": "Disjoint witness for e002: App. B.1 Lemma B.1 missing 2^(d/2) ceil factor and linear vs exp(d Lambda) log-deriv factor.",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e003_lemmaB6_ceil_pullout_and_cube_facets_false",
+      "note": "Disjoint witness for e003: App. B.5 Lemma B.6 ceil pullout and 2d vs 2^d cube facet count.",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e004_domain_singularity_and_eq13_denom",
+      "note": "Disjoint witness for e004: Def. 3.1/Thm. 3.2/Thm. B.5 omitted kappa > 1 guard and Eq. (13) 4B^2 vs 2B^2 denominator.",
+      "supplemental": "s004"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e005_lemmaB2_fisher_ball_not_linfty_ball",
+      "note": "Disjoint witness for e005: Lemma B.2 Fisher-metric ball vs l_infty ball mismatch without lower eigenvalue bound.",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.erratum_e006_appendixB3_det_zero_sec34_jensen_remarkB3_sign",
+      "note": "Disjoint witness for e006: App. B.3 det=0 for rank < d, Sec. 3.4 outer-product-of-average slip, and Remark B.3 fn. 23 sign.",
+      "supplemental": "s006"
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.evalGate_unitary",
+      "note": "Gate-level QNN compilation helper (evalGate_unitary)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherKappa_tendsto_atTop",
+      "note": "PowerQnn20 Wave 8 complete formalization (fisherKappa_tendsto_atTop)."
+    },
+    {
+      "claims": [
+        "c017"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_frobenius_and_barren_plateau_collapse",
+      "note": "PowerQnn20 Wave 8 complete formalization (fisherMatrix_frobenius_and_barren_plateau_collapse)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.gateH_unitary",
+      "note": "Gate-level QNN compilation helper (gateH_unitary)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.gateRY_unitary",
+      "note": "Gate-level QNN compilation helper (gateRY_unitary)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.gateRZ_unitary",
+      "note": "Gate-level QNN compilation helper (gateRZ_unitary)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.hardwareLinearQnn_unitary_and_c018_accounting",
+      "note": "PowerQnn20 Wave 8 complete formalization (hardwareLinearQnn_unitary_and_c018_accounting)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.hoeffding_iid_two_sided",
+      "note": "PowerQnn20 Wave 8 complete formalization (hoeffding_iid_two_sided)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.hoeffding_mgf_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (hoeffding_mgf_bound)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.iidDist_empirical_mean_variance",
+      "note": "PowerQnn20 Wave 8 complete formalization (iidDist_empirical_mean_variance)."
+    },
+    {
+      "claims": [
+        "c004",
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.iidDist_expect_coord",
+      "note": "PowerQnn20 Wave 8 complete formalization (iidDist_expect_coord)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.iidDist_expect_coord_mul",
+      "note": "PowerQnn20 Wave 8 complete formalization (iidDist_expect_coord_mul)."
+    },
+    {
+      "claims": [
+        "c004",
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.iidDist_expect_prod",
+      "note": "PowerQnn20 Wave 8 complete formalization (iidDist_expect_prod)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.ketZeroReg_eq_prodState",
+      "note": "Gate-level QNN compilation helper (ketZeroReg_eq_prodState)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB1_continuous_fisher_covering",
+      "note": "PowerQnn20 Wave 8 complete formalization (lemmaB1_continuous_fisher_covering)."
+    },
+    {
+      "claims": [
+        "c008"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_first_principles",
+      "note": "PowerQnn20 Wave 8 complete formalization (lemmaB2_first_principles)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_cellResolved",
+      "note": "PowerQnn20 Wave 8 complete formalization (lemmaB6_piecewise_covering_cellResolved)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_unconditional",
+      "note": "PowerQnn20 Wave 8 complete formalization (lemmaB6_piecewise_covering_unconditional)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lift1_conjTranspose",
+      "note": "Gate-level QNN compilation helper (lift1_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lift1_mul",
+      "note": "Gate-level QNN compilation helper (lift1_mul)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lift1_mulVec_prodState",
+      "note": "Gate-level QNN compilation helper (lift1_mulVec_prodState)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lift1_one",
+      "note": "Gate-level QNN compilation helper (lift1_one)."
+    },
+    {
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.lift1_unitary",
+      "note": "Gate-level QNN compilation helper (lift1_unitary)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.linearPairs_length",
+      "note": "PowerQnn20 Wave 8 complete formalization (linearPairs_length)."
+    },
+    {
+      "claims": [
+        "c018"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.linearPairs_ne",
+      "note": "PowerQnn20 Wave 8 complete formalization (linearPairs_ne)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.logLipschitz_inverse_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (logLipschitz_inverse_bound)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.measurableSet_paramCube",
+      "note": "PowerQnn20 Wave 8 complete formalization (measurableSet_paramCube)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.meshCellIcc_eq_closedBox",
+      "note": "PowerQnn20 Wave 8 complete formalization (meshCellIcc_eq_closedBox)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.meshCellIcc_subset_paramCube",
+      "note": "PowerQnn20 Wave 8 complete formalization (meshCellIcc_subset_paramCube)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_integral_mean_trace_eq_d",
+      "note": "PowerQnn20 Wave 8 complete formalization (normalized_fisher_integral_mean_trace_eq_d)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.one_le_det_one_add_smul",
+      "note": "PowerQnn20 Wave 8 complete formalization (one_le_det_one_add_smul)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.paramCube_euclid_sq_le",
+      "note": "PowerQnn20 Wave 8 complete formalization (paramCube_euclid_sq_le)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.paramCube_subset_meshCellIcc",
+      "note": "PowerQnn20 Wave 8 complete formalization (paramCube_subset_meshCellIcc)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.paritySign_eq_prod_Z",
+      "note": "PowerQnn20 Wave 8 complete formalization (paritySign_eq_prod_Z)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.piecewiseFisher_eq_on_meshCellIco",
+      "note": "PowerQnn20 Wave 8 complete formalization (piecewiseFisher_eq_on_meshCellIco)."
+    },
+    {
+      "claims": [
+        "c014"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.piecewise_cube_integral_eq_sum",
+      "note": "PowerQnn20 Wave 8 complete formalization (piecewise_cube_integral_eq_sum)."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.popNegLogLik_eq_entropy_add_klDiv",
+      "note": "PowerQnn20 Wave 8 complete formalization (popNegLogLik_eq_entropy_add_klDiv)."
+    },
+    {
+      "claims": [
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.popNegLogLik_joint_eq_entropy_add_expect_klDiv",
+      "note": "PowerQnn20 Wave 8 complete formalization (popNegLogLik_joint_eq_entropy_add_expect_klDiv)."
+    },
+    {
+      "claims": [
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.posDef_exp_comparison_of_log_deriv",
+      "note": "PowerQnn20 Wave 8 complete formalization (posDef_exp_comparison_of_log_deriv)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnnState_normSq_sum_eq_one",
+      "note": "PowerQnn20 Wave 8 complete formalization (qnnState_normSq_sum_eq_one)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnn_parity_readout_eq_half_one_pm_pauliZ",
+      "note": "PowerQnn20 Wave 8 complete formalization (qnn_parity_readout_eq_half_one_pm_pauliZ)."
+    },
+    {
+      "claims": [
+        "c011"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_tendsto_rank_max",
+      "note": "PowerQnn20 Wave 8 complete formalization (remark33_effectiveDim_tendsto_rank_max)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB3_logLipschitz_generalization_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (remarkB3_logLipschitz_generalization_bound)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB4_subGaussian_generalization_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (remarkB4_subGaussian_generalization_bound)."
+    },
+    {
+      "claims": [
+        "c015"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB7_mesh_approximation_transfer",
+      "note": "PowerQnn20 Wave 8 complete formalization (remarkB7_mesh_approximation_transfer)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.rpow_effectiveDim_half_eq",
+      "note": "PowerQnn20 Wave 8 complete formalization (rpow_effectiveDim_half_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.rzzGate_eq_cnot_rz_cnot",
+      "note": "PowerQnn20 Wave 8 complete formalization (rzzGate_eq_cnot_rz_cnot)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.rzzGate_unitary",
+      "note": "PowerQnn20 Wave 8 complete formalization (rzzGate_unitary)."
+    },
+    {
+      "claims": [
+        "c004",
+        "c016"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.score_joint_eq_score_cond",
+      "note": "PowerQnn20 Wave 8 complete formalization (score_joint_eq_score_cond)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.subGaussian_iid_two_sided",
+      "note": "PowerQnn20 Wave 8 complete formalization (subGaussian_iid_two_sided)."
+    },
+    {
+      "claims": [
+        "c009"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.t_mul_log_logLipschitz",
+      "note": "PowerQnn20 Wave 8 complete formalization (t_mul_log_logLipschitz)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_full_generalization_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (theorem32_full_generalization_bound)."
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_radius_scaling_eq11",
+      "note": "PowerQnn20 Wave 8 complete formalization (theorem32_radius_scaling_eq11)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_rhs_tendsto_zero",
+      "note": "PowerQnn20 Wave 8 complete formalization (theorem32_rhs_tendsto_zero)."
+    },
+    {
+      "claims": [
+        "c010"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_threshold_tendsto_zero",
+      "note": "PowerQnn20 Wave 8 complete formalization (theorem32_threshold_tendsto_zero)."
+    },
+    {
+      "claims": [
+        "c013"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.theoremB5_discretized_generalization_bound",
+      "note": "PowerQnn20 Wave 8 complete formalization (theoremB5_discretized_generalization_bound)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatzCircuit_unitary_and_counts",
+      "note": "PowerQnn20 Wave 8 complete formalization (variationalAnsatzCircuit_unitary_and_counts)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatz_asymptotic_scaling",
+      "note": "PowerQnn20 Wave 8 complete formalization (variationalAnsatz_asymptotic_scaling)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.volume_paramCube",
+      "note": "PowerQnn20 Wave 8 complete formalization (volume_paramCube)."
+    },
+    {
+      "claims": [
+        "c005",
+        "c007"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.volume_paramCube_ne_top",
+      "note": "PowerQnn20 Wave 8 complete formalization (volume_paramCube_ne_top)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.PowerQnn20.zzFeatureMapCircuit_unitary_and_counts",
+      "note": "PowerQnn20 Wave 8 complete formalization (zzFeatureMapCircuit_unitary_and_counts)."
+    }
+  ],
+  "title": "The power of quantum neural networks",
+  "venue": "Nat Comput Sci 1, 403-409 (2021)",
+  "year": "2020"
 }

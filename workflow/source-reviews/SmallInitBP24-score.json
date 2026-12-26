@@ -1,0 +1,210 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves unconditional depth-independent |dC/dtheta| >= g/4 for every depth p >= 1 on arbitrary bounded-degree graphs (chain/grid) and explicit Fig. 2 benchmarks with |dC| >= 1/4 for all p >= 1.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hea_chain_benchmark_Y1_and_global_no_bp": {
+              "coverage": "full",
+              "note": "Concrete Fig. 2 chain benchmarks achieving |dC| >= 1/4 at every depth p >= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp": {
+              "coverage": "full",
+              "note": "Depth-independent angle sum <= gamma/N and g/4 lower bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_localHam": {
+              "coverage": "full",
+              "note": "Unconditional any-depth |dC| >= g/4 for local-Hamiltonian observables."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_pauli": {
+              "coverage": "full",
+              "note": "Unconditional any-depth |dC| >= g/4 on concrete HEA."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Depth-independent O(1/(pN)) small-angle scaling preserving Omega(1) gradients |dC/dtheta| >= g/4 at arbitrary depth p >= 1 (Theorem 1 & Fig. 2 benchmarks)."
+    },
+    "circuit": {
+      "boundary": "Constructs and proves unitarity, exact Eq. (A.23) CZ conjugation, support locality, and exact even/odd CZ-pair cancellation directly on concrete N-qubit HEA circuits for arbitrary simple graphs.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.chainGraph_degree_le_two": {
+              "coverage": "full",
+              "note": "1D chain bounded degree <= 2."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliX": {
+              "coverage": "full",
+              "note": "Exact Eq. (A.23) CZ_E X_k CZ_E identity on arbitrary simple graphs."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.gridGraph_degree_le_four": {
+              "coverage": "full",
+              "note": "2D grid bounded degree <= 4."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_even_eq_reduced": {
+              "coverage": "full",
+              "note": "Exact even-depth HEA CZ-pair cancellation."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_odd_eq_reduced_mul_cz": {
+              "coverage": "full",
+              "note": "Exact odd-depth HEA CZ-pair cancellation."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Concrete N-qubit depth-p hardware-efficient ansatz circuits on arbitrary simple graphs (chain, 2D grid), Eq. (A.23) CZ conjugation, and exact even/odd CZ-pair cancellation (Sec. II Fig. 1)."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c004 are proved unconditionally from first principles directly on concrete N-qubit HEA circuits with concrete L2 operator norms, discharging Lemma A.2 via first-principles Lie-Trotter/Strang/Magnus-2 commutator bounds; confirmed Eq. (A.4) typo e001 is recorded via a strictly disjoint witness.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliX": {
+              "coverage": "full",
+              "note": "Exact Eq. (A.23) CZ_E X_k CZ_E conjugation."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity": {
+              "coverage": "full",
+              "note": "Abstract CZ-pair cancellation identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_eq_reduced_mul_initCZ": {
+              "coverage": "full",
+              "note": "Concrete N-qubit depth-p HEA pair-cancellation reduction."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_supportedOn": {
+              "coverage": "full",
+              "note": "Exact local support bound for reduced HEA generators."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA1_gradient_perturbation_bound": {
+              "coverage": "full",
+              "note": "Concrete L2Operator Lemma A.1 bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound": {
+              "coverage": "full",
+              "note": "Abstract Lemma A.1 MVT bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.parameterizedCircuit_cost_deriv_eq": {
+              "coverage": "full",
+              "note": "Exact calculus gradient derivative of parameterized circuits."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA3_unitary_approx_commutator_error": {
+              "coverage": "full",
+              "note": "Concrete L2Operator Lemma A.3 bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error": {
+              "coverage": "full",
+              "note": "Abstract Lemma A.3 8 eps ||A|| ||O|| bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA2_local_circuit_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional first-principles Lemma A.2 Lie-Trotter/Magnus-2 bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_localHam": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 on concrete HEA for local Hamiltonians."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_pauli": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 on concrete HEA for Pauli observables."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_bounded_obs": {
+              "coverage": "full",
+              "note": "Unconditional Theorem A.1 for bounded observables."
+            },
+            "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_localHam_obs": {
+              "coverage": "full",
+              "note": "Unconditional Theorem A.1 for extensive local Hamiltonians."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Complete analytical proof of Park, Kang, and Huh (2024): concrete N-qubit HEA CZ-pair cancellation & support locality (c001), exact calculus gradient & Lemma A.1 (c002), concrete L2Operator Lemma A.3 (c003), and unconditional first-principles Lemma A.2 + Theorem A.1 / Theorem 1 for bounded and extensive local-Hamiltonian observables (c004)."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper establishes gradient lower bounds under small-angle initialization without bounding shot or query complexity."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Sec. II Fig. 1 & Eq. (A.23) construct N-qubit depth-p HEA circuits on simple graphs and cancel adjacent unparameterized CZ pairs past diagonal RZ layers.",
+        "math": "Sec. II & App. A Eq. (A.23) assert CZ_E X_k CZ_E = X_k prod_{j in N(k)} Z_j and local-support preservation of the reduced generators."
+      },
+      "c002": {
+        "math": "Lemma A.1 Eqs. (A.6)-(A.10) assert |A(t_A, t_B) - A(0,0)| <= 2KQ(t_A + t_B) and |A| >= |A(0,0)|/2 for small t_A + t_B."
+      },
+      "c003": {
+        "math": "Lemma A.3 Eqs. (A.18)-(A.20) assert 8 eps ||A|| ||O|| commutator perturbation bound under operator-norm unitary approximation."
+      },
+      "c004": {
+        "asymptotic": "Theorem 1 asserts depth-independent O(1/(pN)) angle scaling preserving Omega(1) initial gradients at any depth p >= 1.",
+        "math": "Theorem 1, Theorem A.1, and Lemma A.2 Eqs. (A.11)-(A.17) prove |dC/dtheta| >= g/4 for arbitrary depth p >= 1 under small-angle initialization."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified concrete N-qubit HEA on arbitrary simple graphs (chain/grid), Eq. (A.23) conjugation, support locality, and exact even/odd CZ-pair cancellation."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified exact calculus differentiation and concrete L2Operator Lemma A.1; confirmed App. A Eq. (A.4) layer-n double-counting typo e001."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified concrete L2Operator MatrixOpNorm instantiation and Lemma A.3 8 eps ||A|| ||O|| bound."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified first-principles Lemma A.2 (Lie-Trotter/Strang/Magnus-2), unconditional Theorem A.1 & Theorem 1 for both bounded and extensive local-Hamiltonian observables, and concrete Fig. 2 benchmarks."
+      }
+    },
+    "contributions": {
+      "Lemma A.1, Eqs. (A.6)-(A.10)": [
+        "c002"
+      ],
+      "Lemma A.3, Eqs. (A.18)-(A.20)": [
+        "c003"
+      ],
+      "Section II, Fig. 1": [
+        "c001"
+      ],
+      "Theorem 1 & Theorem A.1, Eqs. (A.16)-(A.17)": [
+        "c004"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "paper_id": "SmallInitBP24",
+  "source_sha256": "0495da56d837debb6a33b3cabb8b3f7757acdfdd17a76dd63cee72d41df8924b"
+}

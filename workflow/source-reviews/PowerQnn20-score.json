@@ -1,0 +1,640 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves explicit Filter.Tendsto convergence limits and non-asymptotic scaling rates across every asymptotic claim c003, c006, c008-c013, c015, c017.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatz_asymptotic_scaling": {
+              "coverage": "full",
+              "note": "Theta(D S) parameters and Theta(D S^2) all-pairs CNOT scaling."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay": {
+              "coverage": "full",
+              "note": "Exact power-law decay exponent."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_full_generalization_bound": {
+              "coverage": "full",
+              "note": "Full Theorem 3.2 generalization scaling."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_first_principles": {
+              "coverage": "full",
+              "note": "First-principles exponential-in-n Hoeffding tail in Lemma B.2."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.logLipschitz_inverse_bound": {
+              "coverage": "full",
+              "note": "Asymptotic s/|log s| inverse bound for t|log t|."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB3_logLipschitz_generalization_bound": {
+              "coverage": "full",
+              "note": "Remark B.3 asymptotic covering bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_rhs_tendsto_zero": {
+              "coverage": "full",
+              "note": "Theorem 3.2 RHS -> 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_threshold_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (5) threshold -> 0."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_tendsto_rank_max": {
+              "coverage": "full",
+              "note": "lim_{n->infty} d_{gamma,n} = r_max."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_nonmonotone_in_sample_size": {
+              "coverage": "full",
+              "note": "Non-monotonicity in sample size n."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theoremB5_discretized_generalization_bound": {
+              "coverage": "full",
+              "note": "Discretized Theorem B.5 sample-size scaling."
+            }
+          },
+          "extent": "full"
+        },
+        "c015": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB7_mesh_approximation_transfer": {
+              "coverage": "full",
+              "note": "Mesh-refinement asymptotic approximation transfer."
+            }
+          },
+          "extent": "full"
+        },
+        "c017": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_frobenius_and_barren_plateau_collapse": {
+              "coverage": "full",
+              "note": "Spectral collapse as omega_S -> 0."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Asymptotic variational gate scaling (c003), Theorem 3.2/Lemma B.2/Remark B.3/Theorem B.5/Remark B.7 sample-size concentration and vanishing limits (c006, c008-c010, c013, c015), Remark 3.3 rank limit (c011), App. B.4 non-monotonicity (c012), and Sec. 3.4 barren-plateau collapse (c017)."
+    },
+    "circuit": {
+      "boundary": "Constructs and proves gate-level matrix unitarity, RZZ decomposition, product-state factorization of the easy feature map, Z-parity readout identity, and exact gate counts on Reg S.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnnState_normSq_sum_eq_one": {
+              "coverage": "full",
+              "note": "Normalized S-qubit QNN state."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.qnn_parity_readout_eq_half_one_pm_pauliZ": {
+              "coverage": "full",
+              "note": "Exact Z-parity Born readout identity."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.easyFeatureMapCircuit_unitary_counts_and_productState": {
+              "coverage": "full",
+              "note": "Concrete easy feature-map circuit producing a product state."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.rzzGate_eq_cnot_rz_cnot": {
+              "coverage": "full",
+              "note": "Exact RZZ = CNOT*RZ*CNOT compilation."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.zzFeatureMapCircuit_unitary_and_counts": {
+              "coverage": "full",
+              "note": "Concrete higher-order all-pairs feature-map circuit."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatzCircuit_unitary_and_counts": {
+              "coverage": "full",
+              "note": "Concrete RY/all-pairs CNOT variational ansatz circuit."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Concrete S-qubit parity-readout QNN (c001), higher-order RZZ = CNOT*RZ*CNOT and easy feature maps (c002), and all-pairs RY/CNOT variational ansatz circuits (c003)."
+    },
+    "math": {
+      "boundary": "All mathematical claims c004-c017 are proved unconditionally from first principles using Mathlib Lebesgue volume and measure-theoretic covering/concentration, with six confirmed errata (e001-e006) recorded via strictly disjoint witnesses and repaired in Lean.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.empiricalFisher_unbiased_chebyshev_and_lln": {
+              "coverage": "full",
+              "note": "Empirical Fisher unbiasedness, Chebyshev bound, and LLN."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd": {
+              "coverage": "full",
+              "note": "Fisher PSD."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_symm": {
+              "coverage": "full",
+              "note": "Fisher symmetry."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.score_joint_eq_score_cond": {
+              "coverage": "full",
+              "note": "Joint-to-conditional score invariance."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_integral_mean_trace_eq_d": {
+              "coverage": "full",
+              "note": "Continuous Lebesgue normalized mean trace d."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d": {
+              "coverage": "full",
+              "note": "Discrete normalized mean trace d."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.rpow_effectiveDim_half_eq": {
+              "coverage": "full",
+              "note": "Continuous effective dimension identity."
+            }
+          },
+          "extent": "full"
+        },
+        "c006": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_full_generalization_bound": {
+              "coverage": "full",
+              "note": "Unconditional end-to-end Theorem 3.2 generalization bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_radius_scaling_eq11": {
+              "coverage": "full",
+              "note": "Exact Eq. (11) covering radius substitution."
+            }
+          },
+          "extent": "full"
+        },
+        "c007": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB1_continuous_fisher_covering": {
+              "coverage": "full",
+              "note": "Unconditional continuous volumetric Fisher-metric covering Lemma B.1."
+            }
+          },
+          "extent": "full"
+        },
+        "c008": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound": {
+              "coverage": "full",
+              "note": "Finite-cover union generalization bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_first_principles": {
+              "coverage": "full",
+              "note": "First-principles Hoeffding proof of Lemma B.2."
+            }
+          },
+          "extent": "full"
+        },
+        "c009": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB3_logLipschitz_generalization_bound": {
+              "coverage": "full",
+              "note": "Remark B.3 t|log t| entropy-loss covering generalization bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB4_subGaussian_generalization_bound": {
+              "coverage": "full",
+              "note": "Remark B.4 sub-Gaussian unbounded-loss generalization bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c010": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_rhs_tendsto_zero": {
+              "coverage": "full",
+              "note": "Theorem 3.2 RHS converges to 0 under gamma < 32 pi alpha M^2 / (d B^2)."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_threshold_tendsto_zero": {
+              "coverage": "full",
+              "note": "Threshold converges to 0."
+            }
+          },
+          "extent": "full"
+        },
+        "c011": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich": {
+              "coverage": "full",
+              "note": "Finite-kappa rank sandwich."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_tendsto_rank_max": {
+              "coverage": "full",
+              "note": "Full Filter.Tendsto convergence d_{gamma,n} -> r_max."
+            }
+          },
+          "extent": "full"
+        },
+        "c012": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_nonmonotone_in_sample_size": {
+              "coverage": "full",
+              "note": "Non-monotonicity directly in integer sample size n."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti": {
+              "coverage": "full",
+              "note": "Strict antitone rank-1 effective dimension on (1, infty)."
+            }
+          },
+          "extent": "full"
+        },
+        "c013": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.theoremB5_discretized_generalization_bound": {
+              "coverage": "full",
+              "note": "Unconditional discretized Theorem B.5 generalization bound without full Fisher rank."
+            }
+          },
+          "extent": "full"
+        },
+        "c014": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_cellResolved": {
+              "coverage": "full",
+              "note": "Cell-resolved piecewise Fisher-metric covering."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB6_piecewise_covering_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional piecewise covering Lemma B.6."
+            }
+          },
+          "extent": "full"
+        },
+        "c015": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.remarkB7_mesh_approximation_transfer": {
+              "coverage": "full",
+              "note": "Remark B.7 mesh-approximation transfer to original model."
+            }
+          },
+          "extent": "full"
+        },
+        "c016": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.empNegLogLik_deriv_eq_neg_mean_joint_score": {
+              "coverage": "full",
+              "note": "Empirical NLL gradient = negative mean joint score."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.popNegLogLik_joint_eq_entropy_add_expect_klDiv": {
+              "coverage": "full",
+              "note": "Population joint NLL = H + E[KL]."
+            }
+          },
+          "extent": "full"
+        },
+        "c017": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_frobenius_and_barren_plateau_collapse": {
+              "coverage": "full",
+              "note": "Frobenius norm & spectral barren-plateau collapse as omega_S -> 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound": {
+              "coverage": "full",
+              "note": "Tr(F) <= d(omega_S + omega_S^2)."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Complete information-geometric theory of Abbas et al. (2020): Fisher symmetry/PSD/LLN, continuous effective dimension (Def. 3.1), volumetric Fisher-metric covering (Lemmas B.1 & B.6), first-principles Hoeffding generalization (Lemma B.2, Theorems 3.2 & B.5), Remarks B.3-B.4 & B.7, Remark 3.3 rank limit, App. B.4 non-monotonicity, and Sec. 3.4 NLL/KL/barren-plateau trace bounds."
+    },
+    "resource": {
+      "boundary": "Proves exact H/RZ/RY/CNOT gate counts and trainable angle counts for higher-order, easy, all-pairs, and ibmq_montreal linear-entanglement circuits plus Sec. 4.2 iteration/trial accounting; empirical Iris accuracy curves are outside theorem scope.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.easyFeatureMapCircuit_unitary_counts_and_productState": {
+              "coverage": "full",
+              "note": "Easy feature-map exact gate counts."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.zzFeatureMapCircuit_unitary_and_counts": {
+              "coverage": "full",
+              "note": "Higher-order feature-map exact gate counts."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts": {
+              "coverage": "full",
+              "note": "Exact d = (D+1)S angles and S(S-1)/2 pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAnsatzCircuit_unitary_and_counts": {
+              "coverage": "full",
+              "note": "Exact RY and CNOT gate counts of the compiled variational ansatz."
+            }
+          },
+          "extent": "full"
+        },
+        "c018": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PowerQnn20.hardwareLinearQnn_unitary_and_c018_accounting": {
+              "coverage": "full",
+              "note": "Linear-entanglement ibmq_montreal QNN gate counts and Sec. 4.2 ADAM budget accounting."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Exact feature-map and variational ansatz gate/parameter counts (c002-c003) and linear-entanglement ibmq_montreal hardware circuit & ADAM accounting (c018)."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "circuit": "Sec. 2 Fig. 1 prepares |g_theta(x)> = G_theta U_x |0> on S qubits and outputs even/odd Z-parity Born probabilities."
+      },
+      "c002": {
+        "circuit": "App. A.1 Fig. 4 defines the higher-order all-pairs RZZ = CNOT*RZ*CNOT feature map and the product-state easy feature map.",
+        "resource": "App. A.1 counts S Hadamards, 2S RZ gates, and S(S-1) RZZ (2S(S-1) CNOT + S(S-1) RZ) gates for the higher-order feature map vs S H + S RZ for the easy feature map."
+      },
+      "c003": {
+        "asymptotic": "App. A.2 establishes Theta(D S) parameters and Theta(D S^2) all-pairs entanglers.",
+        "circuit": "App. A.2 Fig. 5 defines the full variational circuit with an initial RY layer and D all-pairs CNOT + RY layers.",
+        "resource": "App. A.2 counts d = (D+1)S trainable scalar RY angles and D * S(S-1)/2 CNOT gates."
+      },
+      "c004": {
+        "math": "Sec. 3.1 Eq. (1) asserts score factorization, symmetry/PSD of the Fisher matrix, and empirical Fisher convergence under score moment hypotheses."
+      },
+      "c005": {
+        "math": "Def. 3.1 Eq. (2) defines trace-normalized Fisher information (mean trace d) and continuous effective dimension d_{gamma,n}."
+      },
+      "c006": {
+        "asymptotic": "Theorem 3.2 gives O(sqrt(log n / n)) deviation threshold and polynomial-in-n tail decay.",
+        "math": "Theorem 3.2 Eqs. (3)-(5) & App. B.1 Eq. (11) bound the uniform risk deviation probability using the effective-dimension covering factor and Hoeffding tail."
+      },
+      "c007": {
+        "math": "Lemma B.1 Eq. (6) bounds the continuous Fisher-metric covering number by the parameter-integral sqrt(det(I + eps^{-2} F_hat))."
+      },
+      "c008": {
+        "asymptotic": "Lemma B.2 establishes exponential-in-n Hoeffding concentration at finite cover radius (eps/(4M))^(1/alpha).",
+        "math": "Lemma B.2 Eqs. (7)-(10) bounds uniform risk deviation via finite-cover union bound and two-sided Hoeffding inequality."
+      },
+      "c009": {
+        "asymptotic": "Remark B.3 characterizes asymptotic inverse scaling s/|log s| for the t|log t| modulus.",
+        "math": "Remarks B.3 and B.4 extend the covering generalization bound to t|log t| entropy-loss moduli and sub-Gaussian unbounded losses."
+      },
+      "c010": {
+        "asymptotic": "Sec. 3.3 establishes Filter.Tendsto convergence to 0 of both the Eq. (5) threshold and generalization probability bound as n -> infty.",
+        "math": "Sec. 3.3 fn. 11 & App. B.1 assert vanishing threshold and vanishing right-hand side for gamma < 32 pi alpha M^2 / (d B^2)."
+      },
+      "c011": {
+        "asymptotic": "Remark 3.3 proves lim_{n->infty} d_{gamma,n} = r_max as kappa -> infty.",
+        "math": "Remark 3.3 & App. B.3 assert convergence of effective dimension d_{gamma,n} to the maximal Fisher rank r_max."
+      },
+      "c012": {
+        "asymptotic": "App. B.4 proves strict antitone decay of rank-1 effective dimension on kappa > 1 as n grows.",
+        "math": "App. B.4 asserts that finite-scale effective dimension need not increase monotonically with sample size n."
+      },
+      "c013": {
+        "asymptotic": "Theorem B.5 gives the same n, gamma, alpha threshold and tail scaling for the discretized model.",
+        "math": "Theorem B.5 Eqs. (12)-(14) establishes the piecewise-discretized generalization bound without full Fisher rank."
+      },
+      "c014": {
+        "math": "Lemma B.6 bounds the piecewise Fisher-metric covering number by a cell-summed integral determinant factor."
+      },
+      "c015": {
+        "asymptotic": "Remark B.7 establishes vanishing approximation gap as mesh fineness and sample size grow.",
+        "math": "Remark B.7 transfers the piecewise approximation to the original model as mesh size shrinks."
+      },
+      "c016": {
+        "math": "Sec. 3.4 & fn. 14 assert empirical NLL gradient equals negative sample mean of joint scores and population NLL = H + KL."
+      },
+      "c017": {
+        "asymptotic": "Sec. 3.4 deduces vanishing Fisher spectrum / barren-plateau collapse as omega_S -> 0.",
+        "math": "Sec. 3.4 p. 7 bounds E[F_jj] <= omega_S + omega_S^2 and Tr(F) <= d(omega_S + omega_S^2)."
+      },
+      "c018": {
+        "resource": "Sec. 4.2 Fig. 3(b) specifies the linear-entanglement ibmq_montreal circuit (S-1 CNOTs per layer vs S(S-1)/2 all-pairs) and exact ADAM iteration/trial budget accounting."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified concrete S-qubit state preparation, normalization, and Z-parity Born readout."
+      },
+      "c002": {
+        "errata": [
+          "e001"
+        ],
+        "test": "Verified concrete higher-order RZZ = CNOT*RZ*CNOT and easy feature-map circuits; confirmed App. A.1 (i,i+j) out-of-bounds typo e001."
+      },
+      "c003": {
+        "errata": [],
+        "test": "Verified concrete variational RY/all-pairs CNOT circuit unitarity, exact gate/parameter counts, and Theta(D S)/Theta(D S^2) scaling."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified score factorization, Fisher symmetry/PSD, and empirical Fisher unbiasedness, Chebyshev bound, and LLN."
+      },
+      "c005": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Verified continuous Lebesgue trace normalization and effective dimension; confirmed omitted kappa > 1 domain guard e004."
+      },
+      "c006": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Verified full Theorem 3.2 generalization bound end-to-end; confirmed omitted kappa > 1 domain guard e004."
+      },
+      "c007": {
+        "errata": [
+          "e002"
+        ],
+        "test": "Verified volumetric Fisher-metric covering Lemma B.1 unconditionally; confirmed App. B.1 missing 2^(d/2) ceil & exponential log-deriv factor e002."
+      },
+      "c008": {
+        "errata": [
+          "e005"
+        ],
+        "test": "Verified first-principles Hoeffding Lemma B.2; confirmed Fisher-ball vs l_infty-ball lower-eigenvalue boundary e005."
+      },
+      "c009": {
+        "errata": [
+          "e006"
+        ],
+        "test": "Verified Remarks B.3 (t|log t| modulus & inverse) and B.4 (sub-Gaussian Hoeffding); confirmed fn. 23 sign typo e006."
+      },
+      "c010": {
+        "errata": [],
+        "test": "Verified Filter.Tendsto convergence to 0 of both Theorem 3.2 threshold and generalization probability bound."
+      },
+      "c011": {
+        "errata": [
+          "e006"
+        ],
+        "test": "Verified Remark 3.3 full convergence d_{gamma,n} -> r_max; confirmed App. B.3 det=0 for rank < d typo e006."
+      },
+      "c012": {
+        "errata": [],
+        "test": "Verified Appendix B.4 non-monotonicity in sample size n and strict antitone rank-1 witness."
+      },
+      "c013": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Verified unconditional discretized Theorem B.5; confirmed omitted kappa > 1 guard and Eq. (13) 4B^2 vs 2B^2 e004."
+      },
+      "c014": {
+        "errata": [
+          "e003"
+        ],
+        "test": "Verified cell-resolved and unconditional piecewise covering Lemma B.6; confirmed App. B.5 ceil/facet typo e003."
+      },
+      "c015": {
+        "errata": [],
+        "test": "Verified Remark B.7 mesh-approximation transfer bound."
+      },
+      "c016": {
+        "errata": [
+          "e006"
+        ],
+        "test": "Verified empirical NLL score gradient and population NLL = H + KL; confirmed Sec. 3.4 outer-product-of-average slip e006."
+      },
+      "c017": {
+        "errata": [],
+        "test": "Verified Fisher trace bound <= d(omega_S + omega_S^2) and Frobenius/barren-plateau spectral collapse."
+      },
+      "c018": {
+        "errata": [],
+        "test": "Verified concrete linear-entanglement ibmq_montreal QNN circuit unitarity, (S-1) vs S(S-1)/2 CNOT savings, and Sec. 4.2 iteration/trial accounting."
+      }
+    },
+    "contributions": {
+      "Appendix A.1, PDF p. 11, Fig. 4": [
+        "c002"
+      ],
+      "Appendix A.2, PDF pp. 11–12, Fig. 5": [
+        "c003"
+      ],
+      "Appendix B.4, PDF pp. 16–17, Fig. 7": [
+        "c012"
+      ],
+      "Definition 3.1, PDF pp. 4–5, Eq. (2)": [
+        "c005"
+      ],
+      "Lemma B.1, PDF pp. 12–13, Eq. (6) and p. 13 display": [
+        "c007"
+      ],
+      "Lemma B.2, PDF pp. 13–14, Eqs. (7)–(10)": [
+        "c008"
+      ],
+      "Lemma B.6, PDF pp. 18–19": [
+        "c014"
+      ],
+      "Remark 3.3; Appendix B.3, PDF pp. 15–16": [
+        "c011"
+      ],
+      "Remark B.3 and Remark B.4, PDF p. 15": [
+        "c009"
+      ],
+      "Remark B.7, PDF p. 19": [
+        "c015"
+      ],
+      "Theorem 3.2, PDF pp. 5–6, Eqs. (3)–(5); Appendix B.1, p. 14, Eq. (11)": [
+        "c006"
+      ],
+      "Theorem B.5, PDF pp. 17–19, Eqs. (12)–(14)": [
+        "c013"
+      ],
+      "arXiv:2011.00027v1, §4.2, Fig. 3(b) and caption (PDF pp. 9–10)": [
+        "c018"
+      ],
+      "§2, PDF pp. 2–3, Fig. 1": [
+        "c001"
+      ],
+      "§3.1, PDF p. 4, Eq. (1)": [
+        "c004"
+      ],
+      "§3.3, PDF p. 6 n. 11 and Appendix B.1, p. 14": [
+        "c010"
+      ],
+      "§3.4, PDF p. 7, formulas for EθFjj and trace": [
+        "c017"
+      ],
+      "§3.4, PDF pp. 6–7; n. 14": [
+        "c016"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "paper_id": "PowerQnn20",
+  "source_sha256": "003fc50efe4094ca4a44ed1ab0443c011eafcb2b0d1b6cea8a02a8a818377f72"
+}

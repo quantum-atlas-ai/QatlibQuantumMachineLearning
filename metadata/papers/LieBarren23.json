@@ -1,6 +1,5 @@
 {
-  "id": "LieBarren23",
-  "title": "A Lie Algebraic Theory of Barren Plateaus for Deep Parameterized Quantum Circuits",
+  "arxiv_id": "2309.09342",
   "authors": [
     "Michael Ragone",
     "Bojko N. Bakalov",
@@ -10,201 +9,1535 @@
     "Martin Larocca",
     "M. Cerezo"
   ],
-  "year": "2023",
-  "venue": "Nature Communications 15, 7172 (2024)",
-  "arxiv_id": "2309.09342",
-  "doi": "10.1038/s41467-024-49909-3",
   "cite_key": "LieBarren23",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2309.09342v3",
-    "version": "v3",
-    "sha256": "9101bdfd00b50dcfab08595ae753480085f84f91ab2c030cdabda62b19ca348c"
-  },
-  "summary": "Develops a unified Lie-algebraic theory for the exact loss variance of deep parameterized quantum circuits whose dynamical Lie algebra (DLA) g decomposes reductively into simple ideals and an abelian center. When either the initial state or measurement observable lies in ig, Theorem 1 shows the mean depends only on the center while the variance equals sum_j P_{g_j}(rho) P_{g_j}(O) / dim(g_j). Corollary 1 unifies three sources of barren plateaus (expressiveness dim(g), generalized entanglement 1/P_g(rho), and generalized nonlocality 1/P_g(O)), and Theorem 3 controls finite-depth convergence to the Haar-G variance via approximate G 2-design errors.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Lemma 4 & Eqs. (7), (60)-(61)",
       "aspects": [
         "math"
       ],
+      "id": "c001",
+      "locator": "Lemma 4 & Eqs. (7), (60)-(61)",
       "statement": "In an HS-orthonormal Hermitian basis {B_j} of ig, the g-purity P_g(H) = sum_j <B_j, H>^2 equals Tr(H_g^2) and obeys the Bessel bound 0 <= P_g(H) <= Tr(H^2)."
     },
     {
-      "id": "c002",
-      "locator": "Lemma 1, Eq. (41)",
       "aspects": [
         "math"
       ],
+      "id": "c002",
+      "locator": "Lemma 1, Eq. (41)",
       "statement": "If either O or rho commutes with all unitaries in G, the loss l_theta(rho, O) is constant with mean Tr(rho O) and zero variance."
     },
     {
-      "id": "c003",
-      "locator": "Proposition 1 & Theorem 1, Eqs. (8)-(10), (40)",
       "aspects": [
         "math"
       ],
+      "id": "c003",
+      "locator": "Proposition 1 & Theorem 1, Eqs. (8)-(10), (40)",
       "statement": "Under reductive DLA decomposition g = g_1 + ... + g_{k-1} + g_k, the loss mean equals the center projection contribution and the variance equals sum_j P_{g_j}(rho) P_{g_j}(O) / dim(g_j)."
     },
     {
-      "id": "c004",
-      "locator": "Corollary 1, Eq. (65)",
       "aspects": [
         "math",
         "asymptotic"
       ],
+      "id": "c004",
+      "locator": "Corollary 1, Eq. (65)",
       "statement": "For ||O||_2^2 <= 2^n and P_g(rho) <= 1, exponential Omega(b^n) scaling (b > 2) of dim(g), 1/P_g(rho), or 1/P_g(O) implies exponential variance decay O((b/2)^(-n))."
     },
     {
-      "id": "c005",
-      "locator": "Theorem 3, Eqs. (87)-(91)",
       "aspects": [
         "math",
         "asymptotic"
       ],
+      "id": "c005",
+      "locator": "Theorem 3, Eqs. (87)-(91)",
       "statement": "Finite-depth variance deviation from Haar-G variance is bounded by (A_2 + 2 A_1) ||O||_1^2 from the first- and second-moment operator errors."
+    }
+  ],
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves formal Asymptotics.IsBigO and Filter.Tendsto convergence for Corollary 1 and layered approximate G-design convergence in Theorems 2-3 across explicit mixing architectures.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_asymptotic_isBigO_and_tendsto",
+          "note": "Formal O((b/2)^(-n)) IsBigO and Tendsto to 0."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.so_2n_setup1_no_barren_plateau",
+          "note": "Inverse-polynomial non-barren-plateau scaling on so(2n)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.su_2n_has_barren_plateau",
+          "note": "Exponential decay on su(2^n)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_n_qubit_t_design_depth",
+          "note": "Theorem 2 n-qubit approximate t-design depth bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_layered_asymptotic_convergence",
+          "note": "Exponential convergence of layered circuit variance to Haar-G variance as L -> infty."
+        }
+      ],
+      "rank": "A",
+      "target": "Corollary 1 exponential variance decay O((b/2)^(-n)), canonical su(2^n) vs so(2n) scaling separation, and Theorem 2-3 finite-depth exponential convergence to Haar-G variance."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The paper operates at the dynamical-Lie-algebra and unitary-group convolution level without fixing a gate-set compilation."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c005 are proved unconditionally over compact-group Haar measures and layered circuit convolutions (discharging the prior Weingarten/Casimir and Theorem 2 gaps); five confirmed errata (e001-e005) are recorded via strictly disjoint witnesses and repaired in Lean.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.arch2_su4_brick_layer_moment_matrix_and_3qubit_gap",
+          "note": "Concrete SU(4) 3-qubit brick-layer spectral gap 21/25."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_asymptotic_isBigO_and_tendsto",
+          "note": "Formal IsBigO and Tendsto exponential decay for Corollary 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources",
+          "note": "Corollary 1 three exponential barren-plateau channels."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary2_cartan_weight_state_variance",
+          "note": "Corollary 2 Cartan weight-state variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat",
+          "note": "Algebraic Lemma 1 commutant flatness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_haar_commuting_loss_flat",
+          "note": "Compact-group Haar Lemma 1 commutant flatness."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_casimir_inner_tensor_sq",
+          "note": "Casimir tensor-square inner product identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel",
+          "note": "Lemma 4 g-purity identity and Bessel bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma6_strict_spectral_gap",
+          "note": "Unconditional Lemma 6 strict spectral gap."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma7_errorOp_eq_pow_and_spectral_norm",
+          "note": "Unconditional Lemma 7 HS spectral-norm power decay."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.proposition1_product_group_haar_mean_and_var",
+          "note": "Unconditional Proposition 1 product-group Haar mean and variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_so_2n_orthogonal_haar",
+          "note": "Canonical so(2n) / matchgate exact variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_su_2n_exact_mean_and_var",
+          "note": "Canonical su(2^n) exact variance."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla",
+          "note": "Unconditional Theorem 1 over compact-group Haar measure (O in ig)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla_rho_in_ig",
+          "note": "Unconditional Theorem 1 over compact-group Haar measure (rho in ig)."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_exact_and_spectral_gap_depth_bound",
+          "note": "Unconditional Theorem 2 approximate G t-design depth bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_and_remark1_unconditional",
+          "note": "Unconditional Theorem 3 and Remark 1 finite-depth variance deviation."
+        }
+      ],
+      "rank": "A",
+      "target": "Complete Lie-algebraic barren-plateau theory of Ragone et al. (2024): compact-group Haar integration, Schur's lemma, Casimir moment projection, Lemmas 1-8, Proposition 1, Theorems 1-3, Corollaries 1-2, canonical DLAs, and concrete mixing architectures."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper derives exact variances and approximate design depth bounds without shot or sample complexity bounds."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+    "status": "reviewed"
+  },
+  "doi": "10.1038/s41467-024-49909-3",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_non_selfadjoint_layer_and_lemma7_failure; under inversion-invariance of nu, momentLM_and_errorLM_isSymmetric_of_isInvInvariant and theorem2_exact_and_spectral_gap_depth_bound hold unconditionally.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/CompactGroupHaarAndTheorem2.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_non_selfadjoint_layer_and_lemma7_failure"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.09342v3"
+        ],
+        "locator": "Theorem 2, p. 5; Appendix Lemma 7 Eq. (72), PDF p. 19"
+      },
+      "summary": "Theorem 2 and Lemma 7 (Eq. 72) treat the t-th moment operator M_nu^(t) as Hermitian/diagonalizable with real eigenvalues and spectral norm governing L-fold powers without explicitly assuming inversion-invariance (self-adjointness) of the single-layer distribution nu."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_selfadjoint_schatten_inf_exceeds_one_t2; repaired unconditionally in HS 2->2 operator norm in lemma7_errorOp_eq_pow_and_spectral_norm and theorem2_exact_and_spectral_gap_depth_bound.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005"
+      ],
+      "classification": "boundary",
+      "id": "e002",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/CompactGroupHaarAndTheorem2.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_selfadjoint_schatten_inf_exceeds_one_t2"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.09342v3"
+        ],
+        "locator": "Eqs. (19)-(21), p. 5; Appendix Eqs. (67)-(68) and Lemma 7, pp. 18-19"
+      },
+      "summary": "Eqs. (19)-(21), (67)-(68), and Lemma 7 state contraction and power bounds in the induced Schatten infty->infty norm ||A^(t)||_{infty->infty}, which can strictly exceed 1 even for HS-self-adjoint layers (witnessed at t = 2 with ||A^(2)||_{infty->infty} >= 7/6 > 1); working in the Hilbert-Schmidt 2->2 operator norm with the factor d^(t/2) yields the valid depth bound."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_lemma6_abs_inner_product_u1; Lemma 6's strict spectral gap itself holds unconditionally by orthogonality to the invariant subspace (lemma6_strict_spectral_gap).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005"
+      ],
+      "classification": "typo",
+      "id": "e003",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/CompactGroupHaarAndTheorem2.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_lemma6_abs_inner_product_u1"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.09342v3"
+        ],
+        "locator": "Appendix, proof of Lemma 6, PDF p. 19"
+      },
+      "summary": "An intermediate step in the proof of Lemma 6 asserts |<A, U A U^dagger>| < 1 for every U and traceless unit-HS A outside the commutant, which fails on U(1)_Z where diagonal operators commute with all group elements."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq97_so2n_basis_cardinality; the full n(2n-1)-element Jordan-Wigner basis is proved in matchgate_so2n_basis_purity_and_setup1.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "id": "e004",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/CompactGroupHaarAndTheorem2.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_eq97_so2n_basis_cardinality"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.09342v3"
+        ],
+        "locator": "Appendix, Eq. (97), PDF p. 22"
+      },
+      "summary": "Eq. (97) lists the matchgate basis of so(2n) omitting the n Cartan single-qubit Pauli-Z generators {i Z_k}, giving n(2n - 1) - n rather than n(2n - 1) basis elements."
+    },
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_eq90_pure_state_strict_norm; Theorem 3 holds unconditionally for all density matrices including pure states (theorem3_and_remark1_unconditional).",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005"
+      ],
+      "classification": "typo",
+      "id": "e005",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/CompactGroupHaarAndTheorem2.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_eq90_pure_state_strict_norm"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.09342v3"
+        ],
+        "locator": "Appendix, proof of Theorem 3 below Eq. (90), PDF p. 21"
+      },
+      "summary": "Prose immediately below Eq. (90) writes the strict inequality ||rho||_infty < 1 for density matrices, whereas pure states satisfy ||rho||_infty = 1 (the valid bound is ||rho||_infty <= 1)."
+    }
+  ],
+  "id": "LieBarren23",
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Builds on the barren-plateau framework of McClean et al.",
+      "target": "BarrenPlateau18"
+    },
+    {
+      "kind": "cites",
+      "note": "Unifies cost-locality barren plateaus via g-purity of O.",
+      "target": "CostPlateau20"
+    },
+    {
+      "kind": "cites",
+      "note": "Uses the dynamical Lie algebra framework.",
+      "target": "QnnOverparam21"
+    }
+  ],
+  "source": {
+    "kind": "paper",
+    "sha256": "9101bdfd00b50dcfab08595ae753480085f84f91ab2c030cdabda62b19ca348c",
+    "url": "https://arxiv.org/pdf/2309.09342v3",
+    "version": "v3"
+  },
+  "summary": "Complete first-principles formalization of Ragone et al., A Lie Algebraic Theory of Barren Plateaus for Deep Parameterized Quantum Circuits (Nature Communications 15, 7172 (2024); arXiv:2309.09342v3): compact-group Haar measure, Schur's lemma, split Casimir second-moment evaluation (Lemmas 2-4, c001), Haar commutant flatness (Lemma 1, c002), unconditional Proposition 1 & Theorem 1 reductive DLA mean/variance plus canonical DLAs U(d), su(2^n), so(2n)/matchgates, block-diagonal, su(2)^{otimes n}, and Cartan weight / spin-S (Corollary 2, c003), formal Asymptotics.IsBigO and Filter.Tendsto Corollary 1 exponential decay across all three barren-plateau channels (c004), and Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3 & Remark 1, and three concrete mixing architectures (c005), plus five confirmed source errata (e001-e005) witnessed by strictly disjoint theorems.",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint witness for confirmed boundary erratum e001: missing inversion-invariance / self-adjointness hypothesis in Theorem 2 and Lemma 7 Eq. (72)."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s002",
+      "statement": "Disjoint witness for confirmed boundary erratum e002: Schatten infty->infty norm of A^(2) can exceed 1 even for HS-self-adjoint layers."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s003",
+      "statement": "Disjoint witness for confirmed typo erratum e003: Lemma 6 intermediate strict inequality |<A, UAU^dagger>| < 1 fails on U(1)_Z."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s004",
+      "statement": "Disjoint witness for confirmed typo erratum e004: Eq. (97) so(2n) basis omits the n Cartan generators {i Z_k}."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s005",
+      "statement": "Disjoint witness for confirmed typo erratum e005: strict inequality ||rho||_infty < 1 below Eq. (90) fails for pure states."
     }
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_mul_hermitian_real",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_mul_hermitian_real",
       "note": "Helper: trace of product of Hermitian matrices is real."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_hermitian_eq_ofReal",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_hermitian_eq_ofReal",
       "note": "Helper: HS inner product of Hermitian matrices is real."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsNormSq_nonneg",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsNormSq_nonneg",
       "note": "Helper: HS norm squared Re Tr(X^H X) >= 0."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel",
       "note": "Lemma 4 & Eq. (7)/(61): P_g(H) = Re Tr(H_g^2) and Bessel bound <= Re Tr(H^2)."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat",
       "note": "Lemma 1 Eq. (41): commuting rho or O implies constant loss and zero variance."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_reductive_dla_mean_and_var",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_reductive_dla_mean_and_var",
       "note": "Proposition 1 & Theorem 1 Eqs. (8)-(10): exact center mean and additive simple-ideal variance."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources",
       "note": "Corollary 1 Eq. (65): all three exponential concentration channels."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_approx_design_variance_diff",
       "claims": [
         "c005"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_approx_design_variance_diff",
       "note": "Theorem 3 Eqs. (87)-(91): approximate G-design variance deviation bound."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_add",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_add)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_conjTranspose",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_isHermitian",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_isHermitian)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_momentOp",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_momentOp)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_mul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_mul)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_one",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_one)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.adConj_smul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (adConj_smul)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.arch1_single_qubit_XZ_random_rotation_spectral_gap",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (arch1_single_qubit_XZ_random_rotation_spectral_gap)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.arch2_su4_brick_layer_moment_matrix_and_3qubit_gap",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (arch2_su4_brick_layer_moment_matrix_and_3qubit_gap)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.arch3_commuting_abelian_exact_at_depth_one",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (arch3_commuting_abelian_exact_at_depth_one)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.basisToMatrix_isHermitian",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (basisToMatrix_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.basisToMatrix_matrixToBasis_eq_gProj",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (basisToMatrix_matrixToBasis_eq_gProj)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.basisToMatrix_mem_hermSpan",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (basisToMatrix_mem_hermSpan)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.blockRep_commute",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (blockRep_commute)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.blockUnitaryMat_conjTranspose",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (blockUnitaryMat_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.blockUnitaryMat_mul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (blockUnitaryMat_mul)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.blockUnitaryMat_one",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (blockUnitaryMat_one)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.card_jwIdx",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (card_jwIdx)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.card_upperPair",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (card_upperPair)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.card_upperPair_two_mul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (card_upperPair_two_mul)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.closedSubgroup_unitary_compactSpace",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (closedSubgroup_unitary_compactSpace)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_isHaarMeasure",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_isHaarMeasure)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_isInvInvariant",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_isInvInvariant)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_isMulLeftInvariant",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_isMulLeftInvariant)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_isMulRightInvariant",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_isMulRightInvariant)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_isProbabilityMeasure",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_isProbabilityMeasure)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.compactHaar_unitaryGroup_eq_normalizedUnitaryHaar",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (compactHaar_unitaryGroup_eq_normalizedUnitaryHaar)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_adConj_entry",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_adConj_entry)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_blockRep",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_blockRep)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_prodFactorRep",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_prodFactorRep)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_realOrthToUnitary",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_realOrthToUnitary)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_rep_entry",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_rep_entry)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_tensorPowRep",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_tensorPowRep)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_twoCopyRep",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_twoCopyRep)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.continuous_vqaLoss",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (continuous_vqaLoss)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.convolveMeasure_isProbabilityMeasure",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (convolveMeasure_isProbabilityMeasure)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_asymptotic_isBigO_and_tendsto",
+      "note": "Formal Corollary 1 IsBigO/Tendsto and canonical DLA scaling (corollary1_asymptotic_isBigO_and_tendsto)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary2_cartan_weight_state_variance",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (corollary2_cartan_weight_state_variance)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.density_matrix_norm_bounds",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (density_matrix_norm_bounds)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_eq90_pure_state_strict_norm",
+      "note": "Disjoint witness for confirmed typo erratum e005 (strict ||rho||_infty < 1 below Eq. 90 fails for pure states).",
+      "supplemental": "s005"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_eq97_so2n_basis_cardinality",
+      "note": "Disjoint witness for confirmed typo erratum e004 (Eq. 97 so(2n) basis omits n Cartan {i Z_k} elements).",
+      "supplemental": "s004"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_lemma6_abs_inner_product_u1",
+      "note": "Disjoint witness for confirmed typo erratum e003 (Lemma 6 intermediate step |<A, UAU^dagger>| < 1 fails for U(1)_Z).",
+      "supplemental": "s003"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_non_selfadjoint_layer_and_lemma7_failure",
+      "note": "Disjoint witness for confirmed boundary erratum e001 (missing inversion-invariance/self-adjointness in Thm. 2 & Lemma 7 Eq. 72).",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.erratum_selfadjoint_schatten_inf_exceeds_one_t2",
+      "note": "Disjoint witness for confirmed boundary erratum e002 (||A^(2)||_{infty->infty} >= 7/6 > 1 breaks Eqs. 19-21/67-68/Lemma 7 in infty->infty norm).",
+      "supplemental": "s002"
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.finMatProd_mem_unitaryGroup",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (finMatProd_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.gProj_eq_self_of_mem_hermSpan",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (gProj_eq_self_of_mem_hermSpan)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.gPurity_eq_norm_sq_matrixToBasis",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (gPurity_eq_norm_sq_matrixToBasis)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.haarMomentLM_absorption",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (haarMomentLM_absorption)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_adConj_both",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_adConj_both)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_adConj_left",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_adConj_left)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_pauli1",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_pauli1)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_pauliN",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_pauliN)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_pauliN_zeroProjN",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_pauliN_zeroProjN)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_re_basisToMatrix",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_re_basisToMatrix)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_re_eq_inner_matrixToBasis",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (hsInner_re_eq_inner_matrixToBasis)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_comp_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_comp_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_eq_of_orthogonal_eigenbasis",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_eq_of_orthogonal_eigenbasis)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_le_iff",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_le_iff)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_le_sqrt_card_mul_schattenInfOpNorm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_le_sqrt_card_mul_schattenInfOpNorm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_nonneg",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_nonneg)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_pow_eq_of_isSymmetric",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_pow_eq_of_isSymmetric)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.hsOpNorm_pow_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (hsOpNorm_pow_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.inner_matToHS",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (inner_matToHS)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.integrable_adConj_entry",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (integrable_adConj_entry)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.integrable_vqaLoss",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (integrable_vqaLoss)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.isHermitian_of_mem_hermSpan",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (isHermitian_of_mem_hermSpan)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.jwWord_injective",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (jwWord_injective)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.l2_opNorm_adConj",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (l2_opNorm_adConj)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.l2_opNorm_apply_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (l2_opNorm_apply_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.l2_opNorm_kronecker_one",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (l2_opNorm_kronecker_one)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.l2_opNorm_le_norm_matToHS",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (l2_opNorm_le_norm_matToHS)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.l2_opNorm_unitary",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (l2_opNorm_unitary)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.layeredMeasure_isProbabilityMeasure",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (layeredMeasure_isProbabilityMeasure)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_haar_commuting_loss_flat",
+      "note": "Unconditional Haar-measure Lemma 1 commutant flatness (lemma1_haar_commuting_loss_flat)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma2_haarMomentOp_eq_zero_of_trivial_invariants",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (lemma2_haarMomentOp_eq_zero_of_trivial_invariants)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma2_haarMomentOp_orthogonal_projection",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (lemma2_haarMomentOp_orthogonal_projection)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma3_casimir_norm_sq",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (lemma3_casimir_norm_sq)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma3_casimir_spans_invariants",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (lemma3_casimir_spans_invariants)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma3_haar_second_moment_casimir_projection",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (lemma3_haar_second_moment_casimir_projection)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_casimir_inner_tensor_sq",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (lemma4_casimir_inner_tensor_sq)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma5_momentOp_contraction_and_eigenvalues",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (lemma5_momentOp_contraction_and_eigenvalues)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma6_strict_spectral_gap",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (lemma6_strict_spectral_gap)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma7_errorOp_eq_pow_and_spectral_norm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (lemma7_errorOp_eq_pow_and_spectral_norm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma8_general_design_monotonicity",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (lemma8_general_design_monotonicity)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma8_one_le_two_design_monotonicity",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (lemma8_one_le_two_design_monotonicity)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.linearMap_real_momentOp",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (linearMap_real_momentOp)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.matchgate_so2n_basis_purity_and_setup1",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (matchgate_so2n_basis_purity_and_setup1)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.matrixToBasis_basisToMatrix",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (matrixToBasis_basisToMatrix)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.measureLossMean_eq_trace_momentOp",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (measureLossMean_eq_trace_momentOp)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.measureLossSecondMoment_eq_trace_twoCopy",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (measureLossSecondMoment_eq_trace_twoCopy)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.measureLossVar_eq_second_sub_sq_mean",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (measureLossVar_eq_second_sub_sq_mean)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.measure_loss_moments_eq_trace",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (measure_loss_moments_eq_trace)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentLM_and_errorLM_isSymmetric_of_isInvInvariant",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (momentLM_and_errorLM_isSymmetric_of_isInvInvariant)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentLM_convolveMeasure",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (momentLM_convolveMeasure)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentLM_layeredMeasure_eq_pow",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (momentLM_layeredMeasure_eq_pow)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_add",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_add)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_conjTranspose",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_eq_bochner_integral",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_eq_bochner_integral)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_isHermitian",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_isHermitian)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_mul_left",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_mul_left)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_mul_right",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_mul_right)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.momentOp_smul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (momentOp_smul)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_diag_le_l2_opNorm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_diag_le_l2_opNorm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_adConj",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_adConj)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_apply_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_apply_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_conjTranspose",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_eq_sqrt",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_eq_sqrt)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_kronecker",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_kronecker)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_le_schattenOneNormHerm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_le_schattenOneNormHerm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_le_sqrt_card_mul_l2_opNorm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_le_sqrt_card_mul_l2_opNorm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_sq",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_sq)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_matToHS_tensorPowMat",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_matToHS_tensorPowMat)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_trace_mul_kronecker_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_trace_mul_kronecker_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_trace_mul_le_hs",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_trace_mul_le_hs)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_trace_mul_le_l2_opNorm_mul_schattenOneNormHerm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_trace_mul_le_l2_opNorm_mul_schattenOneNormHerm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.norm_trace_mul_tensorPowMat_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (norm_trace_mul_tensorPowMat_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.pauli1_isHermitian",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (pauli1_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.pauliN_isHermitian",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (pauliN_isHermitian)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.proposition1_product_group_haar_mean_and_var",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (proposition1_product_group_haar_mean_and_var)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.real_noniso_irrep_schur_zero",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (real_noniso_irrep_schur_zero)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.real_orthogonal_isCompact",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (real_orthogonal_isCompact)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.real_symmetric_schur_lemma",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (real_symmetric_schur_lemma)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenInfOpNorm_comp_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenInfOpNorm_comp_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenInfOpNorm_le_iff",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenInfOpNorm_le_iff)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenInfOpNorm_le_sqrt_card_mul_hsOpNorm",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenInfOpNorm_le_sqrt_card_mul_hsOpNorm)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenInfOpNorm_nonneg",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenInfOpNorm_nonneg)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenInfOpNorm_pow_le",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenInfOpNorm_pow_le)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schattenOneNormHerm_nonneg",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (schattenOneNormHerm_nonneg)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.schur_noniso_ideals_cross_moment_zero",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (schur_noniso_ideals_cross_moment_zero)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.so_2n_setup1_no_barren_plateau",
+      "note": "Formal Corollary 1 IsBigO/Tendsto and canonical DLA scaling (so_2n_setup1_no_barren_plateau)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.spinS_variance_formula",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (spinS_variance_formula)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.su_2n_has_barren_plateau",
+      "note": "Formal Corollary 1 IsBigO/Tendsto and canonical DLA scaling (su_2n_has_barren_plateau)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.tensorPowMat_conjTranspose",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (tensorPowMat_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.tensorPowMat_mem_unitaryGroup",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (tensorPowMat_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.tensorPowMat_mul",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (tensorPowMat_mul)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.tensorPowMat_one",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (tensorPowMat_one)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_block_diagonal_reductive_dla",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_block_diagonal_reductive_dla)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_so_2n_orthogonal_haar",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_so_2n_orthogonal_haar)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_su2_tensor_n_local_X1",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_su2_tensor_n_local_X1)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_su_2n_exact_mean_and_var",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_su_2n_exact_mean_and_var)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_unconditional_haar_reductive_dla)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla_rho_in_ig",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_unconditional_haar_reductive_dla_rho_in_ig)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unitary_haar_exact_mean_and_var",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (theorem1_unitary_haar_exact_mean_and_var)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_exact_and_spectral_gap_depth_bound",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (theorem2_exact_and_spectral_gap_depth_bound)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_n_qubit_t_design_depth",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (theorem2_n_qubit_t_design_depth)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_and_remark1_unconditional",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (theorem3_and_remark1_unconditional)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_layered_asymptotic_convergence",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (theorem3_layered_asymptotic_convergence)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.toHSCLM_apply",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (toHSCLM_apply)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.toHSCLM_comp",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (toHSCLM_comp)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.toHSCLM_pow",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (toHSCLM_pow)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_adConj",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (trace_adConj)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_momentOp",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (trace_momentOp)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_mul_momentOp",
+      "note": "Compact-group Haar measure, Schur's lemma, Casimir moment operator, and unconditional Prop. 1 / Thm. 1 (trace_mul_momentOp)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.uniformFiniteMeasure_isProbabilityMeasure",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (uniformFiniteMeasure_isProbabilityMeasure)."
+    },
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.xzGateMat_mem_unitaryGroup",
+      "note": "Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3, and concrete architectures (xzGateMat_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.zeroProjN_isHermitian",
+      "note": "HS-orthonormal basis, g-purity, and Lemma 4 Casimir projection (zeroProjN_isHermitian)."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [
-    {
-      "kind": "cites",
-      "target": "BarrenPlateau18",
-      "note": "Builds on the barren-plateau framework of McClean et al."
-    },
-    {
-      "kind": "cites",
-      "target": "CostPlateau20",
-      "note": "Unifies cost-locality barren plateaus via g-purity of O."
-    },
-    {
-      "kind": "cites",
-      "target": "QnnOverparam21",
-      "note": "Uses the dynamical Lie algebra framework."
-    }
-  ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "Lemma 4 g-purity/Bessel identity, Lemma 1 commutant flatness, Proposition 1 & Theorem 1 reductive mean/variance decomposition, Corollary 1 three BP channels, and Theorem 3 approximate design variance deviation.",
-      "boundary": "Formalizes the finite-dimensional Hilbert-Schmidt projection and Bessel bound (Lemma 4), exact commutant flatness (Lemma 1), reductive ideal mean/variance additivity (Theorem 1), all three exponential concentration channels (Corollary 1), and the first/second-moment variance perturbation bound (Theorem 3). Haar-measure Weingarten evaluation of the Casimir operator on arbitrary compact Lie groups (Lemmas 2-3, 5-8) remains outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel",
-          "coverage": "full",
-          "note": "Lemma 4 g-purity identity and Bessel bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat",
-          "coverage": "full",
-          "note": "Lemma 1 commutant flatness."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_reductive_dla_mean_and_var",
-          "coverage": "full",
-          "note": "Theorem 1 exact mean and variance decomposition."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources",
-          "coverage": "full",
-          "note": "Corollary 1 three barren-plateau sources."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_approx_design_variance_diff",
-          "coverage": "full",
-          "note": "Theorem 3 approximate G-design variance difference."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "B-",
-      "target": "Corollary 1 exponential variance decay under b > 2 and Theorem 3 finite-depth design error bound.",
-      "boundary": "Proves explicit exponential decay O((b/2)^(-n)) for all three channels in Corollary 1 and the moment-operator error bound in Theorem 3; spectral-gap lower bounds for specific circuit architectures (Theorem 2) remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources",
-          "coverage": "full",
-          "note": "Corollary 1 exponential decay channels."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_approx_design_variance_diff",
-          "coverage": "full",
-          "note": "Theorem 3 design-error variance bound."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "The formalized claims characterize exact loss variances and concentration scaling rather than gate or shot resource budgets."
-    },
-    "circuit": {
-      "rank": "not_applicable",
-      "reason": "The formalized results hold at the dynamical-Lie-algebra and unitary-group level without fixing a gate-set compilation."
-    }
-  },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "f83a8b5344e40c1d744512201066c7feeef54146",
-    "note": "Admitted from fixed full-text backlog screening of arXiv:2309.09342v3 (sha256 9101bdfd00b50dcfab08595ae753480085f84f91ab2c030cdabda62b19ca348c) with 8 machine-checked theorems covering Lemma 4, Lemma 1, Proposition 1 / Theorem 1, Corollary 1, and Theorem 3."
-  }
+  "title": "A Lie Algebraic Theory of Barren Plateaus for Deep Parameterized Quantum Circuits",
+  "venue": "Nature Communications 15, 7172 (2024)",
+  "year": "2023"
 }

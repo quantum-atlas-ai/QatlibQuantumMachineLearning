@@ -1,0 +1,225 @@
+{
+  "dimensions": {
+    "asymptotic": {
+      "boundary": "Proves formal Asymptotics.IsBigO and Filter.Tendsto convergence for Corollary 1 and layered approximate G-design convergence in Theorems 2-3 across explicit mixing architectures.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_asymptotic_isBigO_and_tendsto": {
+              "coverage": "full",
+              "note": "Formal O((b/2)^(-n)) IsBigO and Tendsto to 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.so_2n_setup1_no_barren_plateau": {
+              "coverage": "full",
+              "note": "Inverse-polynomial non-barren-plateau scaling on so(2n)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.su_2n_has_barren_plateau": {
+              "coverage": "full",
+              "note": "Exponential decay on su(2^n)."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_n_qubit_t_design_depth": {
+              "coverage": "full",
+              "note": "Theorem 2 n-qubit approximate t-design depth bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_layered_asymptotic_convergence": {
+              "coverage": "full",
+              "note": "Exponential convergence of layered circuit variance to Haar-G variance as L -> infty."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Corollary 1 exponential variance decay O((b/2)^(-n)), canonical su(2^n) vs so(2n) scaling separation, and Theorem 2-3 finite-depth exponential convergence to Haar-G variance."
+    },
+    "circuit": {
+      "claims": {},
+      "reason": "The paper operates at the dynamical-Lie-algebra and unitary-group convolution level without fixing a gate-set compilation."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c005 are proved unconditionally over compact-group Haar measures and layered circuit convolutions (discharging the prior Weingarten/Casimir and Theorem 2 gaps); five confirmed errata (e001-e005) are recorded via strictly disjoint witnesses and repaired in Lean.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_casimir_inner_tensor_sq": {
+              "coverage": "full",
+              "note": "Casimir tensor-square inner product identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel": {
+              "coverage": "full",
+              "note": "Lemma 4 g-purity identity and Bessel bound."
+            }
+          },
+          "extent": "full"
+        },
+        "c002": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat": {
+              "coverage": "full",
+              "note": "Algebraic Lemma 1 commutant flatness."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_haar_commuting_loss_flat": {
+              "coverage": "full",
+              "note": "Compact-group Haar Lemma 1 commutant flatness."
+            }
+          },
+          "extent": "full"
+        },
+        "c003": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary2_cartan_weight_state_variance": {
+              "coverage": "full",
+              "note": "Corollary 2 Cartan weight-state variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.proposition1_product_group_haar_mean_and_var": {
+              "coverage": "full",
+              "note": "Unconditional Proposition 1 product-group Haar mean and variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_so_2n_orthogonal_haar": {
+              "coverage": "full",
+              "note": "Canonical so(2n) / matchgate exact variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_su_2n_exact_mean_and_var": {
+              "coverage": "full",
+              "note": "Canonical su(2^n) exact variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 over compact-group Haar measure (O in ig)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_unconditional_haar_reductive_dla_rho_in_ig": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 1 over compact-group Haar measure (rho in ig)."
+            }
+          },
+          "extent": "full"
+        },
+        "c004": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_asymptotic_isBigO_and_tendsto": {
+              "coverage": "full",
+              "note": "Formal IsBigO and Tendsto exponential decay for Corollary 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources": {
+              "coverage": "full",
+              "note": "Corollary 1 three exponential barren-plateau channels."
+            }
+          },
+          "extent": "full"
+        },
+        "c005": {
+          "core": true,
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.arch2_su4_brick_layer_moment_matrix_and_3qubit_gap": {
+              "coverage": "full",
+              "note": "Concrete SU(4) 3-qubit brick-layer spectral gap 21/25."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma6_strict_spectral_gap": {
+              "coverage": "full",
+              "note": "Unconditional Lemma 6 strict spectral gap."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma7_errorOp_eq_pow_and_spectral_norm": {
+              "coverage": "full",
+              "note": "Unconditional Lemma 7 HS spectral-norm power decay."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem2_exact_and_spectral_gap_depth_bound": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 2 approximate G t-design depth bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_and_remark1_unconditional": {
+              "coverage": "full",
+              "note": "Unconditional Theorem 3 and Remark 1 finite-depth variance deviation."
+            }
+          },
+          "extent": "full"
+        }
+      },
+      "target": "Complete Lie-algebraic barren-plateau theory of Ragone et al. (2024): compact-group Haar integration, Schur's lemma, Casimir moment projection, Lemmas 1-8, Proposition 1, Theorems 1-3, Corollaries 1-2, canonical DLAs, and concrete mixing architectures."
+    },
+    "resource": {
+      "claims": {},
+      "reason": "The paper derives exact variances and approximate design depth bounds without shot or sample complexity bounds."
+    }
+  },
+  "extraction": {
+    "assertions": {
+      "c001": {
+        "math": "Lemma 4 & Eqs. (7), (60)-(61) assert P_g(H) = Tr(H_g^2) <= Tr(H^2) and Casimir inner-product identification."
+      },
+      "c002": {
+        "math": "Lemma 1 Eq. (41) asserts that if O or rho commutes with all G, loss is constant with mean Tr(rho O) and zero Haar variance."
+      },
+      "c003": {
+        "math": "Proposition 1, Theorem 1, Corollary 2 & Eqs. (8)-(10), (40) assert exact compact-group Haar center mean and additive simple-ideal variance sum_j P_{g_j}(rho) P_{g_j}(O) / dim(g_j) across reductive DLAs."
+      },
+      "c004": {
+        "asymptotic": "Corollary 1 establishes O((b/2)^(-n)) asymptotic decay and vanishing variance as n -> infty.",
+        "math": "Corollary 1 Eq. (65) proves exponential variance suppression from dim(g), 1/P_g(rho), or 1/P_g(O) scaling as Omega(b^n) with b > 2."
+      },
+      "c005": {
+        "asymptotic": "Theorem 2 & Theorem 3 establish exponential-in-depth convergence to Haar-G variance across layered circuit architectures.",
+        "math": "Lemmas 5-8, Theorem 2, Theorem 3 & Remark 1 Eqs. (19)-(21), (67)-(91) prove spectral-gap depth bounds for approximate G t-designs and finite-depth variance deviation <= (A_2 + 2 A_1) ||O||_1^2."
+      }
+    },
+    "checks": {
+      "c001": {
+        "errata": [],
+        "test": "Verified HS-orthonormal g-purity, Bessel bound, and Lemma 4 split Casimir projection."
+      },
+      "c002": {
+        "errata": [],
+        "test": "Verified Lemma 1 commutant flatness both algebraically and over compact-group Haar measure."
+      },
+      "c003": {
+        "errata": [
+          "e004"
+        ],
+        "test": "Verified compact-group Haar measure, Schur's lemma, split Casimir second moment, unconditional Prop. 1 / Thm. 1 / Cor. 2, and canonical DLAs (U(d), su(2^n), so(2n), block-diagonal, su(2)^n, spin-S); confirmed Eq. (97) so(2n) Cartan omission e004."
+      },
+      "c004": {
+        "errata": [],
+        "test": "Verified Corollary 1 across all three barren-plateau channels with formal Asymptotics.IsBigO and Filter.Tendsto plus su(2^n) vs so(2n) separations."
+      },
+      "c005": {
+        "errata": [
+          "e001",
+          "e002",
+          "e003",
+          "e005"
+        ],
+        "test": "Verified Lemmas 5-8, Theorem 2 spectral-gap depth bounds, unconditional Theorem 3 & Remark 1, and 3 concrete mixing architectures; confirmed missing self-adjointness e001, Schatten infty->infty norm > 1 e002, Lemma 6 U(1)_Z slip e003, and Eq. (90) strict pure-state norm typo e005."
+      }
+    },
+    "contributions": {
+      "Corollary 1, Eq. (65)": [
+        "c004"
+      ],
+      "Lemma 1, Eq. (41)": [
+        "c002"
+      ],
+      "Lemma 4 & Eqs. (7), (60)-(61)": [
+        "c001"
+      ],
+      "Proposition 1 & Theorem 1, Eqs. (8)-(10), (40)": [
+        "c003"
+      ],
+      "Theorem 3, Eqs. (87)-(91)": [
+        "c005"
+      ]
+    },
+    "kind": "original_theory"
+  },
+  "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+  "paper_id": "LieBarren23",
+  "source_sha256": "9101bdfd00b50dcfab08595ae753480085f84f91ab2c030cdabda62b19ca348c"
+}

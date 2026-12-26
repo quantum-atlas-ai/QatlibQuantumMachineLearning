@@ -1,245 +1,1458 @@
 {
-  "id": "SmallInitBP24",
-  "title": "Hardware-efficient ansatz without barren plateaus in any depth",
+  "arxiv_id": "2403.04844",
   "authors": [
     "Chae-Yeun Park",
     "Minhyeok Kang",
     "Joonsuk Huh"
   ],
-  "year": "2024",
-  "venue": "arXiv:2403.04844",
-  "arxiv_id": "2403.04844",
-  "doi": "10.48550/arXiv.2403.04844",
   "cite_key": "SmallInitBP24",
-  "source": {
-    "kind": "paper",
-    "url": "https://arxiv.org/pdf/2403.04844v1",
-    "version": "v1",
-    "sha256": "0495da56d837debb6a33b3cabb8b3f7757acdfdd17a76dd63cee72d41df8924b"
-  },
-  "summary": "Shows that hardware-efficient ansatzes avoid barren plateaus at arbitrary depth p when initialized in a small-angle neighborhood 0 <= theta_{i,j} <= gamma/(pN) around a point with constant initial gradient. Using an adjacent CZ-pair cancellation identity to eliminate unparameterized entanglers, a two-time Mean-Value/FTC gradient perturbation bound (Lemma A.1), and an operator-norm unitary commutator approximation bound (Lemma A.3), Theorem 1 / Theorem A.1 preserves |dC/dtheta| >= g/4 independent of depth p and qubit number N.",
   "claims": [
     {
-      "id": "c001",
-      "locator": "Section II, Fig. 1",
       "aspects": [
         "circuit",
         "math"
       ],
+      "id": "c001",
+      "locator": "Section II, Fig. 1",
       "statement": "Moving an even-layer involutive CZ block past commuting diagonal RZ rotations cancels the adjacent odd-layer CZ block, conjugating the intervening rotations into local parameterized generators."
     },
     {
-      "id": "c002",
-      "locator": "Lemma A.1, Eqs. (A.6)-(A.10)",
       "aspects": [
         "math"
       ],
+      "id": "c002",
+      "locator": "Lemma A.1, Eqs. (A.6)-(A.10)",
       "statement": "If |d_1 A(t_1, t_B)| <= 2KQ and |d_2 A(0, t_2)| <= 2KQ, then |A(t_A, t_B) - A(0,0)| <= 2KQ(t_A + t_B) and |A(t_A, t_B)| >= |A(0,0)|/2 whenever t_A + t_B <= |A(0,0)|/(4KQ)."
     },
     {
-      "id": "c003",
-      "locator": "Lemma A.3, Eqs. (A.18)-(A.20)",
       "aspects": [
         "math"
       ],
+      "id": "c003",
+      "locator": "Lemma A.3, Eqs. (A.18)-(A.20)",
       "statement": "Approximating unitaries U_1, U_2 within operator norm eps perturbs i Tr(U_1 rho U_1^H [A, U_2^H O U_2]) by at most 8 eps ||A|| ||O||."
     },
     {
-      "id": "c004",
-      "locator": "Theorem 1 & Theorem A.1, Eqs. (A.16)-(A.17)",
       "aspects": [
         "math",
         "asymptotic"
       ],
+      "id": "c004",
+      "locator": "Theorem 1 & Theorem A.1, Eqs. (A.16)-(A.17)",
       "statement": "Under small-angle initialization 0 <= theta_{i,j} <= gamma/(pN) for any depth p >= 1, sum_i theta_max^(i) <= gamma/N and combining Lemmas A.1 and A.3 preserves |dC| >= g/4 = Omega(1)."
+    }
+  ],
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Proves unconditional depth-independent |dC/dtheta| >= g/4 for every depth p >= 1 on arbitrary bounded-degree graphs (chain/grid) and explicit Fig. 2 benchmarks with |dC| >= 1/4 for all p >= 1.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hea_chain_benchmark_Y1_and_global_no_bp",
+          "note": "Concrete Fig. 2 chain benchmarks achieving |dC| >= 1/4 at every depth p >= 1."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp",
+          "note": "Depth-independent angle sum <= gamma/N and g/4 lower bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_localHam",
+          "note": "Unconditional any-depth |dC| >= g/4 for local-Hamiltonian observables."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_pauli",
+          "note": "Unconditional any-depth |dC| >= g/4 on concrete HEA."
+        }
+      ],
+      "rank": "A",
+      "target": "Depth-independent O(1/(pN)) small-angle scaling preserving Omega(1) gradients |dC/dtheta| >= g/4 at arbitrary depth p >= 1 (Theorem 1 & Fig. 2 benchmarks)."
+    },
+    "circuit": {
+      "boundary": "Constructs and proves unitarity, exact Eq. (A.23) CZ conjugation, support locality, and exact even/odd CZ-pair cancellation directly on concrete N-qubit HEA circuits for arbitrary simple graphs.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.chainGraph_degree_le_two",
+          "note": "1D chain bounded degree <= 2."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliX",
+          "note": "Exact Eq. (A.23) CZ_E X_k CZ_E identity on arbitrary simple graphs."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.gridGraph_degree_le_four",
+          "note": "2D grid bounded degree <= 4."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_even_eq_reduced",
+          "note": "Exact even-depth HEA CZ-pair cancellation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_odd_eq_reduced_mul_cz",
+          "note": "Exact odd-depth HEA CZ-pair cancellation."
+        }
+      ],
+      "rank": "A",
+      "target": "Concrete N-qubit depth-p hardware-efficient ansatz circuits on arbitrary simple graphs (chain, 2D grid), Eq. (A.23) CZ conjugation, and exact even/odd CZ-pair cancellation (Sec. II Fig. 1)."
+    },
+    "math": {
+      "boundary": "All mathematical claims c001-c004 are proved unconditionally from first principles directly on concrete N-qubit HEA circuits with concrete L2 operator norms, discharging Lemma A.2 via first-principles Lie-Trotter/Strang/Magnus-2 commutator bounds; confirmed Eq. (A.4) typo e001 is recorded via a strictly disjoint witness.",
+      "covered_by": [
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA1_gradient_perturbation_bound",
+          "note": "Concrete L2Operator Lemma A.1 bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA3_unitary_approx_commutator_error",
+          "note": "Concrete L2Operator Lemma A.3 bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliX",
+          "note": "Exact Eq. (A.23) CZ_E X_k CZ_E conjugation."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity",
+          "note": "Abstract CZ-pair cancellation identity."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_eq_reduced_mul_initCZ",
+          "note": "Concrete N-qubit depth-p HEA pair-cancellation reduction."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_supportedOn",
+          "note": "Exact local support bound for reduced HEA generators."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound",
+          "note": "Abstract Lemma A.1 MVT bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA2_local_circuit_unconditional",
+          "note": "Unconditional first-principles Lemma A.2 Lie-Trotter/Magnus-2 bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error",
+          "note": "Abstract Lemma A.3 8 eps ||A|| ||O|| bound."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.parameterizedCircuit_cost_deriv_eq",
+          "note": "Exact calculus gradient derivative of parameterized circuits."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_localHam",
+          "note": "Unconditional Theorem 1 on concrete HEA for local Hamiltonians."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_pauli",
+          "note": "Unconditional Theorem 1 on concrete HEA for Pauli observables."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_bounded_obs",
+          "note": "Unconditional Theorem A.1 for bounded observables."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_localHam_obs",
+          "note": "Unconditional Theorem A.1 for extensive local Hamiltonians."
+        }
+      ],
+      "rank": "A",
+      "target": "Complete analytical proof of Park, Kang, and Huh (2024): concrete N-qubit HEA CZ-pair cancellation & support locality (c001), exact calculus gradient & Lemma A.1 (c002), concrete L2Operator Lemma A.3 (c003), and unconditional first-principles Lemma A.2 + Theorem A.1 / Theorem 1 for bounded and extensive local-Hamiltonian observables (c004)."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper establishes gradient lower bounds under small-angle initialization without bounding shot or query complexity."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "8236830dad5a967d1adebd8d61013d9e557b6b91",
+    "status": "reviewed"
+  },
+  "doi": "10.48550/arXiv.2403.04844",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Machine-checked by erratum_eqA4_double_counts_layer_n showing the double-counted split differs from the exact circuit derivative by +2 != 0 at theta = pi/4; the corrected split is proved in parameterizedCircuit_cost_deriv_eq.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "id": "e001",
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/FloquetMagnusAndHEACircuit.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.erratum_eqA4_double_counts_layer_n"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2403.04844v1"
+        ],
+        "locator": "Appendix A, Eq. (A.4), PDF p. 6"
+      },
+      "summary": "Appendix A Eq. (A.4) splits the circuit into U_A = prod_{i=1}^n U_i and U_B = prod_{i=n}^p U_i, double-counting the n-th layer U_n in both factors instead of stopping U_A at n - 1 or starting U_B at n + 1."
+    }
+  ],
+  "id": "SmallInitBP24",
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Addresses HEA barren plateaus at arbitrary depth.",
+      "target": "BarrenPlateau18"
+    },
+    {
+      "kind": "cites",
+      "note": "Contrasts small-angle initialization against random-parameter local/global plateaus.",
+      "target": "CostPlateau20"
+    }
+  ],
+  "source": {
+    "kind": "paper",
+    "sha256": "0495da56d837debb6a33b3cabb8b3f7757acdfdd17a76dd63cee72d41df8924b",
+    "url": "https://arxiv.org/pdf/2403.04844v1",
+    "version": "v1"
+  },
+  "summary": "Complete first-principles formalization of Park, Kang, and Huh, Hardware-efficient ansatz without barren plateaus in any depth (arXiv:2403.04844v1): concrete N-qubit depth-p hardware-efficient ansatz on arbitrary simple interaction graphs (chainGraph, gridGraph), exact Eq. (A.23) CZ_E X_k CZ_E conjugation and adjacent CZ-pair cancellation reducing unparameterized entanglers to local supported generators (c001), exact calculus gradient differentiation and concrete L2Operator MatrixOpNorm instantiation of Lemmas A.1 and A.3 (c002-c003), unconditional first-principles Lemma A.2 (Lie-Trotter, Strang, and second-order Magnus truncation bounds via commutator norms), unconditional Theorem A.1 and Theorem 1 preserving |dC/dtheta| >= g/4 = Omega(1) at arbitrary depth p >= 1 for both bounded Pauli observables and extensive local-Hamiltonian observables, concrete Fig. 2 chain benchmarks (|dC| >= 1/4 for all p >= 1) (c004), and confirmed typo erratum e001 on printed Eq. (A.4).",
+  "supplemental_results": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "s001",
+      "statement": "Disjoint witness for confirmed typo erratum e001: Appendix A Eq. (A.4) double-counts layer n in both U_A and U_B (giving +2 != 0 at theta = pi/4)."
     }
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity",
       "note": "Section II Fig. 1: moving CZ past commuting diagonal layer eliminates unparameterized CZ pairs."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_conj_involutive",
       "claims": [
         "c001"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_conj_involutive",
       "note": "Involutive CZ conjugation identity."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.abs_sub_le_of_deriv_bound",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.abs_sub_le_of_deriv_bound",
       "note": "Mean-value Lipschitz helper for Lemma A.1."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound",
       "claims": [
         "c002"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound",
       "note": "Lemma A.1 Eqs. (A.7)-(A.10): 2KQ(t_A + t_B) bound and g/2 preservation."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.sub_le",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.sub_le",
       "note": "Helper: subtractive triangle inequality for matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.comm_le",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.comm_le",
       "note": "Helper: commutator norm bound <= 2 ||X|| ||Y||."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.nonneg",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.nonneg",
       "note": "Structure axiom: nonnegativity of the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.add_le",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.add_le",
       "note": "Structure axiom: triangle inequality for the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.neg_eq",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.neg_eq",
       "note": "Structure axiom: negation invariance of the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.mul_le",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.mul_le",
       "note": "Structure axiom: submultiplicativity of the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conjTranspose_eq",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conjTranspose_eq",
       "note": "Structure axiom: adjoint invariance of the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.smul_I_eq",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.smul_I_eq",
       "note": "Structure axiom: imaginary-unit scaling invariance of the matrix operator norm."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conj_diff_le",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conj_diff_le",
       "note": "Helper: Eq. (A.19) unitary conjugation perturbation bound."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error",
       "claims": [
         "c003"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error",
       "note": "Lemma A.3 Eqs. (A.18)-(A.20): exact 8 eps ||A|| ||O|| perturbation bound."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp",
       "claims": [
         "c004"
       ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp",
       "note": "Theorem 1 & Theorem A.1: depth-independent sum <= gamma/N and |dC| >= g/4."
-    }
-  ],
-  "supplemental_results": [],
-  "errata": [],
-  "relations": [
-    {
-      "kind": "cites",
-      "target": "BarrenPlateau18",
-      "note": "Addresses HEA barren plateaus at arbitrary depth."
     },
     {
-      "kind": "cites",
-      "target": "CostPlateau20",
-      "note": "Contrasts small-angle initialization against random-parameter local/global plateaus."
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.abs_re_commutator_trace_eq_norm",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (abs_re_commutator_trace_eq_norm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.bitSign_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (bitSign_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.bitSign_not",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (bitSign_not)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.card_closedNeighbor_eq",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (card_closedNeighbor_eq)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.chainGraph_degree_le_two",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (chainGraph_degree_le_two)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.circuitCost_hasDerivAt_of_split",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (circuitCost_hasDerivAt_of_split)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.comm_eq_zero_of_disjoint_support",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (comm_eq_zero_of_disjoint_support)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.commutator_trace_im_eq_zero",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (commutator_trace_im_eq_zero)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concreteOpNorm_exp_sub_one_le",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concreteOpNorm_exp_sub_one_le)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concreteOpNorm_one",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concreteOpNorm_one)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concreteOpNorm_trace_density_le",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concreteOpNorm_trace_density_le)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concreteOpNorm_unitary",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concreteOpNorm_unitary)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concreteOpNorm_unitary_mul_inv",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concreteOpNorm_unitary_mul_inv)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA1_gradient_perturbation_bound",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (concrete_lemmaA1_gradient_perturbation_bound)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.concrete_lemmaA3_unitary_approx_commutator_error",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (concrete_lemmaA3_unitary_approx_commutator_error)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.conjugatedX_comm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (conjugatedX_comm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.conjugatedX_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (conjugatedX_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.conjugatedX_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (conjugatedX_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.conjugatedX_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (conjugatedX_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.conjugatedX_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (conjugatedX_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czEdge_mk",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czEdge_mk)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_comm_diagonal",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_comm_diagonal)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_comm_rzLayer",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_comm_rzLayer)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliX",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_conj_pauliX)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_pauliY",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_conj_pauliY)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_rxGate",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_conj_rxGate)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_conj_rxLayer",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_conj_rxLayer)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_eq_list_prod",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_eq_list_prod)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_mul_rxLayer",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_mul_rxLayer)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czLayer_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czLayer_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.czPhase_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (czPhase_mul_self)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.density_conj_unitary",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (density_conj_unitary)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.eq_flipBit_iff",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (eq_flipBit_iff)."
+    },
+    {
+      "claims": [],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.erratum_eqA4_double_counts_layer_n",
+      "note": "Disjoint witness for confirmed typo erratum e001 (Appendix A Eq. A.4 double-counts layer n).",
+      "supplemental": "s001"
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdAbove_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdAbove_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdBelow_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdBelow_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_eq_above_mul_upTo",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_eq_above_mul_upTo)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_hamiltonianEvolution_eq_sum",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_hamiltonianEvolution_eq_sum)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_split",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_split)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_succ",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_succ)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_succ_last",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_succ_last)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdLeft_zero",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdLeft_zero)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdUpTo_eq",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdUpTo_eq)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.finProdUpTo_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (finProdUpTo_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.fintype_lie_two_term",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (fintype_lie_two_term)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.fintype_magnus2_two_term",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (fintype_magnus2_two_term)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.fintype_strang_nested_commutator",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (fintype_strang_nested_commutator)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.flipBit_comm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (flipBit_comm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.flipBit_flipBit",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (flipBit_flipBit)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.flipBit_ne",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (flipBit_ne)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.flipBit_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (flipBit_self)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.globalPauliYProdZ_isHermitian",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (globalPauliYProdZ_isHermitian)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.globalPauliYProdZ_opNorm",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (globalPauliYProdZ_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.gridGraph_degree_le_four",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (gridGraph_degree_le_four)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.half_I_comm_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (half_I_comm_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.half_conjugatedX_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (half_conjugatedX_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.half_pauliX_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (half_pauliX_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.half_pauliZ_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (half_pauliZ_isHermitian)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_comm_gen",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_comm_gen)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_conjTranspose",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_conjTranspose_mul",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_conjTranspose_mul)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_eq_real_smul_exp",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_eq_real_smul_exp)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_hasDerivAt_left",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_hasDerivAt_left)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_hasDerivAt_right",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_hasDerivAt_right)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hamiltonianEvolution_mul_conjTranspose",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (hamiltonianEvolution_mul_conjTranspose)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaBlock_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaBlock_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaBlock_pair_cancel",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaBlock_pair_cancel)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_eq_reduced_mul_initCZ",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaCircuit_eq_reduced_mul_initCZ)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_even_eq_reduced",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaCircuit_even_eq_reduced)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaCircuit_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCircuit_odd_eq_reduced_mul_cz",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaCircuit_odd_eq_reduced_mul_cz)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCost_deriv_X_at_zero",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (heaCost_deriv_X_at_zero)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaCost_eq_reduced",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (heaCost_eq_reduced)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaInitDensity_isDensity",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (heaInitDensity_isDensity)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaInitDensity_zeroState",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (heaInitDensity_zeroState)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_comm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedGen_comm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedGen_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedGen_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedGen_supportedOn",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedGen_supportedOn)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedSupport_card_le",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedSupport_card_le)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedSupport_site_card_le",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (heaReducedSupport_site_card_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedTheta_updateX",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (heaReducedTheta_updateX)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.heaReducedTheta_updateZ",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (heaReducedTheta_updateZ)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hea_chain_benchmark_Y1_and_global_no_bp",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (hea_chain_benchmark_Y1_and_global_no_bp)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hea_zeroState_Y_initial_gradient",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (hea_zeroState_Y_initial_gradient)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.hea_zeroState_globalPauli_initial_gradient",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (hea_zeroState_globalPauli_initial_gradient)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.layerUnitary_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (layerUnitary_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA2_local_circuit_unconditional",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (lemmaA2_local_circuit_unconditional)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.list_sum_isHermitian",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (list_sum_isHermitian)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.localFamily_sum_norm_le",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (localFamily_sum_norm_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.localHam_comm_localHam_norm_le",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (localHam_comm_localHam_norm_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.localHam_comm_localOp_norm_le",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (localHam_comm_localOp_norm_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.localHam_norm_le",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (localHam_norm_le)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.magnus2ListGen_isHermitian",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (magnus2ListGen_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.mul_comm_of_disjoint_support",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (mul_comm_of_disjoint_support)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.norm_bitSign",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (norm_bitSign)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.norm_comm_le",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (norm_comm_le)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.norm_comm_list_sum_le",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (norm_comm_list_sum_le)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.norm_diag_le_l2_opNorm",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (norm_diag_le_l2_opNorm)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.orderedExpProd_eq_reverse_prod",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (orderedExpProd_eq_reverse_prod)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.orderedExpProd_magnus1_error",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (orderedExpProd_magnus1_error)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.orderedExpProd_magnus1_scaled_error",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (orderedExpProd_magnus1_scaled_error)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.orderedExpProd_magnus2_norm_error",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (orderedExpProd_magnus2_norm_error)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.parameterizedCircuit_cost_deriv_at_zero",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (parameterizedCircuit_cost_deriv_at_zero)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.parameterizedCircuit_cost_deriv_eq",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (parameterizedCircuit_cost_deriv_eq)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.parameterizedCircuit_cost_hasDerivAt",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (parameterizedCircuit_cost_hasDerivAt)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_comm_pauliX",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_comm_pauliX)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_comm_pauliY_same",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_comm_pauliY_same)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_mul_pauliZProd_of_not_mem",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_mul_pauliZProd_of_not_mem)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_mul_pauliZ_of_ne",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_mul_pauliZ_of_ne)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliX_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliX_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_mul_pauliZProd_of_not_mem",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_mul_pauliZProd_of_not_mem)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_mul_pauliZ_of_ne",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_mul_pauliZ_of_ne)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliY_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliY_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZProd_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZProd_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZProd_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZProd_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZProd_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZProd_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZProd_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZProd_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZ_comm_pauliZ",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZ_comm_pauliZ)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZ_isHermitian",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZ_isHermitian)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZ_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZ_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZ_mul_self",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZ_mul_self)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.pauliZ_opNorm",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (pauliZ_opNorm)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.rLambdaLayer_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (rLambdaLayer_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.rxLayer_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (rxLayer_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.rzGate_eq_diagonal",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (rzGate_eq_diagonal)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.rzLayer_eq_diagonal",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (rzLayer_eq_diagonal)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.rzLayer_mem_unitaryGroup",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (rzLayer_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.splitUA_mem_unitaryGroup",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (splitUA_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.splitUB_mem_unitaryGroup",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (splitUB_mem_unitaryGroup)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.star_bitSign",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (star_bitSign)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.star_czPhase",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (star_czPhase)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_conjugatedX",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_conjugatedX)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_mono",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_mono)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_mul",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_mul)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_pauliX",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_pauliX)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_pauliY",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_pauliY)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_pauliZ",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_pauliZ)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_pauliZProd",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_pauliZProd)."
+    },
+    {
+      "claims": [
+        "c001"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.supportedOn_smul",
+      "note": "Concrete N-qubit HEA circuit, CZ conjugation, support locality, and pair cancellation (supportedOn_smul)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_localHam",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (theorem1_hea_unconditional_any_depth_localHam)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_hea_unconditional_any_depth_pauli",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (theorem1_hea_unconditional_any_depth_pauli)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_bounded_obs",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (theoremA1_unconditional_bounded_obs)."
+    },
+    {
+      "claims": [
+        "c004"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theoremA1_unconditional_localHam_obs",
+      "note": "Unconditional Lemma A.2 / Theorem A.1 / Theorem 1 and Fig. 2 benchmarks (theoremA1_unconditional_localHam_obs)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.twoTimeGrad_hasDerivAt_left",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (twoTimeGrad_hasDerivAt_left)."
+    },
+    {
+      "claims": [
+        "c002"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.twoTimeGrad_hasDerivAt_right",
+      "note": "Exact calculus derivative and concrete Lemma A.1 instantiation (twoTimeGrad_hasDerivAt_right)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.zeroStateDensity_posSemidef",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (zeroStateDensity_posSemidef)."
+    },
+    {
+      "claims": [
+        "c003"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.zeroStateDensity_trace",
+      "note": "Concrete L2Operator norm and Lemma A.3 instantiation (zeroStateDensity_trace)."
     }
   ],
-  "coverage_claims": {
-    "math": {
-      "rank": "B",
-      "target": "CZ-pair cancellation identity, Lemma A.1 MVT perturbation bound, Lemma A.3 8 eps ||A|| ||O|| commutator error bound, and Theorem 1 / A.1 constant-gradient preservation.",
-      "boundary": "Formalizes the exact CZ-pair cancellation algebra, Lemma A.1 via Mathlib's Mean Value Theorem, Lemma A.3 via a general submultiplicative adjoint-invariant operator norm interface, and Theorem 1 / A.1 combining them into |dC| >= g/4 for any depth p >= 1. External Floquet-Magnus truncation error derivation (Lemma A.2, citing Ref. [28]/[61]) and Floquet-MBL Conjecture 1 remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity",
-          "coverage": "full",
-          "note": "Fig. 1 CZ-pair cancellation."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound",
-          "coverage": "full",
-          "note": "Lemma A.1 perturbation bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error",
-          "coverage": "full",
-          "note": "Lemma A.3 8 eps ||A|| ||O|| bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp",
-          "coverage": "full",
-          "note": "Theorem 1 / A.1 constant gradient lower bound."
-        }
-      ]
-    },
-    "asymptotic": {
-      "rank": "B-",
-      "target": "Depth-independent O(1/(pN)) angle scaling preserving Omega(1) gradients for arbitrary depth p.",
-      "boundary": "Proves sum_i theta_max^(i) <= gamma/N for arbitrary depth p >= 1 and constant-order gradient retention g/4 given the Floquet-Magnus error hypothesis.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp",
-          "coverage": "full",
-          "note": "Depth-independent scaling and g/4 lower bound."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "The formalized claims establish gradient lower bounds under small-angle initialization without bounding shot complexity."
-    },
-    "circuit": {
-      "rank": "C",
-      "target": "Adjacent CZ-pair cancellation converting unparameterized HEA layers into local conjugated rotations.",
-      "boundary": "Proves the matrix-level cancellation and involutive conjugation identities of Fig. 1; concrete lattice-graph causal-cone layouts remain outside this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity",
-          "coverage": "full",
-          "note": "HEA CZ-pair cancellation identity."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_conj_involutive",
-          "coverage": "full",
-          "note": "Involutive CZ conjugation."
-        }
-      ]
-    }
-  },
-  "coverage_review": {
-    "status": "reviewed",
-    "library_commit": "f83a8b5344e40c1d744512201066c7feeef54146",
-    "note": "Admitted from fixed full-text backlog screening of arXiv:2403.04844v1 (sha256 0495da56d837debb6a33b3cabb8b3f7757acdfdd17a76dd63cee72d41df8924b) with 9 machine-checked theorems covering Fig. 1 CZ-pair cancellation, Lemma A.1, Lemma A.3, and Theorem 1 / A.1."
-  }
+  "title": "Hardware-efficient ansatz without barren plateaus in any depth",
+  "venue": "arXiv:2403.04844",
+  "year": "2024"
 }
